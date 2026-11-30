@@ -682,3 +682,20 @@ a.tile { text-decoration: none; }
   .alz-bar { flex-wrap: wrap; gap: 6px 10px; padding: 12px 14px; }
   .alz-bar .tlab { font-size: 16px; }
 }
+
+/* Sección «Alianzas de la Embajada» en el panel de Perfiles (30 nov 2026,
+   orden de Juan): título después del buscador general y antes de los
+   botones de categoría, con los think tanks que tienen registros en
+   eventos. Clases con prefijo propio (alzemb-). */
+#alzEmbSec { margin: 22px auto 0; max-width: 860px; text-align: center; }
+#alzEmbH { font-size: 20px; font-weight: 800; color: var(--blue); margin: 0 0 12px; }
+#alzEmbList { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.alzemb-btn {
+  background: #fff; color: var(--blue); border: 1.5px solid var(--blue); border-radius: 999px;
+  padding: 8px 16px; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 700;
+}
+.alzemb-btn:hover { background: var(--blue); color: #fff; }
+@media (max-width: 640px) {
+  #alzEmbH { font-size: 17px; }
+  .alzemb-btn { font-size: 12.5px; padding: 7px 12px; }
+}
