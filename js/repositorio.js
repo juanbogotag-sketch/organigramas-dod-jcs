@@ -263,7 +263,7 @@
     { id: 'judicial', label: 'Poder Judicial', label_en: 'Judicial Branch' },
     { id: 'centros', label: 'Centros de pensamiento', label_en: 'Think Tanks' },
     { id: 'academia', label: 'Academia y universidades', label_en: 'Academia and Universities' },
-    { id: 'embajada', label: 'Embajada de Colombia', label_en: 'Embassy of Colombia' },
+    { id: 'embajada', label: 'Edificio Colombia', label_en: 'Colombia Building' },
     { id: 'otros', label: 'Otros', label_en: 'Others' }
   ];
   const catName = c => uiLang === 'en' ? (c.label_en || c.label) : c.label;
@@ -532,10 +532,13 @@
     $('#mmsg').textContent = '';
     const lk3 = $('#mdl'); if (lk3) lk3.hidden = true;
     const sh3 = $('#mshare'); if (sh3) sh3.hidden = true;
+    // El correo solo se ve con la sesión privada iniciada (30 nov 2026,
+    // orden de Juan); sin login solo se muestran los teléfonos.
     const ctd = contactOf(cur);
-    const cb = $('#mcontact'); if (cb) cb.hidden = !ctd;
+    const vis = ctd ? ctd.filter(r => privUnlocked() || !/@/.test(r.v)) : null;
+    const cb = $('#mcontact'); if (cb) cb.hidden = !vis || !vis.length;
     const cp = $('#mcontacto');
-    if (cp) { cp.hidden = true; cp.innerHTML = ctd ? ctd.map(contactRow).join('') : ''; }
+    if (cp) { cp.hidden = true; cp.innerHTML = vis ? vis.map(contactRow).join('') : ''; }
     paintCartBtn();
     paintProfile();
     $('#modal').hidden = false;
@@ -1644,8 +1647,10 @@
     let email = '';
     const other = [];
     const ct = contactOf(p);
+    // La columna de correo solo se llena con la sesión privada iniciada
+    // (30 nov 2026, orden de Juan); sin login el correo no sale en la matriz.
     if (ct) ct.forEach(r => {
-      if (/@/.test(r.v) && !email) email = r.v;
+      if (/@/.test(r.v)) { if (privUnlocked() && !email) email = r.v; }
       else other.push(r.v);
     });
     return [s.prefix, s.first, s.last, p.title_en || p.title || '', office, org, type, email, other.join(' · '), qrUrl(p, email)];
@@ -1778,7 +1783,11 @@
   $('#tileEventos').addEventListener('click', () => showPanel('eventos'));
   $('#tilePublicaciones').addEventListener('click', () => showPanel('publicaciones'));
   $('#tileOrg').addEventListener('click', () => showPanel('organigrama'));
-  $('#tileInformes').addEventListener('click', () => showPanel('informes'));
+  $('#tileInformes').addEventListener('click', () => {
+    const fr = $('#frameInformes');
+    if (fr && (fr.getAttribute('src') || '').indexOf('#mapa-a3c') !== -1) fr.src = 'informes.html?v=14';
+    showPanel('informes');
+  });
   $('#tileAlianzas').addEventListener('click', () => showPanel('alianzas'));
 
   // ---------- Alianzas (30 nov 2026, orden de Juan) ----------
@@ -1808,11 +1817,32 @@
     host.querySelectorAll('.alz-btn[data-alz]').forEach(b => {
       b.addEventListener('click', () => {
         const a = ALIANZAS.find(x => x.id === b.getAttribute('data-alz'));
-        if (a && a.accion) showPanel(a.accion);
+        if (!a) return;
+        if (a.id === 'shield') { openShieldMap(); return; }
+        if (a.accion) showPanel(a.accion);
       });
     });
   }
   renderAlianzas();
+
+  // ---------- Shield of the Americas: directo al mapa interactivo ----------
+  // (30 nov 2026, orden de Juan: que se salte todo lo de Fact Sheets.)
+  // Cambia el iframe de Informes a informes.html#mapa-a3c y, cuando carga,
+  // le pide al iframe que baje hasta el mapa (window.goToA3cMap). Si el
+  // iframe ya estaba en el mapa, se lo pide directamente sin recargar.
+  function openShieldMap() {
+    const fr = $('#frameInformes');
+    if (fr) {
+      const go = () => { try { fr.contentWindow.goToA3cMap && fr.contentWindow.goToA3cMap(); } catch (e) {} };
+      const target = 'informes.html?v=14#mapa-a3c';
+      if ((fr.getAttribute('src') || '') !== target) {
+        fr.addEventListener('load', go, { once: true });
+        fr.src = target;
+      } else { go(); }
+      setTimeout(go, 800);
+    }
+    showPanel('informes');
+  }
 
   // ---------- Botones de filtro por organización dentro de la lista ----------
   // (30 nov 2026, orden de Juan: los botones de think tanks salen de la
