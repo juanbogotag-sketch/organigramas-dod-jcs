@@ -35,7 +35,7 @@
     tPubS: ['Documentos e informes de la Embajada', 'Embassy documents and reports'],
     tAlzL: ['Alianzas', 'Alliances'],
     tAlzS: ['Coaliciones y alianzas de la Embajada', 'Embassy coalitions and alliances'],
-    alzH: ['Alianzas', 'Alliances'],
+    alzH: ['Coalición Multilateral', 'Multilateral Coalition'],
     alzEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
     alzSub: ['Coaliciones y alianzas en las que participa Colombia', 'Coalitions and alliances Colombia takes part in'],
     back: ['← Volver a las categorías', '← Back to categories'],
@@ -1781,21 +1781,25 @@
   // ---------- Alianzas (30 nov 2026, orden de Juan) ----------
   // Botón «Alianzas» en la página de inicio: despliega sus botones.
   // La lista es un arreglo para agregar más alianzas sin tocar el HTML:
-  // cada una trae nombre, subtítulo en ES/EN y acción. Con acción
-  // 'informes' abre el panel de Informes (ahí vive el contenido de la
-  // A3C / Shield of the Americas); sin acción queda como «Próximamente».
+  // cada una trae nombre, subtítulo en ES/EN y acción. Con acción se abre
+  // ese panel; sin acción el botón queda sin destino. `pronto: true`
+  // marca los que vienen («Próximamente»).
+  // (30 nov 2026 ~11:47 EST, orden de Juan: Shield YA NO abre el panel de
+  // Informes; queda sin destino hasta que él diga a dónde debe llevar.
+  // La pestaña que se habilita al darle clic a Alianzas se llama ahora
+  // «Coalición Multilateral».)
   const ALIANZAS = [
-    { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: 'informes' },
-    { id: 'zeuz', nombre: 'ZEUZ', sub: ['Próximamente', 'Coming soon'], accion: null },
+    { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: null, pronto: false },
+    { id: 'zeuz', nombre: 'ZEUZ', sub: ['Próximamente', 'Coming soon'], accion: null, pronto: true },
   ];
   function renderAlianzas() {
     const host = $('#alzList');
     if (!host) return;
     host.innerHTML = ALIANZAS.map(a =>
-      '<button type="button" class="alz-btn' + (a.accion ? '' : ' off') + '" data-alz="' + a.id + '">' +
+      '<button type="button" class="alz-btn' + (a.pronto ? ' off' : '') + '" data-alz="' + a.id + '">' +
       '<span class="alz-n">' + esc(a.nombre) + '</span>' +
       '<span class="alz-s">' + esc(a.sub[uiLang === 'en' ? 1 : 0]) + '</span>' +
-      (a.accion ? '' : '<span class="alz-tag">' + esc(tx('Próximamente', 'Coming soon')) + '</span>') +
+      (a.pronto ? '<span class="alz-tag">' + esc(tx('Próximamente', 'Coming soon')) + '</span>' : '') +
       '</button>').join('');
     host.querySelectorAll('.alz-btn[data-alz]').forEach(b => {
       b.addEventListener('click', () => {
