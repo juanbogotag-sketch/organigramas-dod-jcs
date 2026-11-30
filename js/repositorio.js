@@ -34,7 +34,8 @@
     tPubL: ['Publicaciones', 'Publications'],
     tPubS: ['Documentos e informes de la Embajada', 'Embassy documents and reports'],
     tAlzL: ['Alianzas', 'Alliances'],
-    tAlzS: ['Coaliciones y alianzas de la Embajada', 'Embassy coalitions and alliances'],
+    tAlzS: ['Coaliciones y alianzas de Colombia', 'Coalitions and alliances of Colombia'],
+    alzEmbH: ['Alianzas de la Embajada', 'Embassy Alliances'],
     alzH: ['Coalición Multilateral', 'Multilateral Coalition'],
     alzEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
     alzSub: ['Coaliciones y alianzas en las que participa Colombia', 'Coalitions and alliances Colombia takes part in'],
@@ -1809,6 +1810,36 @@
     });
   }
   renderAlianzas();
+
+  // ---------- Alianzas de la Embajada (30 nov 2026, orden de Juan) ----------
+  // Título después del buscador general y antes de los botones de categoría
+  // del panel de Perfiles, con los think tanks que tienen registros en
+  // eventos (grupo Think Tanks del foro «Protegiendo las Américas» del
+  // 9 dic 2026) y perfiles en la categoría Centros de pensamiento. Cada
+  // botón abre Centros filtrado por ese think tank. Orden: por número de
+  // perfiles y luego alfabético. C4ADS tiene registros en el evento pero
+  // aún no tiene perfiles en el Repositorio, por eso no va en la lista.
+  const ALIANZAS_EMB = [
+    'Atlantic Council', 'America First Policy Institute', 'RAND Corporation',
+    'Americas Society / Council of the Americas', 'Center for Strategic and International Studies',
+    'International Republican Institute', 'Center for a New American Security',
+    'Center for American Progress', 'The Chertoff Group', 'The Cohen Group',
+    'Heritage Foundation', 'Hudson Institute', 'Meridian International Center',
+    'National Democratic Institute',
+  ];
+  function renderAlianzasEmb() {
+    const host = $('#alzEmbList');
+    if (!host) return;
+    host.innerHTML = ALIANZAS_EMB.map(o =>
+      '<button type="button" class="alzemb-btn" data-org="' + esc(o) + '">' + esc(o) + '</button>').join('');
+    host.querySelectorAll('.alzemb-btn').forEach(b => b.addEventListener('click', () => openCentrosOrg(b.getAttribute('data-org'))));
+  }
+  function openCentrosOrg(org) {
+    openCat('centros');
+    const sel = $('#fsub');
+    if (sel) { sel.value = org; onSubChange(); }
+  }
+  renderAlianzasEmb();
 
   // ---------- Botón de idioma global: aplicar y alternar ----------
   applyMainLang();
