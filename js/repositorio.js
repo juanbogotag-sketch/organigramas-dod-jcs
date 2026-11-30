@@ -33,6 +33,11 @@
     tEvL: ['Eventos', 'Events'],
     tPubL: ['Publicaciones', 'Publications'],
     tPubS: ['Documentos e informes de la Embajada', 'Embassy documents and reports'],
+    tAlzL: ['Alianzas', 'Alliances'],
+    tAlzS: ['Coaliciones y alianzas de la Embajada', 'Embassy coalitions and alliances'],
+    alzH: ['Alianzas', 'Alliances'],
+    alzEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
+    alzSub: ['Coaliciones y alianzas en las que participa Colombia', 'Coalitions and alliances Colombia takes part in'],
     back: ['← Volver a las categorías', '← Back to categories'],
     catExtra: ['Ver Congreso →', 'View Congress →'],
     sub2lab: ['Subgrupo:', 'Subgroup:'],
@@ -1678,8 +1683,8 @@
   // lo cierra. La fila de tiles queda siempre visible arriba.
   // El organigrama (15:15 EST, REVERSA la decisión de 14:59 EST de abrirlo
   // como página completa) también es panel: organigrama.html va en iframe.
-  const PANEL_VIEWS = { perfiles: 'perfilesView', eventos: 'eventosView', publicaciones: 'publicacionesView', organigrama: 'organigramaView', informes: 'informesView' };
-  const PANEL_TILES = { perfiles: 'tilePerfiles', eventos: 'tileEventos', publicaciones: 'tilePublicaciones', organigrama: 'tileOrg', informes: 'tileInformes' };
+  const PANEL_VIEWS = { perfiles: 'perfilesView', eventos: 'eventosView', publicaciones: 'publicacionesView', organigrama: 'organigramaView', informes: 'informesView', alianzas: 'alianzasView' };
+  const PANEL_TILES = { perfiles: 'tilePerfiles', eventos: 'tileEventos', publicaciones: 'tilePublicaciones', organigrama: 'tileOrg', informes: 'tileInformes', alianzas: 'tileAlianzas' };
   // Botones «Crear carpeta» (carpeta y selección rápida): visibles en
   // TODO el panel de Perfiles (inicio, categorías y buscador global);
   // solo se ocultan al cerrar el panel. (24 nov 2026: antes desaparecían
@@ -1747,9 +1752,9 @@
     // Publicaciones solo se abren tras entrar con contraseña; si no,
     // se pide la contraseña en vez de abrir el panel.
     if ((name === 'eventos' || name === 'publicaciones') && !privUnlocked()) { openPrivModal(); return; }
-    const cur = ['perfiles', 'eventos', 'publicaciones', 'organigrama', 'informes'].find(k => !document.getElementById(PANEL_VIEWS[k]).hidden) || null;
+    const cur = ['perfiles', 'eventos', 'publicaciones', 'organigrama', 'informes', 'alianzas'].find(k => !document.getElementById(PANEL_VIEWS[k]).hidden) || null;
     const next = (cur === name) ? null : name;
-    ['perfiles', 'eventos', 'publicaciones', 'organigrama', 'informes'].forEach(k => {
+    ['perfiles', 'eventos', 'publicaciones', 'organigrama', 'informes', 'alianzas'].forEach(k => {
       document.getElementById(PANEL_VIEWS[k]).hidden = (k !== next);
       document.getElementById(PANEL_TILES[k]).classList.toggle('on', k === next);
     });
@@ -1771,6 +1776,35 @@
   $('#tilePublicaciones').addEventListener('click', () => showPanel('publicaciones'));
   $('#tileOrg').addEventListener('click', () => showPanel('organigrama'));
   $('#tileInformes').addEventListener('click', () => showPanel('informes'));
+  $('#tileAlianzas').addEventListener('click', () => showPanel('alianzas'));
+
+  // ---------- Alianzas (30 nov 2026, orden de Juan) ----------
+  // Botón «Alianzas» en la página de inicio: despliega sus botones.
+  // La lista es un arreglo para agregar más alianzas sin tocar el HTML:
+  // cada una trae nombre, subtítulo en ES/EN y acción. Con acción
+  // 'informes' abre el panel de Informes (ahí vive el contenido de la
+  // A3C / Shield of the Americas); sin acción queda como «Próximamente».
+  const ALIANZAS = [
+    { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: 'informes' },
+    { id: 'zeuz', nombre: 'ZEUZ', sub: ['Próximamente', 'Coming soon'], accion: null },
+  ];
+  function renderAlianzas() {
+    const host = $('#alzList');
+    if (!host) return;
+    host.innerHTML = ALIANZAS.map(a =>
+      '<button type="button" class="alz-btn' + (a.accion ? '' : ' off') + '" data-alz="' + a.id + '">' +
+      '<span class="alz-n">' + esc(a.nombre) + '</span>' +
+      '<span class="alz-s">' + esc(a.sub[uiLang === 'en' ? 1 : 0]) + '</span>' +
+      (a.accion ? '' : '<span class="alz-tag">' + esc(tx('Próximamente', 'Coming soon')) + '</span>') +
+      '</button>').join('');
+    host.querySelectorAll('.alz-btn[data-alz]').forEach(b => {
+      b.addEventListener('click', () => {
+        const a = ALIANZAS.find(x => x.id === b.getAttribute('data-alz'));
+        if (a && a.accion) showPanel(a.accion);
+      });
+    });
+  }
+  renderAlianzas();
 
   // ---------- Botón de idioma global: aplicar y alternar ----------
   applyMainLang();
@@ -1779,6 +1813,7 @@
     uiLang = uiLang === 'es' ? 'en' : 'es';
     try { localStorage.setItem('todo_lang', uiLang); } catch (e) {}
     applyMainLang();
+    renderAlianzas();
     const pc2 = $('#perfilesCount');
     if (pc2) pc2.textContent = tx('Base de datos de perfiles · ', 'Profile database · ') + PEOPLE.filter(p => p.visible).length + tx(' personas', ' people');
     renderCats();
