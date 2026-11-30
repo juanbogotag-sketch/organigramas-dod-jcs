@@ -1787,11 +1787,20 @@
     const fr = $('#frameInformes');
     const view = document.getElementById(PANEL_VIEWS.informes);
     const hasHash = fr && (fr.getAttribute('src') || '').indexOf('#mapa-a3c') !== -1;
+    if (hasHash && view && !view.hidden) {
+      // El panel ya estaba abierto en el mapa: recargar el iframe sin el
+      // ancla y subir arriba del panel CUANDO termine de cargar. Hacer el
+      // scroll antes no sirve: la recarga se lo come (verificado en vivo
+      // 30 nov 2026: el clic dejaba la vista en el mapa).
+      fr.addEventListener('load', () => {
+        setTimeout(() => {
+          if ((fr.getAttribute('src') || '').indexOf('#mapa-a3c') === -1) view.scrollIntoView({ block: 'start' });
+        }, 300);
+      }, { once: true });
+      fr.src = 'informes.html?v=14';
+      return;
+    }
     if (hasHash) fr.src = 'informes.html?v=14';
-    // Si el panel ya estaba abierto en el mapa, un clic vuelve arriba SIN
-    // cerrarlo (30 nov 2026: el toggle de showPanel lo cerraba y pedía
-    // dos clics). Sin ancla, el comportamiento es el de siempre.
-    if (hasHash && view && !view.hidden) { view.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     showPanel('informes');
   });
   $('#tileAlianzas').addEventListener('click', () => showPanel('alianzas'));
@@ -1845,7 +1854,6 @@
         fr.addEventListener('load', go, { once: true });
         fr.src = target;
       } else { go(); }
-      setTimeout(go, 800);
     }
     showPanel('informes');
   }
