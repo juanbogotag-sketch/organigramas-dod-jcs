@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/repositorio.css?v=49">
+  <link rel="stylesheet" href="css/repositorio.css?v=50">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a1d38">
 <meta name="mobile-web-app-capable" content="yes">
@@ -110,16 +110,6 @@
             aria-label="Buscar en todos los perfiles">
         </div>
         <div id="gresults"></div>
-        <!-- Sección «Alianzas de la Embajada» (30 nov 2026, orden de Juan):
-             título después del buscador general y antes de los botones de
-             categoría, con los think tanks que tienen registros en eventos;
-             los botones se pintan desde js/repositorio.js (ALIANZAS_EMB) y
-             abren la categoría Centros de pensamiento filtrada por ese
-             think tank. -->
-        <div id="alzEmbSec">
-          <h3 id="alzEmbH">Alianzas de la Embajada</h3>
-          <div id="alzEmbList"></div>
-        </div>
         <div class="cols">
           <div class="col" id="colL"></div>
           <div class="col" id="colR"></div>
@@ -155,7 +145,7 @@
            pintan desde js/repositorio.js (ALIANZAS). -->
       <div id="alianzasView" class="panelView" hidden>
         <div class="panelhead">
-          <h2 id="alzH">Coalición Multilateral</h2>
+          <h2 id="alzH">Alianzas de Colombia</h2>
           <p class="sub" id="alzSub">Coaliciones y alianzas en las que participa Colombia</p>
           <p class="emb" id="alzEmb">Embajada de Colombia en Estados Unidos</p>
         </div>
@@ -175,6 +165,16 @@
       <div class="cathead">
         <h2 id="catTitle"></h2>
         <a id="catExtra" class="vorg" href="congreso.html" hidden>Ver Congreso →</a>
+      </div>
+      <!-- Botones de filtro por organización (30 nov 2026, orden de Juan):
+           en Centros se llaman «Alianzas de la Embajada» y traen los 14
+           think tanks con registros en eventos; en las demás categorías
+           traen sus organizaciones con el título «Organizaciones». Solo se
+           ven dentro de la lista de la categoría (js/repositorio.js,
+           renderCatBtns). -->
+      <div id="catBtnsSec" hidden>
+        <h3 id="catBtnsH"></h3>
+        <div id="catBtnsList"></div>
       </div>
       <div class="frow">
         <input id="q" type="search" placeholder="Buscar por nombre, cargo u organización…" autocomplete="off"
@@ -367,7 +367,7 @@
   <script src="js/datos_ct.js?v=4"></script>
   <script src="js/datos_foro.js?v=8"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=54"></script>
+  <script src="js/repositorio.js?v=55"></script>
 
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
