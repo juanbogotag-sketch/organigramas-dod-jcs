@@ -1786,20 +1786,28 @@
   $('#tileInformes').addEventListener('click', () => {
     const fr = $('#frameInformes');
     const view = document.getElementById(PANEL_VIEWS.informes);
-    const isMap = fr && (fr.getAttribute('src') || '').indexOf('mapa-a3c.html') !== -1;
-    if (isMap && view && !view.hidden) {
-      // El panel ya estaba abierto en el mapa solo: recargar el iframe con
-      // Informes completo y subir arriba del panel CUANDO termine de cargar.
-      // Hacer el scroll antes no sirve: la recarga se lo come.
+    // El iframe del panel puede estar en una sub-página (el mapa solo de
+    // Shield o la página de Zeus): en ese caso el tile debe volver a
+    // Informes completo, no cerrar el panel (showPanel alterna: si el
+    // panel ya está abierto, lo cierra — ese era el fallo verificado en
+    // vivo el 30 nov 2026: desde la página de Zeus el tile cerraba el
+    // panel en vez de abrir Informes).
+    const src = (fr && fr.getAttribute('src')) || '';
+    const isSub = src.indexOf('mapa-a3c.html') !== -1 || src.indexOf('zeus.html') !== -1;
+    if (isSub && view && !view.hidden) {
+      // El panel ya estaba abierto en una sub-página: recargar el iframe
+      // con Informes completo y subir arriba del panel CUANDO termine de
+      // cargar. Hacer el scroll antes no sirve: la recarga se lo come.
       fr.addEventListener('load', () => {
         setTimeout(() => {
-          if ((fr.getAttribute('src') || '').indexOf('mapa-a3c.html') === -1) view.scrollIntoView({ block: 'start' });
+          const s2 = (fr.getAttribute('src') || '');
+          if (s2.indexOf('mapa-a3c.html') === -1 && s2.indexOf('zeus.html') === -1) view.scrollIntoView({ block: 'start' });
         }, 300);
       }, { once: true });
       fr.src = 'informes.html?v=14';
       return;
     }
-    if (isMap) fr.src = 'informes.html?v=14';
+    if (isSub) fr.src = 'informes.html?v=14';
     showPanel('informes');
   });
   $('#tileAlianzas').addEventListener('click', () => showPanel('alianzas'));
