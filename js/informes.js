@@ -73,6 +73,7 @@
     a3cMapS: { es: 'Los 19 países de la coalición A3C · octubre de 2026', en: 'The coalition\u2019s 19 member countries · October 2026' },
     a3cMapLegM: { es: 'País miembro de la A3C', en: 'A3C member country' },
     a3cMapLegO: { es: 'Otros países', en: 'Other countries' },
+    a3cTipCap: { es: 'octubre de 2026', en: 'October 2026' },
     cierre: {
       es: 'Síntesis en español del October 2026 Fact Sheet de la Embajada de Colombia (documento original en español e inglés, botón Ver / Descargar arriba). Las fotografías son las del propio documento.',
       en: 'English synthesis of the Embassy of Colombia\u2019s October 2026 Fact Sheet (original document in Spanish and English, View / Download button above). The photographs are from the document itself.'
@@ -210,6 +211,38 @@
       '<span><i class="sw o"></i>' + esc(TXT.a3cMapLegO[lang]) + '</span></div></div>' +
       '<div class="a3cmap-chips">' + chips + '</div></div></section>';
   }
+  // ---------- Burbuja del gobernante (30 nov 2026, orden de Juan) ----------
+  // Al pasar el cursor sobre cada país del mapa o sobre su ficha, una
+  // burbuja con la foto del gobernante (a octubre de 2026), su cargo y su
+  // partido (o «Independiente»). Datos en js/presidentes_a3c.js. La burbuja
+  // sigue al cursor y se voltea si no cabe en la ventana.
+  function a3cTipShow(id, x, y) {
+    const d = (window.PRESIDENTES_A3C || {})[id];
+    if (!d) return;
+    let tip = document.getElementById('a3cTip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'a3cTip';
+      tip.className = 'a3cmap-tip';
+      document.body.appendChild(tip);
+    }
+    const li = lang === 'en' ? 1 : 0;
+    tip.innerHTML = '<img src="' + d.f + '" alt="">' +
+      '<div class="a3cmap-tip-tx"><b>' + esc(d.n) + '</b>' +
+      '<span>' + esc(d.c[li]) + ' · ' + esc(d.p[li]) + '</span>' +
+      '<i>' + esc(TXT.a3cTipCap[lang]) + '</i></div>';
+    tip.style.display = 'flex';
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let lx = x + 14, ty = y + 16;
+    if (lx + w > window.innerWidth - 8) lx = x - w - 14;
+    if (ty + h > window.innerHeight - 8) ty = y - h - 16;
+    tip.style.left = Math.max(8, lx) + 'px';
+    tip.style.top = Math.max(8, ty) + 'px';
+  }
+  function a3cTipHide() {
+    const tip = document.getElementById('a3cTip');
+    if (tip) tip.style.display = 'none';
+  }
   function bindA3cMap(host) {
     const map = host.querySelector('.a3cmap-map');
     if (!map) return;
@@ -219,9 +252,17 @@
       const shapes = Array.from(map.querySelectorAll('[data-c="' + id + '"]'));
       const on = () => { ch.classList.add('hl'); shapes.forEach(s => s.classList.add('hl')); };
       const off = () => { ch.classList.remove('hl'); shapes.forEach(s => s.classList.remove('hl')); };
+      const tipOn = e => a3cTipShow(id, e.clientX, e.clientY);
       ch.addEventListener('mouseenter', on);
       ch.addEventListener('mouseleave', off);
-      shapes.forEach(s => { s.addEventListener('mouseenter', on); s.addEventListener('mouseleave', off); });
+      ch.addEventListener('mousemove', tipOn);
+      ch.addEventListener('mouseleave', a3cTipHide);
+      shapes.forEach(s => {
+        s.addEventListener('mouseenter', on);
+        s.addEventListener('mouseleave', off);
+        s.addEventListener('mousemove', tipOn);
+        s.addEventListener('mouseleave', a3cTipHide);
+      });
     });
   }
 
