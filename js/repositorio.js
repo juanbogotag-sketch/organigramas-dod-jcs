@@ -1817,7 +1817,7 @@
   // fue una mala lectura mía de su orden.)
   const ALIANZAS = [
     { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: 'informes', pronto: false, img: 'img/shield-americas.png' },
-    { id: 'zeuz', nombre: 'ZEUZ', sub: ['Próximamente', 'Coming soon'], accion: null, pronto: true },
+    { id: 'zeus', nombre: 'Zeus', sub: ['Estrategia hemisférica de interdicción aérea contra el narcotráfico', 'Hemispheric air-interdiction strategy against drug trafficking'], accion: 'zeus', pronto: false },
   ];
   function renderAlianzas() {
     const host = $('#alzList');
@@ -1834,6 +1834,7 @@
         const a = ALIANZAS.find(x => x.id === b.getAttribute('data-alz'));
         if (!a) return;
         if (a.id === 'shield') { openShieldMap(); return; }
+        if (a.id === 'zeus') { openZeus(); return; }
         if (a.accion) showPanel(a.accion);
       });
     });
@@ -1849,6 +1850,19 @@
     const fr = $('#frameInformes');
     if (fr) {
       const target = 'mapa-a3c.html?v=1';
+      if ((fr.getAttribute('src') || '') !== target) fr.src = target;
+    }
+    showPanel('informes');
+  }
+
+  // ---------- Zeus: su página con la Estrategia Zeus ----------
+  // (30 nov 2026, orden de Juan: se escribe Zeus, no ZEUZ, y el botón
+  // lleva la información filtrada y reescrita de Zeus Arcano 2025 y Zeus
+  // Guyana 2026.) El iframe del panel muestra la página propia zeus.html.
+  function openZeus() {
+    const fr = $('#frameInformes');
+    if (fr) {
+      const target = 'zeus.html?v=1';
       if ((fr.getAttribute('src') || '') !== target) fr.src = target;
     }
     showPanel('informes');
