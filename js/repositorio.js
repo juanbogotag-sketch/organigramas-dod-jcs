@@ -1817,7 +1817,7 @@
   // pestaña de Alianzas. La corrección del 11:47 que lo dejaba sin destino
   // fue una mala lectura mía de su orden.)
   const ALIANZAS = [
-    { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: 'informes', pronto: false },
+    { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: 'informes', pronto: false, img: 'img/shield-americas.png' },
     { id: 'zeuz', nombre: 'ZEUZ', sub: ['Próximamente', 'Coming soon'], accion: null, pronto: true },
   ];
   function renderAlianzas() {
@@ -1825,6 +1825,7 @@
     if (!host) return;
     host.innerHTML = ALIANZAS.map(a =>
       '<button type="button" class="alz-btn' + (a.pronto ? ' off' : '') + '" data-alz="' + a.id + '">' +
+      (a.img ? '<img class="alz-ico" src="' + esc(a.img) + '" alt="">' : '') +
       '<span class="alz-n">' + esc(a.nombre) + '</span>' +
       '<span class="alz-s">' + esc(a.sub[uiLang === 'en' ? 1 : 0]) + '</span>' +
       (a.pronto ? '<span class="alz-tag">' + esc(tx('Próximamente', 'Coming soon')) + '</span>' : '') +
