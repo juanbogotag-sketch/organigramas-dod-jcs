@@ -1786,21 +1786,20 @@
   $('#tileInformes').addEventListener('click', () => {
     const fr = $('#frameInformes');
     const view = document.getElementById(PANEL_VIEWS.informes);
-    const hasHash = fr && (fr.getAttribute('src') || '').indexOf('#mapa-a3c') !== -1;
-    if (hasHash && view && !view.hidden) {
-      // El panel ya estaba abierto en el mapa: recargar el iframe sin el
-      // ancla y subir arriba del panel CUANDO termine de cargar. Hacer el
-      // scroll antes no sirve: la recarga se lo come (verificado en vivo
-      // 30 nov 2026: el clic dejaba la vista en el mapa).
+    const isMap = fr && (fr.getAttribute('src') || '').indexOf('mapa-a3c.html') !== -1;
+    if (isMap && view && !view.hidden) {
+      // El panel ya estaba abierto en el mapa solo: recargar el iframe con
+      // Informes completo y subir arriba del panel CUANDO termine de cargar.
+      // Hacer el scroll antes no sirve: la recarga se lo come.
       fr.addEventListener('load', () => {
         setTimeout(() => {
-          if ((fr.getAttribute('src') || '').indexOf('#mapa-a3c') === -1) view.scrollIntoView({ block: 'start' });
+          if ((fr.getAttribute('src') || '').indexOf('mapa-a3c.html') === -1) view.scrollIntoView({ block: 'start' });
         }, 300);
       }, { once: true });
       fr.src = 'informes.html?v=14';
       return;
     }
-    if (hasHash) fr.src = 'informes.html?v=14';
+    if (isMap) fr.src = 'informes.html?v=14';
     showPanel('informes');
   });
   $('#tileAlianzas').addEventListener('click', () => showPanel('alianzas'));
@@ -1841,20 +1840,16 @@
   }
   renderAlianzas();
 
-  // ---------- Shield of the Americas: directo al mapa interactivo ----------
-  // (30 nov 2026, orden de Juan: que se salte todo lo de Fact Sheets.)
-  // Cambia el iframe de Informes a informes.html#mapa-a3c y, cuando carga,
-  // le pide al iframe que baje hasta el mapa (window.goToA3cMap). Si el
-  // iframe ya estaba en el mapa, se lo pide directamente sin recargar.
+  // ---------- Shield of the Americas: solo el mapa interactivo ----------
+  // (30 nov 2026, orden de Juan: que se despliegue únicamente la sección
+  // del mapa, no todo Informes.) El iframe del panel muestra la página
+  // propia mapa-a3c.html, que solo tiene esa sección (mismo mapa, mismas
+  // fichas y misma burbuja del gobernante que en Informes).
   function openShieldMap() {
     const fr = $('#frameInformes');
     if (fr) {
-      const go = () => { try { fr.contentWindow.goToA3cMap && fr.contentWindow.goToA3cMap(); } catch (e) {} };
-      const target = 'informes.html?v=14#mapa-a3c';
-      if ((fr.getAttribute('src') || '') !== target) {
-        fr.addEventListener('load', go, { once: true });
-        fr.src = target;
-      } else { go(); }
+      const target = 'mapa-a3c.html?v=1';
+      if ((fr.getAttribute('src') || '') !== target) fr.src = target;
     }
     showPanel('informes');
   }
