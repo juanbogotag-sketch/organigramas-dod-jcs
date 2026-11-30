@@ -35,8 +35,7 @@
     tPubS: ['Documentos e informes de la Embajada', 'Embassy documents and reports'],
     tAlzL: ['Alianzas', 'Alliances'],
     tAlzS: ['Coaliciones y alianzas de Colombia', 'Coalitions and alliances of Colombia'],
-    alzEmbH: ['Alianzas de la Embajada', 'Embassy Alliances'],
-    alzH: ['Coalición Multilateral', 'Multilateral Coalition'],
+    alzH: ['Alianzas de Colombia', 'Alliances of Colombia'],
     alzEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
     alzSub: ['Coaliciones y alianzas en las que participa Colombia', 'Coalitions and alliances Colombia takes part in'],
     back: ['← Volver a las categorías', '← Back to categories'],
@@ -358,10 +357,13 @@
     $('#fsub2').value = '';
     $('#frow2').hidden = true;
     renderList();
+    renderCatBtns();
     window.scrollTo(0, 0);
   }
   function onSubChange() {
     const orgName = $('#fsub').value;
+    document.querySelectorAll('#catBtnsList .alzemb-btn').forEach(x =>
+      x.classList.toggle('on', x.getAttribute('data-org') === orgName));
     const f2 = $('#fsub2'), row2 = $('#frow2');
     let kids = [];
     if (orgName) {
@@ -1785,12 +1787,13 @@
   // cada una trae nombre, subtítulo en ES/EN y acción. Con acción se abre
   // ese panel; sin acción el botón queda sin destino. `pronto: true`
   // marca los que vienen («Próximamente»).
-  // (30 nov 2026 ~11:47 EST, orden de Juan: Shield YA NO abre el panel de
-  // Informes; queda sin destino hasta que él diga a dónde debe llevar.
-  // La pestaña que se habilita al darle clic a Alianzas se llama ahora
-  // «Coalición Multilateral».)
+  // (30 nov 2026 ~12:01 EST, corrección de Juan: el botón Shield SÍ sirve
+  // y abre el panel de Informes, su destino original. Lo que NO se despliega
+  // al darle clic a la barra de Alianzas es Informes: solo se habilita la
+  // pestaña de Alianzas. La corrección del 11:47 que lo dejaba sin destino
+  // fue una mala lectura mía de su orden.)
   const ALIANZAS = [
-    { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: null, pronto: false },
+    { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: 'informes', pronto: false },
     { id: 'zeuz', nombre: 'ZEUZ', sub: ['Próximamente', 'Coming soon'], accion: null, pronto: true },
   ];
   function renderAlianzas() {
@@ -1811,14 +1814,18 @@
   }
   renderAlianzas();
 
-  // ---------- Alianzas de la Embajada (30 nov 2026, orden de Juan) ----------
-  // Título después del buscador general y antes de los botones de categoría
-  // del panel de Perfiles, con los think tanks que tienen registros en
-  // eventos (grupo Think Tanks del foro «Protegiendo las Américas» del
-  // 9 dic 2026) y perfiles en la categoría Centros de pensamiento. Cada
-  // botón abre Centros filtrado por ese think tank. Orden: por número de
-  // perfiles y luego alfabético. C4ADS tiene registros en el evento pero
-  // aún no tiene perfiles en el Repositorio, por eso no va en la lista.
+  // ---------- Botones de filtro por organización dentro de la lista ----------
+  // (30 nov 2026, orden de Juan: los botones de think tanks salen de la
+  // portada de Perfiles y solo se ven al abrir la categoría; las demás
+  // categorías traen botones iguales con sus organizaciones.) En Centros
+  // el título es «Alianzas de la Embajada» y los botones son los 14 think
+  // tanks con registros en eventos (ALIANZAS_EMB); en las demás categorías
+  // el título es «Organizaciones» y los botones son las organizaciones de
+  // la categoría (las mismas opciones del desplegable #fsub, en su orden).
+  // Se pinta al abrir cada categoría (openCat) y al cambiar de idioma
+  // (el cambio de idioma reabre la categoría). C4ADS tiene registros en
+  // el evento pero aún no tiene perfiles en el Repositorio, por eso no va
+  // en la lista de Centros.
   const ALIANZAS_EMB = [
     'Atlantic Council', 'America First Policy Institute', 'RAND Corporation',
     'Americas Society / Council of the Americas', 'Center for Strategic and International Studies',
@@ -1827,19 +1834,25 @@
     'Heritage Foundation', 'Hudson Institute', 'Meridian International Center',
     'National Democratic Institute',
   ];
-  function renderAlianzasEmb() {
-    const host = $('#alzEmbList');
-    if (!host) return;
-    host.innerHTML = ALIANZAS_EMB.map(o =>
-      '<button type="button" class="alzemb-btn" data-org="' + esc(o) + '">' + esc(o) + '</button>').join('');
-    host.querySelectorAll('.alzemb-btn').forEach(b => b.addEventListener('click', () => openCentrosOrg(b.getAttribute('data-org'))));
+  function renderCatBtns() {
+    const sec = $('#catBtnsSec'), host = $('#catBtnsList'), h = $('#catBtnsH');
+    if (!sec || !host || !h) return;
+    if (!curCat || $('#listview').hidden) { sec.hidden = true; return; }
+    const isCentros = curCat === 'centros';
+    h.textContent = isCentros ? tx('Alianzas de la Embajada', 'Embassy Alliances')
+                              : tx('Organizaciones', 'Organizations');
+    const orgs = isCentros ? ALIANZAS_EMB.slice()
+                           : Array.from($('#fsub').options).slice(1).map(o => o.value);
+    host.innerHTML = '<button type="button" class="alzemb-btn on" data-org="">' + esc(tx('Todos', 'All')) + '</button>' +
+      orgs.map(o => '<button type="button" class="alzemb-btn" data-org="' + esc(o) + '">' + esc(o) + '</button>').join('');
+    host.querySelectorAll('.alzemb-btn').forEach(b => b.addEventListener('click', () => {
+      host.querySelectorAll('.alzemb-btn').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      const sel = $('#fsub');
+      if (sel) { sel.value = b.getAttribute('data-org'); onSubChange(); }
+    }));
+    sec.hidden = false;
   }
-  function openCentrosOrg(org) {
-    openCat('centros');
-    const sel = $('#fsub');
-    if (sel) { sel.value = org; onSubChange(); }
-  }
-  renderAlianzasEmb();
 
   // ---------- Botón de idioma global: aplicar y alternar ----------
   applyMainLang();
