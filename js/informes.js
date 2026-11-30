@@ -69,6 +69,10 @@
     prox: { es: 'próximamente', en: 'coming soon' },
     a3cSec: { es: 'Coalición multinacional', en: 'Multinational Coalition' },
     a3cBadge: { es: '19 países', en: '19 countries' },
+    a3cMapT: { es: 'Países miembros del Escudo de las Américas', en: 'Member countries of the Shield of the Americas' },
+    a3cMapS: { es: 'Los 19 países de la coalición A3C · octubre de 2026', en: 'The coalition\u2019s 19 member countries · October 2026' },
+    a3cMapLegM: { es: 'País miembro de la A3C', en: 'A3C member country' },
+    a3cMapLegO: { es: 'Otros países', en: 'Other countries' },
     cierre: {
       es: 'Síntesis en español del October 2026 Fact Sheet de la Embajada de Colombia (documento original en español e inglés, botón Ver / Descargar arriba). Las fotografías son las del propio documento.',
       en: 'English synthesis of the Embassy of Colombia\u2019s October 2026 Fact Sheet (original document in Spanish and English, View / Download button above). The photographs are from the document itself.'
@@ -163,6 +167,64 @@
       '<span class="dlpop" hidden>' + items.map(item).join('') + '</span></span>';
   }
 
+  // ---------- Países miembros de la A3C: fuera del cuadro, con mapa ----------
+  // La fila «Países miembros» / «Member countries» de los datos se saca de
+  // la ventana A3C y se presenta en una sección propia con el mapa de
+  // Latinoamérica (js/mapa_a3c.js) y los países como fichas grandes.
+  // Cada país se busca en MAPA_A3C_PAISES para resaltar su forma en el
+  // mapa al pasar el cursor por la ficha (y al revés).
+  function a3cNorm(s) { return String(s || '').replace(/^the\s+/i, '').trim().toLowerCase(); }
+  function a3cPaises(D) {
+    const items = (D.a3c && D.a3c.items) || [];
+    const it = items.find(x => x.k === 'Países miembros' || x.k === 'Member countries');
+    if (!it) return [];
+    const conj = lang === 'en' ? ' and ' : ' y ';
+    // «Trinidad y Tobago» / «Trinidad and Tobago» es un solo país: se
+    // protege antes de partir, o el «y» / «and» de su nombre parte la
+    // lista en dos (error visto en la prueba: «Trinidad» por un lado y
+    // «Tobago and the United States» por el otro).
+    const prot = 'Trinidad\u0001Tobago';
+    const v = String(it.v || '').trim().replace(/\.$/, '')
+      .replace(/Trinidad y Tobago/g, prot).replace(/Trinidad and Tobago/g, prot);
+    const parts = v.split(',').map(s => s.trim()).filter(Boolean);
+    if (!parts.length) return [];
+    const last = parts.pop();
+    const idx = last.indexOf(conj);
+    if (idx > 0) { parts.push(last.slice(0, idx).trim(), last.slice(idx + conj.length).trim()); }
+    else parts.push(last);
+    const comp = lang === 'en' ? 'Trinidad and Tobago' : 'Trinidad y Tobago';
+    return parts.map(s => s.split(prot).join(comp));
+  }
+  function a3cMapHTML(paises) {
+    const chips = paises.map(n => {
+      const meta = (window.MAPA_A3C_PAISES || []).find(p => a3cNorm(p[lang]) === a3cNorm(n));
+      const disp = n.charAt(0).toUpperCase() + n.slice(1);
+      return '<span class="a3cmap-chip" data-c="' + (meta ? meta.id : '') + '">' + esc(disp) + '</span>';
+    }).join('');
+    return '<section class="a3cmap" aria-label="' + esc(TXT.a3cMapT[lang]) + '">' +
+      '<div class="a3cmap-head"><div><h3>' + esc(TXT.a3cMapT[lang]) + '</h3>' +
+      '<p>' + esc(TXT.a3cMapS[lang]) + '</p></div>' +
+      '<span class="a3cmap-count">' + paises.length + '</span></div>' +
+      '<div class="a3cmap-body"><div class="a3cmap-map">' + (window.MAPA_A3C_SVG || '') +
+      '<div class="a3cmap-leg"><span><i class="sw m"></i>' + esc(TXT.a3cMapLegM[lang]) + '</span>' +
+      '<span><i class="sw o"></i>' + esc(TXT.a3cMapLegO[lang]) + '</span></div></div>' +
+      '<div class="a3cmap-chips">' + chips + '</div></div></section>';
+  }
+  function bindA3cMap(host) {
+    const map = host.querySelector('.a3cmap-map');
+    if (!map) return;
+    host.querySelectorAll('.a3cmap-chip').forEach(ch => {
+      const id = ch.getAttribute('data-c');
+      if (!id) return;
+      const shapes = Array.from(map.querySelectorAll('[data-c="' + id + '"]'));
+      const on = () => { ch.classList.add('hl'); shapes.forEach(s => s.classList.add('hl')); };
+      const off = () => { ch.classList.remove('hl'); shapes.forEach(s => s.classList.remove('hl')); };
+      ch.addEventListener('mouseenter', on);
+      ch.addEventListener('mouseleave', off);
+      shapes.forEach(s => { s.addEventListener('mouseenter', on); s.addEventListener('mouseleave', off); });
+    });
+  }
+
   // ---------- Vista de octubre ----------
   function renderOct() {
     const host = $('#monthOct');
@@ -181,10 +243,13 @@
       ]) + '</div></div>';
     h += '<div class="kpis kpis2">' + kpisHTML(D.kpisFS || D.kpis.slice(0, 2)) + '</div>';
 
+    const a3cItems = D.a3c.items.filter(it => it.k !== 'Países miembros' && it.k !== 'Member countries');
     const a3cInner = '<p class="accintro">' + esc(D.a3c.intro) + '</p><div class="a3cgrid">' +
-      D.a3c.items.map(it => '<div class="a3c"><span class="k">' + esc(it.k) + '</span><span class="v">' + esc(it.v) + '</span></div>').join('') + '</div>';
+      a3cItems.map(it => '<div class="a3c"><span class="k">' + esc(it.k) + '</span><span class="v">' + esc(it.v) + '</span></div>').join('') + '</div>';
     h += '<p class="accsec">' + TXT.a3cSec[lang] + '</p>' +
       accordion('Americas Counter Cartel Coalition (A3C)', TXT.a3cBadge[lang], a3cInner, true, 'acc-a3c');
+    const paises = a3cPaises(D);
+    if (paises.length) h += a3cMapHTML(paises);
 
     let lastSec = '';
     D.grupos.forEach((g, gi) => {
@@ -197,6 +262,7 @@
     h += '<p class="accnote" style="margin-top:16px">' + TXT.cierre[lang] + '</p>';
     host.innerHTML = h;
     bindAccordions(host);
+    bindA3cMap(host);
   }
 
 
