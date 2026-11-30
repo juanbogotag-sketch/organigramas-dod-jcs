@@ -570,7 +570,7 @@ a.tile { text-decoration: none; }
 /* Paneles desplegables de Eventos y Publicaciones (20 nov 2026, orden de
    Juan): igual que el de Perfiles, se despliegan debajo de los tiles sin
    navegar a otra página. Solo un panel abierto a la vez. */
-#eventosView[hidden], #publicacionesView[hidden], #informesView[hidden] { display: none; }
+#eventosView[hidden], #publicacionesView[hidden], #informesView[hidden], #alianzasView[hidden] { display: none; }
 .panelView { margin-top: 30px; }
 .panelView:not([hidden]) { animation: panelIn .28s ease; }
 @keyframes panelIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
@@ -639,3 +639,26 @@ a.tile { text-decoration: none; }
 }
 .privmsg { color: #b3261e; font-size: 13.5px; margin: 10px 0 0; }
 .privmsg[hidden] { display: none; }
+
+/* Botón «Alianzas» en la página de inicio (30 nov 2026, orden de Juan):
+   al darle clic despliega sus botones (Shield of the Americas, ZEUZ y
+   las que se agreguen; la lista vive en js/repositorio.js, ALIANZAS).
+   Clases con prefijo propio (alz-). */
+.alz-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 860px; margin: 0 auto; }
+.alz-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: #fff; color: var(--blue); border: 2px solid var(--blue); border-radius: 16px;
+  padding: 26px 20px; cursor: pointer; font-family: inherit; text-align: center;
+}
+.alz-btn:hover { background: var(--blue); color: #fff; }
+.alz-btn:hover .alz-s { color: #cfd8e6; }
+.alz-n { font-size: 20px; font-weight: 800; line-height: 1.25; }
+.alz-s { font-size: 13px; line-height: 1.45; color: var(--mu); }
+.alz-btn.off { opacity: .65; cursor: default; border-style: dashed; }
+.alz-btn.off:hover { background: #fff; color: var(--blue); }
+.alz-btn.off:hover .alz-s { color: var(--mu); }
+.alz-tag { font-size: 11.5px; font-weight: 800; background: #eef2f7; color: var(--blue); border-radius: 999px; padding: 3px 10px; }
+@media (max-width: 640px) {
+  .alz-list { grid-template-columns: 1fr; }
+  .alz-n { font-size: 17px; }
+}
