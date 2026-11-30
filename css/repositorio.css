@@ -662,3 +662,23 @@ a.tile { text-decoration: none; }
   .alz-list { grid-template-columns: 1fr; }
   .alz-n { font-size: 17px; }
 }
+
+/* Barra «Alianzas» (30 nov 2026, orden de Juan; rediseño ~11:47 EST):
+   ya no es un tile cuadrado de la fila: es una barra ancha y baja DEBAJO
+   de los botones principales, con el mismo color del tile (fondo blanco,
+   borde y texto azul). */
+.alz-bar {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  width: min(860px, 100%); margin: 16px auto 0; padding: 14px 20px;
+  background: #fff; color: var(--blue); border: 2px solid var(--blue); border-radius: 16px;
+  cursor: pointer; font-family: inherit; text-align: center;
+}
+.alz-bar:hover { background: #eef1f3; box-shadow: 0 4px 16px rgba(10, 29, 56, .14); }
+.alz-bar.on { box-shadow: 0 0 0 3px var(--blue2); }
+.alz-bar svg { width: 30px; height: 30px; flex: none; }
+.alz-bar .tlab { font-size: 18px; font-weight: 800; line-height: 1.25; }
+.alz-bar .tsub { font-size: 13px; line-height: 1.45; color: var(--mu); }
+@media (max-width: 640px) {
+  .alz-bar { flex-wrap: wrap; gap: 6px 10px; padding: 12px 14px; }
+  .alz-bar .tlab { font-size: 16px; }
+}
