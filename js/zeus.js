@@ -46,6 +46,13 @@
         autor: null
       }
     ],
+    mapaT: { es: 'Países miembros', en: 'Member countries' },
+    mapaS: {
+      es: 'Los 6 países participantes de la Operación Multinacional Zeus Guyana 2026',
+      en: 'The 6 countries taking part in the Multinational Operation Zeus Guyana 2026'
+    },
+    mapaLegM: { es: 'País miembro', en: 'Member country' },
+    mapaLegO: { es: 'Otros países', en: 'Other countries' },
     fuente: {
       es: 'Fuente: Fuerza Aeroespacial Colombiana (FAC), Oficina de Comunicaciones Estratégicas (OCOES).',
       en: 'Source: Colombian Aerospace Force (FAC), Office of Strategic Communications (OCOES).'
@@ -54,6 +61,67 @@
   var lang = 'es';
   try { lang = localStorage.getItem('todo_lang') || localStorage.getItem('informes_lang') || 'es'; } catch (e) {}
   if (lang !== 'en') lang = 'es';
+  // Países miembros de Zeus: los 6 de la Operación Multinacional Zeus
+  // Guyana 2026, en el orden del comunicado de la FAC. (Zeus Arcano 2025
+  // reunió representantes de diversas naciones sin enumerarlas, por eso el
+  // mapa recoge los de Guyana 2026.)
+  var ZEUS_PAISES = [
+    { id: 'col', es: 'Colombia', en: 'Colombia' },
+    { id: 'usa', es: 'Estados Unidos', en: 'United States' },
+    { id: 'dom', es: 'República Dominicana', en: 'Dominican Republic' },
+    { id: 'guy', es: 'Guyana', en: 'Guyana' },
+    { id: 'brb', es: 'Barbados', en: 'Barbados' },
+    { id: 'sur', es: 'Surinam', en: 'Suriname' }
+  ];
+  // El mapa es el mismo SVG de Latinoamérica y el Caribe del mapa de la
+  // A3C (js/mapa_a3c.js): se recolorea por pertenencia a Zeus (todo a gris
+  // y los 5 miembros con forma vuelven a naranja). Barbados no tiene forma
+  // en ese mapa (isla demasiado pequeña para la escala): se le pone un
+  // punto naranja en su posición proyectada (13.19 N, 59.54 O), igual que
+  // los puntos de Bahamas, Jamaica y Trinidad y Tobago en el mapa de la A3C
+  // (fórmula del mapa: x = (lon + 125) * 10, y = (33 - lat) * 10,
+  // verificada contra los tres puntos de la A3C).
+  function zeusSvg() {
+    var svg = window.MAPA_A3C_SVG || '';
+    if (!svg) return '';
+    svg = svg.split('class="a3cmap-m"').join('class="a3cmap-c"');
+    svg = svg.split('class="a3cmap-dot"').join('class="a3cmap-c"');
+    ['col', 'usa', 'dom', 'guy', 'sur'].forEach(function (id) {
+      svg = svg.split('class="a3cmap-c" data-c="' + id + '"').join('class="a3cmap-m" data-c="' + id + '"');
+    });
+    svg = svg.replace('</svg>', '<circle class="a3cmap-dot" data-c="brb" cx="654.6" cy="198.1" r="7"/></svg>');
+    return svg;
+  }
+  function zeusMapHTML() {
+    var chips = ZEUS_PAISES.map(function (p) {
+      return '<span class="a3cmap-chip" data-c="' + p.id + '">' + esc(p[lang]) + '</span>';
+    }).join('');
+    return '<section class="a3cmap" aria-label="' + esc(TXT.mapaT[lang]) + '">' +
+      '<div class="a3cmap-head"><div><h3>' + esc(TXT.mapaT[lang]) + '</h3>' +
+      '<p>' + esc(TXT.mapaS[lang]) + '</p></div>' +
+      '<span class="a3cmap-count">' + ZEUS_PAISES.length + '</span></div>' +
+      '<div class="a3cmap-body"><div class="a3cmap-map">' + zeusSvg() +
+      '<div class="a3cmap-leg"><span><i class="sw m"></i>' + esc(TXT.mapaLegM[lang]) + '</span>' +
+      '<span><i class="sw o"></i>' + esc(TXT.mapaLegO[lang]) + '</span></div></div>' +
+      '<div class="a3cmap-chips">' + chips + '</div></div></section>';
+  }
+  function bindZeusMap(host) {
+    var map = host.querySelector('.a3cmap-map');
+    if (!map) return;
+    host.querySelectorAll('.a3cmap-chip').forEach(function (ch) {
+      var id = ch.getAttribute('data-c');
+      if (!id) return;
+      var shapes = Array.from(map.querySelectorAll('[data-c="' + id + '"]'));
+      var on = function () { ch.classList.add('hl'); shapes.forEach(function (s) { s.classList.add('hl'); }); };
+      var off = function () { ch.classList.remove('hl'); shapes.forEach(function (s) { s.classList.remove('hl'); }); };
+      ch.addEventListener('mouseenter', on);
+      ch.addEventListener('mouseleave', off);
+      shapes.forEach(function (s) {
+        s.addEventListener('mouseenter', on);
+        s.addEventListener('mouseleave', off);
+      });
+    });
+  }
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -74,7 +142,9 @@
       '<p class="ze-intro">' + esc(TXT.intro[lang]) + '</p>' +
       '<h3 class="ze-ops-t">' + esc(TXT.opsT[lang]) + '</h3>' +
       '<div class="ze-ops">' + ops + '</div>' +
+      zeusMapHTML() +
       '<p class="ze-fuente">' + esc(TXT.fuente[lang]) + '</p></section>';
+    bindZeusMap(host);
     document.title = TXT.titulo[lang] + ' · Alianzas de Colombia';
     var btn = document.getElementById('btnLang');
     if (btn) { btn.classList.toggle('en', lang === 'en'); btn.setAttribute('aria-checked', lang === 'en' ? 'true' : 'false'); }
