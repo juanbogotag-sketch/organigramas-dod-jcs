@@ -185,3 +185,37 @@
 .dlpop .dlitem.off { color: #8a94a6; font-weight: 500; cursor: default; }
 .inftab[disabled] { opacity: .45; cursor: not-allowed; filter: grayscale(.5); }
 .inftab[disabled]:hover { transform: none; box-shadow: none; }
+
+/* Países miembros de la A3C fuera del cuadro (30 nov 2026, orden de
+   Juan): sección propia, grande, con mapa de Latinoamérica y fichas
+   por país. Clases con prefijo propio (a3cmap*) para no chocar con
+   css/embajadores.css. El mapa es SVG en línea (js/mapa_a3c.js):
+   miembros en naranja, resto en gris claro; al pasar el cursor por
+   una ficha (o por un país del mapa) se resalta el otro. */
+.a3cmap { background: #fff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 28px 30px; margin-top: 18px; border-top: 6px solid var(--orange); }
+.a3cmap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.a3cmap-head h3 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; color: var(--navy2); }
+.a3cmap-head p { margin: 6px 0 0; font-size: 14.5px; color: #555; }
+.a3cmap-count { flex: none; font-size: 34px; font-weight: 800; color: var(--orange); line-height: 1; }
+.a3cmap-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; margin-top: 20px; align-items: start; }
+.a3cmap-map { background: var(--light2); border-radius: 14px; padding: 18px; }
+.a3cmap-svg { width: 100%; height: auto; display: block; }
+.a3cmap-svg path { stroke: #fff; stroke-width: 1.2; }
+.a3cmap-c { fill: #d5dde8; }
+.a3cmap-m { fill: var(--orange); }
+.a3cmap-dot { fill: var(--orange); stroke: #fff; stroke-width: 2; }
+.a3cmap-svg path.hl, .a3cmap-svg circle.hl { fill: var(--navy); }
+.a3cmap-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--navy2); }
+.a3cmap-leg .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+.a3cmap-leg .sw.m { background: var(--orange); }
+.a3cmap-leg .sw.o { background: #d5dde8; }
+.a3cmap-chips { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+.a3cmap-chip { font-size: 16px; font-weight: 700; color: var(--navy2); background: var(--light2); border: 1.5px solid #d5dde8; border-radius: 999px; padding: 10px 18px; cursor: default; transition: background .15s, color .15s, border-color .15s; }
+.a3cmap-chip:hover, .a3cmap-chip.hl { background: var(--navy); color: #fff; border-color: var(--navy); }
+@media (max-width: 1100px) { .a3cmap-body { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .a3cmap { padding: 20px 16px; }
+  .a3cmap-head h3 { font-size: 21px; }
+  .a3cmap-count { font-size: 28px; }
+  .a3cmap-chip { font-size: 14.5px; padding: 8px 14px; }
+}
