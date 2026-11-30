@@ -1862,7 +1862,7 @@
   function openZeus() {
     const fr = $('#frameInformes');
     if (fr) {
-      const target = 'zeus.html?v=1';
+      const target = 'zeus.html?v=2';
       if ((fr.getAttribute('src') || '') !== target) fr.src = target;
     }
     showPanel('informes');
