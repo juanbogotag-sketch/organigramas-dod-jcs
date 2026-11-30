@@ -1785,7 +1785,13 @@
   $('#tileOrg').addEventListener('click', () => showPanel('organigrama'));
   $('#tileInformes').addEventListener('click', () => {
     const fr = $('#frameInformes');
-    if (fr && (fr.getAttribute('src') || '').indexOf('#mapa-a3c') !== -1) fr.src = 'informes.html?v=14';
+    const view = document.getElementById(PANEL_VIEWS.informes);
+    const hasHash = fr && (fr.getAttribute('src') || '').indexOf('#mapa-a3c') !== -1;
+    if (hasHash) fr.src = 'informes.html?v=14';
+    // Si el panel ya estaba abierto en el mapa, un clic vuelve arriba SIN
+    // cerrarlo (30 nov 2026: el toggle de showPanel lo cerraba y pedía
+    // dos clics). Sin ancla, el comportamiento es el de siempre.
+    if (hasHash && view && !view.hidden) { view.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     showPanel('informes');
   });
   $('#tileAlianzas').addEventListener('click', () => showPanel('alianzas'));
