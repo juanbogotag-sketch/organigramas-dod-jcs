@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Estrategia Zeus · Alianzas de Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/embajadores.css?v=3">
+  <link rel="stylesheet" href="css/informes.css?v=15">
+  <meta name="theme-color" content="#0a1d38">
+  <style>
+    /* Estilos propios de la página Zeus (prefijo ze-). */
+    .ze-card { background: #fff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 28px 30px; margin-top: 18px; border-top: 6px solid var(--orange); }
+    .ze-head h2 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; color: var(--navy2); }
+    .ze-sub { margin: 6px 0 0; font-size: 14.5px; color: #555; }
+    .ze-intro { font-size: 15px; line-height: 1.6; color: #333; margin: 18px 0 0; }
+    .ze-ops-t { margin: 24px 0 0; font-size: 18px; font-weight: 800; color: var(--navy2); }
+    .ze-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    .ze-op { background: var(--light2); border-radius: 14px; padding: 20px 22px; }
+    .ze-op h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--navy2); }
+    .ze-fecha { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--orange); }
+    .ze-op p { font-size: 14.5px; line-height: 1.6; color: #333; margin: 10px 0 0; }
+    .ze-cita { margin: 14px 0 0; padding: 12px 16px; border-left: 4px solid var(--orange); background: #fff; border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.55; color: #333; font-style: italic; }
+    .ze-cita cite { display: block; margin-top: 8px; font-size: 12.5px; font-style: normal; font-weight: 700; color: var(--navy2); }
+    .ze-fuente { margin: 20px 0 0; font-size: 12.5px; color: #777; }
+    @media (max-width: 900px) { .ze-ops { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .ze-card { padding: 20px 16px; } .ze-head h2 { font-size: 21px; } }
+  </style>
+</head>
+
+<body>
+  <div class="tricolor" aria-hidden="true"></div>
+  <!-- Franja de idioma (igual que en informes.html y mapa-a3c.html): cambia
+       el idioma de la sección. El idioma inicial es el global (todo_lang). -->
+  <div class="inflangbar">
+    <span class="inflangbar-t">Idioma · Language</span>
+    <button type="button" id="btnLang" class="inflangswitch" role="switch" aria-checked="false" aria-label="Idioma / Language: Español / English"><span class="isw-lab isw-es">ES</span><span class="isw-track"><span class="isw-knob"></span></span><span class="isw-lab isw-en">EN</span></button>
+  </div>
+  <main class="infmain">
+    <div id="zeusHost"></div>
+  </main>
+  <script src="js/zeus.js?v=1"></script>
+</body>
+
+</html>
