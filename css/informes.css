@@ -219,3 +219,17 @@
   .a3cmap-count { font-size: 28px; }
   .a3cmap-chip { font-size: 14.5px; padding: 8px 14px; }
 }
+
+/* Burbuja del gobernante al pasar el cursor (30 nov 2026, orden de Juan):
+   foto, cargo y partido (o «Independiente») a octubre de 2026. Clases con
+   prefijo propio (a3cmap-tip*). Sigue al cursor (JS) y no captura clics. */
+.a3cmap-tip {
+  position: fixed; z-index: 9999; display: none; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid #d5dde8; border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(10, 29, 56, .28); padding: 10px 14px 10px 10px;
+  max-width: 300px; pointer-events: none;
+}
+.a3cmap-tip img { width: 60px; height: 75px; object-fit: cover; border-radius: 8px; flex: none; }
+.a3cmap-tip-tx b { display: block; font-size: 14.5px; line-height: 1.25; color: var(--navy); }
+.a3cmap-tip-tx span { display: block; font-size: 12.5px; line-height: 1.4; color: #444; margin-top: 2px; }
+.a3cmap-tip-tx i { display: block; font-size: 11px; font-style: normal; color: #888; margin-top: 2px; }
