@@ -683,19 +683,21 @@ a.tile { text-decoration: none; }
   .alz-bar .tlab { font-size: 16px; }
 }
 
-/* Sección «Alianzas de la Embajada» en el panel de Perfiles (30 nov 2026,
-   orden de Juan): título después del buscador general y antes de los
-   botones de categoría, con los think tanks que tienen registros en
-   eventos. Clases con prefijo propio (alzemb-). */
-#alzEmbSec { margin: 22px auto 0; max-width: 860px; text-align: center; }
-#alzEmbH { font-size: 20px; font-weight: 800; color: var(--blue); margin: 0 0 12px; }
-#alzEmbList { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+/* Botones de filtro por organización dentro de la lista de la categoría
+   (30 nov 2026, orden de Juan): en Centros se llaman «Alianzas de la
+   Embajada» (14 think tanks con registros en eventos); en las demás
+   categorías traen sus organizaciones con el título «Organizaciones».
+   Clases con prefijo propio (alzemb-). */
+#catBtnsSec { margin: 16px 0 0; }
+#catBtnsH { font-size: 18px; font-weight: 800; color: var(--blue); margin: 0 0 10px; }
+#catBtnsList { display: flex; flex-wrap: wrap; gap: 8px; }
 .alzemb-btn {
   background: #fff; color: var(--blue); border: 1.5px solid var(--blue); border-radius: 999px;
   padding: 8px 16px; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 700;
 }
 .alzemb-btn:hover { background: var(--blue); color: #fff; }
+.alzemb-btn.on { background: var(--blue); color: #fff; }
 @media (max-width: 640px) {
-  #alzEmbH { font-size: 17px; }
+  #catBtnsH { font-size: 16px; }
   .alzemb-btn { font-size: 12.5px; padding: 7px 12px; }
 }
