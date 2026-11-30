@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/repositorio.css?v=48">
+  <link rel="stylesheet" href="css/repositorio.css?v=49">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a1d38">
 <meta name="mobile-web-app-capable" content="yes">
@@ -96,7 +96,7 @@
       <button id="tileAlianzas" type="button" class="alz-bar">
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="32" r="16"/><circle cx="40" cy="32" r="16"/></svg>
         <span class="tlab" id="tAlzL">Alianzas</span>
-        <span class="tsub" id="tAlzS">Coaliciones y alianzas de la Embajada</span>
+        <span class="tsub" id="tAlzS">Coaliciones y alianzas de Colombia</span>
       </button>
       <div id="perfilesView" hidden>
         <div class="panelhead">
@@ -110,6 +110,16 @@
             aria-label="Buscar en todos los perfiles">
         </div>
         <div id="gresults"></div>
+        <!-- Sección «Alianzas de la Embajada» (30 nov 2026, orden de Juan):
+             título después del buscador general y antes de los botones de
+             categoría, con los think tanks que tienen registros en eventos;
+             los botones se pintan desde js/repositorio.js (ALIANZAS_EMB) y
+             abren la categoría Centros de pensamiento filtrada por ese
+             think tank. -->
+        <div id="alzEmbSec">
+          <h3 id="alzEmbH">Alianzas de la Embajada</h3>
+          <div id="alzEmbList"></div>
+        </div>
         <div class="cols">
           <div class="col" id="colL"></div>
           <div class="col" id="colR"></div>
@@ -357,7 +367,7 @@
   <script src="js/datos_ct.js?v=4"></script>
   <script src="js/datos_foro.js?v=8"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=53"></script>
+  <script src="js/repositorio.js?v=54"></script>
 
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
