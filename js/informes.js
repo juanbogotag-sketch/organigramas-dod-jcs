@@ -425,5 +425,23 @@
     document.querySelectorAll('.dlbtn').forEach(b => b.setAttribute('aria-expanded', 'false'));
   });
 
+  // ---------- Enlace directo al mapa A3C (30 nov 2026, orden de Juan) ----------
+  // El botón Shield of the Americas lleva directo al mapa interactivo, sin
+  // pasar por Fact Sheets: informes.html#mapa-a3c abre el bloque de Fact
+  // Sheets en octubre y baja hasta el mapa. Se expone en window para que
+  // la página principal pueda llamarlo dentro del iframe.
+  function goToA3cMap() {
+    openBlock = 'fs'; paintBlocks();
+    openMonth = 'oct'; paintMonths();
+    const m = document.querySelector('.a3cmap');
+    if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    notifyResize();
+  }
+  window.goToA3cMap = goToA3cMap;
+  if (window.location.hash === '#mapa-a3c') setTimeout(goToA3cMap, 60);
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#mapa-a3c') goToA3cMap();
+  });
+
   applyLang();
 })();
