@@ -9,6 +9,8 @@
 //   descripcion texto corto (1-2 frases)
 //   archivo     ruta del documento dentro del repositorio
 //   tipo        pdf | docx | xlsx | pptx
+//   origen      'embajada' (publicación propia) o 'externa' (documento externo
+//               de importancia para la oficina); si falta, se muestra como embajada
 //
 // Para publicar un documento para todos:
 //   1) sube el archivo a la carpeta publicaciones/ del repositorio,
@@ -23,7 +25,8 @@ var PUBLICACIONES = [
     fecha: '2026-12-01',
     descripcion: 'Qué son los centros de pensamiento, cómo se clasifican, los 40 centros con los que la Embajada sostiene relaciones, estrategias de relacionamiento y perfiles de directores clave y contactos.',
     archivo: 'publicaciones/Documento_Maestro_Centros_de_Pensamiento.docx',
-    tipo: 'docx'
+    tipo: 'docx',
+    origen: 'embajada'
   },
   {
     id: 'informe-visita-secretario-guerra-colombia',
@@ -32,7 +35,8 @@ var PUBLICACIONES = [
     fecha: '2026-11-20',
     descripcion: 'Informe sobre la visita del secretario de Guerra de EE. UU., Pete Hegseth, a Bogotá (18 nov 2026): posiciones oficiales de ambos gobiernos, cobertura de prensa y pasos a seguir. Versión definitiva V.20.11.26 AM.',
     archivo: 'publicaciones/Informe_Visita_Secretario_de_Guerra_Colombia.docx',
-    tipo: 'docx'
+    tipo: 'docx',
+    origen: 'embajada'
   },
   {
     id: 'local-1795206625038',
@@ -41,7 +45,8 @@ var PUBLICACIONES = [
     fecha: '2026-11-20',
     descripcion: '',
     archivo: 'publicaciones/Notas_Gonima_Congreso_v19.11.26_PM.docx',
-    tipo: 'docx'
+    tipo: 'docx',
+    origen: 'embajada'
   },
   {
     id: 'local-1795206704886',
@@ -50,7 +55,8 @@ var PUBLICACIONES = [
     fecha: '2026-11-20',
     descripcion: '',
     archivo: 'publicaciones/Notas_Centros_Pensamiento_v19.11.26_PM.docx',
-    tipo: 'docx'
+    tipo: 'docx',
+    origen: 'embajada'
   }
 ];
 
