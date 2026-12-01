@@ -19,6 +19,16 @@
 // el dispositivo de quien las subió hasta que se agreguen aquí.
 var PUBLICACIONES = [
   {
+    id: 'resumen-reunion-foro-protecting-the-americas-01-12-2026',
+    titulo: 'Resumen de la reunión de preparación del foro «Protegiendo las Américas» (1 de diciembre de 2026)',
+    tema: 'Seguridad y defensa',
+    fecha: '2026-12-01',
+    descripcion: 'Resumen de la reunión preparatoria del foro «Protegiendo las Américas» (1 dic 2026, Sala de juntas piso 3): estado del foro, acuerdos y compromisos por persona. V.01.12.26 PM.',
+    archivo: 'publicaciones/Resumen_Reunion_Protecting_the_Americas_V_12.01.26.docx',
+    tipo: 'docx',
+    origen: 'embajada'
+  },
+  {
     id: 'documento-maestro-centros-de-pensamiento',
     titulo: 'Documento maestro: centros de pensamiento relacionados con la Embajada',
     tema: 'Centros de pensamiento',
