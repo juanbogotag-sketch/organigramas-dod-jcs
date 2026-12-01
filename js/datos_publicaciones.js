@@ -17,6 +17,15 @@
 // el dispositivo de quien las subió hasta que se agreguen aquí.
 var PUBLICACIONES = [
   {
+    id: 'documento-maestro-centros-de-pensamiento',
+    titulo: 'Documento maestro: centros de pensamiento relacionados con la Embajada',
+    tema: 'Centros de pensamiento',
+    fecha: '2026-12-01',
+    descripcion: 'Qué son los centros de pensamiento, cómo se clasifican, los 40 centros con los que la Embajada sostiene relaciones, estrategias de relacionamiento y perfiles de directores clave y contactos.',
+    archivo: 'publicaciones/Documento_Maestro_Centros_de_Pensamiento.docx',
+    tipo: 'docx'
+  },
+  {
     id: 'informe-visita-secretario-guerra-colombia',
     titulo: 'Informe, Colombia–Estados Unidos tras la visita del secretario de Guerra, Pete Hegseth',
     tema: 'Visita del secretario de Guerra a Colombia',
@@ -57,5 +66,6 @@ var TEMAS_PUBLICACIONES = [
   'Cultura y educación',
   'Derechos humanos',
   'Energía y ambiente',
-  'Cooperación y desarrollo'
+  'Cooperación y desarrollo',
+  'Centros de pensamiento'
 ];
