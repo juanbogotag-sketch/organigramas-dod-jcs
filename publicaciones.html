@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/embajadores.css?v=3">
-  <link rel="stylesheet" href="css/publicaciones.css?v=3">
+  <link rel="stylesheet" href="css/publicaciones.css?v=4">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#0a1d38">
   <meta name="mobile-web-app-capable" content="yes">
@@ -55,6 +55,11 @@
       <p id="pubMigraMsg" role="status"></p>
     </div>
 
+    <div id="origenTabs" class="origentabs" role="group" aria-label="Tipo de publicación">
+      <button type="button" class="otab on" data-origen="embajada">Publicaciones de la Embajada</button>
+      <button type="button" class="otab" data-origen="externa">Documentos externos</button>
+    </div>
+
     <input id="pq" type="search" placeholder="Buscar por título o descripción…" autocomplete="off" aria-label="Buscar publicaciones">
     <div id="chips" role="group" aria-label="Filtrar por temática"></div>
     <div id="pubList"></div>
@@ -69,6 +74,11 @@
         <label for="upTema">Temática *</label>
         <select id="upTema" required>
           <option value="">Elige una temática…</option>
+        </select>
+        <label for="upOrigen">Origen *</label>
+        <select id="upOrigen" required>
+          <option value="embajada" selected>Publicación de la Embajada</option>
+          <option value="externa">Documento externo de importancia para la oficina</option>
         </select>
         <label for="upDesc">Descripción</label>
         <textarea id="upDesc" rows="3" placeholder="Resumen corto de una o dos frases (opcional)…"></textarea>
@@ -97,10 +107,10 @@
   </main>
 
   <script src="js/logo.js"></script>
-  <script src="js/datos_publicaciones.js?v=3"></script>
+  <script src="js/datos_publicaciones.js?v=4"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-  <script src="js/publicaciones.js?v=3"></script>
+  <script src="js/publicaciones.js?v=4"></script>
   <script src="js/inicio.js?v=3"></script>
 </body>
 
