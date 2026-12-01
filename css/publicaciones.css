@@ -24,6 +24,16 @@
 .chip:hover { background: #eef2f7; }
 .chip.on { background: var(--blue); color: #fff; }
 
+/* Separación Embajada / documentos externos (1 dic 2026, orden de Juan). */
+.origentabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.otab {
+  border: 1px solid var(--blue); background: #fff; color: var(--blue);
+  border-radius: 16px; padding: 8px 18px; font-size: 14.5px; font-weight: 600; font-family: inherit;
+  cursor: pointer;
+}
+.otab:hover { background: #eef2f7; }
+.otab.on { background: var(--blue); color: #fff; }
+
 /* Tarjetas de publicaciones */
 #pubList { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: stretch; }
 .pubcard {
