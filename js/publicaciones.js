@@ -12,6 +12,9 @@
 // guardada en este dispositivo (localStorage) y la acción «Publicarlas ahora»
 // la sube cuando sea posible, sin duplicarla.
 // «Exportar datos» se conserva como respaldo (descarga las locales en JSON).
+// Separación por origen (1 dic 2026, orden de Juan): dos pestañas,
+// «Publicaciones de la Embajada» y «Documentos externos»; cada entrada
+// lleva `origen: 'embajada' | 'externa'` (sin el campo, es de la Embajada).
 // Nota histórica: se probó una subida anónima a Firebase Storage y el servicio
 // respondió «Not Found» (ninguna página carga el SDK de Storage ni de Auth);
 // por eso el archivo va como base64 data URL en Realtime Database, igual que
@@ -177,9 +180,10 @@ var FB_CONFIG = {
     } catch (e) { done(false); }
   }
 
-  function filtrar(lista, tema, texto) {
+  function filtrar(lista, tema, texto, origen) {
     var t = String(texto || '').trim().toLowerCase();
     return lista.filter(function (p) {
+      if (origen && origenDe(p) !== origen) return false;
       if (tema && tema !== 'Todos' && p.tema !== tema) return false;
       if (!t) return true;
       return (String(p.titulo || '') + ' ' + String(p.descripcion || '')).toLowerCase().indexOf(t) !== -1;
@@ -193,6 +197,9 @@ var FB_CONFIG = {
 
   var filtroTema = 'Todos';
   var textoBusq = '';
+  var filtroOrigen = 'embajada'; // 'embajada' | 'externa'
+
+  function origenDe(p) { return p && p.origen === 'externa' ? 'externa' : 'embajada'; }
 
   function hrefDe(p) { return p.datos ? p.datos : p.archivo; }
   function etiquetaTipo(p) { return (p.tipo || tipoDe(p.nombreArchivo || p.archivo || '') || 'doc').toUpperCase(); }
@@ -219,11 +226,26 @@ var FB_CONFIG = {
   function render() {
     var list = $('#pubList'), empty = $('#pubEmpty');
     if (!list) return;
-    var items = filtrar(todas(), filtroTema, textoBusq);
+    var items = filtrar(todas(), filtroTema, textoBusq, filtroOrigen);
     list.innerHTML = items.map(tarjeta).join('');
-    if (empty) empty.hidden = items.length !== 0;
+    if (empty) {
+      empty.hidden = items.length !== 0;
+      empty.textContent = filtroOrigen === 'externa'
+        ? 'Aún no hay documentos externos publicados.'
+        : 'No hay publicaciones para este filtro.';
+    }
     renderChips();
+    renderOrigenTabs();
     actualizarMigra();
+  }
+
+  function renderOrigenTabs() {
+    var box = $('#origenTabs');
+    if (!box) return;
+    var btns = box.querySelectorAll('[data-origen]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-origen') === filtroOrigen);
+    }
   }
 
   function renderChips() {
@@ -318,6 +340,7 @@ var FB_CONFIG = {
         tema: p.tema,
         fecha: p.fecha,
         descripcion: p.descripcion || '',
+        origen: p.origen || 'embajada',
         archivo: 'publicaciones/' + (p.nombreArchivo || ''),
         tipo: p.tipo || tipoDe(p.nombreArchivo || '')
       };
@@ -338,6 +361,14 @@ var FB_CONFIG = {
         o.value = t; o.textContent = t; sel.appendChild(o);
       });
     }
+    // Pestañas de origen: Embajada / documentos externos (delegación).
+    var tabs = $('#origenTabs');
+    if (tabs) tabs.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-origen]') : null;
+      if (!b) return;
+      filtroOrigen = b.getAttribute('data-origen');
+      render();
+    });
     // Filtro por chip (delegación).
     var chips = $('#chips');
     if (chips) chips.addEventListener('click', function (e) {
@@ -408,6 +439,7 @@ var FB_CONFIG = {
       setMsg('', '');
       var titulo = ($('#upTitulo') || {}).value ? $('#upTitulo').value.trim() : '';
       var tema = ($('#upTema') || {}).value || '';
+      var origen = ($('#upOrigen') || {}).value || 'embajada';
       var desc = ($('#upDesc') || {}).value ? $('#upDesc').value.trim() : '';
       var fileInput = $('#upFile');
       var file = fileInput && fileInput.files ? fileInput.files[0] : null;
@@ -427,6 +459,7 @@ var FB_CONFIG = {
           id: 'local-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
           titulo: titulo,
           tema: tema,
+          origen: origen,
           fecha: hoyISO(),
           descripcion: desc,
           nombreArchivo: file.name,
