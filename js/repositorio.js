@@ -1793,7 +1793,7 @@
     // vivo el 30 nov 2026: desde la página de Zeus el tile cerraba el
     // panel en vez de abrir Informes).
     const src = (fr && fr.getAttribute('src')) || '';
-    const isSub = src.indexOf('mapa-a3c.html') !== -1 || src.indexOf('zeus.html') !== -1;
+    const isSub = src.indexOf('mapa-a3c.html') !== -1 || src.indexOf('zeus.html') !== -1 || src.indexOf('gco.html') !== -1;
     if (isSub && view && !view.hidden) {
       // El panel ya estaba abierto en una sub-página: recargar el iframe
       // con Informes completo y subir arriba del panel CUANDO termine de
@@ -1801,7 +1801,7 @@
       fr.addEventListener('load', () => {
         setTimeout(() => {
           const s2 = (fr.getAttribute('src') || '');
-          if (s2.indexOf('mapa-a3c.html') === -1 && s2.indexOf('zeus.html') === -1) view.scrollIntoView({ block: 'start' });
+          if (s2.indexOf('mapa-a3c.html') === -1 && s2.indexOf('zeus.html') === -1 && s2.indexOf('gco.html') === -1) view.scrollIntoView({ block: 'start' });
         }, 300);
       }, { once: true });
       fr.src = 'informes.html?v=14';
@@ -1826,6 +1826,7 @@
   const ALIANZAS = [
     { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: 'informes', pronto: false, img: 'img/shield-americas.png' },
     { id: 'zeus', nombre: 'Zeus', sub: ['Estrategia hemisférica de interdicción aérea contra el narcotráfico', 'Hemispheric air-interdiction strategy against drug trafficking'], accion: 'zeus', pronto: false },
+    { id: 'gco', nombre: 'GCO', sub: ['Alianza internacional de inteligencia contra el crimen organizado', 'International intelligence alliance against organized crime'], accion: 'gco', pronto: false },
   ];
   function renderAlianzas() {
     const host = $('#alzList');
@@ -1843,6 +1844,7 @@
         if (!a) return;
         if (a.id === 'shield') { openShieldMap(); return; }
         if (a.id === 'zeus') { openZeus(); return; }
+        if (a.id === 'gco') { openGco(); return; }
         if (a.accion) showPanel(a.accion);
       });
     });
@@ -1871,6 +1873,18 @@
     const fr = $('#frameInformes');
     if (fr) {
       const target = 'zeus.html?v=2';
+      if ((fr.getAttribute('src') || '') !== target) fr.src = target;
+    }
+    showPanel('informes');
+  }
+
+  // ---------- GCO: su página con el Grupo Conjunto contra el Crimen Organizado ----------
+  // (1 dic 2026, orden de Juan: botón GCO como aliado, al estilo de Shield
+  // of the Americas y Zeus.) El iframe del panel muestra la página propia gco.html.
+  function openGco() {
+    const fr = $('#frameInformes');
+    if (fr) {
+      const target = 'gco.html?v=1';
       if ((fr.getAttribute('src') || '') !== target) fr.src = target;
     }
     showPanel('informes');
