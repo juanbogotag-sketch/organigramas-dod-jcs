@@ -653,7 +653,8 @@ a.tile { text-decoration: none; }
 .alz-btn:hover { background: var(--blue); color: #fff; }
 .alz-btn:hover .alz-s { color: #cfd8e6; }
 .alz-n { font-size: 20px; font-weight: 800; line-height: 1.25; }
-.alz-ico { width: 68px; height: auto; }
+.alz-ico { width: 68px; height: auto; transition: transform .35s ease, filter .35s ease; }
+.alz-ico:hover { transform: scale(1.06); filter: drop-shadow(0 3px 8px rgba(10,29,56,.22)); }
 .alz-s { font-size: 13px; line-height: 1.45; color: var(--mu); }
 .alz-btn.off { opacity: .65; cursor: default; border-style: dashed; }
 .alz-btn.off:hover { background: #fff; color: var(--blue); }
