@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grupo Conjunto contra el Crimen Organizado (GCO) · Alianzas de Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/embajadores.css?v=3">
+  <link rel="stylesheet" href="css/informes.css?v=15">
+  <meta name="theme-color" content="#0a1d38">
+  <style>
+    /* Estilos propios de la página GCO (prefijo gc-; mismos que zeus.html). */
+    .gc-card { background: #fff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 28px 30px; margin-top: 18px; border-top: 6px solid var(--orange); }
+    .gc-head h2 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; color: var(--navy2); }
+    .gc-sub { margin: 6px 0 0; font-size: 14.5px; color: #555; }
+    .gc-intro { font-size: 15px; line-height: 1.6; color: #333; margin: 18px 0 0; }
+    .gc-sec-t { margin: 24px 0 0; font-size: 18px; font-weight: 800; color: var(--navy2); }
+    .gc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    .gc-grid.trio { grid-template-columns: 1fr 1fr 1fr; }
+    .gc-item { background: var(--light2); border-radius: 14px; padding: 20px 22px; }
+    .gc-item h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--navy2); }
+    .gc-fecha { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--orange); }
+    .gc-item p { font-size: 14.5px; line-height: 1.6; color: #333; margin: 10px 0 0; }
+    .gc-fuente { margin: 20px 0 0; font-size: 12.5px; color: #777; }
+    @media (max-width: 900px) { .gc-grid, .gc-grid.trio { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .gc-card { padding: 20px 16px; } .gc-head h2 { font-size: 21px; } }
+  </style>
+</head>
+
+<body>
+  <div class="tricolor" aria-hidden="true"></div>
+  <!-- Franja de idioma (igual que en informes.html, mapa-a3c.html y zeus.html):
+       cambia el idioma de la sección. El idioma inicial es el global (todo_lang). -->
+  <div class="inflangbar">
+    <span class="inflangbar-t">Idioma · Language</span>
+    <button type="button" id="btnLang" class="inflangswitch" role="switch" aria-checked="false" aria-label="Idioma / Language: Español / English"><span class="isw-lab isw-es">ES</span><span class="isw-track"><span class="isw-knob"></span></span><span class="isw-lab isw-en">EN</span></button>
+  </div>
+  <main class="infmain">
+    <div id="gcoHost"></div>
+  </main>
+  <script src="js/mapa_a3c.js?v=2"></script>
+  <script src="js/gco.js?v=1"></script>
+</body>
+
+</html>
