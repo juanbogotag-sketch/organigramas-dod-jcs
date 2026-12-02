@@ -228,7 +228,7 @@
     <summary id="elimSum">Eliminados (0)</summary>
     <div id="elimLista" style="margin-top:10px"></div>
   </details>
-  <p class="pie">Gestión de invitados del foro · Los estados se sincronizan en vivo cuando hay conexión.<br>La descarga trae una pestaña por grupo con las mismas columnas de la base original, más el estado de cada persona.</p>
+  <p class="pie">Gestión de invitados del foro · Los estados se sincronizan en vivo cuando hay conexión.<br>La descarga respeta los filtros de grupo y estado seleccionados y trae una pestaña por grupo incluido, con las mismas columnas de la base original, más el estado de cada persona.</p>
   <div class="modalFondo" id="modalGrupo" hidden>
     <div class="modalCaja" role="dialog" aria-label="Agregar grupo">
       <button class="xcerrar" id="mgCerrar" type="button" aria-label="Cerrar">✕</button>
@@ -1393,10 +1393,22 @@ async function descargarXlsx() {
   const rowF = (cells, r, s) => '<row r="' + r + '">' + cells.map((c, i) => (c && c.f ? cellF(c.f, i, r, s) : cellXml(c, i, r, s))).join('') + '</row>';
   const escHoja = n => "'" + String(n).replace(/'/g, "''") + "'";
   const heads = [PROT_HEADERS[0], 'Sexo'].concat(PROT_HEADERS.slice(1), ['Estado', 'Delegado / Reemplazo', 'Acompañante']);
-  const list = efectivos();
+  // La descarga respeta los botones de filtro activos (grupo y estado):
+  // con «Todos los grupos» y «Todos los estados» sale la base completa;
+  // con un grupo y/o un estado específico sale solo ese subconjunto.
+  const list = efectivos().filter(g => {
+    if (filtroGrupo !== 'todos' && g.g !== filtroGrupo) return false;
+    if (filtroEstado !== 'todos' && estadoDe(g.id) !== filtroEstado) return false;
+    return true;
+  });
   const now = new Date(), p2 = n => String(n).padStart(2, '0');
   const generado = p2(now.getDate()) + '/' + p2(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
-  const listaGrupos = grupos();
+  const todosGrupos = grupos();
+  const listaGrupos = filtroGrupo === 'todos' ? todosGrupos : todosGrupos.filter(g => g.key === filtroGrupo);
+  if (!listaGrupos.length) listaGrupos.push({ key: filtroGrupo, name: nombreGrupo(filtroGrupo) });
+  const etiquetaGrupo = filtroGrupo === 'todos' ? 'Todos los grupos' : nombreGrupo(filtroGrupo);
+  const etiquetaEstado = filtroEstado === 'todos' ? 'Todos los estados' : ({ pendiente: 'Pendientes', confirmado: 'Confirmados', cancelado: 'Cancelados', delego: 'Delegaron' }[filtroEstado] || EST_LABEL[filtroEstado] || filtroEstado);
+  const filtroTexto = etiquetaGrupo + ' · ' + etiquetaEstado;
   // Nombres de hoja precalculados: las fórmulas del Resumen los referencian
   // antes de construir las hojas de grupo.
   const nombresHojaPre = [];
@@ -1409,7 +1421,7 @@ async function descargarXlsx() {
   const resumenRows = [];
   resumenRows.push(rowR(['Protegiendo las Américas', '', '', '', '', ''], 1, 2));
   resumenRows.push(rowR(['Foro · 9 de diciembre de 2026 · Residencia de la Embajadora', '', '', '', '', ''], 2, 0));
-  resumenRows.push(rowR(['Resumen en vivo · Generado: ' + generado, '', '', '', '', ''], 3, 0));
+  resumenRows.push(rowR(['Resumen en vivo · Generado: ' + generado + ' · Filtro: ' + filtroTexto, '', '', '', '', ''], 3, 0));
   resumenRows.push(rowR(['', '', '', '', '', ''], 4, 0));
   resumenRows.push(rowR(['Total de invitados', 'Confirmados', 'Cancelados', 'Delegaron', 'Pendientes', ''], 5, 2));
   resumenRows.push(rowF([{ f: 'SUM(B' + fPrim + ':B' + fUlt + ')' }, { f: 'SUM(C' + fPrim + ':C' + fUlt + ')' }, { f: 'SUM(D' + fPrim + ':D' + fUlt + ')' }, { f: 'SUM(E' + fPrim + ':E' + fUlt + ')' }, { f: 'SUM(F' + fPrim + ':F' + fUlt + ')' }, ''], 6, 1));
@@ -1473,7 +1485,9 @@ async function descargarXlsx() {
   z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + rels.join('') + '</Relationships>');
   sheetsXml.forEach((xml, si) => z.file('xl/worksheets/sheet' + (si + 1) + '.xml', xml));
   const blob = await z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-  const fname = 'Base_de_datos_Evento_Protecting_the_Americas_Forum.V' + p2(now.getDate()) + '.' + p2(now.getMonth() + 1) + '.' + p2(now.getFullYear() % 100) + '.xlsx';
+  const slugFiltro = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  const sufijoFiltro = (filtroGrupo === 'todos' && filtroEstado === 'todos') ? '' : '_' + slugFiltro(etiquetaGrupo) + '_' + slugFiltro(etiquetaEstado);
+  const fname = 'Base_de_datos_Evento_Protecting_the_Americas_Forum' + sufijoFiltro + '.V' + p2(now.getDate()) + '.' + p2(now.getMonth() + 1) + '.' + p2(now.getFullYear() % 100) + '.xlsx';
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = fname;
