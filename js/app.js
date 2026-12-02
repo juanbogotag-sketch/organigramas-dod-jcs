@@ -1442,6 +1442,17 @@ window.__APP_FN = function () {
     document.body.style.overflow = '';
   }
 
+  // Modo de verificación: las pruebas con ?verificacion=1 (o con el
+  // registro «Verificación Prueba») no envían avisos por FormSubmit.
+  function esVerificacion(nombre) {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.has('verificacion')) { sessionStorage.setItem('orgs_verificacion_v1', '1'); return true; }
+      if (sessionStorage.getItem('orgs_verificacion_v1') === '1') return true;
+    } catch (e) {}
+    const n = String(nombre || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
+    return n === 'verificacion prueba';
+  }
   // Pantalla de acceso para visitantes (no aparece para el propietario)
   // A quien ya se registró en este navegador no se le vuelve a pedir el
   // nombre; en modo incógnito no queda registro y la puerta sí aparece.
@@ -1479,7 +1490,7 @@ window.__APP_FN = function () {
           localStorage.setItem('orgs_visitas_v1', JSON.stringify(a));
         } catch (e) {}
         try {
-          fetch('https://formsubmit.co/ajax/juan.bogotag@gmail.com', {
+          if (!esVerificacion(nombre)) fetch('https://formsubmit.co/ajax/juan.bogotag@gmail.com', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
@@ -1510,7 +1521,7 @@ window.__APP_FN = function () {
         let reg = null;
         if (v.charAt(0) === '{') { const o = JSON.parse(v); reg = { n: o.n || '', e: o.e || '' }; }
         else if (v) reg = { n: v, e: '' };
-        if (reg && reg.n) {
+        if (reg && reg.n && !esVerificacion(reg.n)) {
           fetch('https://formsubmit.co/ajax/juan.bogotag@gmail.com', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
