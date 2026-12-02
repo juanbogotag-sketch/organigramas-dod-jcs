@@ -29,6 +29,7 @@
     orgTabUS: ['Organigrama Estados Unidos', 'United States Org Chart'],
     orgTabCO: ['Organigrama Colombia', 'Colombia Org Chart'],
     orgCOSub: ['Ministerios y entidades del Gobierno de Colombia', 'Ministries and entities of the Government of Colombia'],
+    btnEdif: ['Edificio Colombia, Washington D.C.', 'Colombia Building, Washington D.C.'],
     tPerfL: ['Perfiles', 'Profiles'],
     tPerfS: ['Poder Ejecutivo · Legislativo · Judicial · Think tanks · Academia · Embajada', 'Executive · Legislative · Judicial · Think tanks · Academia · Embassy'],
     tInfL: ['Informes en seguridad, defensa y drogas', 'Reports on Security, Defense and Drugs'],
@@ -1786,6 +1787,10 @@
   $('#tileEventos').addEventListener('click', () => showPanel('eventos'));
   $('#tilePublicaciones').addEventListener('click', () => showPanel('publicaciones'));
   $('#tileOrg').addEventListener('click', () => showPanel('organigrama'));
+  // Botón «Edificio Colombia, Washington D.C.» (2 dic 2026, orden de
+  // Juan): abre directamente la categoría Embajada («Edificio Colombia»)
+  // de Perfiles, con el personal de la Embajada en Washington D.C.
+  $('#btnEdif').addEventListener('click', () => openCat('embajada'));
 
   // ---------- Organigrama Colombia (2 dic 2026, orden de Juan) ----------
   // Pestañas dentro del panel de Organigramas: Estados Unidos (el iframe
