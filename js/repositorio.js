@@ -343,6 +343,10 @@
     return out;
   }
   const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  // Congresistas: el encabezado es nombre + indicativo + cargo genérico.
+  // La organización («United States Senate/House of Representatives»)
+  // es redundante y no se muestra en lista, vista previa ni Word.
+  const isCongress = p => /^U\.S\. (Senator|Representative)$/.test(p.title || '');
 
   // ---------- Portada: categorías en dos columnas ----------
   function catCard(c) {
@@ -431,7 +435,9 @@
       (p.photo ? '<img class="ph" src="' + p.photo + '" alt="">' : '<div class="phx">' + esc(initials(p.name)) + '</div>') +
       '<div class="info"><div class="nm">' + esc(p.name) + '</div>' +
       (p.title ? '<div class="ti">' + esc(p.title) + '</div>' : '') +
-      '<div class="og">' + esc(p.org) + (p.dep ? ' · ' + tx('Depende de: ', 'Reports to: ') + esc(p.dep) : '') + '</div>' +
+      (isCongress(p)
+        ? (p.dep ? '<div class="og">' + tx('Depende de: ', 'Reports to: ') + esc(p.dep) + '</div>' : '')
+        : '<div class="og">' + esc(p.org) + (p.dep ? ' · ' + tx('Depende de: ', 'Reports to: ') + esc(p.dep) : '') + '</div>') +
       ((uiLang === 'en' ? (p.en || p.es) : p.es) ? '<p class="fp">' + esc(firstPara(uiLang === 'en' ? (p.en || p.es) : p.es)) + '</p>' : '<p class="fp"><em>' + tx('Sin perfil todavía.', 'No profile yet.') + '</em></p>') +
       '</div>' +
       '<div class="selbar"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button><button type="button" data-l="both">BOTH</button></div>' +
@@ -569,7 +575,7 @@
     const img = $('#mph');
     if (cur.photo) { img.src = cur.photo; img.style.display = ''; } else img.style.display = 'none';
     $('#mname').textContent = cur.name;
-    $('#morg').textContent = cur.org;
+    $('#morg').textContent = isCongress(cur) ? '' : cur.org;
     $('#mdep').textContent = cur.dep ? tx('Depende de: ', 'Reports to: ') + cur.dep : '';
     $('#mmsg').textContent = '';
     const lk3 = $('#mdl'); if (lk3) lk3.hidden = true;
@@ -652,7 +658,7 @@
     const run = (t, o) => new TextRun({ text: t, font: 'Arial', size: 24, ...(o || {}) });
     const ch = [];
     let ttl = p.name + (p.title ? ', ' + (lang === 'es' ? p.title : (p.title_en || p.title)) : '');
-    if (p.org && ttl.indexOf(p.org) < 0) ttl += ', ' + p.org;
+    if (!isCongress(p) && p.org && ttl.indexOf(p.org) < 0) ttl += ', ' + p.org;
     ch.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { line: 240, after: 160 }, children: [run(ttl, { bold: true })] }));
     ch.push(new Paragraph({
       alignment: AlignmentType.RIGHT, spacing: { line: 240, after: 160 },
