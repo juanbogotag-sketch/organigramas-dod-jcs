@@ -22,10 +22,13 @@
     orgEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
     perfH: ['Perfiles', 'Profiles'],
     perfSub: ['Buscar y gestionar perfiles', 'Search and manage profiles'],
-    orgH: ['Organigrama Estados Unidos', 'United States Org Chart'],
-    orgSub: ['Estructura del Gobierno de Estados Unidos', 'Structure of the United States Government'],
-    tOrgL: ['Organigrama Estados Unidos', 'United States Org Chart'],
-    tOrgS: ['Estructura y cargos del Gobierno de Estados Unidos', 'Structure and positions of the United States Government'],
+    orgH: ['Organigramas', 'Org Charts'],
+    orgSub: ['Estados Unidos y Colombia', 'United States and Colombia'],
+    tOrgL: ['Organigramas', 'Org Charts'],
+    tOrgS: ['Estados Unidos y Colombia', 'United States and Colombia'],
+    orgTabUS: ['Organigrama Estados Unidos', 'United States Org Chart'],
+    orgTabCO: ['Organigrama Colombia', 'Colombia Org Chart'],
+    orgCOSub: ['Ministerios y entidades del Gobierno de Colombia', 'Ministries and entities of the Government of Colombia'],
     tPerfL: ['Perfiles', 'Profiles'],
     tPerfS: ['Poder Ejecutivo · Legislativo · Judicial · Think tanks · Academia · Embajada', 'Executive · Legislative · Judicial · Think tanks · Academia · Embassy'],
     tInfL: ['Informes en seguridad, defensa y drogas', 'Reports on Security, Defense and Drugs'],
@@ -1783,6 +1786,78 @@
   $('#tileEventos').addEventListener('click', () => showPanel('eventos'));
   $('#tilePublicaciones').addEventListener('click', () => showPanel('publicaciones'));
   $('#tileOrg').addEventListener('click', () => showPanel('organigrama'));
+
+  // ---------- Organigrama Colombia (2 dic 2026, orden de Juan) ----------
+  // Pestañas dentro del panel de Organigramas: Estados Unidos (el iframe
+  // actual) y Colombia (botones de ministerios). Cada botón de ministerio
+  // muestra «Próximamente» por ahora; el organigrama de datos de cada
+  // ministerio queda para después (decisión de Juan 2 dic ~09:19 EST).
+  const COL_MINISTERIOS = [
+    { id: 'vicepresidencia', es: 'Vicepresidencia', en: 'Vice Presidency' },
+    { id: 'minjusticia', es: 'MinJusticia', en: 'Ministry of Justice' },
+    { id: 'mindefensa', es: 'MinDefensa', en: 'Ministry of Defense' },
+    { id: 'mintrabajo', es: 'MinTrabajo', en: 'Ministry of Labor' },
+    { id: 'mininterior', es: 'MinInterior', en: 'Ministry of the Interior' },
+    { id: 'minrelaciones', es: 'MinRelaciones', en: 'Ministry of Foreign Affairs' },
+    { id: 'minhacienda', es: 'MinHacienda', en: 'Ministry of Finance' },
+    { id: 'minsalud', es: 'MinSalud', en: 'Ministry of Health' },
+    { id: 'minenergia', es: 'MinEnergía', en: 'Ministry of Energy' },
+    { id: 'mincomercio', es: 'MinComercio', en: 'Ministry of Commerce' },
+    { id: 'mintic', es: 'MinTic', en: 'Ministry of ICT' },
+    { id: 'mineducacion', es: 'MinEducación', en: 'Ministry of Education' },
+    { id: 'mincultura', es: 'MinCultura', en: 'Ministry of Culture' },
+    { id: 'minagricultura', es: 'MinAgricultura', en: 'Ministry of Agriculture' },
+    { id: 'minambiente', es: 'MinAmbiente', en: 'Ministry of Environment' },
+    { id: 'mintransporte', es: 'MinTransporte', en: 'Ministry of Transport' },
+    { id: 'minvivienda', es: 'MinVivienda', en: 'Ministry of Housing' },
+    { id: 'urnacristal', es: 'Urna de Cristal', en: 'Urna de Cristal' }
+  ];
+  let colMinSel = null; // id del ministerio con el mensaje «Próximamente» visible
+  function colMinMsgText(m) { return tx('Organigrama de ' + m.es + ' — Próximamente', m.en + ' org chart — Coming soon'); }
+  function paintColMin() {
+    const grid = $('#colMinGrid');
+    if (!grid) return;
+    if (!grid.dataset.done) {
+      grid.dataset.done = '1';
+      COL_MINISTERIOS.forEach(m => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'colmin-btn';
+        b.dataset.mid = m.id;
+        b.addEventListener('click', () => {
+          colMinSel = m.id;
+          const msg = $('#colMinMsg');
+          msg.textContent = colMinMsgText(m);
+          msg.hidden = false;
+        });
+        grid.appendChild(b);
+      });
+    }
+    grid.querySelectorAll('.colmin-btn').forEach(b => {
+      const m = COL_MINISTERIOS.find(x => x.id === b.dataset.mid);
+      if (m) b.textContent = tx(m.es, m.en);
+    });
+    if (colMinSel) {
+      const m = COL_MINISTERIOS.find(x => x.id === colMinSel);
+      const msg = $('#colMinMsg');
+      if (m && msg && !msg.hidden) msg.textContent = colMinMsgText(m);
+    }
+  }
+  function showOrgTab(which) {
+    const us = which === 'us';
+    $('#orgTabUS').classList.toggle('on', us);
+    $('#orgTabCO').classList.toggle('on', !us);
+    $('#orgUSWrap').hidden = !us;
+    $('#orgCOWrap').hidden = us;
+    if (us) {
+      const fr = $('#frameOrganigrama');
+      if (fr) requestAnimationFrame(() => sizeFrame(fr));
+    } else {
+      paintColMin();
+    }
+  }
+  $('#orgTabUS').addEventListener('click', () => showOrgTab('us'));
+  $('#orgTabCO').addEventListener('click', () => showOrgTab('co'));
   $('#tileInformes').addEventListener('click', () => {
     const fr = $('#frameInformes');
     const view = document.getElementById(PANEL_VIEWS.informes);
@@ -1955,6 +2030,7 @@
     try { localStorage.setItem('todo_lang', uiLang); } catch (e) {}
     applyMainLang();
     renderAlianzas();
+    paintColMin();
     const pc2 = $('#perfilesCount');
     if (pc2) pc2.textContent = tx('Base de datos de perfiles · ', 'Profile database · ') + PEOPLE.filter(p => p.visible).length + tx(' personas', ' people');
     renderCats();
