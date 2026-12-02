@@ -19,9 +19,20 @@
       return { n: v, e: '' };
     } catch (e) { return null; }
   }
+  // Modo de verificación: las pruebas con ?verificacion=1 (o con el
+  // registro «Verificación Prueba») no envían avisos por FormSubmit.
+  function esVerificacion(nombre) {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.has('verificacion')) { sessionStorage.setItem('orgs_verificacion_v1', '1'); return true; }
+      if (sessionStorage.getItem('orgs_verificacion_v1') === '1') return true;
+    } catch (e) {}
+    const n = String(nombre || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
+    return n === 'verificacion prueba';
+  }
   function reportarRegistro(nombre, correo, sitio) {
     try {
-      if (localStorage.getItem('orgs_owner_v1') === '1') return;
+      if (localStorage.getItem('orgs_owner_v1') === '1' || esVerificacion(nombre)) return;
       fetch('https://formsubmit.co/ajax/juan.bogotag@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -40,7 +51,7 @@
   // no se reporta. No bloquea la entrada si falla la red.
   function reportarIngreso(nombre, correo, sitio) {
     try {
-      if (localStorage.getItem('orgs_owner_v1') === '1') return;
+      if (localStorage.getItem('orgs_owner_v1') === '1' || esVerificacion(nombre)) return;
       fetch('https://formsubmit.co/ajax/juan.bogotag@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
