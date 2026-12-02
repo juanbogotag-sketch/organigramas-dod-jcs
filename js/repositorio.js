@@ -296,8 +296,9 @@
     text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(block => {
       const total = words(block);
       if (total <= max) { out.push(block); return; }
-      const sentences = (block.match(/[^.!?…]+[.!?…]+["»”']?|\S[^.!?…]*$/g) || [block])
-        .map(s => s.trim()).filter(Boolean);
+      const protectedBlock = block.replace(/(\d)\.(\d)/g, '$1\u0001$2');
+      const sentences = (protectedBlock.match(/[^.!?…]+[.!?…]+["»”']?|\S[^.!?…]*$/g) || [protectedBlock])
+        .map(s => s.trim().replace(/\u0001/g, '.')).filter(Boolean);
       const counts = sentences.map(words);
       const chunks = Math.ceil(total / max);
       const target = total / chunks;
