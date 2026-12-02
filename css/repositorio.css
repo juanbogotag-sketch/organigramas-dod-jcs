@@ -721,3 +721,12 @@ a.tile { text-decoration: none; }
   .colmin-btn { font-size: 15px; padding: 16px 10px; }
   .org-tab { font-size: 13.5px; padding: 9px 16px; }
 }
+
+/* Botón «Edificio Colombia, Washington D.C.» (2 dic 2026, orden de Juan):
+   secundario, al inicio de la página, encima de los botones principales. */
+.edif-wrap { display: flex; justify-content: center; margin: 4px 0 18px; }
+.edif-btn { background: #fff; color: var(--blue); border: 2px solid var(--blue); border-radius: 999px; padding: 10px 24px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.edif-btn:hover { background: var(--blue); color: #fff; }
+@media (max-width: 640px) {
+  .edif-btn { font-size: 13.5px; padding: 9px 18px; }
+}
