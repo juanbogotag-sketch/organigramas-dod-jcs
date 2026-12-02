@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/repositorio.css?v=52">
+  <link rel="stylesheet" href="css/repositorio.css?v=53">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a1d38">
 <meta name="mobile-web-app-capable" content="yes">
@@ -65,8 +65,8 @@
              tiles, como los demás paneles. -->
         <button id="tileOrg" type="button" class="tile tile-main">
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="6" width="20" height="12" rx="3"/><rect x="6" y="44" width="14" height="12" rx="3"/><rect x="25" y="44" width="14" height="12" rx="3"/><rect x="44" y="44" width="14" height="12" rx="3"/><path d="M32 18v8M13 26h38M13 26v18M32 26v18M51 26v18"/></svg>
-          <span class="tlab" id="tOrgL">Organigrama Estados Unidos</span>
-          <span class="tsub" id="tOrgS">Estructura y cargos del Gobierno de Estados Unidos</span>
+          <span class="tlab" id="tOrgL">Organigramas</span>
+          <span class="tsub" id="tOrgS">Estados Unidos y Colombia</span>
         </button>
         <button id="tilePerfiles" type="button" class="tile tile-main">
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="6"/><circle cx="22" cy="28" r="7"/><path d="M12 46c2-6 6-8 10-8s8 2 10 8"/><path d="M38 22h10M38 30h10M38 38h10"/></svg>
@@ -135,11 +135,26 @@
       </div>
       <div id="organigramaView" class="panelView" hidden>
         <div class="panelhead">
-          <h2 id="orgH">Organigrama Estados Unidos</h2>
+          <h2 id="orgH">Organigramas</h2>
           <p class="emb" id="orgEmb">Embajada de Colombia en Estados Unidos</p>
-          <p class="sub" id="orgSub">Estructura del Gobierno de Estados Unidos</p>
+          <p class="sub" id="orgSub">Estados Unidos y Colombia</p>
         </div>
-        <iframe id="frameOrganigrama" title="Organigrama Estados Unidos" src="organigrama.html"></iframe>
+        <!-- Pestañas de organigramas (2 dic 2026, orden de Juan): Estados
+             Unidos es el organigrama actual (iframe, sin tocar); Colombia
+             es nuevo y muestra los botones de ministerios. Solo una
+             pestaña visible a la vez. -->
+        <div class="org-tabs" role="group" aria-label="Organigramas">
+          <button type="button" id="orgTabUS" class="org-tab on">Organigrama Estados Unidos</button>
+          <button type="button" id="orgTabCO" class="org-tab">Organigrama Colombia</button>
+        </div>
+        <div id="orgUSWrap">
+          <iframe id="frameOrganigrama" title="Organigrama Estados Unidos" src="organigrama.html"></iframe>
+        </div>
+        <div id="orgCOWrap" hidden>
+          <p class="sub org-co-sub" id="orgCOSub">Ministerios y entidades del Gobierno de Colombia</p>
+          <div class="colmin-grid" id="colMinGrid"></div>
+          <p class="colmin-msg" id="colMinMsg" hidden></p>
+        </div>
       </div>
       <!-- Panel de Alianzas (30 nov 2026, orden de Juan): sus botones se
            pintan desde js/repositorio.js (ALIANZAS). -->
@@ -373,7 +388,7 @@
   <script src="js/datos_foro_embajada.js?v=2"></script>
   <script src="js/datos_foro_otros.js?v=2"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=66"></script>
+  <script src="js/repositorio.js?v=67"></script>
 
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
