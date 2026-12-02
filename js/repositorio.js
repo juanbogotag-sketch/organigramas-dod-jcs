@@ -1000,18 +1000,24 @@
     try {
       const z = new JSZip();
       const used = {};
+      const folders = {};
       for (const it of items) {
         const r = await wordProfile(it.p, it.lang);
-        let nm = r.name;
-        if (used[nm]) nm = nm.replace(/\.docx$/, '_' + (used[nm] + 1) + '.docx');
-        used[r.name] = (used[r.name] || 0) + 1;
-        z.file(nm, r.blob);
+        // Una subcarpeta por persona; adentro va ES, EN o ambos,
+        // según lo seleccionado en la carpeta.
+        let folder = (it.p.name || 'Sin nombre').replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, ' ').trim().replace(/[. ]+$/, '') || 'Sin nombre';
+        if (folders[folder] && folders[folder] !== it.p.key) folder += ' (' + it.p.key.replace(/[\\/:*?"<>|]/g, '-') + ')';
+        folders[folder] = it.p.key;
+        let path = folder + '/' + r.name;
+        if (used[path]) path = path.replace(/\.docx$/, '_' + (used[path] + 1) + '.docx');
+        used[folder + '/' + r.name] = (used[folder + '/' + r.name] || 0) + 1;
+        z.file(path, r.blob);
       }
       const blob = await z.generateAsync({ type: 'blob' });
       const now = new Date(), p2 = n => String(n).padStart(2, '0');
       const zn = 'Carpeta_Repositorio_' + now.getFullYear() + p2(now.getMonth() + 1) + p2(now.getDate()) + '.zip';
       offerFile(blob, zn);
-      $('#cartMsg').textContent = 'Carpeta lista: ' + items.length + ' perfiles en un solo ZIP.';
+      $('#cartMsg').textContent = 'Carpeta lista: ' + items.length + ' perfiles en ' + Object.keys(folders).length + ' subcarpetas, en un solo ZIP.';
     } catch (e) {
       $('#cartMsg').textContent = 'No se pudo generar la carpeta.';
     }
