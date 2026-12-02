@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/repositorio.css?v=53">
+  <link rel="stylesheet" href="css/repositorio.css?v=54">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a1d38">
 <meta name="mobile-web-app-capable" content="yes">
@@ -55,6 +55,13 @@
 
   <main>
     <section id="home">
+      <!-- Botón «Edificio Colombia, Washington D.C.» (2 dic 2026, orden de
+           Juan): secundario, al inicio de la página (encima de los botones
+           principales); abre directamente la categoría Embajada de
+           Perfiles, con el personal de la Embajada en Washington D.C. -->
+      <div class="edif-wrap">
+        <button type="button" id="btnEdif" class="edif-btn">Edificio Colombia, Washington D.C.</button>
+      </div>
       <div class="tiles">
         <!-- Cuarto tile (20 nov 2026, orden de Juan 14:52 EST): el enlace
              «Organigrama Estados Unidos →» del encabezado se quita y en su
@@ -388,7 +395,7 @@
   <script src="js/datos_foro_embajada.js?v=2"></script>
   <script src="js/datos_foro_otros.js?v=2"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=67"></script>
+  <script src="js/repositorio.js?v=68"></script>
 
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
