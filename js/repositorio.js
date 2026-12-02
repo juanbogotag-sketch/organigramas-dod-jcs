@@ -290,17 +290,54 @@
   function paras(text, max) {
     max = max || 100;
     if (!text) return [];
+    const min = 45;
+    const words = s => s.split(/\s+/).filter(Boolean).length;
     const out = [];
     text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).forEach(block => {
-      const sentences = block.match(/[^.!?…]+[.!?…]+["»”']?|\S[^.!?…]*$/g) || [block];
-      let cur = '';
-      sentences.forEach(s => {
-        s = s.trim(); if (!s) return;
-        const cand = cur ? cur + ' ' + s : s;
-        if (cur && cand.split(/\s+/).length > max) { out.push(cur); cur = s; }
-        else cur = cand;
+      const total = words(block);
+      if (total <= max) { out.push(block); return; }
+      const sentences = (block.match(/[^.!?…]+[.!?…]+["»”']?|\S[^.!?…]*$/g) || [block])
+        .map(s => s.trim()).filter(Boolean);
+      const counts = sentences.map(words);
+      const chunks = Math.ceil(total / max);
+      const target = total / chunks;
+      const prefix = [0];
+      counts.forEach(n => prefix.push(prefix[prefix.length - 1] + n));
+      // Rebalancea las oraciones: ningún párrafo visible baja de 45
+      // palabras y ninguno supera el máximo, siempre que las oraciones
+      // del bloque permitan esa partición.
+      const memo = new Map();
+      const solve = (i, left) => {
+        const key = i + '|' + left;
+        if (memo.has(key)) return memo.get(key);
+        let best = null;
+        if (left === 1) {
+          const n = prefix[sentences.length] - prefix[i];
+          const cost = (n > max ? 100000 + (n - max) * 1000 : 0)
+            + (n < min ? 100000 + (min - n) * 1000 : 0)
+            + Math.pow(n - target, 2);
+          best = { cost, cuts: [sentences.length] };
+        } else {
+          for (let j = i + 1; j <= sentences.length - left + 1; j++) {
+            const n = prefix[j] - prefix[i];
+            const rest = solve(j, left - 1);
+            if (!rest) continue;
+            const cost = (n > max ? 100000 + (n - max) * 1000 : 0)
+              + (n < min ? 100000 + (min - n) * 1000 : 0)
+              + Math.pow(n - target, 2) + rest.cost;
+            if (!best || cost < best.cost) best = { cost, cuts: [j].concat(rest.cuts) };
+          }
+        }
+        memo.set(key, best);
+        return best;
+      };
+      const plan = solve(0, chunks);
+      if (!plan) { out.push(block); return; }
+      let start = 0;
+      plan.cuts.forEach(end => {
+        out.push(sentences.slice(start, end).join(' '));
+        start = end;
       });
-      if (cur) out.push(cur);
     });
     return out;
   }
