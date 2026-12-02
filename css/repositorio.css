@@ -703,3 +703,21 @@ a.tile { text-decoration: none; }
   #catBtnsH { font-size: 16px; }
   .alzemb-btn { font-size: 12.5px; padding: 7px 12px; }
 }
+
+/* Pestañas de organigramas y botones del Organigrama Colombia
+   (2 dic 2026, orden de Juan): la pestaña Estados Unidos muestra el
+   iframe actual; la de Colombia, la rejilla de ministerios. */
+.org-tabs { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 4px 0 22px; }
+.org-tab { background: #fff; color: var(--blue); border: 2px solid var(--blue); border-radius: 999px; padding: 10px 22px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.org-tab:hover { background: #eef1f3; }
+.org-tab.on { background: var(--blue); color: #fff; }
+.org-co-sub { text-align: center; color: var(--mu); font-size: 14px; margin: 0 0 18px; }
+.colmin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 860px; margin: 0 auto; }
+.colmin-btn { background: #fff; color: var(--blue); border: 2px solid var(--blue); border-radius: 14px; padding: 20px 14px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; text-align: center; }
+.colmin-btn:hover { background: var(--blue); color: #fff; }
+.colmin-msg { text-align: center; font-size: 16px; font-weight: 700; color: var(--blue); background: #fff; border: 2px dashed var(--blue); border-radius: 14px; padding: 18px; max-width: 860px; margin: 20px auto 0; }
+@media (max-width: 640px) {
+  .colmin-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .colmin-btn { font-size: 15px; padding: 16px 10px; }
+  .org-tab { font-size: 13.5px; padding: 9px 16px; }
+}
