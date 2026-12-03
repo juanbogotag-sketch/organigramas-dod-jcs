@@ -42,7 +42,7 @@
     mOct: { es: 'Octubre', en: 'October' },
     mNov: { es: 'Noviembre', en: 'November' },
     mSepS: { es: 'Fact sheet disponible · V: 10.8.26', en: 'Fact sheet available · V: 10.8.26' },
-    mOctS: { es: 'Fact sheet disponible · V: 11.2.26', en: 'Fact sheet available · V: 11.2.26' },
+    mOctS: { es: 'Fact sheet disponible · V: 03.12.26', en: 'Fact sheet available · V: 12.3.26' },
     mNovS: { es: 'Fact sheet pendiente de carga', en: 'Fact sheet pending upload' },
     mDec: { es: 'Diciembre', en: 'December' },
     mDecS: { es: 'Próximamente', en: 'Coming soon' },
