@@ -491,11 +491,20 @@
   ];
   const catName = c => uiLang === 'en' ? (c.label_en || c.label) : c.label;
   const inCat = id => PEOPLE.filter(p => p.cat === id && p.visible);
-  // Subpestañas de Edificio Colombia (3 dic 2026, orden de Juan):
-  // ProColombia, Consulado y MinComercio no son tarjetas de la portada
-  // de Perfiles; viven como pestañas dentro de la vista de Edificio
-  // Colombia (renderSubTabs, al abrir la categoría).
+  // Familia Edificio Colombia (3 dic 2026, órdenes de Juan): ProColombia,
+  // Consulado y MinComercio no son tarjetas de la portada de Perfiles;
+  // viven dentro de la vista de Edificio Colombia, organizados por pisos
+  // (renderPisos) según el edificio: 1er–2do Consulado, 3er–4to Embajada,
+  // 5to ProColombia y MinCIT, 7mo Misión Permanente ante la OEA. El 6to
+  // piso no tiene sección asignada en la imagen de referencia.
   const SUB_EDIF = ['embajada', 'procolombia', 'consulado', 'mincomercio'];
+  const PISOS_EDIF = [
+    { id: 'piso7', piso: '7mo piso', piso_en: '7th floor', name: 'Misión Permanente ante la OEA', name_en: 'Permanent Mission to the OAS', cats: ['embajada'], org: 'Misión de Colombia ante la OEA' },
+    { id: 'piso5', piso: '5to piso', piso_en: '5th floor', name: 'ProColombia y MinCIT', name_en: 'ProColombia and MinCIT', cats: ['procolombia', 'mincomercio'] },
+    { id: 'piso34', piso: '3er y 4to piso', piso_en: '3rd and 4th floor', name: 'Embajada', name_en: 'Embassy', cats: ['embajada'], org: 'Embajada de Colombia' },
+    { id: 'piso12', piso: '1er y 2do piso', piso_en: '1st and 2nd floor', name: 'Consulado', name_en: 'Consulate', cats: ['consulado'] }
+  ];
+  let curPiso = null;
   // 20 nov 2026 (orden de Juan): el conteo de perfiles NO va en el
   // encabezado de la página; vive dentro del panel desplegado de Perfiles
   // (#perfilesCount), así que solo se ve con el panel abierto.
@@ -601,8 +610,15 @@
 
   // ---------- Lista por categoría ----------
   let curCat = null;
-  function openCat(id) {
+  function openCat(id, keepPiso) {
+    // En la familia Edificio Colombia la vista es única (título
+    // «Edificio Colombia»); el piso filtra la lista. Si se abre una
+    // sección suelta (enlace ?cat=, buscador), se selecciona su piso.
+    let piso = null;
+    if (SUB_EDIF.includes(id)) { piso = pisoDeCat(id); id = 'embajada'; }
     curCat = id;
+    if (piso) curPiso = piso;
+    else if (!keepPiso) curPiso = null;
     $('#home').hidden = true;
     syncFabs();
     $('#listview').hidden = false;
@@ -628,9 +644,11 @@
     sel.value = '';
     $('#fsub2').value = '';
     $('#frow2').hidden = true;
+    // En Edificio Colombia el filtro por organización vive bajo «Pisos».
+    if (sel) sel.hidden = SUB_EDIF.includes(curCat);
     renderList();
     renderCatBtns();
-    renderSubTabs();
+    renderPisos();
     window.scrollTo(0, 0);
   }
   function onSubChange() {
@@ -671,23 +689,35 @@
       '<button type="button" class="ver" data-key="' + esc(p.key) + '">' + tx('Ver o descargar', 'View or download') + '</button></div>';
   }
   function renderList() {
-    const all = inCat(curCat);
+    const isEdif = SUB_EDIF.includes(curCat);
+    const all = isEdif ? SUB_EDIF.flatMap(id => inCat(id)) : inCat(curCat);
     const nq = norm($('#q').value);
-    const sub = $('#fsub').value;
-    const sub2 = $('#frow2').hidden ? '' : $('#fsub2').value;
     let list = all;
-    if (sub2) list = all.filter(p => p.org === sub2);
-    else if (sub) list = all.filter(p => p.org === sub);
-    if (nq) list = list.filter(p => norm(p.name + ' ' + p.title + ' ' + p.org + ' ' + p.dep).includes(nq));
-    const groups = new Map();
-    list.forEach(p => { if (!groups.has(p.org)) groups.set(p.org, []); groups.get(p.org).push(p); });
     let html = '';
-    groups.forEach((folks, org) => {
-      const tid = (curCat === 'ejecutivo' && folks[0]) ? folks[0].orgId : '';
-      html += '<div class="gname"><span>' + esc(org) + ' (' + folks.length + ')</span>' +
-        (tid ? '<a class="vorg" href="organigrama.html?tree=' + encodeURIComponent(tid) + '">' + tx('Ver organigrama', 'View org chart') + '</a>' : '') + '</div>';
-      folks.forEach(p => { html += rowHtml(p); });
-    });
+    if (isEdif) {
+      if (curPiso) list = all.filter(p => pisoHas(p, curPiso));
+      if (nq) list = list.filter(p => norm(p.name + ' ' + p.title + ' ' + p.org + ' ' + p.dep).includes(nq));
+      PISOS_EDIF.forEach(f => {
+        const folks = list.filter(p => pisoHas(p, f.id));
+        if (!folks.length) return;
+        html += '<div class="gname"><span>' + esc(pisoTitle(f)) + ' (' + folks.length + ')</span></div>';
+        folks.forEach(p => { html += rowHtml(p); });
+      });
+    } else {
+      const sub = $('#fsub').value;
+      const sub2 = $('#frow2').hidden ? '' : $('#fsub2').value;
+      if (sub2) list = all.filter(p => p.org === sub2);
+      else if (sub) list = all.filter(p => p.org === sub);
+      if (nq) list = list.filter(p => norm(p.name + ' ' + p.title + ' ' + p.org + ' ' + p.dep).includes(nq));
+      const groups = new Map();
+      list.forEach(p => { if (!groups.has(p.org)) groups.set(p.org, []); groups.get(p.org).push(p); });
+      groups.forEach((folks, org) => {
+        const tid = (curCat === 'ejecutivo' && folks[0]) ? folks[0].orgId : '';
+        html += '<div class="gname"><span>' + esc(org) + ' (' + folks.length + ')</span>' +
+          (tid ? '<a class="vorg" href="organigrama.html?tree=' + encodeURIComponent(tid) + '">' + tx('Ver organigrama', 'View org chart') + '</a>' : '') + '</div>';
+        folks.forEach(p => { html += rowHtml(p); });
+      });
+    }
     $('#groups').innerHTML = html;
     const empty = $('#empty');
     if (!all.length) {
@@ -2289,6 +2319,8 @@
     const sec = $('#catBtnsSec'), host = $('#catBtnsList'), h = $('#catBtnsH');
     if (!sec || !host || !h) return;
     if (!curCat || $('#listview').hidden) { sec.hidden = true; return; }
+    // En Edificio Colombia las organizaciones viven bajo «Pisos».
+    if (SUB_EDIF.includes(curCat)) { sec.hidden = true; return; }
     const isCentros = curCat === 'centros';
     h.textContent = isCentros ? tx('Alianzas de la Embajada', 'Embassy Alliances')
                               : tx('Organizaciones', 'Organizations');
@@ -2305,21 +2337,64 @@
     sec.hidden = false;
   }
 
-  // ---------- Subpestañas dentro de Edificio Colombia ----------
-  // (3 dic 2026, orden de Juan: ProColombia, Consulado y MinComercio
-  // salen de la portada de Perfiles y solo se ven al abrir Edificio
-  // Colombia, como pestañas con su conteo; la primera es la Embajada.)
-  function renderSubTabs() {
-    const sec = $('#subTabsSec'), host = $('#subTabsList'), h = $('#subTabsH');
-    if (!sec || !host) return;
+  // ---------- Pisos de Edificio Colombia (edificio interactivo) ----------
+  // (3 dic 2026, orden de Juan: secciones y organizaciones bajo un solo
+  // título, «Pisos», según el edificio; el piso clicado filtra la lista
+  // y la lista se agrupa por piso. La animación es CSS: el piso activo
+  // se marca en azul con su número en amarillo y la lista entra con un
+  // fundido. Colores de la página: --blue, --blue2, --bg, --line.)
+  function pisoHas(p, pisoId) {
+    const f = PISOS_EDIF.find(x => x.id === pisoId);
+    return !!f && f.cats.includes(p.cat) && (!f.org || p.org === f.org);
+  }
+  function pisoPeople(f) {
+    return SUB_EDIF.flatMap(id => inCat(id)).filter(p => pisoHas(p, f.id));
+  }
+  function pisoTitle(f) {
+    return (uiLang === 'en' ? f.piso_en : f.piso) + ' · ' + (uiLang === 'en' ? f.name_en : f.name);
+  }
+  function pisoDeCat(catId) {
+    if (catId === 'embajada') return null;
+    const f = PISOS_EDIF.find(x => x.cats.includes(catId));
+    return f ? f.id : null;
+  }
+  function animGroups() {
+    const g = $('#groups');
+    if (!g) return;
+    g.classList.remove('pisos-anim');
+    void g.offsetWidth;
+    g.classList.add('pisos-anim');
+  }
+  function renderPisos() {
+    const sec = $('#pisosSec'), h = $('#pisosH'), allBtn = $('#pisosAll'), bld = $('#pisosBld');
+    if (!sec || !bld) return;
     if (!curCat || $('#listview').hidden || !SUB_EDIF.includes(curCat)) { sec.hidden = true; return; }
-    if (h) h.textContent = tx('Secciones', 'Sections');
-    host.innerHTML = SUB_EDIF.map(id => {
-      const c = CATS.find(x => x.id === id);
-      const label = id === 'embajada' ? tx('Embajada', 'Embassy') : (c ? catName(c) : id);
-      return '<button type="button" class="alzemb-btn' + (id === curCat ? ' on' : '') + '" data-cat="' + id + '">' + esc(label) + ' (' + inCat(id).length + ')</button>';
-    }).join('');
-    host.querySelectorAll('.alzemb-btn').forEach(b => b.addEventListener('click', () => openCat(b.getAttribute('data-cat'))));
+    if (h) h.textContent = tx('Pisos', 'Floors');
+    const total = SUB_EDIF.reduce((a, id) => a + inCat(id).length, 0);
+    if (allBtn) {
+      allBtn.textContent = tx('Todos los pisos', 'All floors') + ' (' + total + ')';
+      allBtn.classList.toggle('on', !curPiso);
+      allBtn.onclick = () => { curPiso = null; renderList(); renderPisos(); animGroups(); };
+    }
+    // El edificio se pinta de arriba (7mo) a abajo (1er–2do); el 6to piso
+    // no tiene sección asignada y se muestra atenuado, sin clic.
+    let html = '';
+    PISOS_EDIF.forEach(f => {
+      if (f.id === 'piso5') html += '<div class="piso-vacio"><span>' + esc(tx('6to piso', '6th floor')) + '</span></div>';
+      html += '<button type="button" class="piso' + (curPiso === f.id ? ' on' : '') + '" data-piso="' + f.id + '">' +
+        '<span class="piso-num">' + esc(uiLang === 'en' ? f.piso_en : f.piso) + '</span>' +
+        '<span class="piso-name">' + esc(uiLang === 'en' ? f.name_en : f.name) + '</span>' +
+        '<span class="piso-n">' + pisoPeople(f).length + '</span></button>';
+    });
+    html += '<div class="piso-suelo">' + esc(tx('Embajada de Colombia', 'Embassy of Colombia')) + '</div>';
+    bld.innerHTML = html;
+    bld.querySelectorAll('.piso').forEach(b => b.addEventListener('click', () => {
+      const id = b.getAttribute('data-piso');
+      curPiso = (curPiso === id) ? null : id;
+      renderList();
+      renderPisos();
+      animGroups();
+    }));
     sec.hidden = false;
   }
 
@@ -2336,7 +2411,7 @@
     if (pc2) pc2.textContent = tx('Base de datos de perfiles · ', 'Profile database · ') + PEOPLE.filter(p => p.visible).length + tx(' personas', ' people');
     renderCats();
     paintEventosBtn();
-    if (curCat && !$('#listview').hidden) { const keepQ = $('#q').value; openCat(curCat); $('#q').value = keepQ; renderList(); }
+    if (curCat && !$('#listview').hidden) { const keepQ = $('#q').value; openCat(curCat, true); $('#q').value = keepQ; renderList(); }
     if ($('#qg') && $('#qg').value.trim().length >= 2) renderGlobal();
     if (cur && !$('#modal').hidden) { curLang = uiLang; paintProfile(); }
     // Los iframes de Organigrama e Informes leen 'todo_lang' al cargar:
