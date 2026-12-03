@@ -58,6 +58,7 @@ Ninguno de los dos puede hablar con el otro: Juan es el puente entre ambos.
 
 | Agente | Tarea | Archivos | Estado |
 |---|---|---|---|
+| Monaguillo | Ampliar los cinco perfiles Cornerstone a ~350 palabras ES/EN en lenguaje sencillo (pregunta de Juan 3 dic 2026 ~16:30 EST; hay información suficiente en fuentes adicionales). | `js/datos_foro_otros.js`; `repositorio.html`; `COORDINACION.md` | EN CURSO 3 dic 2026 ~16:33 EST |
 | Monaguillo | Perfiles CGA/Cornerstone con foto: Mike Smith, Adam Yezerski, Mike Reed, Cassie Smedile y Sean Coit. Orden de Juan 3 dic 2026 ~16:24 EST: primero en inglés y publicar, luego en español. | `js/datos_foro_otros.js`; `repositorio.html`; `COORDINACION.md` | PUBLICADO 3 dic 2026 ~16:27 EST — cinco perfiles Cornerstone con foto, primero EN y luego ES, verificados en vivo; Otros 74, base 400 |
 | Monaguillo | Perfil de Natalia Mora Vega, auxiliar en misión diplomática en la Embajada (orden de Juan 3 dic 2026 ~16:10 EST, hoja de vida SIGEP enviada por él). | `js/datos_foro_embajada.js`; `repositorio.html`; `COORDINACION.md` | PUBLICADO 3 dic 2026 ~16:13 EST — Natalia Mora Vega en Embajada, ES/EN, verificado en vivo; Edificio Colombia 28 |
 | Monaguillo | Auditoría Edificio Colombia: investigar perfiles y fotos de todas las personas (27) y cambiar foto de Claudia Cuevas Ortiz por la enviada por Juan (orden 3 dic 2026 ~15:05 EST). | `js/datos_foro_embajada.js`; `repositorio.html`; `COORDINACION.md` | PUBLICADO 3 dic 2026 ~15:11 EST — 23 de 27 con texto, 15 con foto; foto Claudia cambiada; quedan 4 fichas sin fuente pública |
