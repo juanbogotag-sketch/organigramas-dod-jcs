@@ -339,6 +339,20 @@ PERFILES_EX.push(
  "dep": "",
  "es": "Nicolás Iregui Torres figura como adjunto militar y asesor marítimo ante la Organización de los Estados Americanos. Oficial de la Armada Nacional, en febrero de 2022 era capitán de fragata y segundo comandante y jefe de Estado Mayor de la Aviación Naval de Colombia.\n\nEn ese cargo participó en la visita de la Autoridad Aeronáutica de Aviación de Estado a las instalaciones del Grupo Aeronaval Central, en actividades de inspección y coordinación de la aviación de Estado. En 2017, como capitán de corbeta, fue coautor de un artículo sobre una estrategia para la logística de la Fuerza Naval del Pacífico, publicado en la revista Ensayos sobre Estrategia Marítima de la Escuela Superior de Guerra.",
  "en": "Nicolás Iregui Torres is listed as military deputy and maritime adviser to the Organization of American States. An officer in the National Navy, in February 2022 he was a frigate captain and deputy commander and chief of staff of Colombia's Naval Aviation.\n\nIn that post, he took part in the State Aviation Aeronautical Authority's visit to the Central Naval Air Group facilities, in state aviation inspection and coordination activities. In 2017, as a corvette captain, he co-authored an article on a logistics strategy for the Pacific Naval Force, published in the journal Essays on Maritime Strategy of the War College."
+},
+ {
+ "id": "mora-vega",
+ "cat": "embajada",
+ "name": "Natalia Mora Vega",
+ "fn": "Natalia",
+ "ln": "Mora Vega",
+ "title": "Auxiliar en misión diplomática",
+ "title_en": "Diplomatic Mission Assistant",
+ "orgId": "Embajada de Colombia",
+ "org": "Embajada de Colombia",
+ "dep": "Embajada de Colombia en Washington",
+ "es": "Natalia Mora Vega es auxiliar en misión diplomática en la Embajada de Colombia en Washington. Abogada, con especialización en Derecho Procesal Civil y maestría en Derecho Internacional, su trayectoria en el sector público colombiano incluye cargos en el Congreso de la República, la Corte Suprema de Justicia y entidades de control y desarrollo territorial.\n\nEntre 2017 y 2018 trabajó en el Congreso de la República como asistente, y después fue contratista de la Corporación Humanizar. Entre 2019 y 2020 fue profesional universitario en la Contraloría de Bogotá, y entre 2020 y 2021 ocupó cargos de asistente y profesional universitario en la Corte Suprema de Justicia.\n\nEn 2022 fue contratista de la Empresa Nacional Promotora del Desarrollo Territorial. Su hoja de vida en el Sistema de Información y Gestión del Empleo Público la registra como servidora del Ministerio de Relaciones Exteriores, vinculada al Despacho del Viceministro de Asuntos Migratorios, Consulares y Protección Internacional.",
+ "en": "Natalia Mora Vega is a diplomatic mission assistant at the Embassy of Colombia in Washington. A lawyer with a specialization in Civil Procedural Law and a master's degree in International Law, her career in Colombia's public sector includes posts in the Congress of the Republic, the Supreme Court of Justice, and oversight and territorial development entities.\n\nFrom 2017 to 2018, she worked in the Congress of the Republic as an assistant, and later as a contractor with Corporación Humanizar. From 2019 to 2020, she was a university professional at the Bogotá Comptroller's Office, and from 2020 to 2021 she held assistant and university professional posts at the Supreme Court of Justice.\n\nIn 2022, she was a contractor with the National Company for Territorial Development Promotion. Her record in the Public Employment Information and Management System lists her as an officer of the Ministry of Foreign Affairs, linked to the Office of the Deputy Minister for Migration, Consular Affairs and International Protection."
 }
 );
 
