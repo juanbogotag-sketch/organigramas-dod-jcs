@@ -188,6 +188,13 @@
         <h2 id="catTitle"></h2>
         <a id="catExtra" class="vorg" href="congreso.html" hidden>Ver Congreso →</a>
       </div>
+      <!-- Subpestañas de Edificio Colombia (3 dic 2026, orden de Juan):
+           ProColombia, Consulado y MinComercio solo se ven al abrir
+           Edificio Colombia, como pestañas con su conteo. -->
+      <div id="subTabsSec" hidden>
+        <h3 id="subTabsH"></h3>
+        <div id="subTabsList"></div>
+      </div>
       <!-- Botones de filtro por organización (30 nov 2026, orden de Juan):
            en Centros se llaman «Alianzas de la Embajada» y traen los 14
            think tanks con registros en eventos; en las demás categorías
@@ -395,7 +402,7 @@
   <script src="js/datos_foro_embajada.js?v=8"></script>
   <script src="js/datos_foro_otros.js?v=2"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=78"></script>
+  <script src="js/repositorio.js?v=79"></script>
 
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
