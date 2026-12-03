@@ -16,7 +16,7 @@
   const L = () => lang === 'en' ? window.FS_OCT_EN : window.FS_OCT;
   const LS = () => lang === 'en' ? window.FS_SEP_EN : window.FS_SEP;
   const T = {
-    pgTitle: { es: 'Informes en seguridad, defensa y drogas', en: 'Reports on Security, Defense and Drugs' },
+    pgTitle: { es: 'Fact Sheets', en: 'Fact Sheets' },
     pgEmb: { es: 'Embajada de Colombia en Estados Unidos', en: 'Embassy of Colombia in the United States' },
     subtitle: { es: 'Seguridad · Defensa · Drogas', en: 'Security · Defense · Drugs' },
     homeBtn: { es: '← Menú principal', en: '← Main menu' },
@@ -338,8 +338,8 @@
   function applyLang() {
     document.documentElement.lang = lang;
     document.title = lang === 'es'
-      ? 'Informes en seguridad, defensa y drogas · Todo · Embajada de Colombia en Estados Unidos'
-      : 'Reports on Security, Defense and Drugs · Todo · Embassy of Colombia in the United States';
+      ? 'Fact Sheets · Todo · Embajada de Colombia en Estados Unidos'
+      : 'Fact Sheets · Todo · Embassy of Colombia in the United States';
     const fl = $('#footlogo');
     if (fl) fl.alt = T.pgEmb[lang];
     Object.keys(T).forEach(id => {
@@ -348,7 +348,6 @@
     });
     const btn = $('#btnLang');
     if (btn) { btn.classList.toggle('en', lang === 'en'); btn.setAttribute('aria-checked', lang === 'en' ? 'true' : 'false'); }
-    renderCum();
     renderOct();
     renderSep();
     notifyResize();
@@ -359,28 +358,6 @@
     try { localStorage.setItem('informes_lang', lang); localStorage.setItem('todo_lang', lang); } catch (e) {}
     applyLang();
   });
-
-  // ---------- Bloques principales: desplegar / plegar al repetir clic ----------
-  const tabCum = $('#tabCum'), tabFs = $('#tabFs');
-  const viewCum = $('#viewCum'), viewFs = $('#viewFs');
-  let openBlock = 'fs';
-  function paintBlocks() {
-    viewCum.hidden = openBlock !== 'cum';
-    viewFs.hidden = openBlock !== 'fs';
-    tabCum.classList.toggle('on', openBlock === 'cum');
-    tabFs.classList.toggle('on', openBlock === 'fs');
-    tabCum.setAttribute('aria-selected', openBlock === 'cum' ? 'true' : 'false');
-    tabFs.setAttribute('aria-selected', openBlock === 'fs' ? 'true' : 'false');
-  }
-  function toggleBlock(which) {
-    if (which === 'cum') return; // CI deshabilitado de nuevo (24 nov 2026, orden de Juan)
-    openBlock = (openBlock === which) ? null : which;
-    paintBlocks();
-    notifyResize();
-  }
-  tabCum.addEventListener('click', () => toggleBlock('cum'));
-  tabFs.addEventListener('click', () => toggleBlock('fs'));
-  paintBlocks();
 
   // ---------- Meses: desplegar / plegar al repetir clic ----------
   const views = { sep: $('#monthSep'), oct: $('#monthOct'), nov: $('#monthNov'), dec: $('#monthDec') };
@@ -431,7 +408,6 @@
   // Sheets en octubre y baja hasta el mapa. Se expone en window para que
   // la página principal pueda llamarlo dentro del iframe.
   function goToA3cMap() {
-    openBlock = 'fs'; paintBlocks();
     openMonth = 'oct'; paintMonths();
     const m = document.querySelector('.a3cmap');
     if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' });
