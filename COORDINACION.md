@@ -58,6 +58,7 @@ Ninguno de los dos puede hablar con el otro: Juan es el puente entre ambos.
 
 | Agente | Tarea | Archivos | Estado |
 |---|---|---|---|
+| Monaguillo | Clases de Salsa 10 dic 6:30 p. m. sin invitados + botón Habilitar checklist en todos los gestores, checklist calco Hipopótamo (orden de Juan 3 dic 2026 ~11:15 EST). | `eventos.html`; `salsa-10.html`; `js/datos_salsa_10.js`; `checklist.html`; `salsa.html`; `protegiendo-americas.html`; `hipopotamo-gestion.html`; `COORDINACION.md` | EN CURSO 3 dic 2026 ~11:16 EST |
 | Monaguillo | Clases de Salsa: actualizar invitados con Invitados_confirmados_Clase_de_Salsa.xlsx (orden de Juan 3 dic 2026 ~11:09 EST). | `js/datos_salsa.js`; Firebase clases-salsa; `COORDINACION.md` | PUBLICADO 3 dic 2026 ~11:10 EST — 36/36 confirmados verificados en vivo |
 | Monaguillo | Clases de Salsa: calcar estilo/formato del gestor de Protegiendo las Américas (corrección de Juan 3 dic 2026 ~10:58 EST). | `salsa.html`; `js/datos_salsa.js`; `COORDINACION.md` | PUBLICADO 3 dic 2026 ~10:59 EST — calco verificado en vivo, 36 invitados |
 | Monaguillo | Evento Clases de Salsa hoy 3 dic 2026 6:30 p. m. (orden de Juan ~10:54 EST): agendarlo en Eventos y crear gestor de invitados con los 36 del Excel. | `eventos.html`; `salsa.html`; `COORDINACION.md` | PUBLICADO 3 dic 2026 ~10:56 EST — verificado en vivo en Eventos y gestor con 36 invitados |
