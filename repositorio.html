@@ -253,8 +253,28 @@
         <button id="mcontact" type="button" hidden>Contacto</button>
         <button id="madd" type="button">📁 Agregar a la carpeta</button>
         <button id="mback" type="button">Volver a la lista</button>
+        <button id="medit" type="button" hidden>✏️ Editar perfil</button>
         <a id="mdl" hidden></a>
         <button id="mshare" type="button" class="p" hidden>Compartir / Guardar en el celular</button>
+      </div>
+      <div id="meditor" hidden style="margin-top:14px;border-top:2px solid #d9d9d9;padding-top:12px">
+        <h3 style="margin:0 0 8px">Editor de perfil (sesión privada)</h3>
+        <label style="display:block;margin:6px 0">Nombre<input id="edName" type="text" style="width:100%;box-sizing:border-box;padding:8px"></label>
+        <label style="display:block;margin:6px 0">Cargo en español<input id="edTitleEs" type="text" style="width:100%;box-sizing:border-box;padding:8px"></label>
+        <label style="display:block;margin:6px 0">Cargo en inglés<input id="edTitleEn" type="text" style="width:100%;box-sizing:border-box;padding:8px"></label>
+        <label style="display:block;margin:6px 0">Organización<input id="edOrg" type="text" style="width:100%;box-sizing:border-box;padding:8px"></label>
+        <label style="display:block;margin:6px 0">Dependencia<input id="edDep" type="text" style="width:100%;box-sizing:border-box;padding:8px"></label>
+        <label style="display:block;margin:6px 0">Perfil en español<textarea id="edEs" rows="8" style="width:100%;box-sizing:border-box;padding:8px"></textarea></label>
+        <label style="display:block;margin:6px 0">Perfil en inglés<textarea id="edEn" rows="8" style="width:100%;box-sizing:border-box;padding:8px"></textarea></label>
+        <label style="display:block;margin:6px 0">Foto nueva<input id="edPhoto" type="file" accept="image/*" style="display:block;margin-top:4px"></label>
+        <img id="edPrev" alt="" style="max-width:140px;display:none;margin:6px 0">
+        <label style="display:block;margin:6px 0"><input id="edNoPhoto" type="checkbox"> Quitar la foto</label>
+        <div class="mrow">
+          <button id="edSave" type="button" class="p">Guardar cambios</button>
+          <button id="edReset" type="button">Restaurar original</button>
+          <button id="edCancel" type="button">Cancelar</button>
+        </div>
+        <p id="edMsg"></p>
       </div>
       <p id="mmsg"></p>
     </div>
@@ -409,7 +429,7 @@
   <script src="js/datos_foro_embajada.js?v=8"></script>
   <script src="js/datos_foro_otros.js?v=2"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=81"></script>
+  <script src="js/repositorio.js?v=79"></script>
 
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
