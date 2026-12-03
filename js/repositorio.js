@@ -421,7 +421,7 @@
     "Western Hemisphere and Europe Desk Officer": "Oficial encargado del hemisferio occidental y Europa"
   };
   const titleEsText = t => TITLE_ES[t] || t || '';
-  const titleFor = (p, lang) => lang === 'es' ? titleEsText(p.title) : (p.title_en || p.title || '');
+  const titleFor = (p, lang) => lang === 'es' ? (p.title_es || titleEsText(p.title)) : (p.title_en || p.title || '');
 
   function parentLabel(n) {
     let p = null;
@@ -827,6 +827,94 @@
     }
   });
 
+
+  // ---------- Editor de perfiles y fotos (3 dic 2026, orden de Juan) ----------
+  // Solo con la sesión privada: botón «Editar perfil» en la ficha. Los
+  // cambios se guardan en Firebase (repositorio/perfiles/<clave>) y se
+  // aplican encima de los datos publicados para todos los visitantes;
+  // «Restaurar original» borra el cambio y vuelve el dato del repositorio.
+  const ED_FB = 'https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/repositorio/perfiles';
+  const edKey = k => encodeURIComponent(k).replace(/\./g, '%2E');
+  const ED_FIELDS = ['name', 'title_es', 'title_en', 'org', 'dep', 'es', 'en', 'photo'];
+  function applyOverride(p, o) {
+    if (!o) return;
+    ED_FIELDS.forEach(f => { if (typeof o[f] === 'string') p[f] = o[f]; });
+    if (o.title_es) p.title = o.title_es;
+    p.visible = true;
+  }
+  fetch(ED_FB + '.json').then(r => r.ok ? r.json() : null).then(all => {
+    if (!all) return;
+    PEOPLE.forEach(p => applyOverride(p, all[edKey(p.key)]));
+    if (!$('#listview').hidden) renderList();
+    if ($('#qg').value.trim().length >= 2) renderGlobal();
+  }).catch(() => {});
+  let edPhotoData = null;
+  function paintEditBtn() { const b = $('#medit'); if (b) b.hidden = !privUnlocked(); }
+  function openEditor() {
+    if (!cur || !privUnlocked()) return;
+    edPhotoData = null;
+    $('#edName').value = cur.name || '';
+    $('#edTitleEs').value = titleFor(cur, 'es');
+    $('#edTitleEn').value = titleFor(cur, 'en');
+    $('#edOrg').value = cur.org || '';
+    $('#edDep').value = cur.dep || '';
+    $('#edEs').value = cur.es || '';
+    $('#edEn').value = cur.en || '';
+    $('#edPhoto').value = '';
+    $('#edNoPhoto').checked = false;
+    const pv = $('#edPrev');
+    if (cur.photo) { pv.src = cur.photo; pv.style.display = ''; } else pv.style.display = 'none';
+    $('#edMsg').textContent = '';
+    $('#meditor').hidden = false;
+    $('#meditor').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('#medit').addEventListener('click', openEditor);
+  $('#edCancel').addEventListener('click', () => { $('#meditor').hidden = true; });
+  $('#edPhoto').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const sc = Math.min(1, 320 / Math.max(img.width, img.height));
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      edPhotoData = c.toDataURL('image/jpeg', 0.82);
+      const pv = $('#edPrev'); pv.src = edPhotoData; pv.style.display = '';
+      $('#edNoPhoto').checked = false;
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(f);
+  });
+  $('#edSave').addEventListener('click', async () => {
+    if (!cur || !privUnlocked()) return;
+    const o = {
+      name: $('#edName').value.trim(), title_es: $('#edTitleEs').value.trim(),
+      title_en: $('#edTitleEn').value.trim(), org: $('#edOrg').value.trim(),
+      dep: $('#edDep').value.trim(), es: $('#edEs').value.trim(), en: $('#edEn').value.trim(),
+      photo: $('#edNoPhoto').checked ? '' : (edPhotoData || cur.photo || ''), t: Date.now()
+    };
+    $('#edMsg').textContent = 'Guardando…';
+    try {
+      const r = await fetch(ED_FB + '/' + edKey(cur.key) + '.json', { method: 'PUT', body: JSON.stringify(o) });
+      if (!r.ok) throw new Error('firebase');
+      applyOverride(cur, o);
+      openProfile(cur.key);
+      if (!$('#listview').hidden) renderList();
+      $('#mmsg').textContent = 'Cambios guardados. Ya se ven en la página para todos.';
+    } catch (e) { $('#edMsg').textContent = 'No se pudo guardar. Revisa la conexión e inténtalo de nuevo.'; }
+  });
+  $('#edReset').addEventListener('click', async () => {
+    if (!cur || !privUnlocked()) return;
+    $('#edMsg').textContent = 'Restaurando…';
+    try {
+      const r = await fetch(ED_FB + '/' + edKey(cur.key) + '.json', { method: 'DELETE' });
+      if (!r.ok) throw new Error('firebase');
+      $('#meditor').hidden = true;
+      $('#mmsg').textContent = 'Cambio borrado. Recarga la página para ver el perfil original.';
+    } catch (e) { $('#edMsg').textContent = 'No se pudo restaurar. Inténtalo de nuevo.'; }
+  });
+
   // ---------- Vista previa del perfil ----------
   let cur = null, curLang = uiLang;
   function openProfile(key) {
@@ -849,6 +937,8 @@
     const cp = $('#mcontacto');
     if (cp) { cp.hidden = true; cp.innerHTML = vis ? vis.map(contactRow).join('') : ''; }
     paintCartBtn();
+    paintEditBtn();
+    $('#meditor').hidden = true;
     paintProfile();
     $('#modal').hidden = false;
   }
