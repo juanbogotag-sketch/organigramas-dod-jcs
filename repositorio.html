@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/repositorio.css?v=54">
+  <link rel="stylesheet" href="css/repositorio.css?v=55">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a1d38">
 <meta name="mobile-web-app-capable" content="yes">
@@ -188,12 +188,19 @@
         <h2 id="catTitle"></h2>
         <a id="catExtra" class="vorg" href="congreso.html" hidden>Ver Congreso →</a>
       </div>
-      <!-- Subpestañas de Edificio Colombia (3 dic 2026, orden de Juan):
-           ProColombia, Consulado y MinComercio solo se ven al abrir
-           Edificio Colombia, como pestañas con su conteo. -->
-      <div id="subTabsSec" hidden>
-        <h3 id="subTabsH"></h3>
-        <div id="subTabsList"></div>
+      <!-- Pisos de Edificio Colombia (3 dic 2026, orden de Juan):
+           secciones y organizaciones bajo un solo título, según el
+           edificio: 1er–2do Consulado, 3er–4to Embajada, 5to ProColombia
+           y MinCIT, 7mo Misión Permanente ante la OEA. -->
+      <div id="pisosSec" hidden>
+        <h3 id="pisosH"></h3>
+        <div class="pisos-wrap">
+          <img class="pisos-img" src="img/edificio-colombia.jpg" alt="Edificio Colombia, Washington D.C.">
+          <div class="pisos-bld-wrap">
+            <button type="button" id="pisosAll" class="alzemb-btn"></button>
+            <div id="pisosBld"></div>
+          </div>
+        </div>
       </div>
       <!-- Botones de filtro por organización (30 nov 2026, orden de Juan):
            en Centros se llaman «Alianzas de la Embajada» y traen los 14
@@ -402,7 +409,7 @@
   <script src="js/datos_foro_embajada.js?v=8"></script>
   <script src="js/datos_foro_otros.js?v=2"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=79"></script>
+  <script src="js/repositorio.js?v=80"></script>
 
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
