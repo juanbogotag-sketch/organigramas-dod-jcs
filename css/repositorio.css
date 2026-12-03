@@ -730,3 +730,36 @@ a.tile { text-decoration: none; }
 @media (max-width: 640px) {
   .edif-btn { font-size: 13.5px; padding: 9px 18px; }
 }
+
+/* ---------- Pisos de Edificio Colombia (3 dic 2026, orden de Juan) ----------
+   Secciones y organizaciones bajo un solo título, según el edificio.
+   Edificio interactivo: los pisos son botones que filtran la lista; el
+   piso activo va en azul con su número en amarillo y la lista entra con
+   un fundido. Solo colores de la página: --blue, --blue2, --bg, --line,
+   --ink, --mu y el amarillo #FCD116 de la franja tricolor. */
+#fsub[hidden] { display: none; }
+#pisosSec { margin: 16px 0 0; }
+#pisosH { font-size: 18px; font-weight: 800; color: var(--blue); margin: 0 0 10px; }
+.pisos-wrap { display: flex; gap: 16px; align-items: stretch; }
+.pisos-img { width: 34%; max-width: 280px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.pisos-bld-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+#pisosAll { align-self: flex-start; }
+#pisosBld { display: flex; flex-direction: column; gap: 6px; }
+.piso { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font-family: inherit; font-size: 14px; cursor: pointer; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease; }
+.piso:hover { transform: translateX(4px); border-color: var(--blue2); box-shadow: 0 2px 10px rgba(10,29,56,.12); }
+.piso.on { background: var(--blue); color: #fff; border-color: var(--blue); box-shadow: 0 4px 14px rgba(10,29,56,.28); }
+.piso-num { font-weight: 800; white-space: nowrap; color: var(--blue2); }
+.piso.on .piso-num { color: #FCD116; }
+.piso-name { flex: 1; min-width: 0; }
+.piso-n { flex: none; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-weight: 700; font-size: 12px; }
+.piso.on .piso-n { background: #FCD116; border-color: #FCD116; color: var(--blue); }
+.piso-vacio { display: flex; align-items: center; padding: 6px 12px; border-radius: 8px; border: 1px dashed var(--line); color: var(--mu); font-size: 13px; opacity: .65; }
+.piso-suelo { text-align: center; font-weight: 800; letter-spacing: 1.5px; font-size: 13px; color: var(--blue); padding: 9px 12px 4px; border-top: 3px solid var(--blue); }
+#groups.pisos-anim { animation: pisosIn .35s ease; }
+@keyframes pisosIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  #pisosH { font-size: 16px; }
+  .pisos-wrap { flex-direction: column; }
+  .pisos-img { width: 100%; max-width: 420px; }
+  .piso { font-size: 13px; padding: 9px 10px; }
+}
