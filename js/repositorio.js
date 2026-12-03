@@ -218,6 +218,211 @@
   SD.trees.forEach(t => { treeById[t.id] = t; });
   const treeOrder = {}; SD.trees.forEach((t, i) => { treeOrder[t.id] = i; });
 
+  // Cargos en español para la lista, la vista previa y la descarga en
+  // Word. La base guarda la mayoría de cargos en inglés (title); sin esta
+  // tabla, la versión en español mostraba el cargo en inglés.
+  const TITLE_ES = {
+    "AUKUS Senior Advisor": "Asesor principal de AUKUS",
+    "Account Executive": "Ejecutivo de cuentas",
+    "Acting Assistant Director, Threat Investigations and Analysis Directorate": "Director adjunto encargado de la Dirección de Investigaciones y Análisis de Amenazas",
+    "Acting Assistant Director, Training Directorate": "Director adjunto encargado de la Dirección de Capacitación",
+    "Acting Deputy Attorney General": "Fiscal general adjunto encargado",
+    "Acting Deputy Coordinator": "Coordinador adjunto encargado",
+    "Acting Executive Director": "Director ejecutivo encargado",
+    "Acting Principal Deputy Coordinator and Deputy Coordinator for Homeland Security, Screening, and Terrorist Designations": "Coordinador adjunto principal encargado y coordinador adjunto para Seguridad Nacional, Verificación y Designaciones Terroristas",
+    "Acting Secretary": "Secretario encargado",
+    "Administrator": "Administrador",
+    "Air Attaché": "Agregado aéreo",
+    "Ambassador, U.S. Mission to the Organization of American States (USOAS)": "Embajador, Misión de los Estados Unidos ante la Organización de los Estados Americanos (USOAS)",
+    "Americas and Counternarcotics Mission Center": "Centro de Misión para las Américas y la Lucha contra los Narcóticos",
+    "Andean Region Division": "División de la Región Andina",
+    "Assistant Secretary": "Secretario adjunto",
+    "Assistant Secretary for International Affairs": "Secretario adjunto de Asuntos Internacionales",
+    "Assistant Secretary for Political-Military Affairs": "Secretario adjunto de Asuntos Político-Militares",
+    "Assistant Secretary of State": "Secretario adjunto de Estado",
+    "Assistant Secretary of War for Cyber Policy and Principal Cyber Advisor to the Secretary of War": "Secretario adjunto de Guerra para Política Cibernética y asesor principal en materia cibernética del secretario de Guerra",
+    "Assistant Secretary of War for Homeland Defense and Americas Security Affairs": "Secretario adjunto de Guerra para la Defensa Nacional y los Asuntos de Seguridad de las Américas",
+    "Assistant Secretary of War for Special Operations and Low-Intensity Conflict": "Secretario adjunto de Guerra para Operaciones Especiales y Conflictos de Baja Intensidad",
+    "Assistant to the President and Deputy Chief of Staff for Policy": "Asistente del presidente y jefe de gabinete adjunto para Políticas",
+    "Associate Administrator (Chief Operating Officer)": "Administrador asociado (director de operaciones)",
+    "Associate Attorney": "Abogado asociado",
+    "Associate Attorney General": "Fiscal general asociado",
+    "Associate Director for South America": "Director asociado para América del Sur",
+    "Associate Professor of Political Science": "Profesor asociado de Ciencia Política",
+    "Attaché Liaison Officer for the Western Hemispher": "Oficial de enlace agregado para el hemisferio occidental",
+    "Attorney General": "Fiscal general",
+    "Bogotá, Colombia – DEA office": "Bogotá, Colombia, oficina de la DEA",
+    "Branch Head": "Jefe de rama",
+    "Cartagena, Colombia – DEA office": "Cartagena, Colombia, oficina de la DEA",
+    "Chairman": "Presidente",
+    "Chief": "Jefe",
+    "Chief Domestic Correspondent and Anchor at CNN": "Corresponsal nacional principal y presentador de CNN",
+    "Chief Master Sergeant": "Sargento mayor jefe",
+    "Chief Operating Officer": "Director de operaciones",
+    "Chief of Intelligence": "Jefe de Inteligencia",
+    "Chief of Operations": "Jefe de Operaciones",
+    "Chief of Staff": "Jefe de gabinete",
+    "Chief of Staff and Senior Counselor to the Under Secretary of War for Policy": "Jefe de gabinete y consejero principal del subsecretario de Guerra para Políticas",
+    "Chief of Staff to the Vice President": "Jefe de gabinete del vicepresidente",
+    "Chief – Colombia Unit": "Jefe de la Unidad Colombia",
+    "Codirector Adjunto (Deputy Director)": "Codirector adjunto",
+    "Colombia Program Officer": "Oficial del Programa Colombia",
+    "Colombia Team": "Equipo Colombia",
+    "Colombia Team Lead": "Líder del Equipo Colombia",
+    "Colombian Liaison": "Enlace colombiano",
+    "Command Senior Enlisted Leader": "Líder superior de suboficiales del comando",
+    "Commander General of the Military Forces of Colombia": "Comandante general de las Fuerzas Militares de Colombia",
+    "Coordinator and Ambassador-at-Large for Counterterrorism": "Coordinador y embajador en misión especial para la lucha contra el terrorismo",
+    "Country Director": "Director de país",
+    "Defense Attaché": "Agregado de defensa",
+    "Democratic Staff Director and Clerk": "Director de personal demócrata y secretario",
+    "Deputy": "Adjunto",
+    "Deputy Assistant Secretary": "Subsecretario adjunto",
+    "Deputy Assistant Secretary and Assistant Director of the Diplomatic Security Service for Countermeasures": "Subsecretario adjunto y director adjunto del Servicio de Seguridad Diplomática para Contramedidas",
+    "Deputy Assistant Secretary and Assistant Director of the Diplomatic Security Service for Cyber & Technology Security": "Subsecretario adjunto y director adjunto del Servicio de Seguridad Diplomática para Seguridad Cibernética y Tecnológica",
+    "Deputy Assistant Secretary and Assistant Director of the Diplomatic Security Service for Domestic Operations": "Subsecretario adjunto y director adjunto del Servicio de Seguridad Diplomática para Operaciones Nacionales",
+    "Deputy Assistant Secretary and Assistant Director of the Diplomatic Security Service for High Threat Programs and International Programs Directorates": "Subsecretario adjunto y director adjunto del Servicio de Seguridad Diplomática para las direcciones de Programas de Alta Amenaza y Programas Internacionales",
+    "Deputy Assistant Secretary for Caribbean Affairs and Public Diplomacy": "Subsecretario adjunto para Asuntos del Caribe y Diplomacia Pública",
+    "Deputy Assistant Secretary for Central America and Migration Affairs": "Subsecretario adjunto para América Central y Asuntos Migratorios",
+    "Deputy Assistant Secretary for North America": "Subsecretario adjunto para América del Norte",
+    "Deputy Assistant Secretary for Nuclear Affairs": "Subsecretario adjunto para Asuntos Nucleares",
+    "Deputy Assistant Secretary for Programs and Operations": "Subsecretario adjunto para Programas y Operaciones",
+    "Deputy Assistant Secretary for Regional Security": "Subsecretario adjunto para Seguridad Regional",
+    "Deputy Assistant Secretary for Regional Security Affairs": "Subsecretario adjunto para Asuntos de Seguridad Regional",
+    "Deputy Assistant Secretary for South America": "Subsecretario adjunto para América del Sur",
+    "Deputy Assistant Secretary for the Offices of Economic Policy and Summit Coordination, Policy and Program Coordination, and Foreign Assistance": "Subsecretario adjunto para las oficinas de Política Económica y Coordinación de Cumbres, Coordinación de Políticas y Programas, y Asistencia Exterior",
+    "Deputy Assistant Secretary of War for Americas Security Affairs": "Subsecretario adjunto de Guerra para Asuntos de Seguridad de las Américas",
+    "Deputy Assistant Secretary of War for Counternarcotics and Global Threats": "Subsecretario adjunto de Guerra para la Lucha contra los Narcóticos y las Amenazas Globales",
+    "Deputy Assistant Secretary of War for Irregular Warfare and Counterterrorism": "Subsecretario adjunto de Guerra para Guerra Irregular y Lucha contra el Terrorismo",
+    "Deputy Assistant Secretary of War for Security Cooperation": "Subsecretario adjunto de Guerra para Cooperación en Seguridad",
+    "Deputy Assistant to the President and Chief Policy Strategist": "Asistente adjunto del presidente y estratega principal de políticas",
+    "Deputy Chairman": "Vicepresidente",
+    "Deputy Coordinator for Programs and Military Coordination": "Coordinador adjunto para Programas y Coordinación Militar",
+    "Deputy Director": "Director adjunto",
+    "Deputy Director for Colombia": "Director adjunto para Colombia",
+    "Deputy Director for Commonwealth Integration": "Director adjunto para Integración del Commonwealth",
+    "Deputy Director for Global Integration": "Director adjunto para Integración Global",
+    "Deputy Director of International Operations, HSI": "Director adjunto de Operaciones Internacionales de HSI",
+    "Deputy Director of the CIA (DD/CIA)": "Director adjunto de la CIA (DD/CIA)",
+    "Deputy Legislative Assistant": "Asistente legislativo adjunto",
+    "Deputy Secretary": "Secretario adjunto",
+    "Deputy Secretary of State": "Secretario de Estado adjunto",
+    "Deputy Under Secretary of War (PTDO)": "Subsecretario adjunto de Guerra (PTDO)",
+    "Deputy Under Secretary of the Air Force, International Affairs": "Subsecretario adjunto de la Fuerza Aérea para Asuntos Internacionales",
+    "Desk Officer – Colombia": "Oficial encargado de Colombia",
+    "Director": "Director",
+    "Director (DNI)": "Director (DNI)",
+    "Director General of the Global Cooperation Foundation": "Director general de la Global Cooperation Foundation",
+    "Director General of the National Police of Colombia": "Director general de la Policía Nacional de Colombia",
+    "Director for C4/Cyber and Chief Information Officer (CIO), J-6": "Director de C4/Cibernética y director de información (CIO), J-6",
+    "Director for Colombia": "Director para Colombia",
+    "Director for Joint Force Development-Integration, J7": "Director de Desarrollo e Integración de la Fuerza Conjunta, J7",
+    "Director of Communications and Public Affairs": "Director de Comunicaciones y Asuntos Públicos",
+    "Director of Federal and Diplomatic Affairs": "Director de Asuntos Federales y Diplomáticos",
+    "Director of International Government Relations": "Director de Relaciones Gubernamentales Internacionales",
+    "Director of the CIA (D/CIA)": "Director de la CIA (D/CIA)",
+    "Director, Defense Intelligence Agency": "Director de la Agencia de Inteligencia de Defensa",
+    "Director, U.S. Immigration and Customs Enforcement": "Director del Servicio de Inmigración y Control de Aduanas de los Estados Unidos",
+    "Executive Assistant": "Asistente ejecutivo",
+    "Executive Director (EXDIR)": "Director ejecutivo (EXDIR)",
+    "Executive Director of Federal Affairs": "Director ejecutivo de Asuntos Federales",
+    "Executive Director of The Vandenberg Coalition": "Director ejecutivo de The Vandenberg Coalition",
+    "Executive Director of the Ideas for Peace Foundation (FIP)": "Director ejecutivo de la Fundación Ideas para la Paz (FIP)",
+    "Executive Director to the Deputy Under Secretary of the Air Force for International Affairs": "Director ejecutivo del subsecretario adjunto de la Fuerza Aérea para Asuntos Internacionales",
+    "Extradition Specialist": "Especialista en extradición",
+    "Foreign Affairs Officer": "Oficial de asuntos exteriores",
+    "Foreign Military Support Specialist": "Especialista en apoyo militar exterior",
+    "Former Director of the Private Lands Program at Defenders of Wildlife": "Exdirector del Programa de Tierras Privadas de Defenders of Wildlife",
+    "Former Professional Staff Member": "Exmiembro del personal profesional",
+    "Former congressman, diplomat, peace negotiator and minister": "Excongresista, diplomático, negociador de paz y ministro",
+    "General Counsel": "Asesor jurídico general",
+    "Global Government Affairs": "Asuntos Gubernamentales Globales",
+    "Head of Government Policy & Advocacy, Americas": "Jefe de Política Gubernamental y Promoción para las Américas",
+    "Homeland Security Investigations (HSI)": "Investigaciones de Seguridad Nacional (HSI)",
+    "Human Rights Defender": "Defensor de derechos humanos",
+    "International Affairs Specialist": "Especialista en asuntos internacionales",
+    "International Trade Analyst": "Analista de comercio internacional",
+    "J1 Manpower and Personnel": "J1, Personal y Recursos Humanos",
+    "J2 Joint Staff Intelligence": "J2, Inteligencia del Estado Mayor Conjunto",
+    "J3 Operations": "J3, Operaciones",
+    "J4 Logistics": "J4, Logística",
+    "J5 Strategy, Plans and Policy*": "J5, Estrategia, Planes y Políticas*",
+    "J8 Force Structure, Resources & Assessment": "J8, Estructura de la Fuerza, Recursos y Evaluación",
+    "Latin American Regional Advisor": "Asesor regional para América Latina",
+    "Legislative Counsel": "Asesor jurídico legislativo",
+    "Legislative Director": "Director legislativo",
+    "Military and Mobilization Assistant to the Director": "Asistente militar y de movilización del director",
+    "Minister of Defense of Colombia": "Ministro de Defensa de Colombia",
+    "Minister of Foreign Affairs of Colombia": "Ministro de Relaciones Exteriores de Colombia",
+    "National Security Adviser": "Asesor de seguridad nacional",
+    "Naval Attaché": "Agregado naval",
+    "ODNI Official": "Funcionario de la ODNI",
+    "OMS Staff Assistant": "Asistente de personal de OMS",
+    "Office of Naval Operations": "Oficina de Operaciones Navales",
+    "Partner": "Socio",
+    "Partner and Head of International Policy and Trade Practice": "Socio y jefe de la práctica de Política Internacional y Comercio",
+    "Performing the Duties of Deputy Under Secretary of War for Acquisition & Sustainment": "Encargado de las funciones de subsecretario adjunto de Guerra para Adquisiciones y Sostenimiento",
+    "Policy Adviser": "Asesor de políticas",
+    "Policy Analyst": "Analista de políticas",
+    "President of the Colombian Association of Retired Officers (ACORE)": "Presidente de la Asociación Colombiana de Oficiales en Retiro (ACORE)",
+    "President of the Pacific Pension & Investment Institute": "Presidente del Pacific Pension & Investment Institute",
+    "President of the United States": "Presidente de los Estados Unidos",
+    "Principal Deputy Administrator": "Administrador adjunto principal",
+    "Principal Deputy Assistant Secretary": "Subsecretario adjunto principal",
+    "Principal Deputy Assistant Secretary and Director of the Diplomatic Security Service (DSS)": "Subsecretario adjunto principal y director del Servicio de Seguridad Diplomática (DSS)",
+    "Principal Deputy Assistant Secretary of State (Acting), Bureau of Political-Military Affairs; Deputy Assistant Secretary for Defense Trade Controls": "Subsecretario adjunto principal de Estado encargado, Oficina de Asuntos Político-Militares; subsecretario adjunto para Controles del Comercio de Defensa",
+    "Principal Deputy Assistant Secretary of War for Cyber Policy": "Subsecretario adjunto principal de Guerra para Política Cibernética",
+    "Principal Deputy DNI": "Director adjunto principal de Inteligencia Nacional",
+    "Principal, Global Government Affairs": "Director, Asuntos Gubernamentales Globales",
+    "Professional Staff Member": "Miembro del personal profesional",
+    "Program Analyst": "Analista de programas",
+    "Public Policy Director": "Director de políticas públicas",
+    "Regional Advisor for Latin America": "Asesor regional para América Latina",
+    "Regional Affairs Specialist (Andes)": "Especialista en asuntos regionales (Andes)",
+    "Secretary": "Secretario",
+    "Secretary of State": "Secretario de Estado",
+    "Senior Advisor and Ambassador for the Shield of the Americas": "Asesor principal y embajador para el Escudo de las Américas",
+    "Senior Advisor for Western Hemisphere Affairs": "Asesor principal para Asuntos del Hemisferio Occidental",
+    "Senior Advisor, Western Hemisphere Affairs": "Asesor principal para Asuntos del Hemisferio Occidental",
+    "Senior Coordinator for the Security Infrastructure Directorate": "Coordinador principal de la Dirección de Infraestructura de Seguridad",
+    "Senior Executive Administrative Assistant": "Asistente administrativo ejecutivo principal",
+    "Senior Manager for Global Strategic Initiatives": "Gerente principal de Iniciativas Estratégicas Globales",
+    "Senior Official Performing the Duties of the Director": "Funcionario principal encargado de las funciones de director",
+    "Senior Policy Advisor": "Asesor principal de políticas",
+    "Senior Policy Analyst": "Analista principal de políticas",
+    "Senior Trial Attorney": "Abogado litigante principal",
+    "Senior Vice President & General Manager, Frozen Handhelds & Spreads": "Vicepresidente principal y gerente general de Frozen Handhelds & Spreads",
+    "Sergeant Major of the Army": "Sargento mayor del Ejército",
+    "Southern Command (Commander)": "Comando Sur (comandante)",
+    "Special Assistant": "Asistente especial",
+    "Special Envoy for the Shield of the Americas": "Enviado especial para el Escudo de las Américas",
+    "Student Intern": "Pasante estudiantil",
+    "Subcommittee Clerk": "Secretario de subcomité",
+    "Supervisory International Trade Specialist": "Especialista supervisor de comercio internacional",
+    "Supervisory Special Agent": "Agente especial supervisor",
+    "Trial Attorney": "Abogado litigante",
+    "U.S. Ambassador to the Organization for the Prohibition of Chemical Weapons": "Embajador de los Estados Unidos ante la Organización para la Prohibición de las Armas Químicas",
+    "U.S. Ambassador to the Republic of Equatorial Guinea": "Embajador de los Estados Unidos ante la República de Guinea Ecuatorial",
+    "U.S. Permanent Representative to the Conference on Disarmament": "Representante permanente de los Estados Unidos ante la Conferencia de Desarme",
+    "U.S. Representative": "Representante de los Estados Unidos",
+    "U.S. Senator": "Senador de los Estados Unidos",
+    "Under Secretary": "Subsecretario",
+    "Under Secretary for Arms Control and International Security (T)": "Subsecretario para Control de Armamentos y Seguridad Internacional (T)",
+    "Under Secretary for Political Affairs (P)": "Subsecretario para Asuntos Políticos (P)",
+    "Under Secretary of War for Policy": "Subsecretario de Guerra para Políticas",
+    "Under Secretary, Office of Strategy, Policy, and Plans": "Subsecretario, Oficina de Estrategia, Políticas y Planes",
+    "Unit Chief, Americas Unit": "Jefe de la Unidad de las Américas",
+    "Vice Chief of Staff": "Subjefe de Estado Mayor",
+    "Vice Minister of Criminal Policy and Restorative Justice": "Viceministro de Política Criminal y Justicia Restaurativa",
+    "Vice Minister of Defense of Colombia": "Viceministro de Defensa de Colombia",
+    "Vice Minister of Veterans and the GSED": "Viceministro de Veteranos y del GSED",
+    "Vice President of Global Affairs": "Vicepresidente de Asuntos Globales",
+    "Western Hemisphere /Colombia": "Hemisferio occidental/Colombia",
+    "Western Hemisphere and Europe Desk Officer": "Oficial encargado del hemisferio occidental y Europa"
+  };
+  const titleEsText = t => TITLE_ES[t] || t || '';
+  const titleFor = (p, lang) => lang === 'es' ? titleEsText(p.title) : (p.title_en || p.title || '');
+
   function parentLabel(n) {
     let p = null;
     if (n.p) p = nodeByKey[n.t + '|' + n.p] || nodeById[n.p];
@@ -225,7 +430,7 @@
       const lk = (treeById[n.t] || {}).link;
       if (lk) p = nodeById[lk];
     }
-    return p ? (p.name + (p.title ? ' — ' + p.title : '')) : '';
+    return p ? (p.name + (p.title ? ' — ' + titleEsText(p.title) : '')) : '';
   }
 
   const PEOPLE = [];
@@ -445,7 +650,7 @@
     return '<div class="row" data-key="' + esc(p.key) + '">' +
       (p.photo ? '<img class="ph" src="' + p.photo + '" alt="">' : '<div class="phx">' + esc(initials(p.name)) + '</div>') +
       '<div class="info"><div class="nm">' + esc(p.name) + '</div>' +
-      (p.title ? '<div class="ti">' + esc(p.title) + '</div>' : '') +
+      (p.title ? '<div class="ti">' + esc(titleFor(p, uiLang)) + '</div>' : '') +
       (isCongress(p)
         ? (p.dep ? '<div class="og">' + tx('Depende de: ', 'Reports to: ') + esc(p.dep) + '</div>' : '')
         : '<div class="og">' + esc(p.org) + (p.dep ? ' · ' + tx('Depende de: ', 'Reports to: ') + esc(p.dep) : '') + '</div>') +
@@ -604,7 +809,7 @@
   }
   function paintProfile() {
     document.querySelectorAll('.langrow button').forEach(b => b.classList.toggle('on', b.dataset.l === curLang));
-    $('#mtitle').textContent = curLang === 'es' ? cur.title : (cur.title_en || cur.title);
+    $('#mtitle').textContent = titleFor(cur, curLang);
     const text = cur[curLang] || '';
     $('#mtext').innerHTML = text
       ? paras(text).map(t => '<p>' + esc(t) + '</p>').join('')
@@ -668,7 +873,8 @@
                              : p2(now.getMonth() + 1) + '.' + p2(now.getDate()) + '.' + yy;
     const run = (t, o) => new TextRun({ text: t, font: 'Arial', size: 24, ...(o || {}) });
     const ch = [];
-    let ttl = p.name + (p.title ? ', ' + (lang === 'es' ? p.title : (p.title_en || p.title)) : '');
+    const ttlTitle = titleFor(p, lang);
+    let ttl = p.name + (p.title ? ', ' + (lang === 'es' && isCongress(p) ? ttlTitle.charAt(0).toLowerCase() + ttlTitle.slice(1) : ttlTitle) : '');
     if (!isCongress(p) && p.org && ttl.indexOf(p.org) < 0) ttl += ', ' + p.org;
     ch.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { line: 240, after: 160 }, children: [run(ttl, { bold: true })] }));
     ch.push(new Paragraph({
@@ -1181,7 +1387,7 @@
     $('#evCartN').textContent = items.length + externals.length;
     const cl = $('#evCartList');
     cl.innerHTML = items.length
-      ? items.map(p => '<div class="citem"><div class="cinfo"><b>' + esc(p.name) + '</b><small>' + esc(p.title || p.org) + '</small></div></div>').join('')
+      ? items.map(p => '<div class="citem"><div class="cinfo"><b>' + esc(p.name) + '</b><small>' + esc(titleFor(p, uiLang) || p.org) + '</small></div></div>').join('')
       : '<p class="cempty">La carpeta está vacía. Abre un perfil y toca «Agregar a la carpeta», o activa el modo de selección con el botón de la carpeta con +.</p>';
   }
   // Repinta en vivo todo lo que depende de la carpeta y de los externos:
