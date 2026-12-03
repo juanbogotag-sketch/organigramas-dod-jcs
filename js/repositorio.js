@@ -484,6 +484,9 @@
     { id: 'centros', label: 'Centros de pensamiento', label_en: 'Think Tanks' },
     { id: 'academia', label: 'Academia y universidades', label_en: 'Academia and Universities' },
     { id: 'embajada', label: 'Edificio Colombia', label_en: 'Colombia Building' },
+    { id: 'procolombia', label: 'ProColombia', label_en: 'ProColombia' },
+    { id: 'consulado', label: 'Consulado', label_en: 'Consulate' },
+    { id: 'mincomercio', label: 'Ministerio de Comercio, Industria y Turismo', label_en: 'Ministry of Commerce, Industry and Tourism' },
     { id: 'otros', label: 'Otros', label_en: 'Others' }
   ];
   const catName = c => uiLang === 'en' ? (c.label_en || c.label) : c.label;
@@ -578,7 +581,7 @@
   }
   function renderCats() {
     const left = ['ejecutivo', 'legislativo', 'judicial'];
-    const right = ['centros', 'academia', 'embajada'];
+    const right = ['centros', 'academia', 'embajada', 'procolombia', 'consulado', 'mincomercio'];
     const byId = {}; CATS.forEach(c => { byId[c.id] = c; });
     $('#colL').innerHTML = left.map(id => catCard(byId[id])).join('');
     $('#colR').innerHTML = right.map(id => catCard(byId[id])).join('');
@@ -1790,7 +1793,7 @@
     doj: 'Department of Justice', fbi: 'Department of Justice', dea: 'Department of Justice',
     dhs: 'Department of Homeland Security', ice: 'Department of Homeland Security'
   };
-  const TYPE_BY_CAT = { ejecutivo: 'U.S. Government', legislativo: 'Congress', judicial: 'U.S. Government', centros: 'Think Tank', academia: 'Academia', embajada: 'Diplomatic Missions', otros: '' };
+  const TYPE_BY_CAT = { ejecutivo: 'U.S. Government', legislativo: 'Congress', judicial: 'U.S. Government', centros: 'Think Tank', academia: 'Academia', embajada: 'Diplomatic Missions', procolombia: 'Diplomatic Missions', consulado: 'Diplomatic Missions', mincomercio: 'Diplomatic Missions', otros: '' };
   const PREFIJO_CONOCIDO = { s3: 'Ms.', s4: 'Mr.', c1: 'Amb.', c2: 'Mr.', c3: 'Ms.', c4: 'Mr.', m1: 'Mr.', m3: 'Dr.', m4: 'Mr.', m5: 'Mr.', d20: 'Mr.', po20: 'Mr.' };
   const PREFIJO_EX = { beasley: 'Mr.', barbulescu: 'Ms.', kocheulov: 'Mr.', lee: 'Ms.', ormsby: 'Mr.', york: 'Mr.', fishman: 'Mr.', "algarra": 'Coronel', "vargas-cano": 'Coronel', "villa": 'Sargento Mayor de Comando', "diaz-irreno": 'Coronel', "cabrera": 'Capitán de Navío', "arias": 'Sargento Mayor de Comando', "lopez-duque": 'Coronel', "urrea": 'Coronel', "martinez-ossa": 'Mayor General', "morales": 'Coronel', "rincon": 'Coronel', "velasco-carabali": 'Sargento Mayor de Comando', "iregui": 'Capitán de Navío', "parra": 'Comisario', "peterson": 'Ms.', "madigan": 'Mr.', "hui": 'Mr.', "bodner": 'Ms.', "fuse": 'Ms.', "thomas": 'Ms.', "zegar": 'Ms.', "burgos": 'Ms.', "stackhouse": 'Mr.', "kitt": 'Ms.', "besosa": 'Mr.', "bello": 'Mr.', "wilson": 'Captain', "spalding": 'Lieutenant', "norkiewicz": 'Mr.', "jacquez": 'Ms.', "ortiz": 'Mr.', "cannavo": 'MS', "kroger": 'Mr.', "blasini": 'Ms.', "carrera": 'Ms.', "varela": 'Mr.', "auger": 'Ms.', "polga-hecimovich": 'Mr.', "arnold": 'Ms.', "meade": 'Ms.', "underwood": 'Mr.', "velasco": 'Mr.', "liberatori": 'Major General', "gorigoitia": 'Major General', "santamaria": 'General', "correa": 'Colonel', "skeete": 'Colonel', "diaz": 'Major General', "chini": 'Rear Admiral', "barros": 'Rear Admiral', "acevedo": 'Captain', "duarte": 'Rear Admiral', "rueda": 'Captain', "gavarrete": 'Colonel', "archila": 'Vice Admiral', "mejia": 'Colonel', "espinoza": 'Brigadier General', "angulo": 'Rear Admiral', "jessen": 'Commander', "tocci": 'Captain', "looman": 'Captain', "woolrich": 'Rear Admiral', "charpentier": 'Captain', "gore": 'Captain', "tremblay": 'Captain', "mugica": 'Captain', "ledridge": 'Captain', "griffin": 'Lieutenant', "gilbert": 'Lieutenant Colonel', "croker": 'Mr.', "chapman": 'Captain', "cbodner": 'Lieutenant Commander', "varona": 'Captain', "frost": 'Commodore', "ambrogi": 'Brigadier General', "santana": 'Colonel', "lopez": 'Major General', "camara": 'Major General', "vaca": 'Colonel', "grady": 'Lieutenant Commander', "roncone": 'Ms.', "rogers": 'Rep.', "jacobs": 'Rep.', "meeks": 'Rep.', "cornyn": 'Sen.', "kaine": 'Sen.', "crenshaw": 'Rep.', "bera": 'Rep.', "adrian-smith": 'Rep.', "moreno": 'Sen.', "diaz-balart": 'Rep.', "mora-lopez": 'Gen.', "arias-rodriguez": 'Gen.', "gonima-diaz-granados": 'Mr.', "diaz-tarud": 'Mr.', "bula-escobar": 'Mr.', "llorente": 'Ms.', "leon-leon": 'Mr.', "valencia-cossio": 'Mr.', "manrique": 'Ms.', "farnsworth": 'Mr.', "filipetti": 'Ms.', "mattingly": 'Mr.', "pfaffko": 'Ms.', "pacheco-diaz": 'Mr.', "fendley": 'Ms.', "feldman": 'Mr.', "alben": 'Ms.', "brumell": 'Ms.', "lundeberg": 'Ms.', "morley": 'Ms.', "johnson": 'Mr.', "ta": 'Mr.', "morvis": 'Ms.', "scheidler": 'Ms.', "metzger": 'Ms.', "brenholt": 'Ms.', "wailes": 'Mr.', "iregui-ortigoza": 'Ms.', "gazso": 'Mr.', "bagley": 'Ms.', "iwu": 'Mr.', "wiedis": 'Mr.', "coronado-diaz": 'Mr.' };
   const PREFIJO_CT = { feith: 'Mr.', fontaine: 'Mr.', restrepo: 'Mr.', billingslea: 'Mr.', chertoff: 'Mr.', mckinley: 'Mr.', boston: 'Mr.', pernin: 'Mr.', chorev: 'Mr.' , "shuldiner": 'Mr.', "barrero": 'Ms.'};
