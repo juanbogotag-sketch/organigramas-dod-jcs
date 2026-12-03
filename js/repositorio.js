@@ -491,6 +491,11 @@
   ];
   const catName = c => uiLang === 'en' ? (c.label_en || c.label) : c.label;
   const inCat = id => PEOPLE.filter(p => p.cat === id && p.visible);
+  // Subpestañas de Edificio Colombia (3 dic 2026, orden de Juan):
+  // ProColombia, Consulado y MinComercio no son tarjetas de la portada
+  // de Perfiles; viven como pestañas dentro de la vista de Edificio
+  // Colombia (renderSubTabs, al abrir la categoría).
+  const SUB_EDIF = ['embajada', 'procolombia', 'consulado', 'mincomercio'];
   // 20 nov 2026 (orden de Juan): el conteo de perfiles NO va en el
   // encabezado de la página; vive dentro del panel desplegado de Perfiles
   // (#perfilesCount), así que solo se ve con el panel abierto.
@@ -569,7 +574,9 @@
 
   // ---------- Portada: categorías en dos columnas ----------
   function catCard(c) {
-    const n = inCat(c.id).length;
+    const n = c.id === 'embajada'
+      ? SUB_EDIF.reduce((a, id) => a + inCat(id).length, 0)
+      : inCat(c.id).length;
     // Poder Legislativo: desde que hay perfiles de staffers (17 nov 2026), la
     // tarjeta abre la lista de la categoría; la página del Congreso queda
     // enlazada dentro de la vista y en el botón del encabezado.
@@ -581,7 +588,7 @@
   }
   function renderCats() {
     const left = ['ejecutivo', 'legislativo', 'judicial'];
-    const right = ['centros', 'academia', 'embajada', 'procolombia', 'consulado', 'mincomercio'];
+    const right = ['centros', 'academia', 'embajada'];
     const byId = {}; CATS.forEach(c => { byId[c.id] = c; });
     $('#colL').innerHTML = left.map(id => catCard(byId[id])).join('');
     $('#colR').innerHTML = right.map(id => catCard(byId[id])).join('');
@@ -623,6 +630,7 @@
     $('#frow2').hidden = true;
     renderList();
     renderCatBtns();
+    renderSubTabs();
     window.scrollTo(0, 0);
   }
   function onSubChange() {
@@ -2294,6 +2302,24 @@
       const sel = $('#fsub');
       if (sel) { sel.value = b.getAttribute('data-org'); onSubChange(); }
     }));
+    sec.hidden = false;
+  }
+
+  // ---------- Subpestañas dentro de Edificio Colombia ----------
+  // (3 dic 2026, orden de Juan: ProColombia, Consulado y MinComercio
+  // salen de la portada de Perfiles y solo se ven al abrir Edificio
+  // Colombia, como pestañas con su conteo; la primera es la Embajada.)
+  function renderSubTabs() {
+    const sec = $('#subTabsSec'), host = $('#subTabsList'), h = $('#subTabsH');
+    if (!sec || !host) return;
+    if (!curCat || $('#listview').hidden || !SUB_EDIF.includes(curCat)) { sec.hidden = true; return; }
+    if (h) h.textContent = tx('Secciones', 'Sections');
+    host.innerHTML = SUB_EDIF.map(id => {
+      const c = CATS.find(x => x.id === id);
+      const label = id === 'embajada' ? tx('Embajada', 'Embassy') : (c ? catName(c) : id);
+      return '<button type="button" class="alzemb-btn' + (id === curCat ? ' on' : '') + '" data-cat="' + id + '">' + esc(label) + ' (' + inCat(id).length + ')</button>';
+    }).join('');
+    host.querySelectorAll('.alzemb-btn').forEach(b => b.addEventListener('click', () => openCat(b.getAttribute('data-cat'))));
     sec.hidden = false;
   }
 
