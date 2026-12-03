@@ -9,8 +9,8 @@ window.FS_OCT = {
   titulo: "Colombia Strengthening Counter-Cartel Cooperation Through the Americas Counter Cartel Coalition",
   subtitulo: "Avances en la interdicción de drogas ilícitas y el desmantelamiento de organizaciones criminales",
   periodo: "1 al 31 de octubre de 2026",
-  version: "V: 11.2.26",
-  pdf: "informes/October_Fact_Sheet_ES_v.02.11.26.pdf",
+  version: "V: 03.12.26",
+  pdf: "informes/October_Fact_Sheet_ES_v.03.12.26.pdf",
   kpis: [
     { n: "52", l: "operaciones reportadas en el mes" },
     { n: "38", l: "operaciones contra organizaciones criminales (DTO/TCO)" },
@@ -157,8 +157,8 @@ window.FS_OCT_EN = {
   titulo: "Colombia Strengthening Counter-Cartel Cooperation Through the Americas Counter Cartel Coalition",
   subtitulo: "Progress in Interdicting Illicit Drugs and Dismantling Criminal Organizations",
   periodo: "October 1–31, 2026",
-  version: "V: 11.2.26",
-  pdf: "informes/October_Fact_Sheet_v.02.11.26.pdf",
+  version: "V: 12.3.26",
+  pdf: "informes/October_Fact_Sheet_v.12.3.26.pdf",
   kpis: [
     { n: "52", l: "operations reported in the month" },
     { n: "38", l: "operations against criminal organizations (DTOs/TCOs)" },
