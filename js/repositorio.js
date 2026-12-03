@@ -32,7 +32,7 @@
     btnEdif: ['Edificio Colombia, Washington D.C.', 'Colombia Building, Washington D.C.'],
     tPerfL: ['Perfiles', 'Profiles'],
     tPerfS: ['Poder Ejecutivo · Legislativo · Judicial · Think tanks · Academia · Embajada', 'Executive · Legislative · Judicial · Think tanks · Academia · Embassy'],
-    tInfL: ['Informes en seguridad, defensa y drogas', 'Reports on Security, Defense and Drugs'],
+    tInfL: ['Fact Sheets', 'Fact Sheets'],
     tInfS: ['Informes y análisis', 'Reports and analysis'],
     tEvL: ['Eventos', 'Events'],
     tPubL: ['Publicaciones', 'Publications'],
