@@ -279,8 +279,8 @@
       dlMenu([
         { href: ES.pdf, label: 'Español (PDF)' },
         { href: window.FS_OCT_EN.pdf, label: 'English (PDF)' },
-        { href: 'informes/October_Fact_Sheet_ES_v.02.11.26.docx', label: 'Español (Word editable)' },
-        { href: 'informes/October_Fact_Sheet_v.02.11.26.docx', label: 'English (Word editable)' }
+        { href: 'informes/October_Fact_Sheet_ES_v.03.12.26.docx', label: 'Español (Word editable)' },
+        { href: 'informes/October_Fact_Sheet_v.12.3.26.docx', label: 'English (Word editable)' }
       ]) + '</div></div>';
     h += '<div class="kpis kpis2">' + kpisHTML(D.kpisFS || D.kpis.slice(0, 2)) + '</div>';
 
