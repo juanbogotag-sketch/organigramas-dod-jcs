@@ -495,13 +495,17 @@
   // Consulado y MinComercio no son tarjetas de la portada de Perfiles;
   // viven dentro de la vista de Edificio Colombia, organizados por pisos
   // (renderPisos) según el edificio: 1er–2do Consulado, 3er–4to Embajada,
-  // 5to ProColombia y MinCIT, 7mo Misión Permanente ante la OEA. El 6to
-  // piso no tiene sección asignada en la imagen de referencia.
+  // 5to ProColombia y MinCIT, 6to Agregados, 7mo Misión Permanente ante
+  // la OEA. Los agregados son las fichas con «Agregad» en el cargo y org
+  // Embajada de Colombia (Defensa, Militar, Naval, Aéreo, Policía y sus
+  // secretarios/adjuntos); los agregados «ante la OEA» se quedan en el
+  // 7mo piso, dentro de la Misión Permanente ante la OEA.
   const SUB_EDIF = ['embajada', 'procolombia', 'consulado', 'mincomercio'];
   const PISOS_EDIF = [
     { id: 'piso7', piso: '7mo piso', piso_en: '7th floor', name: 'Misión Permanente ante la OEA', name_en: 'Permanent Mission to the OAS', cats: ['embajada'], org: 'Misión de Colombia ante la OEA' },
+    { id: 'piso6', piso: '6to piso', piso_en: '6th floor', name: 'Agregados', name_en: 'Attachés', cats: ['embajada'], org: 'Embajada de Colombia', titleHas: 'agregad' },
     { id: 'piso5', piso: '5to piso', piso_en: '5th floor', name: 'ProColombia y MinCIT', name_en: 'ProColombia and MinCIT', cats: ['procolombia', 'mincomercio'] },
-    { id: 'piso34', piso: '3er y 4to piso', piso_en: '3rd and 4th floor', name: 'Embajada', name_en: 'Embassy', cats: ['embajada'], org: 'Embajada de Colombia' },
+    { id: 'piso34', piso: '3er y 4to piso', piso_en: '3rd and 4th floor', name: 'Embajada', name_en: 'Embassy', cats: ['embajada'], org: 'Embajada de Colombia', titleNot: 'agregad' },
     { id: 'piso12', piso: '1er y 2do piso', piso_en: '1st and 2nd floor', name: 'Consulado', name_en: 'Consulate', cats: ['consulado'] }
   ];
   let curPiso = null;
@@ -2345,7 +2349,12 @@
   // fundido. Colores de la página: --blue, --blue2, --bg, --line.)
   function pisoHas(p, pisoId) {
     const f = PISOS_EDIF.find(x => x.id === pisoId);
-    return !!f && f.cats.includes(p.cat) && (!f.org || p.org === f.org);
+    if (!f || !f.cats.includes(p.cat)) return false;
+    if (f.org && p.org !== f.org) return false;
+    const t = (p.title || '').toLowerCase();
+    if (f.titleHas && !t.includes(f.titleHas)) return false;
+    if (f.titleNot && t.includes(f.titleNot)) return false;
+    return true;
   }
   function pisoPeople(f) {
     return SUB_EDIF.flatMap(id => inCat(id)).filter(p => pisoHas(p, f.id));
@@ -2376,11 +2385,9 @@
       allBtn.classList.toggle('on', !curPiso);
       allBtn.onclick = () => { curPiso = null; renderList(); renderPisos(); animGroups(); };
     }
-    // El edificio se pinta de arriba (7mo) a abajo (1er–2do); el 6to piso
-    // no tiene sección asignada y se muestra atenuado, sin clic.
+    // El edificio se pinta de arriba (7mo) a abajo (1er–2do).
     let html = '';
     PISOS_EDIF.forEach(f => {
-      if (f.id === 'piso5') html += '<div class="piso-vacio"><span>' + esc(tx('6to piso', '6th floor')) + '</span></div>';
       html += '<button type="button" class="piso' + (curPiso === f.id ? ' on' : '') + '" data-piso="' + f.id + '">' +
         '<span class="piso-num">' + esc(uiLang === 'en' ? f.piso_en : f.piso) + '</span>' +
         '<span class="piso-name">' + esc(uiLang === 'en' ? f.name_en : f.name) + '</span>' +
