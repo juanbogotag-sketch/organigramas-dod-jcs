@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Checklist de asistencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Montserrat', Arial, sans-serif; background: #f2f4f8; color: #16283f; }
+  .tricolor { height: 7px; background: linear-gradient(90deg, #FCD116 0 33.4%, #003893 33.4% 66.7%, #CE1126 66.7% 100%); }
+  header { background: #0a1d38; color: #fff; padding: 26px 18px 20px; position: relative; overflow: hidden; }
+  header .watermark { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); height: 190%; opacity: .10; pointer-events: none; }
+  header h1 { font-size: clamp(22px, 4.5vw, 34px); font-weight: 800; letter-spacing: .2px; position: relative; }
+  header p { margin-top: 6px; font-size: 13.5px; color: #c8d5e6; font-weight: 600; position: relative; }
+  .volver { display: inline-block; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 14px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 999px; margin-bottom: 14px; position: relative; background: rgba(255,255,255,.08); }
+  .conn { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; position: relative; }
+  .conn .dot { width: 9px; height: 9px; border-radius: 50%; background: #e0a800; }
+  .conn.on .dot { background: #2ecc71; }
+  .conn.off .dot { background: #e74c3c; }
+  .tablero { position: sticky; top: 0; z-index: 20; background: #f2f4f8; padding: 14px 14px 10px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 980px; margin: 0 auto; }
+  .stat { background: #fff; border-radius: 14px; padding: 12px 8px; text-align: center; box-shadow: 0 2px 10px rgba(10,29,56,.08); border-top: 4px solid #0a1d38; }
+  .stat.verde { border-top-color: #1e9e5a; }
+  .stat.ambar { border-top-color: #e0a800; }
+  .stat.azul { border-top-color: #003893; }
+  .stat.rojo { border-top-color: #CE1126; }
+  .stat b { display: block; font-size: clamp(22px, 5vw, 34px); font-weight: 800; color: #0a1d38; line-height: 1.05; }
+  .stat span { font-size: clamp(9.5px, 2.4vw, 12px); font-weight: 700; color: #5a6b82; text-transform: uppercase; letter-spacing: .4px; }
+  .barra { max-width: 980px; margin: 10px auto 0; background: #dde4ee; border-radius: 999px; height: 10px; overflow: hidden; }
+  .barra i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #1e9e5a, #27c46f); transition: width .4s ease; }
+  main { max-width: 980px; margin: 0 auto; padding: 6px 14px 40px; }
+  .controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0 14px; }
+  .controles input[type="search"] { flex: 1 1 230px; padding: 13px 16px; border: 2px solid #c9d4e4; border-radius: 12px; font: 600 15px 'Montserrat', sans-serif; background: #fff; }
+  .controles input[type="search"]:focus { outline: none; border-color: #0a1d38; }
+  .chips { display: flex; gap: 6px; }
+  .chip { border: 2px solid #0a1d38; background: #fff; color: #0a1d38; font: 700 13px 'Montserrat', sans-serif; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+  .chip.act { background: #0a1d38; color: #fff; }
+  .btn { border: none; cursor: pointer; font: 700 13.5px 'Montserrat', sans-serif; padding: 12px 16px; border-radius: 12px; }
+  .btn-oro { background: #e0a800; color: #0a1d38; }
+  .btn-borde { background: #fff; border: 2px solid #0a1d38; color: #0a1d38; }
+  .btn-rojo { background: #CE1126; color: #fff; }
+  /* Estado cerrado del evento */
+  #bannerCerrado { display: none; background: #fff; border: 2px solid #0a1d38; border-radius: 14px; padding: 26px 18px; text-align: center; margin: 18px 0 6px; }
+  #bannerCerrado b { display: block; font-size: 24px; color: #0a1d38; }
+  #bannerCerrado span { display: block; margin-top: 6px; color: #5a6b82; font-size: 14px; font-weight: 600; }
+  #bannerCerrado button { margin-top: 12px; background: none; border: none; color: #CE1126; font: 700 13px 'Montserrat', sans-serif; cursor: pointer; text-decoration: underline; }
+  #btnInforme { display: none; }
+  body.cerrado #btnInforme { display: inline-block; padding: 14px 22px; font-size: 15px; }
+  body.cerrado .tablero, body.cerrado #buscar, body.cerrado .chips,
+  body.cerrado #btnExtra, body.cerrado #btnCerrar, body.cerrado #formExtra,
+  body.cerrado h2.seccion, body.cerrado #lista, body.cerrado #extras { display: none; }
+  body.cerrado #bannerCerrado { display: block; }
+  .form-extra { display: none; background: #fff; border: 2px dashed #e0a800; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .form-extra.abierto { display: block; }
+  .form-extra h3 { font-size: 14px; color: #0a1d38; margin-bottom: 10px; }
+  .form-extra .fila { display: flex; flex-wrap: wrap; gap: 8px; }
+  .form-extra input { flex: 1 1 180px; padding: 11px 13px; border: 2px solid #c9d4e4; border-radius: 10px; font: 600 14px 'Montserrat', sans-serif; }
+  h2.seccion { font-size: 15px; font-weight: 800; color: #0a1d38; margin: 18px 2px 10px; text-transform: uppercase; letter-spacing: .5px; }
+  .invitado { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; box-shadow: 0 1px 5px rgba(10,29,56,.06); cursor: pointer; border-left: 5px solid transparent; -webkit-tap-highlight-color: transparent; }
+  .invitado .check { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #b9c6d8; display: flex; align-items: center; justify-content: center; font-size: 19px; color: transparent; font-weight: 800; background: #fff; }
+  .invitado.llego { border-left-color: #1e9e5a; background: #f0faf3; }
+  .invitado.llego .check { background: #1e9e5a; border-color: #1e9e5a; color: #fff; }
+  .invitado .quien { flex: 1; min-width: 0; }
+  .invitado .nombre { font-weight: 700; font-size: 15.5px; color: #0a1d38; }
+  .invitado.llego .nombre { color: #146c3c; }
+  .invitado .org { font-size: 12.5px; color: #5a6b82; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .invitado .hora { font-size: 11.5px; font-weight: 800; color: #1e9e5a; white-space: nowrap; }
+  .extra { display: flex; align-items: center; gap: 10px; background: #fff8e1; border: 1.5px solid #f0d48a; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; }
+  .extra .quien { flex: 1; min-width: 0; }
+  .extra .nombre { font-weight: 700; font-size: 15px; color: #0a1d38; }
+  .extra .org { font-size: 12.5px; color: #5a6b82; font-weight: 600; }
+  .extra .hora { font-size: 11.5px; font-weight: 800; color: #9a7b00; white-space: nowrap; }
+  .extra button { border: none; background: #CE1126; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; cursor: pointer; flex: 0 0 auto; }
+  .vacio { text-align: center; color: #5a6b82; font-weight: 600; padding: 22px 0; font-size: 14px; }
+  footer { text-align: center; color: #7b8aa0; font-size: 12px; font-weight: 600; padding: 0 16px 30px; }
+  .aviso-config { display: none; background: #fdecea; border: 1.5px solid #CE1126; color: #7c1d12; border-radius: 12px; padding: 14px; font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="tricolor"></div>
+<header>
+  <img class="watermark" id="escudo" alt="">
+  <a class="volver" href="eventos.html">← Volver a Eventos</a>
+  <h1 id="evTitulo">Checklist</h1>
+  <p>Control de asistencia · Embajada de Colombia en Estados Unidos</p>
+  <div class="conn" id="conn"><span class="dot"></span><span id="connTxt">Conectando…</span></div>
+</header>
+
+<div class="tablero">
+  <div class="stats">
+    <div class="stat verde"><b id="stLista">0</b><span>Llegaron (de la lista)</span></div>
+    <div class="stat ambar"><b id="stFuera">0</b><span>No estaban en lista</span></div>
+    <div class="stat azul"><b id="stTotal">0</b><span>Total llegados</span></div>
+    <div class="stat rojo"><b id="stFaltan">0</b><span>Faltan por llegar</span></div>
+  </div>
+  <div class="barra"><i id="barraFill"></i></div>
+</div>
+
+<main>
+  <div id="bannerCerrado">
+    <b>Este evento está cerrado.</b>
+    <span>La lista de asistencia ya no se puede modificar.</span>
+    <button id="btnReabrir">Reabrir evento</button>
+  </div>
+  <div class="aviso-config" id="avisoConfig">La conexión en línea aún no está configurada: los cambios no se sincronizarán entre dispositivos.</div>
+
+  <div class="controles">
+    <input type="search" id="buscar" placeholder="Buscar invitado por nombre u organización…">
+    <div class="chips">
+      <button class="chip act" data-f="todos">Todos</button>
+      <button class="chip" data-f="faltan">Faltan</button>
+      <button class="chip" data-f="llegaron">Llegaron</button>
+    </div>
+    <button class="btn btn-oro" id="btnExtra">＋ Persona no invitada</button>
+    <button class="btn btn-borde" id="btnCsv">⬇ Reporte CSV</button>
+    <button class="btn btn-oro" id="btnInforme">📊 Generar informe</button>
+    <button class="btn btn-rojo" id="btnCerrar">🔒 Cerrar evento</button>
+  </div>
+
+  <div class="form-extra" id="formExtra">
+    <h3>Registrar a alguien que no está en la lista</h3>
+    <div class="fila">
+      <input type="text" id="exNombre" placeholder="Nombre completo *">
+      <input type="text" id="exOrg" placeholder="Organización (opcional)">
+      <button class="btn btn-oro" id="btnGuardarExtra">Registrar llegada</button>
+    </div>
+  </div>
+
+  <h2 class="seccion">Invitados · <span id="cuentaLista">0</span> en la lista</h2>
+  <div id="lista"></div>
+
+  <h2 class="seccion">No estaban en la lista · <span id="cuentaExtras">0</span></h2>
+  <div id="extras"><div class="vacio">Todavía no llega nadie fuera de la lista.</div></div>
+</main>
+
+<footer>Los cambios se sincronizan en vivo en todos los dispositivos que tengan abierta esta página. Toca un invitado para marcar su llegada; tócalo de nuevo para desmarcarla.</footer>
+
+<script src="js/logo.js"></script>
+<script src="js/informe-checklist.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const EVENTOS_CHECKLIST = {
+  'protegiendo-americas': { nombre: 'Protegiendo las Américas', fecha: 'Miércoles 9 de diciembre de 2026', hora: '9:30 a. m. – 12:30 p. m.', lugar: 'Residencia de la Embajadora de Colombia en Washington' },
+  'clases-salsa': { nombre: 'Clases de Salsa', fecha: 'Jueves 3 de diciembre de 2026', hora: '6:30 p. m.', lugar: '' },
+  'clases-salsa-10': { nombre: 'Clases de Salsa', fecha: 'Jueves 10 de diciembre de 2026', hora: '6:30 p. m.', lugar: '' }
+};
+const EVENTO = EVENTOS_CHECKLIST[new URLSearchParams(location.search).get('evento')] || EVENTOS_CHECKLIST['clases-salsa'];
+const EVENTO_KEY = new URLSearchParams(location.search).get('evento') in EVENTOS_CHECKLIST ? new URLSearchParams(location.search).get('evento') : 'clases-salsa';
+document.title = EVENTO.nombre + ' — Control de asistencia';
+document.getElementById('evTitulo').textContent = EVENTO.nombre;
+let INVITADOS = [];
+const FB_CONFIG = {
+    apiKey: "AIzaSyD9fVRwR4VbNWxz_uRYFV00DsOt0K6m-Cc",
+    authDomain: "asistencia-eventos-cc286.firebaseapp.com",
+    databaseURL: "https://asistencia-eventos-cc286-default-rtdb.firebaseio.com",
+    projectId: "asistencia-eventos-cc286",
+    storageBucket: "asistencia-eventos-cc286.firebasestorage.app",
+    messagingSenderId: "1078332084015",
+    appId: "1:1078332084015:web:9297f883eb4ed7a767dbda"
+  };
+
+const $ = id => document.getElementById(id);
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const horaFmtH = t => { try { return new Date(t).toLocaleTimeString('es-US', {hour: 'numeric', minute: '2-digit'}); } catch (e) { return ''; } };
+
+if (window.LOGO_EMB) { $('escudo').src = LOGO_EMB; }
+
+let checks = {};   // id -> {t}
+let extras = {};   // pushId -> {n, o, t}
+let cerrado = false;
+let cerradoRef = null;
+
+function renderCerrado() {
+  document.body.classList.toggle('cerrado', !!cerrado);
+}
+let filtro = 'todos';
+let db = null, checksRef = null, extrasRef = null;
+
+function renderContadores() {
+  const llegaron = INVITADOS.filter(g => checks[g.id]).length;
+  const fuera = Object.keys(extras).length;
+  $('stLista').textContent = llegaron;
+  $('stFuera').textContent = fuera;
+  $('stTotal').textContent = llegaron + fuera;
+  $('stFaltan').textContent = INVITADOS.length - llegaron;
+  $('barraFill').style.width = (INVITADOS.length ? (llegaron / INVITADOS.length * 100) : 0) + '%';
+  $('cuentaExtras').textContent = fuera;
+}
+
+function renderLista() {
+  const q = norm($('buscar').value);
+  const frag = document.createDocumentFragment();
+  let visibles = 0;
+  for (const g of INVITADOS) {
+    const llego = !!checks[g.id];
+    if (filtro === 'faltan' && llego) continue;
+    if (filtro === 'llegaron' && !llego) continue;
+    if (q && !norm(g.n + ' ' + g.o).includes(q)) continue;
+    visibles++;
+    const row = document.createElement('div');
+    row.className = 'invitado' + (llego ? ' llego' : '');
+    row.innerHTML = '<div class="check">✓</div><div class="quien"><div class="nombre">' + escH(g.n) + '</div><div class="org">' + escH(g.o || '') + '</div></div>' + (llego ? '<div class="hora">' + horaFmtH(checks[g.id].t) + '</div>' : '');
+    row.addEventListener('click', () => toggle(g.id));
+    frag.appendChild(row);
+  }
+  const lista = $('lista');
+  lista.innerHTML = '';
+  if (!visibles) lista.innerHTML = '<div class="vacio">Nadie coincide con ese criterio.</div>';
+  else lista.appendChild(frag);
+  $('cuentaLista').textContent = INVITADOS.length;
+}
+
+function renderExtras() {
+  const cont = $('extras');
+  const ids = Object.keys(extras).sort((a, b) => (extras[a].t || 0) - (extras[b].t || 0));
+  if (!ids.length) { cont.innerHTML = '<div class="vacio">Todavía no llega nadie fuera de la lista.</div>'; return; }
+  cont.innerHTML = '';
+  for (const id of ids) {
+    const e = extras[id];
+    const row = document.createElement('div');
+    row.className = 'extra';
+    row.innerHTML = '<div class="quien"><div class="nombre">' + escH(e.n) + '</div><div class="org">' + escH(e.o || '') + '</div></div><div class="hora">' + horaFmtH(e.t) + '</div>';
+    const btn = document.createElement('button');
+    btn.textContent = '✕'; btn.title = 'Quitar de la lista';
+    btn.addEventListener('click', () => { if (extrasRef) extrasRef.child(id).remove(); });
+    row.appendChild(btn);
+    cont.appendChild(row);
+  }
+}
+
+function renderTodo() { renderContadores(); renderLista(); renderExtras(); renderCerrado(); }
+
+function toggle(id) {
+  if (!checksRef) return;
+  if (checks[id]) checksRef.child(id).remove();
+  else checksRef.child(id).set({ t: firebase.database.ServerValue.TIMESTAMP });
+}
+
+$('buscar').addEventListener('input', renderLista);
+document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('act'));
+  ch.classList.add('act'); filtro = ch.dataset.f; renderLista();
+}));
+$('btnExtra').addEventListener('click', () => { $('formExtra').classList.toggle('abierto'); $('exNombre').focus(); });
+$('btnGuardarExtra').addEventListener('click', () => {
+  const n = $('exNombre').value.trim();
+  if (!n) { $('exNombre').focus(); return; }
+  if (!extrasRef) return;
+  extrasRef.push({ n: n, o: $('exOrg').value.trim(), t: firebase.database.ServerValue.TIMESTAMP });
+  $('exNombre').value = ''; $('exOrg').value = '';
+  $('formExtra').classList.remove('abierto');
+});
+$('btnCsv').addEventListener('click', () => {
+  const filas = [['Tipo', 'Nombre', 'Organización', 'Hora de llegada']];
+  for (const g of INVITADOS) if (checks[g.id]) filas.push(['Invitado', g.n, g.o || '', horaFmtH(checks[g.id].t)]);
+  for (const id of Object.keys(extras)) filas.push(['No estaba en lista', extras[id].n, extras[id].o || '', horaFmtH(extras[id].t)]);
+  const csv = filas.map(f => f.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'asistencia_' + EVENTO_KEY + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+let armCerrar = null;
+$('btnCerrar').addEventListener('click', () => {
+  if (!cerradoRef) { alert('Sin conexión: no se puede cerrar el evento ahora.'); return; }
+  if (!armCerrar) {
+    armCerrar = setTimeout(() => { armCerrar = null; $('btnCerrar').textContent = '🔒 Cerrar evento'; }, 5000);
+    $('btnCerrar').textContent = '¿Seguro? Cerrar evento';
+    return;
+  }
+  clearTimeout(armCerrar); armCerrar = null;
+  $('btnCerrar').textContent = '🔒 Cerrar evento';
+  cerradoRef.set({ t: firebase.database.ServerValue.TIMESTAMP });
+});
+$('btnInforme').addEventListener('click', () => {
+  if (typeof generarInformeChecklist !== 'function') {
+    alert('El generador del informe no cargó. Recarga la página y vuelve a intentarlo.');
+    return;
+  }
+  generarInformeChecklist({
+    titulo: EVENTO.nombre, fecha: EVENTO.fecha, hora: EVENTO.hora, lugar: EVENTO.lugar,
+    invitados: INVITADOS, checks: checks, extras: extras
+  });
+});
+let armReabrir = null;
+$('btnReabrir').addEventListener('click', () => {
+  if (!cerradoRef) return;
+  if (!armReabrir) {
+    armReabrir = setTimeout(() => { armReabrir = null; $('btnReabrir').textContent = 'Reabrir evento'; }, 5000);
+    $('btnReabrir').textContent = '¿Seguro? Reabrir';
+    return;
+  }
+  clearTimeout(armReabrir); armReabrir = null;
+  $('btnReabrir').textContent = 'Reabrir evento';
+  cerradoRef.remove();
+});
+
+if (FB_CONFIG && window.firebase) {
+  firebase.initializeApp(FB_CONFIG);
+  db = firebase.database();
+  checksRef = db.ref('asistencia/hipopotamo/' + EVENTO_KEY + '/checks');
+  extrasRef = db.ref('asistencia/hipopotamo/' + EVENTO_KEY + '/extras');
+  db.ref('.info/connected').on('value', s => {
+    const on = !!s.val();
+    $('conn').className = 'conn ' + (on ? 'on' : 'off');
+    $('connTxt').textContent = on ? 'En línea · sincronizando en vivo' : 'Sin conexión · reintentando…';
+  });
+  checksRef.on('value', s => { checks = s.val() || {}; renderTodo(); });
+  extrasRef.on('value', s => { extras = s.val() || {}; renderTodo(); });
+  cerradoRef = db.ref('asistencia/hipopotamo/' + EVENTO_KEY + '/cerrado');
+  cerradoRef.on('value', s => { cerrado = !!s.val(); renderTodo(); });
+  // La lista de la checklist viene de la gestión del evento (personas confirmadas).
+  // Si la gestión aún no ha publicado una lista, se usa la lista original de la página.
+  db.ref('asistencia/hipopotamo/' + EVENTO_KEY + '/lista').on('value', s => {
+    const v = s.val();
+    if (v && typeof v === 'object') {
+      const arr = Object.keys(v).map(k => ({ id: k, n: (v[k] && v[k].n) || '', o: (v[k] && v[k].o) || '' })).filter(g => g.n);
+      INVITADOS = arr; renderTodo();
+    }
+  });
+} else {
+  $('avisoConfig').style.display = 'block';
+  $('connTxt').textContent = 'Sin configurar';
+}
+renderTodo();
+</script>
+</body>
+</html>
