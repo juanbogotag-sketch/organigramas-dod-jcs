@@ -5,13 +5,36 @@
    clases de css/embajadores.css (#modal, .mbox, .mhead, .fld, .row, .gname).
 
    Tanda 2 (4 dic 2026):
-   - Naranja A3C: --orange #e87722 (países con embajada) y
-     --orange-light #f4a259 (países solo con consulados, misma familia,
-     más claro); sin representación #d5dde8; hover azul marino var(--blue).
-     --orange se define AQUÍ (esta página no carga informes.css).
+   - Colores ORIGINALES de la tanda 2 (ya no vigentes; ver cambio de
+     colores del 4 dic 2026 más abajo): naranja A3C --orange #e87722
+     (países con embajada) y --orange-light #f4a259 (países solo con
+     consulados); sin representación #d5dde8; hover azul marino
+     var(--blue). --orange se define AQUÍ (esta página no carga
+     informes.css) y sigue definido porque el naranja queda para el
+     hover y los acentos de la sección.
    - Sin rejilla de chips: buscador arriba, mapa a ancho completo (~70vh).
    - Zoom con la ruedita: el <svg> lleva transform CSS; #mmMap oculta
-     el desbordamiento al ampliar. */
+     el desbordamiento al ampliar.
+
+   Tanda 3 (4 dic 2026):
+   - Panel lateral de filtros (.mm-main: mapa 1fr + aside ~300px en
+     escritorio; apilado en móvil, con <details> plegable por defecto).
+   - Países sin coincidentes con los filtros activos: clase is-dim
+     (gris #e8ecf1 con opacidad), SIN tocar los colores base (azul
+     marino / azul-verdoso): las reglas .is-emb/.is-con quedan intactas
+     y .is-dim solo las sustituye mientras haya filtros activos.
+   - CAMBIO DE COLORES (4 dic 2026, orden de Juan; misma entrega):
+     con embajada → azul marino var(--blue) = #0a1d38 (el azul del
+     sitio, como la primera versión del mapa); solo consulados →
+     var(--blue2) = #1d5c63 (azul-verdoso de la primera versión);
+     sin representación → gris #d5dde8 (sin cambio); hover sobre
+     cualquier país con representación → naranja var(--orange) =
+     #e87722 (el naranja queda exclusivo del hover). Los marcadores
+     circulares (Aruba, Curaçao, Santa Sede, Singapur) siguen la misma
+     regla según tengan embajada o solo consulados. Los acentos
+     naranjas de la sección (borde superior de .mm, contador .mm-count,
+     focos) se quedan como están. --blue y --blue2 vienen de
+     css/embajadores.css, que la página carga antes que este archivo. */
 
 .mm { --orange: #e87722; --orange-light: #f4a259; background: #fff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 28px 30px; margin-top: 18px; border-top: 6px solid var(--orange); }
 .mm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
@@ -20,6 +43,7 @@
 .mm-count { flex: none; font-size: 34px; font-weight: 800; color: var(--orange); line-height: 1; }
 .mm-countline { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--blue2); }
 .mm-body { margin-top: 20px; }
+.mm-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
 .mm-map { background: #eef2f7; border-radius: 14px; padding: 18px; }
 #mmMap { height: 70vh; min-height: 420px; overflow: hidden; border-radius: 8px; }
 .mm-loading, .mm-error { text-align: center; color: var(--mu); font-size: 14.5px; padding: 60px 10px; margin: 0; }
@@ -27,12 +51,20 @@
 /* --- El mapa SVG --- */
 .mm-svg { width: 100%; height: 100%; display: block; }
 .mm-svg path.mm-c { fill: #d5dde8; stroke: #fff; stroke-width: 1.2; cursor: pointer; }
-.mm-svg path.mm-c.is-emb { fill: var(--orange); }
-.mm-svg path.mm-c.is-con { fill: var(--orange-light); }
-.mm-svg circle.mm-dot { fill: var(--orange-light); stroke: #fff; stroke-width: 2; cursor: pointer; }
-.mm-svg circle.mm-dot.is-emb { fill: var(--orange); }
-.mm-svg circle.mm-dot.is-con { fill: var(--orange-light); }
-.mm-svg path.mm-c.hl, .mm-svg circle.mm-dot.hl { fill: var(--blue); }
+.mm-svg path.mm-c.is-emb { fill: var(--blue); }
+.mm-svg path.mm-c.is-con { fill: var(--blue2); }
+.mm-svg circle.mm-dot { fill: var(--blue2); stroke: #fff; stroke-width: 2; cursor: pointer; }
+.mm-svg circle.mm-dot.is-emb { fill: var(--blue); }
+.mm-svg circle.mm-dot.is-con { fill: var(--blue2); }
+/* Atenuado por filtros activos (tanda 3): gris #e8ecf1 con opacidad.
+   Va DESPUÉS de .is-emb/.is-con (misma especificidad) para sustituir el
+   color mientras haya filtros activos, y ANTES de .hl para que el
+   resaltado al pasar el cursor siga funcionando (el hover naranja manda
+   también sobre los atenuados). Los colores base (azul marino y
+   azul-verdoso) no se tocan: .is-dim solo los sustituye temporalmente. */
+.mm-svg path.mm-c.is-dim, .mm-svg circle.mm-dot.is-dim { fill: #e8ecf1; opacity: .55; }
+/* Hover (cambio de colores, 4 dic 2026): naranja A3C, exclusivo del hover. */
+.mm-svg path.mm-c.hl, .mm-svg circle.mm-dot.hl { fill: var(--orange); }
 
 /* --- Buscador (tanda 2; sustituye a la rejilla de 68 chips) --- */
 .mm-search { position: relative; margin-bottom: 16px; }
@@ -47,6 +79,22 @@
 .mm-result span { font-size: 12.5px; font-weight: 400; color: var(--mu); }
 .mm-nores { padding: 12px 16px; font-size: 14px; color: var(--mu); }
 
+/* --- Panel lateral de filtros (tanda 3) --- */
+#mmFilters { background: #f7f9fc; border: 1px solid #e3e8ef; border-radius: 14px; padding: 16px 18px; }
+.mm-fdetails > summary { font-size: 16px; font-weight: 800; color: var(--blue); cursor: pointer; }
+.mm-fdetails[open ] > summary { margin-bottom: 12px; }
+.mm-fgroup { margin-bottom: 12px; }
+.mm-fgroup label { display: block; font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 5px; }
+.mm-fgroup select { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 14px; padding: 8px 10px; border: 1.5px solid #d5dde8; border-radius: 8px; background: #fff; color: var(--blue); outline: none; }
+.mm-fgroup select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(232, 119, 34, .25); }
+#mmFClear { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--blue); background: #fff; border: 1.5px solid #d5dde8; border-radius: 999px; padding: 8px 14px; cursor: pointer; margin-top: 4px; }
+#mmFClear:hover { border-color: var(--orange); color: var(--orange); }
+#mmFClear:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+/* Tarjetas de la fila de misiones atenuadas cuando su jefe no cumple. */
+.separaterow .row.is-dim { opacity: .45; }
+/* Vista de país vacía con filtros activos. */
+.mm-nomatch { text-align: center; color: var(--mu); font-size: 14.5px; padding: 18px 10px; }
+
 /* --- Controles de zoom (tanda 2) --- */
 .mm-zoom { display: flex; gap: 8px; margin-top: 12px; }
 .mm-zoom button { font-family: inherit; font-size: 14px; font-weight: 700; color: var(--blue); background: #fff; border: 1.5px solid #d5dde8; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
@@ -56,8 +104,8 @@
 /* --- Leyenda --- */
 .mm-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--blue); }
 .mm-leg .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
-.mm-leg .sw.emb { background: var(--orange); }
-.mm-leg .sw.con { background: var(--orange-light); }
+.mm-leg .sw.emb { background: var(--blue); }
+.mm-leg .sw.con { background: var(--blue2); }
 .mm-leg .sw.none { background: #d5dde8; }
 
 /* --- Tooltip con el nombre del país --- */
@@ -90,4 +138,7 @@
   .mm-search input { font-size: 15px; }
   .countryview h2 { font-size: 20px; }
   .separaterow h2 { font-size: 19px; }
+  /* Tanda 3: el panel de filtros se apila debajo del mapa. */
+  .mm-main { grid-template-columns: 1fr; }
+  #mmFilters { padding: 12px 14px; }
 }
