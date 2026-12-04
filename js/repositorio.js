@@ -2310,7 +2310,7 @@
     { id: 'zeus', nombre: 'Zeus', sub: ['Interdicción aérea hemisférica contra el narcotráfico · Fuerza Aeroespacial Colombiana', 'Hemispheric air interdiction against drug trafficking · Colombian Aerospace Force'], accion: 'zeus', pronto: false, img: 'img/escudo-fac.png' },
     { id: 'gco', nombre: 'GCO', sub: ['Alianza internacional de inteligencia contra el crimen organizado · Policía Nacional de Colombia', 'International intelligence alliance against organized crime · National Police of Colombia'], accion: 'gco', pronto: false, img: 'img/escudo-policia.png' },
     { id: 'uscap', nombre: 'USCAP', sub: ['Cooperación triangular · Policía y Fuerzas Militares desde 2012', 'Triangular cooperation · Police and Military Forces since 2012'], accion: 'uscap', pronto: false, img: 'img/escudo-policia.png' },
-    { id: 'paya', nombre: 'Estrategia Paya', sub: ['Tierra · Ejército Nacional', 'Land · National Army'], accion: 'paya', pronto: false, img: 'img/escudo-policia.png' },
+    { id: 'paya', nombre: 'Estrategia Paya', sub: ['Tierra · Ejército Nacional', 'Land · National Army'], accion: 'paya', pronto: false, img: 'img/escudo-ejercito.png' },
     { id: 'esmeralda', nombre: 'Esmeralda Plus', sub: ['Inteligencia e investigación / Tierra · Policía, Dirección de Antinarcóticos', 'Intelligence and investigation / Land · Police, Counter-Narcotics Directorate'], accion: 'esmeralda', pronto: false, img: 'img/escudo-policia.png' },
     { id: 'orion', nombre: 'ORION', sub: ['Estrategia multinacional contra el narcotráfico y el crimen transnacional · Armada de Colombia', 'Multinational strategy against drug trafficking and transnational crime · Colombian Navy'], accion: 'orion', pronto: false, img: 'img/orion.png' },
   ];
