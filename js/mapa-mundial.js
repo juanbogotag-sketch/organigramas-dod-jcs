@@ -607,6 +607,39 @@
       (links ? linkify(value) : esc(value)) + '</p></div>';
   }
 
+  // ---------- Misiones extra (estáticas, 4 dic 2026, tanda 2) ----------
+  // La Misión Permanente ante la OEA NO está en datos_embajadores.js
+  // (que solo trae embajadas/consulados por estado) y se añade aquí como
+  // entrada estática con los mismos campos que una embajada, para que use
+  // el mismo camino de tarjeta y ficha modal (cardHTML/personFichaHTML).
+  // Datos VERIFICADOS en fuentes primarias (ver NOTA-tanda2.md):
+  // jefe actual Alejandro Ordóñez Maldonado — NO Adriana Maldonado Ruiz,
+  // que pasó a Representante Alterna (lista OEA RC.31, 1 oct 2026).
+  // Foto: img/mapa-mundial/ordonez-maldonado.jpg (Cancillería, 15 sep 2026).
+  var MISIONES_EXTRA = [
+    {
+      key: 'm-oea', cat: 'embajadas',
+      nombre: 'Alejandro Ordóñez Maldonado',
+      estado: 'OEA',
+      lugar: 'Misión Permanente ante la OEA',
+      cargoLinea: 'Misión Permanente de Colombia ante la OEA',
+      tipoCorto: 'Libre nombramiento',
+      abarca: 'Misión Permanente de Colombia ante la Organización de los Estados Americanos (OEA), con sede en Washington D.C., Estados Unidos.',
+      profesion: 'Abogado',
+      universidad: 'Universidad Santo Tomás de Bucaramanga',
+      posgrados: 'Especialización en Derecho Administrativo',
+      univ_posgrado: 'Universidad Santo Tomás de Bucaramanga',
+      fecha: '4 de septiembre de 2026 (Decreto 1365 de 2026); posesionado el 15 de septiembre de 2026',
+      nombramiento: 'Libre Nombramiento y Remoción',
+      partido: '-',
+      relacion_si: '-',
+      relacion: '-',
+      datos: 'Procurador General de la Nación 2009–2016 (primer reelegido en el cargo); Magistrado del Consejo de Estado 2000–2008 y Presidente del Consejo de Estado 2004–2005; Magistrado y Presidente del Tribunal Administrativo de Santander 1996–2000; Concejal de Bucaramanga 1986–1989; Embajador ante la OEA de septiembre de 2018 a agosto de 2022 (ya había ocupado el cargo). Representante Alterna ante la OEA: Ministra Adriana Maldonado Ruiz.',
+      fuentes: 'Cancillería: https://cancilleria.gov.co/sala-de-prensa/noticias/canciller-posesiona-al-nuevo-embajador-de-colombia-ante-la-oea-alejandro-ordonez | Decreto 1365 del 4 de septiembre de 2026',
+      foto: 'img/mapa-mundial/ordonez-maldonado.jpg'
+    }
+  ];
+
   // ---------- Datos ----------
   // datos = { embajadas, consulados }; por defecto los globales.
   function getDatos(datos) {
@@ -638,6 +671,9 @@
         tipoCorto: tipoCorto(r.nombramiento)
       }));
     });
+    // Misiones extra estáticas (OEA, tanda 2): misma forma que una
+    // embajada, para que tarjeta y ficha usen el mismo camino.
+    MISIONES_EXTRA.forEach(function (m) { people.push(Object.assign({}, m)); });
     return people;
   }
   function byKeyMap(people) {
@@ -801,25 +837,70 @@
   }
 
   // ---------- (d) Fila aparte ----------
-  // «Organismos internacionales y misiones»: ONU NUEVA YORK y ONU GINEBRA
-  // como tarjetas con botón «Ver ficha» (abre su ficha modal). El orden es
-  // Nueva York primero, Ginebra después (mismo orden que en los datos).
+  // «Organismos internacionales y misiones»: ONU NUEVA YORK, ONU GINEBRA
+  // y (tanda 2) la Misión Permanente ante la OEA, como tarjetas con botón
+  // «Ver ficha» (abre su ficha modal). Orden fijo: Nueva York, Ginebra, OEA.
   function buildSeparateRow(datos) {
     var people = buildPeople(datos);
     var misiones = people.filter(function (p) {
+      var n = normEstado(p.estado);
       return p.cat === 'embajadas' &&
-        (normEstado(p.estado) === 'ONU NUEVA YORK' || normEstado(p.estado) === 'ONU GINEBRA');
+        (n === 'ONU NUEVA YORK' || n === 'ONU GINEBRA' || n === 'OEA');
     });
-    // Orden fijo: Nueva York, Ginebra.
+    var ORDEN = { 'ONU NUEVA YORK': 0, 'ONU GINEBRA': 1, 'OEA': 2 };
     misiones.sort(function (a, b) {
-      var oa = normEstado(a.estado) === 'ONU NUEVA YORK' ? 0 : 1;
-      var ob = normEstado(b.estado) === 'ONU NUEVA YORK' ? 0 : 1;
-      return oa - ob;
+      return ORDEN[normEstado(a.estado)] - ORDEN[normEstado(b.estado)];
     });
     if (!misiones.length) return '';
     return '<section class="separaterow" aria-label="Organismos internacionales y misiones">' +
       '<h2>Organismos internacionales y misiones</h2>' +
       misiones.map(cardHTML).join('') + '</section>';
+  }
+
+  // ---------- (e) Índice de búsqueda (tanda 2) ----------
+  // Un resultado por país con representación territorial (68) y uno por
+  // misión de la fila aparte (3). Cada resultado: label (lo que se muestra),
+  // sub (nombre del embajador/jefe de misión), iso (países) o key (misiones),
+  // y hay (texto normalizado sin tildes para filtrar).
+  function listMissions(datos) {
+    var people = buildPeople(datos);
+    var out = [];
+    people.forEach(function (p) {
+      var n = normEstado(p.estado);
+      if (p.cat !== 'embajadas') return;
+      if (n === 'ONU NUEVA YORK') out.push({ key: p.key, nombre: 'ONU Nueva York', jefe: p.nombre, orden: 0 });
+      else if (n === 'ONU GINEBRA') out.push({ key: p.key, nombre: 'ONU Ginebra', jefe: p.nombre, orden: 1 });
+      else if (n === 'OEA') out.push({ key: p.key, nombre: 'Misión Permanente ante la OEA', jefe: p.nombre, orden: 2 });
+    });
+    out.sort(function (a, b) { return a.orden - b.orden; });
+    return out;
+  }
+  function buildSearchIndex(datos) {
+    var idx = listCountries(datos).map(function (c) {
+      return { label: c.nombre, sub: '', iso: c.iso, key: null, hay: '' };
+    });
+    // sub del país: nombre del embajador, si lo hay (para buscar por él).
+    var people = buildPeople(datos);
+    idx.forEach(function (r) {
+      var emb = null;
+      people.forEach(function (p) {
+        if (p.cat === 'embajadas' && isoForNormKey(normEstado(p.estado)) === r.iso) emb = p;
+      });
+      if (emb) r.sub = emb.nombre;
+    });
+    listMissions(datos).forEach(function (m) {
+      idx.push({ label: m.nombre, sub: m.jefe, iso: null, key: m.key, hay: '' });
+    });
+    idx.forEach(function (r) { r.hay = norm(r.label + ' ' + r.sub); });
+    return idx;
+  }
+  // searchIndex(q, datos?) -> resultados cuyo hay contiene q normalizado.
+  function searchIndex(q, datos) {
+    var nq = norm(q);
+    if (!nq) return [];
+    return buildSearchIndex(datos).filter(function (r) {
+      return r.hay.indexOf(nq) !== -1;
+    });
   }
 
   // ---------- Ficha modal (igual que openPerson en embajadores.js) ----------
@@ -867,7 +948,9 @@
     personFichaHTML: personFichaHTML, cardHTML: cardHTML,
     buildCountryView: buildCountryView, listCountries: listCountries,
     buildChips: buildChips, countsLine: countsLine,
-    buildSeparateRow: buildSeparateRow, openPersonModal: openPersonModal
+    buildSeparateRow: buildSeparateRow, openPersonModal: openPersonModal,
+    MISIONES_EXTRA: MISIONES_EXTRA, listMissions: listMissions,
+    buildSearchIndex: buildSearchIndex, searchIndex: searchIndex
   };
   root.MapaMundialFicha = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -1095,12 +1178,12 @@
   }
   function tipHide() { tip.hidden = true; }
 
-  // ---------- Contenido estático: contador, chips, fila aparte ----------
+  // ---------- Contenido estático: contador, buscador, fila aparte ----------
+  // Tanda 2: los 68 chips desaparecen; en su lugar un buscador que filtra
+  // los 68 países + las 3 misiones y muestra los resultados en desplegable.
   var paises = F.listCountries();
   $('#mmCount').textContent = paises.length;
   $('#mmCountLine').textContent = F.countsLine();
-  var chipsEl = $('#mmChips');
-  chipsEl.innerHTML = F.buildChips();
   var separateEl = $('#mmSeparate');
   separateEl.innerHTML = F.buildSeparateRow();
   wireCards(separateEl, null);
@@ -1110,15 +1193,145 @@
       el.classList.toggle('hl', on);
     });
   }
-  chipsEl.querySelectorAll('.a3cmap-chip').forEach(function (ch) {
-    var iso = ch.getAttribute('data-iso');
-    ch.addEventListener('mouseenter', function () { highlight(iso, true); });
-    ch.addEventListener('mouseleave', function () { highlight(iso, false); });
-    ch.addEventListener('click', function () { showCountry(iso); });
+
+  // ---------- Buscador (tanda 2) ----------
+  // Filtra por nombre de país/misión (y por nombre del embajador/jefe),
+  // sin distinguir mayúsculas ni tildes. Clic en un resultado: país ->
+  // vista de país + resaltado en el mapa; misión -> su ficha modal.
+  // Teclado: escribir, Enter abre el primer resultado, Escape cierra.
+  var searchInput = $('#mmSearch');
+  var searchResults = $('#mmSearchResults');
+  var searchHits = [];
+  function searchClose() {
+    if (searchResults) { searchResults.hidden = true; searchResults.innerHTML = ''; }
+    searchHits = [];
+  }
+  function searchOpen(hit) {
+    searchClose();
+    if (searchInput) searchInput.value = hit.label;
+    if (hit.iso) { highlight(hit.iso, true); showCountry(hit.iso); }
+    else if (hit.key) { showPerson(hit.key, null); }
+  }
+  function searchRender(q) {
+    if (!searchInput || !searchResults) return;
+    var hits = F.searchIndex(q);
+    searchHits = hits.slice(0, 10);
+    if (!F.norm(q)) { searchClose(); return; }
+    if (!searchHits.length) {
+      searchResults.innerHTML = '<div class="mm-nores">Sin resultados para «' +
+        F.esc(q) + '»</div>';
+      searchResults.hidden = false;
+      return;
+    }
+    searchResults.innerHTML = searchHits.map(function (h, i) {
+      return '<button type="button" class="mm-result" data-idx="' + i + '">' +
+        '<b>' + F.esc(h.label) + '</b>' +
+        (h.sub ? '<span>' + F.esc(h.sub) + '</span>' : '') + '</button>';
+    }).join('');
+    searchResults.hidden = false;
+    searchResults.querySelectorAll('.mm-result').forEach(function (b) {
+      var hit = searchHits[+b.getAttribute('data-idx')];
+      if (!hit) return;
+      b.addEventListener('click', function () { searchOpen(hit); });
+      if (hit.iso) {
+        b.addEventListener('mouseenter', function () { highlight(hit.iso, true); });
+        b.addEventListener('mouseleave', function () { highlight(hit.iso, false); });
+      }
+    });
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', function () { searchRender(searchInput.value); });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && searchHits.length) { e.preventDefault(); searchOpen(searchHits[0]); }
+      else if (e.key === 'Escape') { searchClose(); }
+    });
+    searchInput.addEventListener('focus', function () {
+      if (searchInput.value) searchRender(searchInput.value);
+    });
+  }
+  if (typeof document.addEventListener === 'function') {
+    document.addEventListener('click', function (e) {
+      var w = $('#mmSearchWrap');
+      if (w && e.target !== w && !(w.contains && w.contains(e.target))) searchClose();
+    });
+  }
+
+  // ---------- Zoom con la ruedita + arrastre (tanda 2, solo escritorio) ----------
+  // Zoom centrado en el cursor (1x a 8x) con la rueda SOBRE el mapa; la
+  // rueda fuera del mapa sigue desplazando la página (preventDefault solo
+  // dentro del mapa). Al estar ampliado, arrastrar mueve el mapa (pan).
+  // Implementación: transform CSS sobre el <svg> (origen 0 0, unidades px
+  // de la caja del svg), no un <g>: así el resaltado y el tooltip, que
+  // cuelgan de los paths, siguen funcionando sin cambios. Un clic tras
+  // arrastrar más de 5 px NO abre la ficha (se distingue clic de arrastre).
+  var ZOOM_MIN = 1, ZOOM_MAX = 8;
+  var zoom = { k: 1, tx: 0, ty: 0 };
+  var zoomSvg = null;
+  var zoomDrag = null;   // {x, y, tx, ty} mientras se arrastra, o null
+  var zoomMoved = false; // true si el último arrastre superó 5 px
+  function zoomRect() {
+    if (zoomSvg && typeof zoomSvg.getBoundingClientRect === 'function') {
+      return zoomSvg.getBoundingClientRect();
+    }
+    return { left: 0, top: 0, width: 1000, height: 500 };
+  }
+  function zoomApply() {
+    if (!zoomSvg) return;
+    zoomSvg.style.transformOrigin = '0 0';
+    zoomSvg.style.transform = 'translate(' + zoom.tx + 'px,' + zoom.ty + 'px) scale(' + zoom.k + ')';
+  }
+  function zoomReset() {
+    zoom.k = 1; zoom.tx = 0; zoom.ty = 0;
+    zoomApply();
+  }
+  function zoomAt(cx, cy, factor) {
+    // (cx, cy): posición del cursor en px dentro de la caja del svg.
+    var nk = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, zoom.k * factor));
+    if (nk === zoom.k) return;
+    zoom.tx = cx - (cx - zoom.tx) * (nk / zoom.k);
+    zoom.ty = cy - (cy - zoom.ty) * (nk / zoom.k);
+    zoom.k = nk;
+    if (zoom.k === ZOOM_MIN) { zoom.tx = 0; zoom.ty = 0; }
+    zoomApply();
+  }
+  function zoomWire(svg) {
+    zoomSvg = svg;
+    zoomApply();
+    svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var r = zoomRect();
+      zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0012));
+    }, { passive: false });
+    svg.addEventListener('mousedown', function (e) {
+      if (zoom.k === ZOOM_MIN) return;
+      zoomDrag = { x: e.clientX, y: e.clientY, tx: zoom.tx, ty: zoom.ty };
+      zoomMoved = false;
+    });
+    svg.addEventListener('mousemove', function (e) {
+      if (!zoomDrag) return;
+      var dx = e.clientX - zoomDrag.x, dy = e.clientY - zoomDrag.y;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) zoomMoved = true;
+      zoom.tx = zoomDrag.tx + dx;
+      zoom.ty = zoomDrag.ty + dy;
+      zoomApply();
+    });
+    var endDrag = function () { zoomDrag = null; };
+    svg.addEventListener('mouseup', endDrag);
+    svg.addEventListener('mouseleave', endDrag);
+  }
+  var zoomInBtn = $('#mmZoomIn'), zoomOutBtn = $('#mmZoomOut'), zoomResetBtn = $('#mmZoomReset');
+  if (zoomInBtn) zoomInBtn.addEventListener('click', function () {
+    var r = zoomRect(); zoomAt(r.width / 2, r.height / 2, 1.25);
   });
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () {
+    var r = zoomRect(); zoomAt(r.width / 2, r.height / 2, 0.8);
+  });
+  if (zoomResetBtn) zoomResetBtn.addEventListener('click', zoomReset);
 
   // ---------- Mapa ----------
   G.renderWorldMap('#mmMap', 'js/world-110m.json').then(function () {
+    var svg = document.querySelector('#mmMap svg');
+    if (svg) zoomWire(svg);
     document.querySelectorAll('#mmMap [data-iso]').forEach(function (el) {
       var c = claseDe(el.getAttribute('data-iso'));
       if (c) el.classList.add(c);
@@ -1126,7 +1339,10 @@
       el.addEventListener('mouseenter', function () { highlight(iso, true); });
       el.addEventListener('mouseleave', function () { highlight(iso, false); tipHide(); });
       el.addEventListener('mousemove', function (e) { tipShow(iso, e.clientX, e.clientY); });
-      el.addEventListener('click', function () { tipHide(); showCountry(iso); });
+      el.addEventListener('click', function () {
+        if (zoomMoved) { zoomMoved = false; return; }
+        tipHide(); showCountry(iso);
+      });
     });
   }).catch(function (err) {
     var host = $('#mmMap');
