@@ -2309,6 +2309,9 @@
     { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: 'informes', pronto: false, img: 'img/shield-americas.png' },
     { id: 'zeus', nombre: 'Zeus', sub: ['Interdicción aérea hemisférica contra el narcotráfico · Fuerza Aeroespacial Colombiana', 'Hemispheric air interdiction against drug trafficking · Colombian Aerospace Force'], accion: 'zeus', pronto: false, img: 'img/escudo-fac.png' },
     { id: 'gco', nombre: 'GCO', sub: ['Alianza internacional de inteligencia contra el crimen organizado · Policía Nacional de Colombia', 'International intelligence alliance against organized crime · National Police of Colombia'], accion: 'gco', pronto: false, img: 'img/escudo-policia.png' },
+    { id: 'uscap', nombre: 'USCAP', sub: ['Cooperación triangular · Policía y Fuerzas Militares desde 2012', 'Triangular cooperation · Police and Military Forces since 2012'], accion: 'uscap', pronto: false, img: 'img/escudo-policia.png' },
+    { id: 'paya', nombre: 'Estrategia Paya', sub: ['Tierra · Ejército Nacional', 'Land · National Army'], accion: 'paya', pronto: false, img: 'img/escudo-policia.png' },
+    { id: 'esmeralda', nombre: 'Esmeralda Plus', sub: ['Inteligencia e investigación / Tierra · Policía, Dirección de Antinarcóticos', 'Intelligence and investigation / Land · Police, Counter-Narcotics Directorate'], accion: 'esmeralda', pronto: false, img: 'img/escudo-policia.png' },
     { id: 'orion', nombre: 'ORION', sub: ['Estrategia multinacional contra el narcotráfico y el crimen transnacional · Armada de Colombia', 'Multinational strategy against drug trafficking and transnational crime · Colombian Navy'], accion: 'orion', pronto: false, img: 'img/orion.png' },
   ];
   function renderAlianzas() {
@@ -2329,6 +2332,7 @@
         if (a.id === 'zeus') { openZeus(); return; }
         if (a.id === 'gco') { openGco(); return; }
         if (a.id === 'orion') { openOrion(); return; }
+        if (a.id === 'uscap' || a.id === 'paya' || a.id === 'esmeralda') { openAlianzaPage(a.id + '.html?v=1'); return; }
         if (a.accion) showPanel(a.accion);
       });
     });
@@ -2386,6 +2390,13 @@
       const target = 'orion.html?v=1';
       if ((fr.getAttribute('src') || '') !== target) fr.src = target;
     }
+    showPanel('informes');
+  }
+
+  // ---------- USCAP, Paya y Esmeralda Plus (4 dic 2026, imagen de Juan) ----------
+  function openAlianzaPage(target) {
+    const fr = $('#frameInformes');
+    if (fr && (fr.getAttribute('src') || '') !== target) fr.src = target;
     showPanel('informes');
   }
 
