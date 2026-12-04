@@ -2372,7 +2372,7 @@
   function openGco() {
     const fr = $('#frameInformes');
     if (fr) {
-      const target = 'gco.html?v=1';
+      const target = 'gco.html?v=2';
       if ((fr.getAttribute('src') || '') !== target) fr.src = target;
     }
     showPanel('informes');
@@ -2387,7 +2387,7 @@
   function openOrion() {
     const fr = $('#frameInformes');
     if (fr) {
-      const target = 'orion.html?v=1';
+      const target = 'orion.html?v=2';
       if ((fr.getAttribute('src') || '') !== target) fr.src = target;
     }
     showPanel('informes');
