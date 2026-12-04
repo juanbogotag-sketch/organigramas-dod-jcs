@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USCAP · Alianzas de Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/embajadores.css?v=3">
+<link rel="stylesheet" href="css/informes.css?v=15">
+<meta name="theme-color" content="#0a1d38">
+<style>
+.al-card{background:#fff;border:1px solid #e3e8ef;border-radius:16px;padding:28px 30px;margin-top:18px;border-top:6px solid var(--orange)}
+.al-head h2{margin:0;font-size:26px;line-height:1.25;font-weight:800;color:var(--navy2)}
+.al-sub{margin:6px 0 0;font-size:14.5px;color:#555}
+.al-intro{font-size:15px;line-height:1.6;color:#333;margin:18px 0 0}
+.al-sec-t{margin:24px 0 0;font-size:18px;font-weight:800;color:var(--navy2)}
+.al-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px}
+.al-stat{background:var(--light2);border-radius:14px;padding:20px 14px;text-align:center}
+.al-stat b{display:block;font-size:26px;font-weight:800;color:var(--navy2);line-height:1.1}
+.al-stat span{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#555}
+@media(max-width:900px){.al-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.al-card{padding:20px 16px}.al-head h2{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="tricolor" aria-hidden="true"></div>
+<div class="inflangbar">
+<span class="inflangbar-t">Idioma · Language</span>
+<button type="button" id="btnLang" class="inflangswitch" role="switch" aria-checked="false" aria-label="Idioma / Language: Español / English"><span class="isw-lab isw-es">ES</span><span class="isw-track"><span class="isw-knob"></span></span><span class="isw-lab isw-en">EN</span></button>
+</div>
+<main class="infmain"><div id="alHost"></div></main>
+<script>
+(function(){
+var TXT={"titulo": {"es": "USCAP", "en": "USCAP"}, "sub": {"es": "Cooperación triangular · Policía y Fuerzas Militares desde 2012", "en": "Triangular cooperation · Police and Military Forces since 2012"}, "intro": {"es": "USCAP une el apoyo de los Estados Unidos, la experiencia colombiana y los países beneficiarios en cinco líneas: crimen, seguridad ciudadana, gestión policial, confianza institucional e innovación. Es uno de los seis frentes coordinados contra el narcotráfico: tierra, mar, aire, interoperabilidad e inteligencia. Cada frente tiene una institución líder y una red propia de socios internacionales; juntos cubren toda la cadena del narcotráfico, desde los insumos hasta las finanzas y el liderazgo de las organizaciones.", "en": "USCAP brings together United States support, Colombian experience and beneficiary countries across five lines: crime, citizen security, police management, institutional trust and innovation. It is one of the six coordinated fronts against drug trafficking: land, sea, air, interoperability and intelligence. Each front has a lead institution and its own network of international partners; together they cover the entire drug-trafficking chain, from inputs to the finances and leadership of the organizations."}, "alc": [{"n": "65.000+", "t": {"es": "Funcionarios", "en": "Officials"}}, {"n": "16", "t": {"es": "Países", "en": "Countries"}}, {"n": "5", "t": {"es": "Líneas de trabajo", "en": "Lines of work"}}, {"n": "2012", "t": {"es": "Desde", "en": "Since"}}]};
+var lang='es';try{lang=localStorage.getItem('todo_lang')||'es';}catch(e){}
+if(lang!=='en')lang='es';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function val(v){return typeof v==='object'?v[lang]:v;}
+function render(){
+ var stats=TXT.alc.map(function(a){return '<div class="al-stat"><b>'+esc(val(a.n))+'</b><span>'+esc(a.t[lang])+'</span></div>';}).join('');
+ document.getElementById('alHost').innerHTML='<section class="al-card"><div class="al-head"><h2>'+esc(TXT.titulo[lang])+'</h2><p class="al-sub">'+esc(TXT.sub[lang])+'</p></div><p class="al-intro">'+esc(TXT.intro[lang])+'</p><h3 class="al-sec-t">'+(lang==='en'?'Scope':'Alcance')+'</h3><div class="al-stats">'+stats+'</div></section>';
+ document.title=TXT.titulo[lang]+' · Alianzas de Colombia';
+ var btn=document.getElementById('btnLang');if(btn){btn.classList.toggle('en',lang==='en');btn.setAttribute('aria-checked',lang==='en'?'true':'false');}
+}
+var b=document.getElementById('btnLang');if(b)b.addEventListener('click',function(){lang=lang==='es'?'en':'es';try{localStorage.setItem('todo_lang',lang);}catch(e){}render();});
+render();
+})();
+</script>
+</body>
+</html>
