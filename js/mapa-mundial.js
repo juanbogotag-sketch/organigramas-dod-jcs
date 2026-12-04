@@ -764,13 +764,18 @@
   }
 
   // ---------- (a) Vista de país ----------
-  // buildCountryView(iso, datos?) -> HTML.
+  // buildCountryView(iso, datos?, pred?) -> HTML.
   // Si hay embajada: su ficha completa primero; debajo, los consulados del
   // país (ordenados por ciudad) como tarjetas con botón «Ver ficha» (cada
   // botón abre la ficha modal de ese cónsul con openPersonModal(key)).
   // Si solo hay consulados: la lista directamente. Si el ISO es null o no
   // hay representación: '' (las misiones ONU van en buildSeparateRow()).
-  function buildCountryView(iso, datos) {
+  // pred (tanda 3, opcional): función persona -> boolean. Si se pasa, la
+  // vista muestra SOLO las personas que cumplen (si el embajador no
+  // cumple pero un cónsul sí, muestra a ese cónsul); si nadie cumple, la
+  // vista queda vacía con el mensaje «Ninguna persona de este país cumple
+  // los filtros» en vez de ''. Sin pred, comportamiento de antes.
+  function buildCountryView(iso, datos, pred) {
     var nkey = normKeyForIso(iso);
     if (!nkey) return '';
     var people = buildPeople(datos);
@@ -778,14 +783,21 @@
     var cons = [];
     people.forEach(function (p) {
       if (normEstado(p.estado) !== nkey) return;
+      if (pred && !pred(p)) return;
       if (p.cat === 'embajadas') emb = p;
       else cons.push(p);
     });
-    if (!emb && !cons.length) return '';
+    var nombre = nombreEs(nkey);
+    if (!emb && !cons.length) {
+      if (!pred) return '';
+      return '<section class="countryview" data-iso="' + esc(String(iso)) +
+        '" data-estado="' + esc(nkey) + '">' +
+        '<h2>' + esc(nombre) + '</h2>' +
+        '<p class="mm-nomatch">Ninguna persona de este país cumple los filtros.</p></section>';
+    }
     cons.sort(function (a, b) {
       return String(a.ciudad).localeCompare(String(b.ciudad), 'es');
     });
-    var nombre = nombreEs(nkey);
     var h = '<section class="countryview" data-iso="' + esc(String(iso)) +
       '" data-estado="' + esc(nkey) + '">' +
       '<h2>' + esc(nombre) + '</h2>';
@@ -958,6 +970,362 @@
 
 
 
+// filtros-mapa.js — Panel de filtros + auto-zoom por continente (tanda 3,
+// 4 dic 2026, orden de Juan).
+//
+// Este módulo es PURO (sin DOM): normalizadores, opciones de filtro,
+// coincidencia AND y cálculo de auto-zoom. El cableado (panel <aside>,
+// recolorMap(), buscador, vista de país) vive en la IIFE final de
+// mapa-mundial.js y usa estas funciones. Uso en el navegador:
+// window.MapaMundialFiltros.{...}. En Node: module.exports.
+// ============================================================================
+(function (root) {
+  'use strict';
+
+  // ---------- Normalización de estado (idéntica a la del mapeo) ----------
+  // Mayúsculas, sin acentos (NFD + quitar combinantes), espacios
+  // colapsados. Alias: RUSIA -> FEDERACION DE RUSIA (en consulados el
+  // estado es «RUSIA» y en embajadas «FEDERACIÓN DE RUSIA»: mismo país).
+  var ALIAS_ESTADO = { 'RUSIA': 'FEDERACION DE RUSIA' };
+  function normEstado(s) {
+    var n = String(s == null ? '' : s)
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toUpperCase().replace(/\s+/g, ' ').trim();
+    return ALIAS_ESTADO[n] || n;
+  }
+
+  // ---------- Tabla estado normalizado -> continente ----------
+  // Tabla del encargo (tanda 3): 68 estados territoriales con
+  // representación + 3 misiones (ONU Nueva York -> América, ONU Ginebra
+  // -> Europa, OEA (Washington) -> América). Claves normalizadas con
+  // normEstado(). La cobertura 100% se verifica en test-tanda3.js: todo
+  // estado de js/datos_embajadores.js + la misión OEA tiene continente.
+  var CONTINENTE_DE_ESTADO = {
+    'ARGENTINA': 'América', 'ARUBA': 'América', 'BOLIVIA': 'América',
+    'BRASIL': 'América', 'CANADA': 'América', 'CHILE': 'América',
+    'COSTA RICA': 'América', 'CUBA': 'América', 'CURACAO': 'América',
+    'ECUADOR': 'América', 'EL SALVADOR': 'América',
+    'ESTADOS UNIDOS': 'América', 'GUATEMALA': 'América',
+    'HAITI': 'América', 'HONDURAS': 'América', 'JAMAICA': 'América',
+    'MEXICO': 'América', 'NICARAGUA': 'América', 'PANAMA': 'América',
+    'PARAGUAY': 'América', 'PERU': 'América',
+    'REPUBLICA DOMINICANA': 'América', 'TRINIDAD Y TOBAGO': 'América',
+    'URUGUAY': 'América', 'VENEZUELA': 'América',
+    'ALEMANIA': 'Europa', 'AUSTRIA': 'Europa', 'BELGICA': 'Europa',
+    'DINAMARCA': 'Europa', 'ESPANA': 'Europa', 'FINLANDIA': 'Europa',
+    'FRANCIA': 'Europa', 'HUNGRIA': 'Europa', 'IRLANDA': 'Europa',
+    'ITALIA': 'Europa', 'NORUEGA': 'Europa', 'PAISES BAJOS': 'Europa',
+    'POLONIA': 'Europa', 'PORTUGAL': 'Europa', 'REINO UNIDO': 'Europa',
+    'SANTA SEDE': 'Europa', 'SUECIA': 'Europa', 'SUIZA': 'Europa',
+    'FEDERACION DE RUSIA': 'Europa',
+    'ARGELIA': 'África', 'EGIPTO': 'África', 'GHANA': 'África',
+    'KENIA': 'África', 'MARRUECOS': 'África', 'SUDAFRICA': 'África',
+    'AZERBAIYAN': 'Asia', 'CATAR': 'Asia', 'CHINA': 'Asia',
+    'COREA DEL SUR': 'Asia', 'EMIRATOS ARABES UNIDOS': 'Asia',
+    'FILIPINAS': 'Asia', 'INDIA': 'Asia', 'INDONESIA': 'Asia',
+    'ISRAEL': 'Asia', 'JAPON': 'Asia', 'LIBANO': 'Asia',
+    'MALASIA': 'Asia', 'SINGAPUR': 'Asia', 'TAILANDIA': 'Asia',
+    'TURQUIA': 'Asia', 'VIETNAM': 'Asia',
+    'AUSTRALIA': 'Oceanía', 'NUEVA ZELANDA': 'Oceanía',
+    'ONU NUEVA YORK': 'América', 'ONU GINEBRA': 'Europa', 'OEA': 'América'
+  };
+
+  // ---------- Ventanas lon/lat por continente (solo para el cálculo offline
+  // de CONTINENT_BBOX; se dejan aquí para que el cálculo sea reproducible)
+  // ----------
+  // Sin recorte, dos geometrías del atlas estirarían el bbox de Europa
+  // hasta cubrir todo el mapa: Francia incluye la Guayana Francesa
+  // (lon ≈ -54…-51, x ≈ 348) y la Federación de Rusia cruza el
+  // antimeridiano (lon -180…180, x 0…1000). El recorte conserva solo los
+  // vértices dentro de la ventana geográfica de cada continente, que es
+  // la extensión que el auto-zoom debe encuadrar. Las ventanas son las
+  // extensiones geográficas habituales de cada continente.
+  var CONTINENT_WINDOWS = {
+    'América': { lon: [-170, -30], lat: [-60, 75] },
+    'Europa': { lon: [-25, 45], lat: [35, 72] },
+    'África': { lon: [-20, 55], lat: [-40, 38] },
+    'Asia': { lon: [25, 180], lat: [-12, 78] },
+    'Oceanía': { lon: [110, 180], lat: [-50, 0] }
+  };
+
+  // ---------- Bounding box por continente (unidades del viewBox 1000x500)
+  // ----------
+  // Calculados offline desde world-atlas countries-110m (js/world-110m.json)
+  // con project() del módulo de geometría (x = (lon+180)/360*1000,
+  // y = (90-lat)/180*500): vértices de la geometría de cada país CON
+  // representación colombiana, recortados a CONTINENT_WINDOWS, más los 4
+  // marcadores circulares por sus lon/lat conocidas (Aruba, Curaçao,
+  // Vaticano, Singapur; en la práctica caen dentro del bbox de su
+  // continente, pero el cálculo los incluye como pide el encargo).
+  // Los bbox son SIN margen: el margen (~5%) lo aplica zoomFitFor().
+  // Método y script de cálculo: ver NOTA-tanda3.md (los valores se
+  // re-computan de forma independiente en test-tanda3.js).
+  // NOTA: los rangos «≈» del encargo (América x≈0–330, Europa x≈460–580,
+  // África x≈470–610, Asia x≈580–1000, Oceanía x≈830–1000) eran
+  // estimaciones visuales; estos son los valores reales derivados del
+  // atlas (p. ej. América llega a x≈403 por el extremo oriental de
+  // Brasil, y Asia a x≈904 por Japón; Rusia no llega a x=1000 porque su
+  // geometría se recorta a la ventana europea).
+  var CONTINENT_BBOX = {
+    'América': { x0: 28.66, y0: 41.67, x1: 403.52, y1: 404.48 },
+    'Europa': { x0: 472.28, y0: 52.26, x1: 623.72, y1: 150.15 },
+    'África': { x0: 452.72, y0: 146.89, x1: 616.27, y1: 346.72 },
+    'Asia': { x0: 572.35, y0: 101.50, x1: 904.29, y1: 278.78 },
+    'Oceanía': { x0: 814.83, y0: 279.63, x1: 995.88, y1: 379.56 }
+  };
+
+  // ---------- Tipo de nombramiento ----------
+  // REGLAS (tanda 3; NO reutilizar tipoCorto() tal cual: ese chequea
+  // «carrera» antes que «libre» y clasificaría mal a Alemania, cuyo
+  // nombramiento es «Carrera Diplomática (rango); cargo de libre
+  // nombramiento y remoción»):
+  //   1. contiene «cargo de libre nombramiento» -> Libre Nombramiento
+  //      (caso Alemania: la matriz lo cuenta como Libre, aunque el rango
+  //      sea de carrera; la frase exacta manda sobre «carrera»).
+  //   2. si no, contiene «libre» -> Libre Nombramiento.
+  //   3. contiene «carrera» -> Carrera Diplomática.
+  //   4. contiene «provisionalidad» -> Provisionalidad.
+  //   5. contiene «encarg» -> En encargo.
+  //   6. resto (incluidos «-», «Por confirmar», «En propiedad»,
+  //      «En comisión», «Sin verificar», «Suprimido») -> «Otro / Sin
+  //      clasificar». (La opción «Sin información» del panel NO se usa
+  //      para el tipo: el normalizador de tipo es total y su resto es
+  //      esta categoría; «Sin información» vale para profesión,
+  //      universidad y partido, donde la opción ES el valor crudo.)
+  var TIPO_DOMINIO = ['Libre Nombramiento', 'Carrera Diplomática',
+    'Provisionalidad', 'En encargo', 'Otro / Sin clasificar'];
+  function normTxt(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function tipoFiltro(nombramiento) {
+    var x = normTxt(nombramiento);
+    if (x.indexOf('cargo de libre nombramiento') !== -1) return 'Libre Nombramiento';
+    if (x.indexOf('libre') !== -1) return 'Libre Nombramiento';
+    if (x.indexOf('carrera') !== -1) return 'Carrera Diplomática';
+    if (x.indexOf('provisionalidad') !== -1) return 'Provisionalidad';
+    if (x.indexOf('encarg') !== -1) return 'En encargo';
+    return 'Otro / Sin clasificar';
+  }
+
+  // ---------- Género ----------
+  // generoMap: window.GENERO_EMBAJADORES (js/genero-embajadores.js), con
+  // claves 'e0'..'e65', 'c0'..'c121', 'm-oea' y valores 'M' / 'H' /
+  // 'Sin clasificar' / 'sin persona'. Sin entrada -> «Sin clasificar»
+  // (persona nombrada sin señal fiable; nunca se adivina). «sin persona»
+  // son las sedes sin persona nombrada (5 embajadas + 19 consulados).
+  var GENERO_OPCIONES = [
+    { value: 'M', label: 'Mujeres' },
+    { value: 'H', label: 'Hombres' },
+    { value: 'Sin clasificar', label: 'Sin clasificar' },
+    { value: 'sin persona', label: 'Sin persona' }
+  ];
+  function generoDe(p, generoMap) {
+    var g = generoMap ? generoMap[p.key] : undefined;
+    if (g === 'M' || g === 'H' || g === 'Sin clasificar' || g === 'sin persona') return g;
+    return 'Sin clasificar';
+  }
+
+  // ---------- Continente ----------
+  var CONTINENTE_DOMINIO = ['América', 'Europa', 'África', 'Asia', 'Oceanía'];
+  function continenteDe(estado) {
+    return CONTINENTE_DE_ESTADO[normEstado(estado)] || null;
+  }
+
+  // ---------- Valores de profesión / universidad / partido ----------
+  // SIN_INFO: valor centinela del <select> para «Sin información».
+  // Es «Sin información» un valor crudo que sea vacío, exactamente '-'
+  // o exactamente 'Por confirmar' (sin distinguir mayúsculas). NO se
+  // esconden: son una opción seleccionable más, con su conteo.
+  var SIN_INFO = '__sininfo__';
+  function esSinInfo(v) {
+    if (v == null) return true;
+    var t = String(v).trim();
+    return t === '' || t === '-' || t.toLowerCase() === 'por confirmar';
+  }
+  // Clave de agrupación: trim, colapsar espacios, sin distinguir
+  // mayúsculas. NO se quitan acentos (el encargo solo pide esas tres
+  // reglas): «Ingeniería» e «Ingenieria» serían grupos distintos.
+  function normValor(s) {
+    return String(s == null ? '' : s).trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+  // Forma para mostrar: el valor crudo con trim y espacios colapsados,
+  // conservando sus mayúsculas y acentos originales.
+  function displayValor(s) {
+    return String(s == null ? '' : s).trim().replace(/\s+/g, ' ');
+  }
+
+  // ---------- Opciones de filtro ----------
+  // buildFilterOptions(people, generoMap) -> { tipo, genero, profesion,
+  // universidad, partido, continente }, cada una un array de
+  // { value, label, count } ordenado por frecuencia descendente y, en
+  // empate, alfabético por label (localeCompare 'es').
+  //   - tipo / género / continente: el DOMINIO es cerrado (el del
+  //     normalizador / la tabla); los conteos son dinámicos. Las opciones
+  //     con conteo 0 se muestran igualmente (p. ej. «Sin clasificar (0)»),
+  //     para que el dominio sea visible y seleccionable.
+  //   - profesión / universidad / partido: las opciones SE GENERAN desde
+  //     los datos (nunca hardcodeadas): un grupo por valor normalizado,
+  //     con la forma original más frecuente como label (empate entre
+  //     formas: la primera alfabéticamente), más «Sin información» si hay
+  //     valores sin información.
+  function byCountDesc(a, b) {
+    if (b.count !== a.count) return b.count - a.count;
+    return String(a.label).localeCompare(String(b.label), 'es');
+  }
+  function groupField(people, field) {
+    var groups = {};
+    var sinInfo = 0;
+    people.forEach(function (p) {
+      var v = p[field];
+      if (esSinInfo(v)) { sinInfo++; return; }
+      var k = normValor(v);
+      if (!groups[k]) groups[k] = { key: k, forms: {}, count: 0 };
+      var g = groups[k];
+      g.count++;
+      var disp = displayValor(v);
+      g.forms[disp] = (g.forms[disp] || 0) + 1;
+    });
+    var opts = Object.keys(groups).map(function (k) {
+      var g = groups[k];
+      var best = null, bestN = -1;
+      Object.keys(g.forms).sort().forEach(function (f) {
+        if (g.forms[f] > bestN) { bestN = g.forms[f]; best = f; }
+      });
+      return { value: k, label: best, count: g.count };
+    });
+    if (sinInfo > 0) opts.push({ value: SIN_INFO, label: 'Sin información', count: sinInfo });
+    opts.sort(byCountDesc);
+    return opts;
+  }
+  function buildFilterOptions(people, generoMap) {
+    var tipoCount = {}, generoCount = {}, contCount = {};
+    TIPO_DOMINIO.forEach(function (t) { tipoCount[t] = 0; });
+    GENERO_OPCIONES.forEach(function (o) { generoCount[o.value] = 0; });
+    CONTINENTE_DOMINIO.forEach(function (c) { contCount[c] = 0; });
+    people.forEach(function (p) {
+      tipoCount[tipoFiltro(p.nombramiento)]++;
+      generoCount[generoDe(p, generoMap)]++;
+      var c = continenteDe(p.estado);
+      if (c) contCount[c]++;
+    });
+    function fromCounts(counts, labels) {
+      return Object.keys(counts).map(function (v) {
+        return { value: v, label: labels ? labels[v] : v, count: counts[v] };
+      }).sort(byCountDesc);
+    }
+    var generoLabels = {};
+    GENERO_OPCIONES.forEach(function (o) { generoLabels[o.value] = o.label; });
+    return {
+      tipo: fromCounts(tipoCount),
+      genero: fromCounts(generoCount, generoLabels),
+      profesion: groupField(people, 'profesion'),
+      universidad: groupField(people, 'universidad'),
+      partido: groupField(people, 'partido'),
+      continente: fromCounts(contCount)
+    };
+  }
+
+  // ---------- Coincidencia (AND) ----------
+  // filtros: { tipo, genero, profesion, universidad, partido, continente },
+  // con '' (o ausente) = «Todos». Una persona cumple si pasa TODOS los
+  // filtros activos. En profesión/universidad/partido el filtro es la
+  // clave normalizada (o SIN_INFO para «Sin información»).
+  function fieldMatches(value, filtro) {
+    if (!filtro) return true;
+    if (filtro === SIN_INFO) return esSinInfo(value);
+    return normValor(value) === filtro;
+  }
+  function personMatches(p, filtros, generoMap) {
+    if (!filtros) return true;
+    if (filtros.tipo && tipoFiltro(p.nombramiento) !== filtros.tipo) return false;
+    if (filtros.genero && generoDe(p, generoMap) !== filtros.genero) return false;
+    if (filtros.profesion && !fieldMatches(p.profesion, filtros.profesion)) return false;
+    if (filtros.universidad && !fieldMatches(p.universidad, filtros.universidad)) return false;
+    if (filtros.partido && !fieldMatches(p.partido, filtros.partido)) return false;
+    if (filtros.continente && continenteDe(p.estado) !== filtros.continente) return false;
+    return true;
+  }
+  function filtrosActivos(filtros) {
+    if (!filtros) return false;
+    return !!(filtros.tipo || filtros.genero || filtros.profesion ||
+      filtros.universidad || filtros.partido || filtros.continente);
+  }
+  // matchStats(people, filtros, generoMap, isoFor) ->
+  //   { n, paises, isos }.
+  //   n: personas que cumplen (incluye los 3 jefes de misión: ONU NY,
+  //      ONU Ginebra y OEA). paises: países (ISO territorial) con >= 1
+  //      coincidente; las misiones no cuentan como país. isos: mapa
+  //      ISO -> true de esos países (para recolorMap()).
+  //   isoFor: función (clave normalizada de estado) -> ISO string o null;
+  //      si no se pasa, se usa root.isoDe si existe (módulo de mapeo).
+  function matchStats(people, filtros, generoMap, isoFor) {
+    var isoFn = isoFor || (typeof root.isoDe === 'function' ? root.isoDe : null);
+    var n = 0;
+    var isos = {};
+    people.forEach(function (p) {
+      if (!personMatches(p, filtros, generoMap)) return;
+      n++;
+      var iso = isoFn ? isoFn(normEstado(p.estado)) : null;
+      if (iso) isos[iso] = true;
+    });
+    return { n: n, paises: Object.keys(isos).length, isos: isos };
+  }
+
+  // ---------- Auto-zoom por continente ----------
+  // El zoom es un transform CSS sobre el <svg> (origen 0 0, px de la caja
+  // del svg) y el svg usa preserveAspectRatio «meet» con viewBox 1000x500
+  // (posible letterboxing). FÓRMULA de zoomFitFor(bbox, rectW, rectH):
+  //   s  = min(rectW/1000, rectH/500)            (escala del «meet»)
+  //   ox = (rectW - 1000*s)/2, oy = (rectH - 500*s)/2   (offsets del letterbox)
+  //   Un punto viewBox (x, y) cae en (ox + x*s, oy + y*s) px de la caja.
+  //   Al bbox se le aplica un margen del 5% por lado (recortado al
+  //   viewBox), y se busca k tal que el bbox con margen encaje en el
+  //   rectángulo: k = min(rectW/((x1-x0)*s), rectH/((y1-y0)*s), 8),
+  //   con mínimo 1. El transform es translate(tx,ty) scale(k) con origen
+  //   0 0, así que un punto viewBox (x,y) acaba en
+  //   ((ox + x*s)*k + tx, (oy + y*s)*k + ty) px; para centrar el bbox:
+  //   tx = rectW/2 - (ox + cx*s)*k, ty = rectH/2 - (oy + cy*s)*k,
+  //   con (cx, cy) el centro del bbox con margen.
+  // Devuelve { k, tx, ty }. «Todos los continentes» no usa esta función:
+  // el cableado llama a zoomReset() (k=1, tx=ty=0).
+  var VIEWBOX_W = 1000, VIEWBOX_H = 500;
+  var ZOOM_MIN = 1, ZOOM_MAX = 8, BBOX_MARGIN = 0.05;
+  function zoomFitFor(bbox, rectW, rectH) {
+    var s = Math.min(rectW / VIEWBOX_W, rectH / VIEWBOX_H);
+    var ox = (rectW - VIEWBOX_W * s) / 2;
+    var oy = (rectH - VIEWBOX_H * s) / 2;
+    var w = bbox.x1 - bbox.x0, h = bbox.y1 - bbox.y0;
+    var mx = w * BBOX_MARGIN, my = h * BBOX_MARGIN;
+    var x0 = Math.max(0, bbox.x0 - mx), y0 = Math.max(0, bbox.y0 - my);
+    var x1 = Math.min(VIEWBOX_W, bbox.x1 + mx), y1 = Math.min(VIEWBOX_H, bbox.y1 + my);
+    var k = Math.min(rectW / ((x1 - x0) * s), rectH / ((y1 - y0) * s), ZOOM_MAX);
+    if (!isFinite(k) || k < ZOOM_MIN) k = ZOOM_MIN;
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    var tx = rectW / 2 - (ox + cx * s) * k;
+    var ty = rectH / 2 - (oy + cy * s) * k;
+    return { k: k, tx: tx, ty: ty };
+  }
+
+  var api = {
+    CONTINENTE_DE_ESTADO: CONTINENTE_DE_ESTADO,
+    CONTINENT_WINDOWS: CONTINENT_WINDOWS,
+    CONTINENT_BBOX: CONTINENT_BBOX,
+    VIEWBOX_W: VIEWBOX_W, VIEWBOX_H: VIEWBOX_H,
+    ZOOM_MIN: ZOOM_MIN, ZOOM_MAX: ZOOM_MAX, BBOX_MARGIN: BBOX_MARGIN,
+    SIN_INFO: SIN_INFO,
+    TIPO_DOMINIO: TIPO_DOMINIO, GENERO_OPCIONES: GENERO_OPCIONES,
+    CONTINENTE_DOMINIO: CONTINENTE_DOMINIO,
+    normEstado: normEstado, tipoFiltro: tipoFiltro, generoDe: generoDe,
+    continenteDe: continenteDe, esSinInfo: esSinInfo, normValor: normValor,
+    displayValor: displayValor, buildFilterOptions: buildFilterOptions,
+    personMatches: personMatches, filtrosActivos: filtrosActivos,
+    matchStats: matchStats, zoomFitFor: zoomFitFor
+  };
+  root.MapaMundialFiltros = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
 // ---------- Mapa mundial: integración (4 dic 2026, orden de Juan) ----------
 // Ensambla: WorldMapGeom (geometría), ESTADO_ISO/clasificar/nombreEs
 // (mapeo), MapaMundialFicha (fichas/chips/conteos) + puerta de visitante
@@ -969,6 +1337,12 @@
   var $ = function (s) { return document.querySelector(s); };
   var F = window.MapaMundialFicha;
   var G = window.WorldMapGeom;
+  // Tanda 3: filtros + auto-zoom (window.MapaMundialFiltros, módulo
+  // filtros-mapa.js en este mismo archivo) y género derivado
+  // (js/genero-embajadores.js, cargado antes que este archivo; si faltara,
+  // GENERO queda {} y generoDe() clasifica todo «Sin clasificar»).
+  var FLT = window.MapaMundialFiltros;
+  var GENERO = window.GENERO_EMBAJADORES || {};
 
   // ---------- Membrete (igual que embajadores.js) ----------
   if (typeof LOGO_EMB !== 'undefined') {
@@ -1144,7 +1518,11 @@
     openModal();
   }
   function showCountry(iso) {
-    var html = F.buildCountryView(iso);
+    // Tanda 3: la vista de país muestra SOLO las personas que cumplen los
+    // filtros activos (predicado personMatches); sin filtros, todas.
+    var html = F.buildCountryView(iso, null, function (p) {
+      return FLT.personMatches(p, currentFilters, GENERO);
+    });
     if (!html) return;
     countryView.innerHTML = html;
     wireCards(countryView, iso);
@@ -1188,6 +1566,149 @@
   separateEl.innerHTML = F.buildSeparateRow();
   wireCards(separateEl, null);
 
+  // ---------- Panel de filtros + auto-zoom por continente (tanda 3) ----------
+  // Seis <select> en <aside id="mmFilters"> (ver mapa-mundial.html). Las
+  // opciones se generan desde buildPeople() + género + continente (nunca
+  // hardcodeadas, salvo el dominio cerrado de tipoFiltro/género/continente,
+  // que es el dominio del normalizador/tabla; los conteos siempre son
+  // dinámicos). Semántica AND: una persona cumple si pasa los 6 filtros;
+  // un país se resalta si tiene >= 1 coincidente; los demás se atenúan
+  // (clase is-dim). SOLO el cambio del filtro de continente mueve el mapa
+  // (auto-zoom); los demás filtros no tocan el zoom. «Limpiar filtros»
+  // resetea los 6 selects y restaura el mapa (incluido el zoom, porque el
+  // continente vuelve a «Todos»).
+  var PEOPLE = F.buildPeople();
+  var BY_KEY = F.byKeyMap(PEOPLE);
+  var currentFilters = { tipo: '', genero: '', profesion: '', universidad: '', partido: '', continente: '' };
+  var matchIsos = {};      // ISO -> true si el país tiene >= 1 coincidente
+  var matchCount = 0;      // personas que cumplen (incluye los 3 jefes de misión)
+  var matchCountries = 0;  // países con >= 1 coincidente
+  var filtersActive = false;
+  function isoForNormKey(nkey) {
+    if (typeof window.isoDe === 'function') return window.isoDe(nkey);
+    return null;
+  }
+  function recomputeMatches() {
+    var st = FLT.matchStats(PEOPLE, currentFilters, GENERO, isoForNormKey);
+    matchIsos = st.isos;
+    matchCount = st.n;
+    matchCountries = st.paises;
+    filtersActive = FLT.filtrosActivos(currentFilters);
+  }
+  // Re-colorea el mapa en cada cambio de filtro: recorre los [data-iso] y
+  // asigna is-emb/is-con según representación, más is-dim si el país no
+  // tiene ningún coincidente (solo cuando hay filtros activos).
+  function recolorMap() {
+    document.querySelectorAll('#mmMap [data-iso]').forEach(function (el) {
+      var iso = el.getAttribute('data-iso');
+      el.classList.remove('is-emb', 'is-con', 'is-dim');
+      var c = claseDe(iso);
+      if (c) el.classList.add(c);
+      if (filtersActive && !matchIsos[iso]) el.classList.add('is-dim');
+    });
+  }
+  // Las tarjetas de la fila de misiones también se atenúan si su jefe no
+  // cumple los filtros activos.
+  function dimSeparateRow() {
+    var sep = $('#mmSeparate');
+    if (!sep) return;
+    sep.querySelectorAll('.row').forEach(function (row) {
+      var p = BY_KEY[row.getAttribute('data-key')];
+      row.classList.toggle('is-dim', filtersActive && !(p && FLT.personMatches(p, currentFilters, GENERO)));
+    });
+  }
+  function updateCountLine() {
+    var line = $('#mmCountLine');
+    if (!line) return;
+    if (filtersActive) {
+      line.textContent = matchCount + (matchCount === 1 ? ' persona' : ' personas') +
+        ' en ' + matchCountries + (matchCountries === 1 ? ' país' : ' países');
+    } else {
+      line.textContent = F.countsLine();
+    }
+  }
+  // Encaja el bbox de un continente (unidades del viewBox) en el viewport
+  // del mapa. Si el mapa aún no se ha renderizado (zoomSvg nulo), el
+  // estado queda guardado en `zoom` y zoomWire() lo aplica al montar el
+  // svg, porque zoomApply() pinta el estado actual de `zoom`.
+  function zoomFitTo(bbox) {
+    if (!bbox || typeof zoom === 'undefined' || !zoom) return;
+    var r = zoomRect();
+    var f = FLT.zoomFitFor(bbox, r.width, r.height);
+    zoom.k = f.k; zoom.tx = f.tx; zoom.ty = f.ty;
+    zoomApply();
+  }
+  function applyFilters(changed) {
+    // changed: id del <select> que cambió ('mmF-continente' o null).
+    // Solo el cambio de continente dispara el auto-zoom.
+    recomputeMatches();
+    recolorMap();
+    dimSeparateRow();
+    updateCountLine();
+    if (typeof searchInput !== 'undefined' && searchInput && searchInput.value) searchRender(searchInput.value);
+    if (changed === 'mmF-continente') {
+      if (currentFilters.continente) zoomFitTo(FLT.CONTINENT_BBOX[currentFilters.continente]);
+      else zoomReset();
+    }
+  }
+  function selectHTML(id, label, options) {
+    var h = '<div class="mm-fgroup"><label for="' + id + '">' + F.esc(label) + '</label>' +
+      '<select id="' + id + '">';
+    h += '<option value="">Todos</option>';
+    options.forEach(function (o) {
+      h += '<option value="' + F.esc(o.value) + '">' + F.esc(o.label) + ' (' + o.count + ')</option>';
+    });
+    return h + '</select></div>';
+  }
+  function buildFiltersPanel() {
+    var host = $('#mmFilters');
+    if (!host || !FLT) return;
+    var opts = FLT.buildFilterOptions(PEOPLE, GENERO);
+    var h = '<details class="mm-fdetails" id="mmFDetails"><summary>Filtros</summary><div class="mm-fbody">';
+    h += selectHTML('mmF-tipo', 'Tipo de nombramiento', opts.tipo);
+    h += selectHTML('mmF-genero', 'Género', opts.genero);
+    h += selectHTML('mmF-profesion', 'Profesión', opts.profesion);
+    h += selectHTML('mmF-universidad', 'Universidad', opts.universidad);
+    h += selectHTML('mmF-partido', 'Partido político', opts.partido);
+    h += selectHTML('mmF-continente', 'Continente', opts.continente);
+    h += '<button type="button" id="mmFClear">Limpiar filtros</button>';
+    h += '</div></details>';
+    host.innerHTML = h;
+    // En móvil, plegado por defecto; en escritorio, abierto.
+    var det = $('#mmFDetails');
+    if (det) {
+      var mobile = false;
+      try {
+        if (typeof window.matchMedia === 'function') mobile = window.matchMedia('(max-width: 700px)').matches;
+        else if (typeof window.innerWidth === 'number') mobile = window.innerWidth <= 700;
+      } catch (e) {}
+      det.open = !mobile;
+    }
+    var fieldOf = { 'mmF-tipo': 'tipo', 'mmF-genero': 'genero', 'mmF-profesion': 'profesion', 'mmF-universidad': 'universidad', 'mmF-partido': 'partido', 'mmF-continente': 'continente' };
+    Object.keys(fieldOf).forEach(function (id) {
+      var sel = $('#' + id);
+      if (!sel) return;
+      sel.addEventListener('change', function () {
+        currentFilters[fieldOf[id]] = sel.value || '';
+        applyFilters(id);
+      });
+    });
+    var clearBtn = $('#mmFClear');
+    if (clearBtn) clearBtn.addEventListener('click', clearFilters);
+  }
+  function clearFilters() {
+    currentFilters = { tipo: '', genero: '', profesion: '', universidad: '', partido: '', continente: '' };
+    ['mmF-tipo', 'mmF-genero', 'mmF-profesion', 'mmF-universidad', 'mmF-partido', 'mmF-continente'].forEach(function (id) {
+      var sel = $('#' + id);
+      if (sel) sel.value = '';
+    });
+    // El continente vuelve a «Todos»: applyFilters dispara zoomReset().
+    applyFilters('mmF-continente');
+  }
+  buildFiltersPanel();
+  recomputeMatches();
+  updateCountLine();
+
   function highlight(iso, on) {
     document.querySelectorAll('[data-iso="' + iso + '"]').forEach(function (el) {
       el.classList.toggle('hl', on);
@@ -1214,7 +1735,14 @@
   }
   function searchRender(q) {
     if (!searchInput || !searchResults) return;
-    var hits = F.searchIndex(q);
+    // Tanda 3: el buscador respeta los filtros activos. Un resultado de
+    // país solo aparece si ese país tiene >= 1 coincidente; un resultado
+    // de misión, solo si su jefe cumple los filtros.
+    var hits = F.searchIndex(q).filter(function (h) {
+      if (h.iso) return !!matchIsos[h.iso];
+      if (h.key) { var p = BY_KEY[h.key]; return !!p && FLT.personMatches(p, currentFilters, GENERO); }
+      return true;
+    });
     searchHits = hits.slice(0, 10);
     if (!F.norm(q)) { searchClose(); return; }
     if (!searchHits.length) {
@@ -1333,8 +1861,6 @@
     var svg = document.querySelector('#mmMap svg');
     if (svg) zoomWire(svg);
     document.querySelectorAll('#mmMap [data-iso]').forEach(function (el) {
-      var c = claseDe(el.getAttribute('data-iso'));
-      if (c) el.classList.add(c);
       var iso = el.getAttribute('data-iso');
       el.addEventListener('mouseenter', function () { highlight(iso, true); });
       el.addEventListener('mouseleave', function () { highlight(iso, false); tipHide(); });
@@ -1344,6 +1870,10 @@
         tipHide(); showCountry(iso);
       });
     });
+    // Coloreado inicial por representación + filtros activos (tanda 3):
+    // recolorMap() asigna is-emb/is-con/is-dim; si el usuario cambió un
+    // filtro antes de que el mapa terminara de cargar, se aplica aquí.
+    recolorMap();
   }).catch(function (err) {
     var host = $('#mmMap');
     if (host) host.innerHTML = '<p class="mm-error">No se pudo cargar el mapa mundial. ' +
