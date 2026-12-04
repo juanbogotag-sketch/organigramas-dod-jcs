@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/embajadores.css?v=3">
-  <link rel="stylesheet" href="css/mapa-mundial.css?v=2">
+  <link rel="stylesheet" href="css/mapa-mundial.css?v=3">
   <meta name="theme-color" content="#0a1d38">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 </head>
@@ -55,20 +55,23 @@
           <input id="mmSearch" type="search" placeholder="Buscar un país…" autocomplete="off" aria-label="Buscar un país o una misión">
           <div class="mm-results" id="mmSearchResults" hidden></div>
         </div>
-        <div class="mm-map">
-          <div id="mmMap">
-            <p class="mm-loading">Cargando el mapa…</p>
+        <div class="mm-main">
+          <div class="mm-map">
+            <div id="mmMap">
+              <p class="mm-loading">Cargando el mapa…</p>
+            </div>
+            <div class="mm-zoom" role="group" aria-label="Controles de zoom del mapa">
+              <button type="button" id="mmZoomIn" aria-label="Acercar">+</button>
+              <button type="button" id="mmZoomOut" aria-label="Alejar">−</button>
+              <button type="button" id="mmZoomReset">Restablecer</button>
+            </div>
+            <div class="mm-leg">
+              <span><i class="sw emb"></i>Con embajada</span>
+              <span><i class="sw con"></i>Solo consulados</span>
+              <span><i class="sw none"></i>Sin representación</span>
+            </div>
           </div>
-          <div class="mm-zoom" role="group" aria-label="Controles de zoom del mapa">
-            <button type="button" id="mmZoomIn" aria-label="Acercar">+</button>
-            <button type="button" id="mmZoomOut" aria-label="Alejar">−</button>
-            <button type="button" id="mmZoomReset">Restablecer</button>
-          </div>
-          <div class="mm-leg">
-            <span><i class="sw emb"></i>Con embajada</span>
-            <span><i class="sw con"></i>Solo consulados</span>
-            <span><i class="sw none"></i>Sin representación</span>
-          </div>
+          <aside id="mmFilters" aria-label="Filtros del mapa"></aside>
         </div>
       </div>
     </section>
@@ -114,8 +117,9 @@
   -->
   <script src="js/logo.js"></script>
   <script src="js/datos_embajadores.js"></script>
+  <script src="js/genero-embajadores.js?v=1"></script>
   <script src="js/vendor/topojson-client.min.js"></script>
-  <script src="js/mapa-mundial.js?v=2"></script>
+  <script src="js/mapa-mundial.js?v=3"></script>
 </body>
 
 </html>
