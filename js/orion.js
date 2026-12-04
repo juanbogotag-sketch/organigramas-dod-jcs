@@ -9,7 +9,7 @@
 // 2025). Es la página que abre el botón ORION del panel Alianzas, al estilo
 // de Shield of the Americas, Zeus y GCO. El idioma es el global
 // (localStorage todo_lang), con su propio switch en la franja superior
-// (igual que mapa-a3c.html, zeus.html y gco.html). ORION reúne 62 países
+// (igual que mapa-a3c.html, zeus.html y gco.html). ORION reúne 67 países
 // de cinco continentes, por eso no lleva mapa por país (el SVG disponible
 // solo cubre Latinoamérica y el Caribe): el alcance se muestra con cifras.
 (function () {
@@ -20,13 +20,13 @@
       en: 'The most important international cooperation strategy in the global fight against drug trafficking, led by the Colombian Navy'
     },
     intro: {
-      es: 'La Estrategia Multinacional Orión es una iniciativa global liderada por la Armada de Colombia que articula a 62 países, 127 instituciones y 10 organizaciones multilaterales en cinco continentes para combatir el narcotráfico y sus delitos convergentes. Tras 14 ediciones en siete años, sus centros estratégicos operan de manera permanente, 24 horas al día, 365 días del año. En sus 14 ediciones se han incautado más de 5.700 toneladas de alcaloides, con una afectación a las finanzas de las estructuras criminales superior a los 65,2 billones de dólares. En Colombia participan el Ejército Nacional, la Fuerza Aeroespacial Colombiana, la Policía Nacional, la Fiscalía General de la Nación, la Dirección de Impuestos y Aduanas Nacionales (DIAN) y la Unidad de Información y Análisis Financiero (UIAF).',
-      en: 'The Multinational Orion Strategy is a global initiative led by the Colombian Navy that brings together 62 countries, 127 institutions and 10 multilateral organizations across five continents to combat drug trafficking and its convergent crimes. After 14 editions in seven years, its strategic centers operate permanently, 24 hours a day, 365 days a year. In its 14 editions, more than 5,700 tons of alkaloids have been seized, with an impact on criminal structures\u2019 finances of more than $65.2 trillion. In Colombia, the National Army, the Colombian Aerospace Force, the National Police, the Attorney General\u2019s Office, the National Tax and Customs Directorate (DIAN) and the Financial Information and Analysis Unit (UIAF) take part.'
+      es: 'La Estrategia Multinacional Orión es una iniciativa global liderada por la Armada de Colombia que articula a 67 países, 132 instituciones y 10 organizaciones multilaterales en cinco continentes para combatir el narcotráfico y sus delitos convergentes. Desde 2018 y tras 14 ediciones, desde 2025 opera de forma permanente y sus centros estratégicos funcionan 24 horas al día, 365 días del año. En sus 14 ediciones se han incautado más de 5.700 toneladas de alcaloides, con una afectación a las finanzas de las estructuras criminales superior a los 65,2 billones de dólares. En Colombia participan el Ejército Nacional, la Fuerza Aeroespacial Colombiana, la Policía Nacional, la Fiscalía General de la Nación, la Dirección de Impuestos y Aduanas Nacionales (DIAN) y la Unidad de Información y Análisis Financiero (UIAF).',
+      en: 'The Multinational Orion Strategy is a global initiative led by the Colombian Navy that brings together 67 countries, 132 institutions and 10 multilateral organizations across five continents to combat drug trafficking and its convergent crimes. Since 2018 and after 14 editions, it has operated permanently since 2025 and its strategic centers work 24 hours a day, 365 days a year. In its 14 editions, more than 5,700 tons of alkaloids have been seized, with an impact on criminal structures\u2019 finances of more than $65.2 trillion. In Colombia, the National Army, the Colombian Aerospace Force, the National Police, the Attorney General\u2019s Office, the National Tax and Customs Directorate (DIAN) and the Financial Information and Analysis Unit (UIAF) take part.'
     },
     alcT: { es: 'Alcance', en: 'Scope' },
     alc: [
-      { n: '62', t: { es: 'Países', en: 'Countries' } },
-      { n: '127', t: { es: 'Instituciones', en: 'Institutions' } },
+      { n: '67', t: { es: 'Países', en: 'Countries' } },
+      { n: '132', t: { es: 'Instituciones', en: 'Institutions' } },
       { n: '10', t: { es: 'Organizaciones multilaterales', en: 'Multilateral organizations' } },
       { n: '5', t: { es: 'Continentes', en: 'Continents' } }
     ],
