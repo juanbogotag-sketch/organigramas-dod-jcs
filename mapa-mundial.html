@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Embajadas y Consulados de Colombia en el mundo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/embajadores.css?v=3">
+  <link rel="stylesheet" href="css/mapa-mundial.css?v=1">
+  <meta name="theme-color" content="#0a1d38">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+</head>
+
+<body>
+  <div class="tricolor" aria-hidden="true"></div>
+  <div id="gate" hidden>
+    <div class="gcard">
+      <h2>Embajadas y Consulados de Colombia en el mundo</h2>
+      <p>Para entrar, regístrate con tu nombre completo y tu correo. Solo tendrás que hacerlo una vez en este dispositivo.</p>
+      <label for="gname">Nombre completo</label>
+      <input id="gname" type="text" autocomplete="name" placeholder="Tu nombre">
+      <label for="gemail">Correo electrónico</label>
+      <input id="gemail" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+      <button id="gbtn" class="p" disabled>Entrar</button>
+    </div>
+  </div>
+
+  <img id="wm" alt="" hidden>
+
+  <header>
+    <h1>Embajadas y Consulados de Colombia en el mundo</h1>
+    <p class="emb">República de Colombia</p>
+    <p id="subtitle">Representación diplomática y consular de Colombia en el mundo · Gobierno de Abelardo de la Espriella</p>
+    <div class="hlinks">
+      <a class="homebtn" href="embajadores.html">← Volver a Embajadores y Cónsules</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="mm" aria-label="Mapa mundial de la representación de Colombia">
+      <div class="mm-head">
+        <div>
+          <h3>Mapa mundial de la representación de Colombia</h3>
+          <p>Haz clic en un país para ver la ficha de su embajador y sus consulados.</p>
+        </div>
+        <span class="mm-count" id="mmCount">–</span>
+      </div>
+      <p class="mm-countline" id="mmCountLine"></p>
+      <div class="mm-body">
+        <div class="mm-map">
+          <div id="mmMap">
+            <p class="mm-loading">Cargando el mapa…</p>
+          </div>
+          <div class="mm-leg">
+            <span><i class="sw emb"></i>Con embajada</span>
+            <span><i class="sw con"></i>Solo consulados</span>
+            <span><i class="sw none"></i>Sin representación</span>
+          </div>
+        </div>
+        <div class="mm-chips" id="mmChips"></div>
+      </div>
+    </section>
+
+    <div id="mmSeparate"></div>
+
+    <footer id="foot"><img id="footlogo" alt="Embajada de Colombia en Estados Unidos">
+    </footer>
+  </main>
+
+  <div id="mmTip" class="mm-tip" hidden></div>
+
+  <div id="modal" hidden role="dialog" aria-modal="true" aria-label="Ficha">
+    <div class="mbox">
+      <button id="mx" type="button" aria-label="Cerrar ficha">✕ Cerrar</button>
+      <div id="personView" hidden>
+        <div class="mhead">
+          <div id="mava"></div>
+          <div>
+            <h2 id="mname"></h2>
+            <div id="mtitle"></div>
+            <div id="morg"></div>
+          </div>
+        </div>
+        <div id="mfields"></div>
+      </div>
+      <div id="countryView" hidden></div>
+      <div class="mrow">
+        <button id="mbackCountry" type="button" hidden>← Volver al país</button>
+        <button id="mback" type="button">Volver</button>
+      </div>
+    </div>
+  </div>
+
+  <!--
+    Mapa mundial (4 dic 2026, orden de Juan).
+    Map data: Natural Earth (public domain) via world-atlas 2.0.2
+    (https://github.com/topojson/world-atlas), ISC License,
+    Copyright 2013-2019 Michael Bostock.
+    TopoJSON client: topojson-client 3.1.0, ISC License,
+    Copyright 2019 Mike Bostock (https://github.com/topojson/topojson-client).
+    Geometría autoalojada en js/world-110m.json; sin CDN en ejecución.
+  -->
+  <script src="js/logo.js"></script>
+  <script src="js/datos_embajadores.js"></script>
+  <script src="js/vendor/topojson-client.min.js"></script>
+  <script src="js/mapa-mundial.js?v=1"></script>
+</body>
+
+</html>
