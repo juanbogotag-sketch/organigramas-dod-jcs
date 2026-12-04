@@ -141,7 +141,7 @@
   function cardHTML(p) {
     const fp = p.datos ? p.datos.slice(0, 190) + (p.datos.length > 190 ? '…' : '') : '';
     return '<div class="row" data-key="' + p.key + '">' +
-      '<div class="phx">' + esc(initials(p.nombre)) + '</div>' +
+      (p.foto ? '<img class="ph" src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" loading="lazy">' : '<div class="phx">' + esc(initials(p.nombre)) + '</div>') +
       '<div class="info"><div class="nm">' + esc(p.nombre) + '</div>' +
       '<div class="ti">' + esc(p.cargoLinea) + '</div>' +
       '<div class="og">' + esc(p.profesion || '') + (p.fecha ? ' · Nombramiento: ' + esc(p.fecha) : '') + '</div>' +
@@ -271,7 +271,14 @@
   function openPerson(key) {
     const p = byKey[key];
     if (!p) return;
-    $('#mava').textContent = initials(p.nombre);
+    const mava = $('#mava');
+    if (p.foto) {
+      mava.className = '';
+      mava.innerHTML = '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '">';
+    } else {
+      mava.className = 'phx';
+      mava.textContent = initials(p.nombre);
+    }
     $('#mname').textContent = p.nombre;
     $('#mtitle').textContent = p.cargoLinea;
     $('#morg').textContent = p.tipoCorto + (p.partido && p.partido !== '-' ? ' · ' + p.partido : '');
@@ -306,6 +313,19 @@
   $('#mx').addEventListener('click', closeModal);
   $('#mback').addEventListener('click', closeModal);
   $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) closeModal(); });
+
+  // ---------- Zoom de la foto de la ficha ----------
+  const zoom = $('#zoom');
+  if (zoom) {
+    $('#mava').addEventListener('click', e => {
+      const img = e.target.closest ? e.target.closest('img') : null;
+      if (!img) return;
+      const zi = zoom.querySelector('img');
+      if (zi) { zi.src = img.src; zi.alt = img.alt || ''; }
+      zoom.hidden = false;
+    });
+    zoom.addEventListener('click', () => { zoom.hidden = true; });
+  }
 
   renderHome();
   show('home');
