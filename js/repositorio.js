@@ -38,7 +38,7 @@
     tPubL: ['Publicaciones', 'Publications'],
     tPubS: ['Documentos e informes de la Embajada', 'Embassy documents and reports'],
     tAlzL: ['Alianzas', 'Alliances'],
-    tAlzS: ['Coaliciones y alianzas de Colombia', 'Coalitions and alliances of Colombia'],
+    tAlzS: ['Coaliciones, alianzas y estrategias de Colombia', 'Coalitions, alliances and strategies of Colombia'],
     alzH: ['Alianzas de Colombia', 'Alliances of Colombia'],
     alzEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
     alzSub: ['Coaliciones y alianzas en las que participa Colombia', 'Coalitions and alliances Colombia takes part in'],
