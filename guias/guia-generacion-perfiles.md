@@ -1,6 +1,8 @@
 # Guía para generación de perfiles
 
-_Guía completa y vigente. Última actualización: 20 nov 2026. Cuando Juan pide un cambio en esta metodología, se actualiza la guía completa aquí y se verifica en vivo. Índice del repositorio de guías: `GUIAS.md`._
+
+_Guía completa y vigente. Última actualización: 4 dic 2026. Cuando Juan pide un cambio en esta metodología, se actualiza la guía completa aquí y se verifica en vivo. Índice del repositorio de guías: `GUIAS.md`._
+
 
 # Resumen metodológico: cómo se hacen los perfiles de Juan Pablo
 
@@ -62,7 +64,7 @@ Formato fijo, todo en **Arial**:
 ## 7. Publicación en el Repositorio (cuando Juan Pablo la pide)
 
 - La fuente de verdad es el repositorio de GitHub Pages **organigramas-dod-jcs**: https://juanbogotag-sketch.github.io/organigramas-dod-jcs/repositorio.html — primero se alimenta la base de datos de perfiles y desde ahí el organigrama.
-- El perfil completo va en **PERFILES_EX** de `js/datos_foro.js`, en su categoría (Ejecutivo, Legislativo, Judicial, Centros de pensamiento, Academia, Embajada de Colombia, Otros), y se agrega también a la **base maestra**. Las fichas sin texto completo van en FICHAS_EX.
+- El perfil completo va en **PERFILES_EX** del archivo de su categoría (`js/datos_foro_<categoria>.js`, p. ej. `js/datos_foro_embajada.js` para Embajada de Colombia), en su categoría (Ejecutivo, Legislativo, Judicial, Centros de pensamiento, Academia, Embajada de Colombia, Otros), y se agrega también a la **base maestra**. Las fichas sin texto completo van en FICHAS_EX del mismo archivo de categoría. `js/datos_foro.js` solo declara los arreglos vacíos `PERFILES_EX` y `FICHAS_EX`: desde el 1 dic 2026 las entradas viven en los archivos por categoría (antes estaban todas en `js/datos_foro.js`). Dentro del archivo de categoría hay dos bloques push distintos — el de PERFILES_EX (perfiles completos, con texto y foto) y el de FICHAS_EX (fichas sin texto ni foto) — y no hay que confundirlos al agregar entradas.
 - En el Repositorio, el título de un congresista lleva el partido y el estado: «U.S. Representative (D-WI)», «U.S. Senator (R-MS)».
 - **No se crean categorías nuevas** sin orden expresa de Juan Pablo, y **no se toca la interfaz de congreso.html**.
 - Antes de publicar: partir siempre de una **copia fresca del repositorio**, ejecutar `node --check` sobre cada archivo JS editado y verificar los conteos de personas por categoría. Después de publicar: **verificar en vivo** en la URL pública, recargando (el service worker puede mostrar una copia vieja en la primera carga).
