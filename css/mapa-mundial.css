@@ -1,0 +1,69 @@
+/* Mapa mundial de embajadas y consulados (4 dic 2026, orden de Juan).
+   Calca la sección .a3cmap del mapa de Shield of the Americas
+   (css/informes.css) con los colores de la página: --blue #0a1d38,
+   --blue2 #1d5c63, fondo #faf8f4. Clases con prefijo propio (mm-*) para
+   no chocar con las compartidas. La ficha reutiliza las clases de
+   css/embajadores.css (#modal, .mbox, .mhead, .fld, .row, .gname). */
+
+.mm { background: #fff; border: 1px solid #e3e8ef; border-radius: 16px; padding: 28px 30px; margin-top: 18px; border-top: 6px solid var(--blue); }
+.mm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.mm-head h3 { margin: 0; font-size: 26px; line-height: 1.25; font-weight: 800; color: var(--blue); }
+.mm-head p { margin: 6px 0 0; font-size: 14.5px; color: #555; }
+.mm-count { flex: none; font-size: 34px; font-weight: 800; color: var(--blue); line-height: 1; }
+.mm-countline { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--blue2); }
+.mm-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; margin-top: 20px; align-items: start; }
+.mm-map { background: #eef2f7; border-radius: 14px; padding: 18px; }
+.mm-loading, .mm-error { text-align: center; color: var(--mu); font-size: 14.5px; padding: 60px 10px; margin: 0; }
+
+/* --- El mapa SVG --- */
+.mm-svg { width: 100%; height: auto; display: block; }
+.mm-svg path.mm-c { fill: #d5dde8; stroke: #fff; stroke-width: 1.2; cursor: pointer; }
+.mm-svg path.mm-c.is-emb { fill: var(--blue); }
+.mm-svg path.mm-c.is-con { fill: var(--blue2); }
+.mm-svg circle.mm-dot { fill: var(--blue2); stroke: #fff; stroke-width: 2; cursor: pointer; }
+.mm-svg circle.mm-dot.is-emb { fill: var(--blue); }
+.mm-svg circle.mm-dot.is-con { fill: var(--blue2); }
+.mm-svg path.mm-c.hl, .mm-svg circle.mm-dot.hl { fill: #FCD116; }
+
+/* --- Leyenda --- */
+.mm-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+.mm-leg .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 6px; vertical-align: -2px; }
+.mm-leg .sw.emb { background: var(--blue); }
+.mm-leg .sw.con { background: var(--blue2); }
+.mm-leg .sw.none { background: #d5dde8; }
+
+/* --- Chips de países (misma clase que en mapa-solo.js; estilo propio) --- */
+.mm-chips { display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+.mm-chips .a3cmap-chip { font-family: inherit; font-size: 16px; font-weight: 700; color: var(--blue); background: #eef2f7; border: 1.5px solid #d5dde8; border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.mm-chips .a3cmap-chip:hover, .mm-chips .a3cmap-chip.hl { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* --- Tooltip con el nombre del país --- */
+.mm-tip { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 2px; background: var(--blue); color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; line-height: 1.35; pointer-events: none; box-shadow: 0 6px 20px rgba(6, 17, 34, .35); max-width: 260px; }
+.mm-tip[hidden] { display: none; }
+.mm-tip b { font-size: 14.5px; }
+.mm-tip span { font-size: 12px; color: #cfd8e6; }
+
+/* --- Ficha en línea (vista de país dentro del modal) --- */
+.countryview h2 { margin: 8px 0 4px; font-size: 24px; font-weight: 800; color: var(--blue); text-align: center; }
+.countryview .mtitle { font-size: 14.5px; color: var(--blue2); }
+.countryview .morg { font-size: 13px; color: var(--mu); margin-top: 3px; }
+/* .mtitle/.morg como clases: embajadores.css solo estila #mtitle/#morg
+   (IDs del modal de embajadores.html); aquí la ficha en línea usa clases. */
+.mtitle { font-size: 14.5px; color: var(--blue2); }
+.morg { font-size: 13px; color: var(--mu); margin-top: 3px; }
+
+/* --- Fila aparte: organismos internacionales y misiones --- */
+.separaterow { margin-top: 26px; }
+.separaterow h2 { margin: 0 0 4px; font-size: 22px; font-weight: 800; color: var(--blue); }
+
+@media (max-width: 1100px) {
+  .mm-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .mm { padding: 20px 16px; }
+  .mm-head h3 { font-size: 21px; }
+  .mm-count { font-size: 28px; }
+  .mm-chips .a3cmap-chip { font-size: 14.5px; padding: 8px 14px; }
+  .countryview h2 { font-size: 20px; }
+  .separaterow h2 { font-size: 19px; }
+}
