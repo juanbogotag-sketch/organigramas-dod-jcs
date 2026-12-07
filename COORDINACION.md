@@ -58,6 +58,7 @@ Ninguno de los dos puede hablar con el otro: Juan es el puente entre ambos.
 
 | Agente | Tarea | Archivos | Estado |
 |---|---|---|---|
+| Monaguillo | Crear el perfil bilingüe de Debbie Seguin (ONDCP) en el Repositorio, orden de Juan el 7 dic 2026 ~14:42 EST. | `js/datos_foro_ejecutivo.js`; `repositorio.html`; `COORDINACION.md` | EN CURSO 7 dic 2026 ~14:43 EST |
 | Monaguillo | Agregar 8 asistentes del ONDCP como confirmados al evento Protegiendo las Américas, lista enviada por Juan el 7 dic 2026 ~14:37 EST. | Firebase `asistencia/hipopotamo/protegiendo-americas/`; `COORDINACION.md` | PUBLICADO 7 dic 2026 ~14:38 EST — 8 del ONDCP agregados como confirmados y verificados en vivo: 192 total, 77 confirmados, 103 pendientes, 11 cancelados, 1 delegó |
 | Monaguillo | Agregar columna «Cargo» a la pestaña Confirmados del informe descargable del gestor de Protegiendo las Américas, orden de Juan el 7 dic 2026 ~14:34 EST. | `protegiendo-americas.html`; `COORDINACION.md` | PUBLICADO 7 dic 2026 ~14:37 EST — pestaña Confirmados del informe con columna Cargo; verificado en repo y en vivo |
 | Monaguillo | Agregar a Juanita Caballero (Inter-American Dialogue) como confirmada al evento Protegiendo las Américas, por correo enviado por Juan el 7 dic 2026 ~14:31 EST. | Firebase `asistencia/hipopotamo/protegiendo-americas/`; `COORDINACION.md` | PUBLICADO 7 dic 2026 ~14:32 EST — Juanita Caballero agregada como confirmada (Think Tanks) y verificada en vivo: 184 total, 69 confirmados, 103 pendientes, 11 cancelados, 1 delegó |
