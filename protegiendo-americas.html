@@ -734,7 +734,7 @@ async function descargarInformeXlsx() {
     { name: 'Por organización', rows: [['Organización', 'Confirmados', 'Pendientes', 'Cancelados', 'Delegaron', 'Total']].concat(r.porOrgList.map(o => [o.org, o.conf, o.pend, o.canc, o.deleg, o.total])) },
     { name: 'Género', rows: [['Género (confirmados)', 'Cantidad']].concat(['Mujeres', 'Hombres', 'Sin determinar'].map(k => [k, r.genero[k]])) },
     { name: 'Sector', rows: [['Sector (confirmados)', 'Cantidad']].concat(['Público', 'Privado', 'Academia', 'Think Tank', 'ONG', 'Otro'].map(k => [k, r.sector[k]])) },
-    { name: 'Confirmados', rows: [['Nombre', 'Organización', 'Grupo']].concat(r.confirmados.map(g => [nombreDe(g), g.org || '', nombreGrupo(g.g)])) }
+    { name: 'Confirmados', rows: [['Nombre', 'Organización', 'Grupo', 'Cargo']].concat(r.confirmados.map(g => [nombreDe(g), g.org || '', nombreGrupo(g.g), g.cargo || ''])) }
   ];
   const sheetsXml = [], sheetTags = [], rels = [];
   const nombresHoja = new Set();
