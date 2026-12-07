@@ -456,14 +456,14 @@
     name: p.name, title: p.title, title_en: p.title_en || p.title,
     org: p.org, dep: p.dep || '',
     es: p.es || '', en: p.en || '',
-    photo: p.photo || '', ord: treeOrder[p.orgId] || 0, visible: true,
+    photo: p.photo || '', ord: p.ord || treeOrder[p.orgId] || 0, visible: true,
     fn: p.fn || '', ln: p.ln || ''
   }));
   (typeof FICHAS_EX !== 'undefined' ? FICHAS_EX : []).forEach(p => PEOPLE.push({
     cat: p.cat, key: 'ex|' + p.id, orgId: p.orgId,
     name: p.name, title: p.title || '', title_en: p.title_en || p.title || '',
     org: p.org, dep: p.dep || '',
-    es: '', en: '', photo: '', ord: treeOrder[p.orgId] || 0, visible: true,
+    es: '', en: '', photo: '', ord: p.ord || treeOrder[p.orgId] || 0, visible: true,
     fn: p.fn || '', ln: p.ln || ''
   }));
 
@@ -702,7 +702,7 @@
       if (curPiso) list = all.filter(p => pisoHas(p, curPiso));
       if (nq) list = list.filter(p => norm(p.name + ' ' + p.title + ' ' + p.org + ' ' + p.dep).includes(nq));
       PISOS_EDIF.forEach(f => {
-        const folks = list.filter(p => pisoHas(p, f.id));
+        const folks = list.filter(p => pisoHas(p, f.id)).sort((a, b) => (a.ord || 999) - (b.ord || 999));
         if (!folks.length) return;
         html += '<div class="gname"><span>' + esc(pisoTitle(f)) + ' (' + folks.length + ')</span></div>';
         folks.forEach(p => { html += rowHtml(p); });
