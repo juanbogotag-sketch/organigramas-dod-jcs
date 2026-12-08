@@ -158,6 +158,14 @@
   .inf-lista .fila { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 7px 2px; border-bottom: 1px solid #eef1f3; font-size: 13px; font-weight: 600; color: #3d4f68; }
   .inf-lista .fila:last-child { border-bottom: none; }
   .inf-lista .fila .nom { font-weight: 800; color: #0a1d38; }
+  .inf-opciones { margin-top: 12px; border: 2px solid #0a1d38; border-radius: 12px; padding: 12px; background: #f2f4f8; }
+  .inf-opciones[hidden] { display: none; }
+  .inf-opciones .inf-op-titulo { font-size: 13px; font-weight: 800; color: #0a1d38; margin-bottom: 8px; }
+  .inf-opciones .inf-op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 560px) { .inf-opciones .inf-op-grid { grid-template-columns: 1fr; } }
+  .inf-opciones .inf-op { text-align: left; font: 700 13px 'Montserrat', sans-serif; color: #0a1d38; background: #ffffff; border: 2px solid #c9d4e4; border-radius: 10px; padding: 10px 12px; cursor: pointer; line-height: 1.35; }
+  .inf-opciones .inf-op:hover, .inf-opciones .inf-op:focus { border-color: #0a1d38; background: #eef3fa; color: #0a1d38; }
+  .inf-opciones .inf-op .inf-op-desc { display: block; font-size: 11.5px; font-weight: 600; color: #5a6b82; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -252,8 +260,18 @@
       <div id="infCuerpo"></div>
       <div class="frow">
         <button class="btn" id="infActualizar" type="button">Actualizar</button>
-        <button class="btn" id="infXlsx" type="button">Descargar informe (.xlsx)</button>
+        <button class="btn" id="infXlsx" type="button" aria-expanded="false">Descargar informe (.xlsx) ▾</button>
         <button class="btn sec" id="infCerrarBtn" type="button">Cerrar</button>
+      </div>
+      <div class="inf-opciones" id="infOpciones" hidden>
+        <div class="inf-op-titulo">Elige el tipo de informe</div>
+        <div class="inf-op-grid">
+          <button class="inf-op" id="infOpGrupos" type="button">Confirmados por grupo (.xlsx)<span class="inf-op-desc">Una pestaña por cada grupo, con nombre, organización y cargo.</span></button>
+          <button class="inf-op" id="infOpCompleto" type="button">Informe completo (.xlsx)<span class="inf-op-desc">Resumen, por grupo, por organización, género, sector y confirmados.</span></button>
+          <button class="inf-op" id="infOpGenero" type="button">Género con gráfico de torta<span class="inf-op-desc">Vista imprimible con la torta de distribución de género de los confirmados.</span></button>
+          <button class="inf-op" id="infOpLista" type="button">Lista simple de confirmados (.xlsx)<span class="inf-op-desc">Solo número, nombre y organización.</span></button>
+          <button class="inf-op" id="infOpPendientes" type="button">Pendientes por grupo (.xlsx)<span class="inf-op-desc">Una pestaña por grupo para seguimiento, con correo.</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -711,31 +729,37 @@ function filtrarOrgInforme(q) {
   res.innerHTML = h;
 }
 function abrirModalInforme() { renderInforme(); $('modalInforme').hidden = false; }
-function cerrarModalInforme() { $('modalInforme').hidden = true; }
+function cerrarModalInforme() { $('modalInforme').hidden = true; $('infOpciones').hidden = true; $('infXlsx').setAttribute('aria-expanded', 'false'); }
 $('btnInforme').addEventListener('click', abrirModalInforme);
 $('infCerrar').addEventListener('click', cerrarModalInforme);
 $('infCerrarBtn').addEventListener('click', cerrarModalInforme);
 $('infActualizar').addEventListener('click', renderInforme);
-$('infXlsx').addEventListener('click', () => { descargarInformeXlsx().catch(() => alert('No se pudo generar el informe. Inténtalo de nuevo.')); });
+$('infXlsx').addEventListener('click', () => {
+  const panel = $('infOpciones');
+  panel.hidden = !panel.hidden;
+  $('infXlsx').setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+  if (!panel.hidden) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+function infDescargar(fn) { fn().catch(() => alert('No se pudo generar el informe. Inténtalo de nuevo.')); }
+$('infOpGrupos').addEventListener('click', () => infDescargar(descargarConfirmadosPorGrupo));
+$('infOpCompleto').addEventListener('click', () => infDescargar(descargarInformeXlsx));
+$('infOpLista').addEventListener('click', () => infDescargar(descargarListaConfirmados));
+$('infOpPendientes').addEventListener('click', () => infDescargar(descargarPendientesPorGrupo));
+$('infOpGenero').addEventListener('click', abrirInformeGenero);
 $('modalInforme').addEventListener('click', e => { if (e.target === $('modalInforme')) cerrarModalInforme(); });
 $('infCuerpo').addEventListener('input', e => { if (e.target && e.target.id === 'infBuscarOrg') filtrarOrgInforme(e.target.value); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modalInforme').hidden) cerrarModalInforme(); });
 
-// ---------- Descarga del informe (.xlsx, mismo formato de la base) ----------
-async function descargarInformeXlsx() {
-  const r = calcularInforme();
+// ---------- Descarga de informes (.xlsx, mismo formato de la base) ----------
+function fechaArchivoInforme() {
+  const now = new Date(), p2 = n => String(n).padStart(2, '0');
+  return 'V' + p2(now.getDate()) + '.' + p2(now.getMonth() + 1) + '.' + p2(now.getFullYear() % 100);
+}
+async function descargarXlsxInforme(hojas, fname) {
   const xesc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const colL = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
   const cellXml = (c, i, rr, s) => '<c r="' + colL(i) + rr + '" t="inlineStr"' + (s != null ? ' s="' + s + '"' : '') + '><is><t xml:space="preserve">' + xesc(c) + '</t></is></c>';
   const rowXml = (cells, rr, s) => '<row r="' + rr + '">' + cells.map((c, i) => cellXml(c, i, rr, s)).join('') + '</row>';
-  const hojas = [
-    { name: 'Resumen', rows: [['Concepto', 'Cantidad'], ['Total de registros', r.total], ['Confirmados', r.conf], ['Pendientes', r.pend], ['Cancelados', r.canc], ['Delegaron', r.deleg], ['Asistentes esperados', r.conf]] },
-    { name: 'Por grupo', rows: [['Grupo', 'Total', 'Confirmados', 'Pendientes', 'Cancelados', 'Delegaron']].concat(r.porGrupo.map(pg => [pg.name, pg.total, pg.conf, pg.pend, pg.canc, pg.deleg])) },
-    { name: 'Por organización', rows: [['Organización', 'Confirmados', 'Pendientes', 'Cancelados', 'Delegaron', 'Total']].concat(r.porOrgList.map(o => [o.org, o.conf, o.pend, o.canc, o.deleg, o.total])) },
-    { name: 'Género', rows: [['Género (confirmados)', 'Cantidad']].concat(['Mujeres', 'Hombres', 'Sin determinar'].map(k => [k, r.genero[k]])) },
-    { name: 'Sector', rows: [['Sector (confirmados)', 'Cantidad']].concat(['Público', 'Privado', 'Academia', 'Think Tank', 'ONG', 'Otro'].map(k => [k, r.sector[k]])) },
-    { name: 'Confirmados', rows: [['Nombre', 'Organización', 'Grupo', 'Cargo']].concat(r.confirmados.map(g => [nombreDe(g), g.org || '', nombreGrupo(g.g), g.cargo || ''])) }
-  ];
   const sheetsXml = [], sheetTags = [], rels = [];
   const nombresHoja = new Set();
   hojas.forEach((sh, si) => {
@@ -759,14 +783,90 @@ async function descargarInformeXlsx() {
   z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + rels.join('') + '</Relationships>');
   sheetsXml.forEach((xml, si) => z.file('xl/worksheets/sheet' + (si + 1) + '.xml', xml));
   const blob = await z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-  const now = new Date(), p2 = n => String(n).padStart(2, '0');
-  const fname = 'Informe_Protegiendo_las_Americas_V' + p2(now.getDate()) + '.' + p2(now.getMonth() + 1) + '.' + p2(now.getFullYear() % 100) + '.xlsx';
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = fname;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+
+async function descargarInformeXlsx() {
+  const r = calcularInforme();
+  const hojas = [
+    { name: 'Resumen', rows: [['Concepto', 'Cantidad'], ['Total de registros', r.total], ['Confirmados', r.conf], ['Pendientes', r.pend], ['Cancelados', r.canc], ['Delegaron', r.deleg], ['Asistentes esperados', r.conf]] },
+    { name: 'Por grupo', rows: [['Grupo', 'Total', 'Confirmados', 'Pendientes', 'Cancelados', 'Delegaron']].concat(r.porGrupo.map(pg => [pg.name, pg.total, pg.conf, pg.pend, pg.canc, pg.deleg])) },
+    { name: 'Por organización', rows: [['Organización', 'Confirmados', 'Pendientes', 'Cancelados', 'Delegaron', 'Total']].concat(r.porOrgList.map(o => [o.org, o.conf, o.pend, o.canc, o.deleg, o.total])) },
+    { name: 'Género', rows: [['Género (confirmados)', 'Cantidad']].concat(['Mujeres', 'Hombres', 'Sin determinar'].map(k => [k, r.genero[k]])) },
+    { name: 'Sector', rows: [['Sector (confirmados)', 'Cantidad']].concat(['Público', 'Privado', 'Academia', 'Think Tank', 'ONG', 'Otro'].map(k => [k, r.sector[k]])) },
+    { name: 'Confirmados', rows: [['Nombre', 'Organización', 'Grupo', 'Cargo']].concat(r.confirmados.map(g => [nombreDe(g), g.org || '', nombreGrupo(g.g), g.cargo || ''])) }
+  ];
+  await descargarXlsxInforme(hojas, 'Informe_Protegiendo_las_Americas_' + fechaArchivoInforme() + '.xlsx');
+}
+function hojasPorGrupo(estado, columnas, filaDe) {
+  const list = efectivos().filter(g => estadoDe(g.id) === estado);
+  return grupos().map(gr => {
+    const del = list.filter(g => g.g === gr.key)
+      .sort((a, b) => { const na = nombreDe(a), nb = nombreDe(b); return na < nb ? -1 : na > nb ? 1 : 0; });
+    return { name: gr.name, rows: [columnas].concat(del.map(filaDe)) };
+  });
+}
+async function descargarConfirmadosPorGrupo() {
+  const hojas = hojasPorGrupo('confirmado', ['Nombre', 'Organización', 'Cargo'],
+    g => [nombreDe(g), g.org || '', g.cargo || '']);
+  await descargarXlsxInforme(hojas, 'Confirmados_por_grupo_Protegiendo_las_Americas_' + fechaArchivoInforme() + '.xlsx');
+}
+async function descargarPendientesPorGrupo() {
+  const hojas = hojasPorGrupo('pendiente', ['Nombre', 'Organización', 'Cargo', 'Correo'],
+    g => [nombreDe(g), g.org || '', g.cargo || '', g.mail || '']);
+  await descargarXlsxInforme(hojas, 'Pendientes_por_grupo_Protegiendo_las_Americas_' + fechaArchivoInforme() + '.xlsx');
+}
+async function descargarListaConfirmados() {
+  const r = calcularInforme();
+  const hojas = [{ name: 'Confirmados', rows: [['Número', 'Nombre', 'Organización']]
+    .concat(r.confirmados.map((g, i) => [i + 1, nombreDe(g), g.org || ''])) }];
+  await descargarXlsxInforme(hojas, 'Lista_Confirmados_Protegiendo_las_Americas_' + fechaArchivoInforme() + '.xlsx');
+}
+function abrirInformeGenero() {
+  const r = calcularInforme();
+  const partes = [
+    { etiqueta: 'Mujeres', valor: r.genero['Mujeres'], color: '#1d7a35' },
+    { etiqueta: 'Hombres', valor: r.genero['Hombres'], color: '#0a1d38' },
+    { etiqueta: 'Sin determinar', valor: r.genero['Sin determinar'], color: '#e0a800' }
+  ];
+  const total = r.conf;
+  const cx = 160, cy = 160, rad = 140;
+  let ang = -Math.PI / 2, paths = '';
+  const visibles = partes.filter(p => p.valor > 0);
+  if (total > 0 && visibles.length === 1) {
+    paths = '<circle cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="' + visibles[0].color + '"></circle>';
+  } else if (total > 0) {
+    for (const p of visibles) {
+      const frac = p.valor / total, a2 = ang + frac * Math.PI * 2;
+      const x1 = cx + rad * Math.cos(ang), y1 = cy + rad * Math.sin(ang);
+      const x2 = cx + rad * Math.cos(a2), y2 = cy + rad * Math.sin(a2);
+      paths += '<path d="M' + cx + ' ' + cy + ' L' + x1.toFixed(1) + ' ' + y1.toFixed(1)
+        + ' A' + rad + ' ' + rad + ' 0 ' + (frac > 0.5 ? 1 : 0) + ' 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1)
+        + ' Z" fill="' + p.color + '" stroke="#ffffff" stroke-width="2"></path>';
+      ang = a2;
+    }
+  }
+  const filas = partes.map(p => {
+    const pct = total > 0 ? Math.round(p.valor / total * 100) : 0;
+    return '<tr><td><span style="display:inline-block;width:14px;height:14px;background:' + p.color + ';border-radius:3px;margin-right:8px"></span>' + esc(p.etiqueta) + '</td><td>' + p.valor + '</td><td>' + pct + '%</td></tr>';
+  }).join('');
+  const now = new Date(), p2 = n => String(n).padStart(2, '0');
+  const fecha = p2(now.getDate()) + '/' + p2(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
+  const html = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Distribución de género — Protegiendo las Américas</title>'
+    + '<style>body{font-family:Arial,sans-serif;color:#0a1d38;margin:40px}h1{font-size:22px;margin-bottom:4px}.fecha{color:#5a6b82;font-size:13px;margin-bottom:24px}.wrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap}table{border-collapse:collapse;font-size:16px}th,td{border:1px solid #c9d4e4;padding:10px 16px;text-align:left}th{background:#0a1d38;color:#fff}button{font:700 14px Arial,sans-serif;background:#0a1d38;color:#fff;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;margin-top:28px}@media print{button{display:none}}</style></head><body>'
+    + '<h1>Distribución de género de los confirmados</h1><div class="fecha">Protegiendo las Américas · Generado: ' + fecha + ' · Confirmados: ' + total + '</div>'
+    + '<div class="wrap"><svg width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Gráfico de torta de género">' + paths + '</svg>'
+    + '<table><tr><th>Género</th><th>Cantidad</th><th>%</th></tr>' + filas + '</table></div>'
+    + '<button onclick="window.print()">Imprimir / guardar PDF</button></body></html>';
+  const w = window.open('', '_blank');
+  if (!w) { alert('El navegador bloqueó la ventana del gráfico. Permite ventanas emergentes e inténtalo de nuevo.'); return; }
+  w.document.write(html);
+  w.document.close();
 }
 
 // ---------- Acciones ----------
