@@ -268,7 +268,7 @@
         <div class="inf-op-grid">
           <button class="inf-op" id="infOpGrupos" type="button">Confirmados por grupo (.xlsx)<span class="inf-op-desc">Una pestaña por cada grupo, con nombre, organización y cargo.</span></button>
           <button class="inf-op" id="infOpCompleto" type="button">Informe completo (.xlsx)<span class="inf-op-desc">Resumen, por grupo, por organización, género, sector y confirmados.</span></button>
-          <button class="inf-op" id="infOpGenero" type="button">Género con gráfico de torta<span class="inf-op-desc">Vista imprimible con la torta de distribución de género de los confirmados.</span></button>
+          <button class="inf-op" id="infOpGenero" type="button">Gráficos / tortas<span class="inf-op-desc">Vista imprimible: género, sector, gobierno de EE. UU., grupos, estados y top organizaciones.</span></button>
           <button class="inf-op" id="infOpLista" type="button">Lista simple de confirmados (.xlsx)<span class="inf-op-desc">Solo número, nombre y organización.</span></button>
           <button class="inf-op" id="infOpPendientes" type="button">Pendientes por grupo (.xlsx)<span class="inf-op-desc">Una pestaña por grupo para seguimiento, con correo.</span></button>
         </div>
@@ -745,7 +745,7 @@ $('infOpGrupos').addEventListener('click', () => infDescargar(descargarConfirmad
 $('infOpCompleto').addEventListener('click', () => infDescargar(descargarInformeXlsx));
 $('infOpLista').addEventListener('click', () => infDescargar(descargarListaConfirmados));
 $('infOpPendientes').addEventListener('click', () => infDescargar(descargarPendientesPorGrupo));
-$('infOpGenero').addEventListener('click', abrirInformeGenero);
+$('infOpGenero').addEventListener('click', abrirInformeGraficos);
 $('modalInforme').addEventListener('click', e => { if (e.target === $('modalInforme')) cerrarModalInforme(); });
 $('infCuerpo').addEventListener('input', e => { if (e.target && e.target.id === 'infBuscarOrg') filtrarOrgInforme(e.target.value); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modalInforme').hidden) cerrarModalInforme(); });
@@ -827,44 +827,99 @@ async function descargarListaConfirmados() {
     .concat(r.confirmados.map((g, i) => [i + 1, nombreDe(g), g.org || ''])) }];
   await descargarXlsxInforme(hojas, 'Lista_Confirmados_Protegiendo_las_Americas_' + fechaArchivoInforme() + '.xlsx');
 }
-function abrirInformeGenero() {
-  const r = calcularInforme();
-  const partes = [
-    { etiqueta: 'Mujeres', valor: r.genero['Mujeres'], color: '#1d7a35' },
-    { etiqueta: 'Hombres', valor: r.genero['Hombres'], color: '#0a1d38' },
-    { etiqueta: 'Sin determinar', valor: r.genero['Sin determinar'], color: '#e0a800' }
-  ];
-  const total = r.conf;
-  const cx = 160, cy = 160, rad = 140;
+// Entidad del gobierno de EE. UU. según la organización (y el tipo
+// "U.S. Government" como respaldo). Devuelve '' si no es gobierno de EE. UU.
+function entidadUSGov(g) {
+  const o = String(g.org || '').toLowerCase().replace(/\s+/g, ' ');
+  const t = String(g.tipo || '').toLowerCase();
+  if (/ondcp|national drug control/.test(o)) return 'ONDCP';
+  if (/drug enforcement|\bdea\b/.test(o)) return 'DEA';
+  if (/federal bureau of investigation|\bfbi\b/.test(o)) return 'FBI';
+  if (/department of justice|\bdoj\b/.test(o)) return 'Departamento de Justicia';
+  if (/department of state|state department|\bdos\b/.test(o)) return 'Departamento de Estado';
+  if (/homeland security|\bdhs\b|customs and border|\bcbp\b|uscbp|coast guard/.test(o)) return 'Seguridad Nacional (DHS/CBP/Guardia Costera)';
+  if (/department of (war|defense)|\bdod\b|\bdow\b|u\.?s\.? navy|united states navy|u\.?s\.? army|\barmy\b|air force|marine corps|\busmc\b|defense intelligence|national defense university|naval academy/.test(o)) return 'Departamento de Guerra / Fuerzas Armadas';
+  if (/central intelligence|\bcia\b/.test(o)) return 'CIA';
+  if (/congress|senate|house of representatives|capitol/.test(o)) return 'Congreso';
+  if (/\bhhs\b|health and human services/.test(o)) return 'Salud (HHS)';
+  if (/interpol washington|u\.?s\.? national central bureau/.test(o)) return 'INTERPOL Washington (NCB EE. UU.)';
+  if (t.indexOf('u.s. government') >= 0 || t.indexOf('us government') >= 0) return 'Otros gobierno de EE. UU.';
+  return '';
+}
+const COLORES_GRAF = ['#0a1d38', '#1d7a35', '#e0a800', '#b03a2e', '#2471a3', '#7d3c98', '#148f77', '#ca6f1e', '#5d6d7e', '#a93268', '#2e86c1', '#229954'];
+function tortaInforme(partes, total) {
+  const cx = 130, cy = 130, rad = 115;
+  const vis = partes.filter(x => x.valor > 0);
+  if (!total || !vis.length) return '<p>Sin datos.</p>';
+  if (vis.length === 1) return '<svg width="260" height="260" viewBox="0 0 260 260" role="img"><circle cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="' + vis[0].color + '"></circle></svg>';
   let ang = -Math.PI / 2, paths = '';
-  const visibles = partes.filter(p => p.valor > 0);
-  if (total > 0 && visibles.length === 1) {
-    paths = '<circle cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="' + visibles[0].color + '"></circle>';
-  } else if (total > 0) {
-    for (const p of visibles) {
-      const frac = p.valor / total, a2 = ang + frac * Math.PI * 2;
-      const x1 = cx + rad * Math.cos(ang), y1 = cy + rad * Math.sin(ang);
-      const x2 = cx + rad * Math.cos(a2), y2 = cy + rad * Math.sin(a2);
-      paths += '<path d="M' + cx + ' ' + cy + ' L' + x1.toFixed(1) + ' ' + y1.toFixed(1)
-        + ' A' + rad + ' ' + rad + ' 0 ' + (frac > 0.5 ? 1 : 0) + ' 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1)
-        + ' Z" fill="' + p.color + '" stroke="#ffffff" stroke-width="2"></path>';
-      ang = a2;
-    }
+  for (const x of vis) {
+    const frac = x.valor / total, a2 = ang + frac * Math.PI * 2;
+    const x1 = cx + rad * Math.cos(ang), y1 = cy + rad * Math.sin(ang);
+    const x2 = cx + rad * Math.cos(a2), y2 = cy + rad * Math.sin(a2);
+    paths += '<path d="M' + cx + ' ' + cy + ' L' + x1.toFixed(1) + ' ' + y1.toFixed(1)
+      + ' A' + rad + ' ' + rad + ' 0 ' + (frac > 0.5 ? 1 : 0) + ' 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1)
+      + ' Z" fill="' + x.color + '" stroke="#ffffff" stroke-width="2"></path>';
+    ang = a2;
   }
-  const filas = partes.map(p => {
-    const pct = total > 0 ? Math.round(p.valor / total * 100) : 0;
-    return '<tr><td><span style="display:inline-block;width:14px;height:14px;background:' + p.color + ';border-radius:3px;margin-right:8px"></span>' + esc(p.etiqueta) + '</td><td>' + p.valor + '</td><td>' + pct + '%</td></tr>';
+  return '<svg width="260" height="260" viewBox="0 0 260 260" role="img">' + paths + '</svg>';
+}
+function seccionGrafico(titulo, universo, partes) {
+  const total = partes.reduce((a, x) => a + x.valor, 0);
+  const conColor = partes.map((x, i) => ({ etiqueta: x.etiqueta, valor: x.valor, color: x.color || COLORES_GRAF[i % COLORES_GRAF.length] }));
+  const filas = conColor.map(x => {
+    const pct = total > 0 ? Math.round(x.valor / total * 100) : 0;
+    return '<tr><td><span style="display:inline-block;width:14px;height:14px;background:' + x.color + ';border-radius:3px;margin-right:8px"></span>' + esc(x.etiqueta) + '</td><td>' + x.valor + '</td><td>' + pct + '%</td></tr>';
   }).join('');
+  return '<section><h2>' + esc(titulo) + '</h2><div class="universo">' + esc(universo) + ' · Total: ' + total + '</div>'
+    + '<div class="wrap">' + tortaInforme(conColor, total)
+    + '<table><tr><th>Categoría</th><th>Cantidad</th><th>%</th></tr>' + filas + '</table></div></section>';
+}
+function abrirInformeGraficos() {
+  const r = calcularInforme();
+  const usMap = {};
+  for (const g of r.confirmados) {
+    const e = entidadUSGov(g);
+    if (e) usMap[e] = (usMap[e] || 0) + 1;
+  }
+  const usPartes = Object.keys(usMap).map(k => ({ etiqueta: k, valor: usMap[k] })).sort((a, b) => b.valor - a.valor);
+  const topOrg = r.porOrgList.filter(o => o.conf > 0).slice(0, 10);
+  const maxTop = topOrg.length ? topOrg[0].conf : 0;
+  const barras = topOrg.map((o, i) => {
+    const pct = r.conf > 0 ? Math.round(o.conf / r.conf * 100) : 0;
+    const ancho = maxTop > 0 ? Math.round(o.conf / maxTop * 100) : 0;
+    return '<div class="barra"><div class="barra-etiq"><span>' + esc(o.org) + '</span><span>' + o.conf + ' (' + pct + '%)</span></div>'
+      + '<div class="pista"><div class="relleno" style="width:' + ancho + '%;background:' + COLORES_GRAF[i % COLORES_GRAF.length] + '"></div></div></div>';
+  }).join('');
+  const filasTop = topOrg.map(o => '<tr><td>' + esc(o.org) + '</td><td>' + o.conf + '</td><td>' + (r.conf > 0 ? Math.round(o.conf / r.conf * 100) : 0) + '%</td></tr>').join('');
   const now = new Date(), p2 = n => String(n).padStart(2, '0');
   const fecha = p2(now.getDate()) + '/' + p2(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
-  const html = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Distribución de género — Protegiendo las Américas</title>'
-    + '<style>body{font-family:Arial,sans-serif;color:#0a1d38;margin:40px}h1{font-size:22px;margin-bottom:4px}.fecha{color:#5a6b82;font-size:13px;margin-bottom:24px}.wrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap}table{border-collapse:collapse;font-size:16px}th,td{border:1px solid #c9d4e4;padding:10px 16px;text-align:left}th{background:#0a1d38;color:#fff}button{font:700 14px Arial,sans-serif;background:#0a1d38;color:#fff;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;margin-top:28px}@media print{button{display:none}}</style></head><body>'
-    + '<h1>Distribución de género de los confirmados</h1><div class="fecha">Protegiendo las Américas · Generado: ' + fecha + ' · Confirmados: ' + total + '</div>'
-    + '<div class="wrap"><svg width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Gráfico de torta de género">' + paths + '</svg>'
-    + '<table><tr><th>Género</th><th>Cantidad</th><th>%</th></tr>' + filas + '</table></div>'
+  const html = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Gráficos — Protegiendo las Américas</title>'
+    + '<style>body{font-family:Arial,sans-serif;color:#0a1d38;margin:40px}h1{font-size:22px;margin-bottom:4px}h2{font-size:18px;margin:36px 0 2px}.fecha,.universo{color:#5a6b82;font-size:13px;margin-bottom:14px}.wrap{display:flex;gap:36px;align-items:center;flex-wrap:wrap}table{border-collapse:collapse;font-size:15px}th,td{border:1px solid #c9d4e4;padding:8px 14px;text-align:left}th{background:#0a1d38;color:#fff}button{font:700 14px Arial,sans-serif;background:#0a1d38;color:#fff;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;margin-top:28px}.barra{margin:10px 0;max-width:640px}.barra-etiq{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;gap:16px}.pista{background:#e6ecf5;border-radius:6px;height:16px}.relleno{height:16px;border-radius:6px}section{page-break-inside:avoid}@media print{button{display:none}}</style></head><body>'
+    + '<h1>Gráficos de asistentes — Protegiendo las Américas</h1><div class="fecha">Generado: ' + fecha + ' · Base total: ' + r.total + ' · Confirmados: ' + r.conf + '</div>'
+    + seccionGrafico('Género', 'Universo: confirmados', [
+      { etiqueta: 'Mujeres', valor: r.genero['Mujeres'], color: '#1d7a35' },
+      { etiqueta: 'Hombres', valor: r.genero['Hombres'], color: '#0a1d38' },
+      { etiqueta: 'Sin determinar', valor: r.genero['Sin determinar'], color: '#e0a800' }])
+    + seccionGrafico('Sector', 'Universo: confirmados (según tipo de organización)', [
+      { etiqueta: 'Público', valor: r.sector['Público'] },
+      { etiqueta: 'Privado', valor: r.sector['Privado'] },
+      { etiqueta: 'Academia', valor: r.sector['Academia'] },
+      { etiqueta: 'Think Tank', valor: r.sector['Think Tank'] },
+      { etiqueta: 'ONG', valor: r.sector['ONG'] },
+      { etiqueta: 'Sin clasificar', valor: r.sector['Otro'] }])
+    + seccionGrafico('Organizaciones del gobierno de EE. UU. por entidad', 'Universo: confirmados de organizaciones del gobierno de EE. UU.', usPartes)
+    + seccionGrafico('Confirmados por grupo', 'Universo: confirmados', r.porGrupo.filter(x => x.conf > 0).map(x => ({ etiqueta: x.name, valor: x.conf })))
+    + seccionGrafico('Estado de confirmación', 'Universo: base total de invitados', [
+      { etiqueta: 'Confirmados', valor: r.conf, color: '#1d7a35' },
+      { etiqueta: 'Pendientes', valor: r.pend, color: '#e0a800' },
+      { etiqueta: 'Cancelados', valor: r.canc, color: '#b03a2e' },
+      { etiqueta: 'Delegaron', valor: r.deleg, color: '#5d6d7e' }])
+    + '<section><h2>Top organizaciones con más confirmados</h2><div class="universo">Universo: confirmados · % sobre el total de confirmados (' + r.conf + ')</div>'
+    + barras + '<table style="margin-top:16px"><tr><th>Organización</th><th>Confirmados</th><th>%</th></tr>' + filasTop + '</table></section>'
     + '<button onclick="window.print()">Imprimir / guardar PDF</button></body></html>';
   const w = window.open('', '_blank');
-  if (!w) { alert('El navegador bloqueó la ventana del gráfico. Permite ventanas emergentes e inténtalo de nuevo.'); return; }
+  if (!w) { alert('El navegador bloqueó la ventana de gráficos. Permite ventanas emergentes e inténtalo de nuevo.'); return; }
   w.document.write(html);
   w.document.close();
 }
