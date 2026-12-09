@@ -14,12 +14,34 @@ function esc(s) {
 function normTxt(s) {
   return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }
-function primerNombre(n) {
-  const t = normTxt(n).replace(/[^a-z ]/g, '').trim();
-  return t ? t.split(/\s+/)[0] : '';
-}
+
+// Suplemento de nombres comunes ES/EN que el diccionario grande no trae.
+const GENERO_EXTRA = {};
+('abigail adriana alicia ana antonella antonia aria aubrey ava avery beatriz camila carmen carolina catalina claudia concepcion courtney cristina daniela dawn debbie dolores eleanor elena elizabeth ella emily emma encarnacion evelyn fernanda francisca gabriela gianna hannah harper isabel isabella jill josefa kele kristen laura layla lily lucia luciana lucile luisa luna manuela maria mariana marta martina mercedes mia mila monica natalia nora nuria olivia patricia paula penelope pilar rachel raegan raquel riley rosa rosario sandra sara scarlett silvia sofia sophia teresa valentina victoria zoey').split(' ').forEach(n => { GENERO_EXTRA[n] = 'F'; });
+('osvaldo fabricio nelson guido thiago aaron adam adrian alan alberto alejandro alexander alfonso alvaro andres andrew angel anthony antonio ariel austin benjamin billy bobby brandon brian bruce bryan carl carlos charles chris christian christophe christopher clarence craig cuauhtemoc curtis dale daniel danny david dennis diego donald douglas dylan earl eduardo edward edy efren enrique eric erik ernest ethan felipe fernando francisco frank franklin gabriel gary george gerald gerson gianfranco gregory harold henry ignacio ivan jack jacob james jason javier jeffrey jeremy jerry jesse jimmy joaquin joel john johnny jonathan jordan jorge jose joseph joshua juan julian justin keith kenneth kevin kyle larry leonard luc luis manuel mario mark martin matthew michael miguel mike nathan neyder nicholas nielsen noah oscar pablo patrick paul pedro philip phillip rafael ralph ramon randall raul ricardo richard robert roberto rodney roger ronald ruben russell ryan salvador samuel santiago scott sean sergio shawn stanley stephen steven terry thomas timothy tobias todd tony tyler varun vicente victor walter william zachary').split(' ').forEach(n => { GENERO_EXTRA[n] = 'M'; });
+
+// El nombre en la checklist puede venir con prefijo o rango delante
+// («Mr. Keith Madigan», «Captain ...», «Amb. ...»): el prefijo manda
+// (Mr./Sr. = hombre, Ms./Mrs./Sra. = mujer) y los rangos/títulos se
+// saltan para buscar el primer nombre en el diccionario.
+const PREFIJO_GENERO = { mr: 'hombres', sr: 'hombres', senor: 'hombres', don: 'hombres',
+  ms: 'mujeres', mrs: 'mujeres', miss: 'mujeres', sra: 'mujeres', srta: 'mujeres',
+  senora: 'mujeres', senorita: 'mujeres', dona: 'mujeres' };
+const TITULOS_NOMBRE = new Set(('dr doctor amb ambassador embajador embajadora captain capitan ' +
+  'lieutenant teniente commander comandante major mayor general colonel coronel rear vice ' +
+  'brigadier commodore comodoro admiral almirante sergeant sargento corporal cabo private ' +
+  'soldado specialist especialista officer oficial chief jefe inspector detective agent agente ' +
+  'reverend reverendo hon judge juez prof professor profesor profesora father padre sister hermana').split(' '));
 function generoDe(nombre) {
-  const g = GENERO_NOMBRES[primerNombre(nombre)];
+  const toks = normTxt(nombre).replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+  if (!toks.length) return 'sin_determinar';
+  if (PREFIJO_GENERO[toks[0]]) return PREFIJO_GENERO[toks[0]];
+  let i = 0;
+  while (i < toks.length && TITULOS_NOMBRE.has(toks[i])) i++;
+  // Saltar iniciales sueltas («J. Smith» -> buscar el siguiente token).
+  while (i < toks.length && toks[i].length === 1) i++;
+  if (i >= toks.length) return 'sin_determinar';
+  const g = GENERO_EXTRA[toks[i]] || GENERO_NOMBRES[toks[i]];
   return g === 'M' ? 'hombres' : g === 'F' ? 'mujeres' : 'sin_determinar';
 }
 function normOrg(o) {
@@ -57,7 +79,10 @@ function svgBars(data, peakI) {
     const col = i === peakI ? GOLD : NAVY;
     out += '<rect x="' + x + '" y="' + y + '" width="' + Math.round(bw - 12) + '" height="' + bh + '" rx="4" fill="' + col + '"/>';
     out += '<text x="' + Math.round(x + (bw - 12) / 2) + '" y="' + (y - 6) + '" class="v" text-anchor="middle">' + d[1] + '</text>';
-    out += '<text x="' + Math.round(x + (bw - 12) / 2) + '" y="' + (h + 18) + '" class="e" text-anchor="middle">' + d[0] + '</text>';
+    if (i % 3 === 0 || i === n - 1) {
+      const anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
+      out += '<text x="' + Math.round(x + (bw - 12) / 2) + '" y="' + (h + 18) + '" class="e" text-anchor="' + anchor + '">' + d[0] + '</text>';
+    }
   });
   return out + '</svg>';
 }
@@ -69,9 +94,13 @@ function svgLine(labels, vals) {
     const x = Math.round(pad + i * step), y = Math.round(h - v / maxv * h);
     pts += (i ? ' ' : '') + x + ',' + y;
     dots += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + NAVY + '"/>';
-    vt += '<text x="' + x + '" y="' + (y - 10) + '" class="v" text-anchor="middle">' + v + '</text>';
-    const anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
-    labs += '<text x="' + x + '" y="' + (h + 18) + '" class="e" text-anchor="' + anchor + '">' + labels[i] + '</text>';
+    if (i === 0 || i === n - 1 || (v !== vals[i - 1] && i % 3 === 0)) {
+      vt += '<text x="' + x + '" y="' + (y - 10) + '" class="v" text-anchor="middle">' + v + '</text>';
+    }
+    if (i % 3 === 0 || i === n - 1) {
+      const anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
+      labs += '<text x="' + x + '" y="' + (h + 18) + '" class="e" text-anchor="' + anchor + '">' + labels[i] + '</text>';
+    }
   });
   return '<svg viewBox="0 0 ' + w + ' ' + (h + 28) + '" class="svg"><polyline points="' + pts
     + '" fill="none" stroke="' + NAVY + '" stroke-width="3" stroke-linejoin="round"/>' + dots + vt + labs + '</svg>';
