@@ -170,7 +170,22 @@ const horaFmtH = t => { try { return new Date(t).toLocaleTimeString('es-US', {ho
 if (window.LOGO_EMB) { $('escudo').src = LOGO_EMB; }
 
 let checks = {};   // id -> {t}
-let extras = {};   // pushId -> {n, o, t}
+let extras = {};   // pushId -> {n, o, t, agId?} (agId: registro QR ya en la lista)
+
+// Extras visibles: los registros QR guardan agId; si esa persona ya está en
+// la lista de invitados (con su check de llegada), el extra es solo la red
+// de seguridad y no se cuenta ni se muestra dos veces. Si un gestor viejo
+// reescribe la lista sin ella, el extra vuelve a verse como no invitada.
+function extrasVisibles() {
+  const enLista = new Set(INVITADOS.map(g => g.id));
+  const out = {};
+  for (const k of Object.keys(extras)) {
+    const e = extras[k] || {};
+    if (e.agId && enLista.has(e.agId)) continue;
+    out[k] = e;
+  }
+  return out;
+}
 let cerrado = false;
 let cerradoRef = null;
 
@@ -182,7 +197,7 @@ let db = null, checksRef = null, extrasRef = null;
 
 function renderContadores() {
   const llegaron = INVITADOS.filter(g => checks[g.id]).length;
-  const fuera = Object.keys(extras).length;
+  const fuera = Object.keys(extrasVisibles()).length;
   $('stLista').textContent = llegaron;
   $('stFuera').textContent = fuera;
   $('stTotal').textContent = llegaron + fuera;
@@ -216,14 +231,15 @@ function renderLista() {
 
 function renderExtras() {
   const cont = $('extras');
-  const ids = Object.keys(extras).sort((a, b) => (extras[a].t || 0) - (extras[b].t || 0));
+  const vis = extrasVisibles();
+  const ids = Object.keys(vis).sort((a, b) => (vis[a].t || 0) - (vis[b].t || 0));
   if (!ids.length) { cont.innerHTML = '<div class="vacio">Todavía no llega nadie fuera de la lista.</div>'; return; }
   cont.innerHTML = '';
   for (const id of ids) {
-    const e = extras[id];
+    const e = vis[id];
     const row = document.createElement('div');
     row.className = 'extra';
-    row.innerHTML = '<div class="quien"><div class="nombre">' + escH(e.n) + '</div><div class="org">' + escH(e.o || '') + '</div></div><div class="hora">' + horaFmtH(e.t) + '</div>';
+    row.innerHTML = '<div class="quien"><div class="nombre">' + escH(e.n) + '</div><div class="org">' + escH([e.cargo, e.o].filter(Boolean).join(' · ')) + '</div></div><div class="hora">' + horaFmtH(e.t) + '</div>';
     const btn = document.createElement('button');
     btn.textContent = '✕'; btn.title = 'Quitar de la lista';
     btn.addEventListener('click', () => { if (extrasRef) extrasRef.child(id).remove(); });
@@ -257,7 +273,8 @@ $('btnGuardarExtra').addEventListener('click', () => {
 $('btnCsv').addEventListener('click', () => {
   const filas = [['Tipo', 'Nombre', 'Organización', 'Hora de llegada']];
   for (const g of INVITADOS) if (checks[g.id]) filas.push(['Invitado', g.n, g.o || '', horaFmtH(checks[g.id].t)]);
-  for (const id of Object.keys(extras)) filas.push(['No estaba en lista', extras[id].n, extras[id].o || '', horaFmtH(extras[id].t)]);
+  const visCsv = extrasVisibles();
+  for (const id of Object.keys(visCsv)) filas.push(['No estaba en lista', visCsv[id].n, [visCsv[id].cargo, visCsv[id].o].filter(Boolean).join(' · '), horaFmtH(visCsv[id].t)]);
   const csv = filas.map(f => f.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
@@ -285,7 +302,7 @@ $('btnInforme').addEventListener('click', () => {
   }
   generarInformeChecklist({
     titulo: EVENTO.nombre, fecha: EVENTO.fecha, hora: EVENTO.hora, lugar: EVENTO.lugar,
-    invitados: INVITADOS, checks: checks, extras: extras
+    invitados: INVITADOS, checks: checks, extras: extrasVisibles()
   });
 });
 let armReabrir = null;
