@@ -575,8 +575,11 @@ function generoDe(g) {
   if (g.sex === 'F') return 'Mujeres';
   if (g.sex === 'M') return 'Hombres';
   const p = String(g.pre || '').trim().toLowerCase().replace(/\.$/, '');
-  if (p === 'ms' || p === 'mrs' || p === 'miss') return 'Mujeres';
-  if (p === 'mr') return 'Hombres';
+  if (p === 'ms' || p === 'mrs' || p === 'miss' || p === 'sra' || p === 'srta') return 'Mujeres';
+  if (p === 'mr' || p === 'sr') return 'Hombres';
+  const porNombre = sexPorNombre(g.nom);
+  if (porNombre === 'F') return 'Mujeres';
+  if (porNombre === 'M') return 'Hombres';
   return 'Sin determinar';
 }
 function sectorDe(g) {
