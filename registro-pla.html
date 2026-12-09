@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Protecting the Americas — Check-in registration / Registro de asistencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Montserrat', Arial, sans-serif; background: #f2f4f8; color: #16283f; }
+  .tricolor { height: 7px; background: linear-gradient(90deg, #FCD116 0 33.4%, #003893 33.4% 66.7%, #CE1126 66.7% 100%); }
+  header { background: #0a1d38; color: #fff; padding: 26px 18px 20px; position: relative; overflow: hidden; }
+  header .watermark { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); height: 190%; opacity: .10; pointer-events: none; }
+  header h1 { font-size: clamp(22px, 5vw, 34px); font-weight: 800; letter-spacing: .2px; position: relative; }
+  header p { margin-top: 6px; font-size: 13.5px; color: #c8d5e6; font-weight: 600; position: relative; line-height: 1.45; }
+  main { max-width: 560px; margin: 0 auto; padding: 18px 14px 40px; }
+  .card { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(10,29,56,.10); padding: 20px 18px; }
+  .intro { font-size: 14.5px; font-weight: 600; color: #3d4f68; line-height: 1.55; margin-bottom: 16px; }
+  label { display: block; font-size: 12.5px; font-weight: 800; color: #0a1d38; text-transform: uppercase; letter-spacing: .4px; margin: 14px 0 6px; }
+  label .opt { color: #7b8aa0; font-weight: 700; text-transform: none; letter-spacing: 0; }
+  input, select { width: 100%; padding: 13px 14px; border: 2px solid #c9d4e4; border-radius: 12px; font: 600 16px 'Montserrat', sans-serif; background: #fff; color: #16283f; }
+  input:focus, select:focus { outline: none; border-color: #0a1d38; }
+  .fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 430px) { .fila2 { grid-template-columns: 1fr; } }
+  .btn { width: 100%; border: none; cursor: pointer; font: 800 16px 'Montserrat', sans-serif; padding: 16px; border-radius: 12px; background: #1e9e5a; color: #fff; margin-top: 22px; }
+  .btn:disabled { background: #9db8a8; cursor: wait; }
+  .btn-sec { background: #fff; border: 2px solid #0a1d38; color: #0a1d38; }
+  .error { display: none; background: #fdecea; border: 1.5px solid #CE1126; color: #7c1d12; border-radius: 12px; padding: 12px 14px; font-weight: 700; font-size: 14px; margin-top: 16px; line-height: 1.45; }
+  .exito { display: none; text-align: center; padding: 14px 4px 4px; }
+  .exito .check { width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 50%; background: #1e9e5a; color: #fff; font-size: 42px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .exito h2 { font-size: 24px; color: #146c3c; }
+  .exito p { margin-top: 8px; font-size: 15px; font-weight: 600; color: #3d4f68; line-height: 1.55; }
+  footer { text-align: center; color: #7b8aa0; font-size: 12px; font-weight: 600; padding: 0 16px 30px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="tricolor"></div>
+<header>
+  <img class="watermark" id="escudo" alt="">
+  <h1>Protecting the Americas</h1>
+  <p>Protegiendo las Américas · Wednesday, December 9, 2026 · 9:30 a.m.<br>Residence of the Ambassador of Colombia in Washington</p>
+</header>
+
+<main>
+  <div class="card">
+    <div id="formWrap">
+      <p class="intro">Not on the guest list, or we could not find your name? Register here and you will be checked in automatically.<br>
+      ¿No aparece en la lista de invitados o no encontramos su nombre? Regístrese aquí y su llegada quedará registrada automáticamente.</p>
+
+      <form id="formRegistro" novalidate>
+        <div class="fila2">
+          <div>
+            <label for="fPre">Prefix / Prefijo <span class="opt">(optional / opcional)</span></label>
+            <select id="fPre">
+              <option value="">—</option>
+              <option>Mr.</option><option>Ms.</option><option>Mrs.</option>
+              <option>Dr.</option><option>Amb.</option><option>Gen.</option><option>Col.</option>
+            </select>
+          </div>
+          <div>
+            <label for="fSex">Gender / Género <span class="opt">(optional / opcional)</span></label>
+            <select id="fSex">
+              <option value="">Prefer not to say / Prefiero no decir</option>
+              <option value="F">Female / Femenino</option>
+              <option value="M">Male / Masculino</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fila2">
+          <div>
+            <label for="fNom">First name / Nombre *</label>
+            <input id="fNom" type="text" autocomplete="given-name" maxlength="80" required>
+          </div>
+          <div>
+            <label for="fApe">Last name / Apellido *</label>
+            <input id="fApe" type="text" autocomplete="family-name" maxlength="80" required>
+          </div>
+        </div>
+
+        <label for="fOrg">Organization / Organización *</label>
+        <input id="fOrg" type="text" autocomplete="organization" maxlength="140" required>
+
+        <label for="fCargo">Job title / Cargo <span class="opt">(optional / opcional)</span></label>
+        <input id="fCargo" type="text" autocomplete="organization-title" maxlength="140">
+
+        <label for="fOfi">Office or department / Oficina o dependencia <span class="opt">(optional / opcional)</span></label>
+        <input id="fOfi" type="text" maxlength="140">
+
+        <label for="fTipo">Organization type / Tipo de organización <span class="opt">(optional / opcional)</span></label>
+        <select id="fTipo">
+          <option value="">—</option>
+          <option>Government</option>
+          <option>Diplomatic mission</option>
+          <option>International organization</option>
+          <option>Military</option>
+          <option>Think Tank</option>
+          <option>Academia</option>
+          <option>NGO</option>
+          <option>Private sector</option>
+          <option>Other</option>
+        </select>
+
+        <label for="fMail">Email / Correo electrónico *</label>
+        <input id="fMail" type="email" autocomplete="email" inputmode="email" maxlength="140" required>
+
+        <div class="error" id="errorBox"></div>
+        <button class="btn" id="btnEnviar" type="submit">Check in / Registrar llegada</button>
+      </form>
+    </div>
+
+    <div class="exito" id="exitoWrap">
+      <div class="check">✓</div>
+      <h2>You are checked in</h2>
+      <p id="exitoTxt"></p>
+      <p>Su llegada quedó registrada. ¡Bienvenido/a!<br>Welcome! Please proceed to the event.</p>
+      <button class="btn btn-sec" id="btnOtro" type="button">Register another person / Registrar a otra persona</button>
+    </div>
+  </div>
+</main>
+
+<footer>Embassy of Colombia in the United States · Embajada de Colombia en Estados Unidos</footer>
+
+<script src="js/logo.js"></script>
+<script src="js/datos_protegiendo.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// Registro QR de asistentes no inscritos / no encontrados (Protegiendo las
+// Américas, 9 dic 2026). Escribe SOLO nodos puntuales en Firebase (nunca
+// reescribe la lista completa):
+//   agregados/<id>   -> la persona aparece en el gestor (grupo Sin identificar)
+//   estados/<id>     -> confirmado en el gestor
+//   lista/<id>       -> entra a la lista de la checklist
+//   checks/<id>      -> marcada como llegada en la checklist
+//   extras/<pushId>  -> red de seguridad: si un gestor viejo reescribe la
+//                       lista sin esta persona, sigue visible en la checklist
+//                       como «No estaba en lista» (la checklist deduplica el
+//                       extra cuando la persona sí está en la lista).
+const FB_CONFIG = {
+    apiKey: "AIzaSyD9fVRwR4VbNWxz_uRYFV00DsOt0K6m-Cc",
+    authDomain: "asistencia-eventos-cc286.firebaseapp.com",
+    databaseURL: "https://asistencia-eventos-cc286-default-rtdb.firebaseio.com",
+    projectId: "asistencia-eventos-cc286",
+    storageBucket: "asistencia-eventos-cc286.firebasestorage.app",
+    messagingSenderId: "1078332084015",
+    appId: "1:1078332084015:web:9297f883eb4ed7a767dbda"
+  };
+const BASE = 'asistencia/hipopotamo/protegiendo-americas';
+
+const $ = id => document.getElementById(id);
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9@. ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const normMail = s => (s || '').trim().toLowerCase();
+const sinPrefijo = s => norm(s).replace(/^(mr|ms|mrs|miss|dr|amb|gen|col|sgt|cpt|lt)\.?\s+/, '');
+
+if (window.LOGO_EMB) { $('escudo').src = LOGO_EMB; }
+
+let db = null;
+if (window.firebase) {
+  firebase.initializeApp(FB_CONFIG);
+  db = firebase.database();
+}
+
+function mostrarError(msg) {
+  const e = $('errorBox');
+  e.textContent = msg;
+  e.style.display = 'block';
+}
+function ocultarError() { $('errorBox').style.display = 'none'; }
+
+// Misma persona: nombre completo normalizado igual, o mismo apellido y
+// primer nombre igual (tolera segundos nombres y prefijos).
+function mismoNombre(nombreA, nombreB) {
+  const a = sinPrefijo(nombreA), b = sinPrefijo(nombreB);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const ta = a.split(' '), tb = b.split(' ');
+  if (ta.length < 2 || tb.length < 2) return false;
+  return ta[ta.length - 1] === tb[tb.length - 1] && ta[0] === tb[0];
+}
+
+$('btnOtro').addEventListener('click', () => {
+  $('exitoWrap').style.display = 'none';
+  $('formWrap').style.display = 'block';
+  $('formRegistro').reset();
+  ocultarError();
+  $('fNom').focus();
+});
+
+$('formRegistro').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  ocultarError();
+  const v = id => $(id).value.trim().replace(/\s+/g, ' ');
+  const datos = {
+    pre: v('fPre'), sex: $('fSex').value, nom: v('fNom'), ape: v('fApe'),
+    org: v('fOrg'), cargo: v('fCargo'), ofi: v('fOfi'), tipo: $('fTipo').value,
+    mail: normMail(v('fMail'))
+  };
+  if (!datos.nom || !datos.ape || !datos.org || !datos.mail) {
+    mostrarError('Please complete first name, last name, organization and email. / Complete nombre, apellido, organización y correo.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(datos.mail)) {
+    mostrarError('Please enter a valid email address. / Ingrese un correo electrónico válido.');
+    $('fMail').focus();
+    return;
+  }
+  if (!db) {
+    mostrarError('No connection. Please ask the registration desk for help. / Sin conexión. Pida ayuda en la mesa de registro.');
+    return;
+  }
+
+  const btn = $('btnEnviar');
+  btn.disabled = true;
+  btn.textContent = 'Registering… / Registrando…';
+  const nombreCompleto = [datos.pre, datos.nom, datos.ape].filter(Boolean).join(' ');
+  const nombreSinPre = datos.nom + ' ' + datos.ape;
+
+  try {
+    // Lecturas puntuales (no se descarga toda la base): lista y extras de la
+    // checklist, cierre del evento y agregados del gestor con ese correo.
+    const [snapCerrado, snapLista, snapExtras, snapAgregados] = await Promise.all([
+      db.ref(BASE + '/cerrado').once('value'),
+      db.ref(BASE + '/lista').once('value'),
+      db.ref(BASE + '/extras').once('value'),
+      db.ref(BASE + '/agregados').orderByChild('mail').equalTo(datos.mail).once('value')
+    ]);
+    if (snapCerrado.val()) {
+      mostrarError('Registration is closed. / El registro ya está cerrado.');
+      return;
+    }
+    const lista = snapLista.val() || {};
+    const extras = snapExtras.val() || {};
+    const agregados = snapAgregados.val() || {};
+
+    // Candidatos ya conocidos: base publicada + agregados del gestor + lista
+    // de la checklist. Coincidencia por nombre, o por correo Y apellido
+    // (hay correos de oficina compartidos entre varias personas).
+    const candidatos = [];
+    if (typeof PROT_INVITADOS !== 'undefined') {
+      for (const g of PROT_INVITADOS) {
+        candidatos.push({ id: g.id, nombre: [g.nom, g.ape].filter(Boolean).join(' '), nombreLista: [g.pre, g.nom, g.ape].filter(Boolean).join(' '), org: g.org || '', mail: normMail(g.mail) });
+      }
+    }
+    for (const k of Object.keys(agregados)) {
+      const a = agregados[k] || {};
+      candidatos.push({ id: 'ag_' + k, nombre: [a.nom, a.ape].filter(Boolean).join(' '), nombreLista: [a.pre, a.nom, a.ape].filter(Boolean).join(' '), org: a.org || '', mail: normMail(a.mail) });
+    }
+    for (const k of Object.keys(lista)) {
+      const l = lista[k] || {};
+      if (!candidatos.some(c => c.id === k)) {
+        candidatos.push({ id: k, nombre: l.n || '', nombreLista: l.n || '', org: l.o || '', mail: '' });
+      }
+    }
+    const apellidoNorm = norm(datos.ape).split(' ').pop();
+    const coincide = c => mismoNombre(c.nombre, nombreSinPre) ||
+      (c.mail && c.mail === datos.mail && norm(c.nombre).split(' ').pop() === apellidoNorm);
+    const yaConocido = candidatos.find(coincide);
+
+    // ¿Ya se registró por QR (extra) con ese nombre/correo? No duplicar.
+    const extraPrevio = Object.keys(extras).map(k => extras[k] || {}).find(e =>
+      mismoNombre(e.n || '', nombreSinPre) ||
+      (normMail(e.mail) === datos.mail && norm(e.n || '').split(' ').pop() === apellidoNorm));
+
+    const ahora = Date.now();
+    const updates = {};
+    let idPersona, nombreLista, orgLista;
+
+    if (yaConocido) {
+      // Ya estaba en la base (quizá pendiente o no actualizado): pasa a
+      // confirmado en el gestor y a llegado en la checklist, sin duplicar.
+      idPersona = yaConocido.id;
+      nombreLista = yaConocido.nombreLista || nombreCompleto;
+      orgLista = yaConocido.org || datos.org;
+    } else if (extraPrevio && extraPrevio.agId) {
+      idPersona = extraPrevio.agId;
+      nombreLista = extraPrevio.n || nombreCompleto;
+      orgLista = extraPrevio.o || datos.org;
+    } else {
+      // Persona nueva: entra al gestor como agregada (Sin identificar),
+      // confirmada, y a la checklist como llegada.
+      const idAg = 'qr' + ahora.toString(36) + Math.random().toString(36).slice(2, 6);
+      idPersona = 'ag_' + idAg;
+      nombreLista = nombreCompleto;
+      orgLista = datos.org;
+      updates['agregados/' + idAg] = {
+        g: 'sinid', pre: datos.pre, sex: datos.sex, nom: datos.nom, ape: datos.ape,
+        cargo: datos.cargo, ofi: datos.ofi, org: datos.org, tipo: datos.tipo,
+        mail: datos.mail, origen: 'qr', t: ahora
+      };
+    }
+
+    updates['estados/' + idPersona] = { e: 'confirmado', d: '', t: ahora };
+    updates['lista/' + idPersona] = { n: nombreLista, o: orgLista };
+    updates['checks/' + idPersona] = { t: firebase.database.ServerValue.TIMESTAMP };
+    if (!extraPrevio) {
+      const pushId = db.ref(BASE + '/extras').push().key;
+      updates['extras/' + pushId] = {
+        n: nombreLista, o: orgLista, cargo: datos.cargo, mail: datos.mail,
+        agId: idPersona, origen: 'qr', t: firebase.database.ServerValue.TIMESTAMP
+      };
+    }
+    await db.ref(BASE).update(updates);
+
+    $('formWrap').style.display = 'none';
+    $('exitoTxt').textContent = nombreLista + (orgLista ? ' · ' + orgLista : '');
+    $('exitoWrap').style.display = 'block';
+    window.scrollTo(0, 0);
+  } catch (e) {
+    mostrarError('We could not complete your registration. Please try again or ask the registration desk for help. / No pudimos completar el registro. Inténtelo de nuevo o pida ayuda en la mesa de registro.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Check in / Registrar llegada';
+  }
+});
+</script>
+</body>
+</html>
