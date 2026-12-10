@@ -66,20 +66,37 @@ function horaCorta(t) {
 }
 
 function hbar(label, val, maxv, color, txt) {
-  const w = Math.max(2, Math.round(val / maxv * 640));
+  // Ancho en % del riel, no en px fijos: con 640 px fijos, en ventanas donde
+  // el riel mide menos las barras altas se recortaban todas al mismo largo
+  // (ONDCP 7 y State 5 se veían iguales).
+  const w = maxv && val ? Math.max(3, Math.round(val / maxv * 100)) : 0;
   return '<div class="fila"><div class="et">' + esc(label) + '</div>'
-    + '<div class="barra"><div class="relleno" style="width:' + w + 'px;background:' + color + '"></div></div>'
+    + '<div class="barra"><div class="relleno" style="width:' + w + '%;background:' + color + '"></div></div>'
     + '<div class="num">' + esc(txt) + '</div></div>';
+}
+// Etiquetas del eje de horas: cada 30 min (cada 3 intervalos). Si el último
+// intervalo queda a solo 1 de la última etiqueta (p. ej. 13:00 y 13:10), se
+// salta la penúltima y se muestra la última, para que no se solapen
+// («13:00:10») y la última hora sí se vea.
+function etiquetaEje(i, n) {
+  if (n <= 6) return true;
+  if (i === n - 1) return true;
+  if (i % 3 !== 0) return false;
+  if ((n - 1) % 3 === 1 && i === n - 2) return false;
+  return true;
 }
 function svgBars(data, peakI) {
   const w = 720, h = 200, n = data.length, bw = w / n, maxv = Math.max.apply(null, data.map(d => d[1]));
+  // Las barras solo llegan hasta h-24: la más alta deja sitio arriba para su
+  // cantidad (antes llegaba a y=0 y la etiqueta quedaba fuera del SVG).
+  const tope = h - 24;
   let out = '<svg viewBox="0 0 ' + w + ' ' + (h + 28) + '" class="svg">';
   data.forEach((d, i) => {
-    const bh = Math.round(d[1] / maxv * h), x = Math.round(i * bw + 6), y = h - bh;
+    const bh = maxv ? Math.round(d[1] / maxv * tope) : 0, x = Math.round(i * bw + 6), y = h - bh;
     const col = i === peakI ? GOLD : NAVY;
     out += '<rect x="' + x + '" y="' + y + '" width="' + Math.round(bw - 12) + '" height="' + bh + '" rx="4" fill="' + col + '"/>';
     out += '<text x="' + Math.round(x + (bw - 12) / 2) + '" y="' + (y - 6) + '" class="v" text-anchor="middle">' + d[1] + '</text>';
-    if (i % 3 === 0 || i === n - 1) {
+    if (etiquetaEje(i, n)) {
       const anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
       out += '<text x="' + Math.round(x + (bw - 12) / 2) + '" y="' + (h + 18) + '" class="e" text-anchor="' + anchor + '">' + d[0] + '</text>';
     }
@@ -89,21 +106,61 @@ function svgBars(data, peakI) {
 function svgLine(labels, vals) {
   const w = 720, h = 200, n = vals.length, maxv = Math.max.apply(null, vals);
   const pad = 24, span = w - pad * 2, step = n > 1 ? span / (n - 1) : 0;
+  // La curva solo llega hasta y=24: el punto más alto deja sitio arriba para
+  // su cantidad (antes llegaba a y=0 y la etiqueta quedaba fuera del SVG,
+  // por eso solo se veía el 62).
+  const tope = 24, alto = h - tope;
+  // Cantidades: se rotula cada cambio de valor; con muchos puntos se rotula
+  // uno de cada 3 cambios para que no se solapen.
+  const pasoV = n > 30 ? 3 : 1;
   let pts = '', dots = '', labs = '', vt = '';
   vals.forEach((v, i) => {
-    const x = Math.round(pad + i * step), y = Math.round(h - v / maxv * h);
+    const x = Math.round(pad + i * step), y = maxv ? Math.round(tope + (1 - v / maxv) * alto) : h;
     pts += (i ? ' ' : '') + x + ',' + y;
     dots += '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + NAVY + '"/>';
-    if (i === 0 || i === n - 1 || (v !== vals[i - 1] && i % 3 === 0)) {
-      vt += '<text x="' + x + '" y="' + (y - 10) + '" class="v" text-anchor="middle">' + v + '</text>';
+    if (i === 0 || i === n - 1 || (v !== vals[i - 1] && i % pasoV === 0)) {
+      const anchorV = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
+      vt += '<text x="' + x + '" y="' + (y - 10) + '" class="v" text-anchor="' + anchorV + '">' + v + '</text>';
     }
-    if (i % 3 === 0 || i === n - 1) {
+    if (etiquetaEje(i, n)) {
       const anchor = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
       labs += '<text x="' + x + '" y="' + (h + 18) + '" class="e" text-anchor="' + anchor + '">' + labels[i] + '</text>';
     }
   });
   return '<svg viewBox="0 0 ' + w + ' ' + (h + 28) + '" class="svg"><polyline points="' + pts
     + '" fill="none" stroke="' + NAVY + '" stroke-width="3" stroke-linejoin="round"/>' + dots + vt + labs + '</svg>';
+}
+function svgPie(partes) {
+  // partes: [[etiqueta, valor, color], ...]. Torta con % dentro de cada
+  // porción (si cabe) y leyenda a la derecha con cantidad y %.
+  const total = partes.reduce((a, p) => a + p[1], 0);
+  if (!total) return '';
+  const cx = 110, cy = 110, r = 95;
+  let ang = -Math.PI / 2, out = '';
+  partes.forEach(p => {
+    if (!p[1]) return;
+    if (p[1] === total) {
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + p[2] + '"/>';
+      out += '<text x="' + cx + '" y="' + (cy + 5) + '" class="vp" text-anchor="middle">100%</text>';
+      return;
+    }
+    const a0 = ang, a1 = ang + p[1] / total * Math.PI * 2;
+    const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+    const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+    const grande = (a1 - a0) > Math.PI ? 1 : 0;
+    out += '<path d="M' + cx + ',' + cy + ' L' + x0.toFixed(1) + ',' + y0.toFixed(1)
+      + ' A' + r + ',' + r + ' 0 ' + grande + ' 1 ' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' Z" fill="' + p[2] + '"/>';
+    if (a1 - a0 >= 0.63) {
+      const am = (a0 + a1) / 2, lx = cx + r * 0.62 * Math.cos(am), ly = cy + r * 0.62 * Math.sin(am);
+      out += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 5).toFixed(1) + '" class="vp" text-anchor="middle">' + Math.round(p[1] / total * 100) + '%</text>';
+    }
+    ang = a1;
+  });
+  let leg = '';
+  partes.forEach(p => {
+    leg += '<div class="leg"><span class="sw" style="background:' + p[2] + '"></span><span class="lt">' + esc(p[0]) + '</span><b>' + p[1] + ' · ' + Math.round(p[1] / total * 100) + '%</b></div>';
+  });
+  return '<div class="torta"><svg viewBox="0 0 220 220" class="svgTorta">' + out + '</svg><div class="leyenda">' + leg + '</div></div>';
 }
 function mostrarAvisoInforme(msg) {
   let t = document.getElementById('avisoInforme');
@@ -184,13 +241,23 @@ function generarInformeChecklist(opts) {
     + '.num{width:64px;font-weight:600;font-size:14px}.svg{width:100%;height:auto}.svg .v{font-size:12px;font-weight:600;fill:' + NAVY + '}'
     + '.svg .e{font-size:11px;fill:#6b675f}ul{margin:6px 0;padding-left:20px;font-size:14px}li{margin:4px 0}'
     + 'footer{color:#6b675f;font-size:12px;border-top:1px solid #ddd6c9;margin-top:30px;padding-top:12px;line-height:1.6}'
-    + '.destacado{font-size:15px;line-height:1.6}.destacado b{color:' + NAVY + '}</style>';
+    + '.destacado{font-size:15px;line-height:1.6}.destacado b{color:' + NAVY + '}'
+    + '.torta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center}'
+    + '.svgTorta{width:220px;height:220px;flex:none}'
+    + '.svgTorta .vp{font-size:14px;font-weight:700;fill:#fff;paint-order:stroke;stroke:' + NAVY + ';stroke-width:3px}'
+    + '.leyenda{display:flex;flex-direction:column;gap:10px;min-width:220px}'
+    + '.leg{display:flex;align-items:center;gap:8px;font-size:14px}'
+    + '.leg .sw{width:16px;height:16px;border-radius:4px;flex:none}'
+    + '.leg .lt{flex:1}.leg b{color:' + NAVY + '}'
+    + '.btnPdf{position:fixed;right:16px;bottom:16px;z-index:50;background:' + NAVY + ';color:#fff;border:0;border-radius:999px;padding:13px 20px;font:700 14px Montserrat,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)}'
+    + '@media print{.no-print{display:none!important}body{background:#fff}}</style>';
 
   let html = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
     + '<title>Informe de asistencia — ' + esc(opts.titulo) + '</title>'
     + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
     + '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">'
     + css + '</head><body><div class="tricolor"></div>'
+    + '<button class="btnPdf no-print" onclick="window.print()" title="Abre el diálogo de imprimir: elige «Guardar como PDF» como destino">Descargar como PDF</button>'
     + '<header><h1>' + esc(opts.titulo) + '</h1><p>Informe de asistencia · ' + esc(opts.fecha || '') + (opts.hora ? ' · ' + esc(opts.hora) : '') + (opts.lugar ? ' · ' + esc(opts.lugar) : '') + '</p></header>'
     + '<div class="wrap"><p class="nota">Datos tomados de la checklist en vivo el ' + esc(fechaGen) + '.</p>'
     + '<div class="tarjetas">'
@@ -233,9 +300,8 @@ function generarInformeChecklist(opts) {
   html += '<h2>¿Cuántos hombres y cuántas mujeres vinieron?</h2>'
     + '<p class="destacado">Entre los ' + llegaron + ' que llegaron: <b>' + gen.mujeres + ' mujeres (' + (llegaron ? Math.round(gen.mujeres / llegaron * 100) : 0) + '%)</b> y <b>' + gen.hombres + ' hombres (' + (llegaron ? Math.round(gen.hombres / llegaron * 100) : 0) + '%)</b>. En ' + gen.sin_determinar + ' casos (' + (llegaron ? Math.round(gen.sin_determinar / llegaron * 100) : 0) + '%) el nombre no permitió determinarlo.</p>'
     + '<div class="card">'
-    + hbar('Mujeres', gen.mujeres, llegaron || 1, TEAL, gen.mujeres + ' · ' + (llegaron ? Math.round(gen.mujeres / llegaron * 100) : 0) + '%')
-    + hbar('Hombres', gen.hombres, llegaron || 1, NAVY, gen.hombres + ' · ' + (llegaron ? Math.round(gen.hombres / llegaron * 100) : 0) + '%')
-    + hbar('Sin determinar', gen.sin_determinar, llegaron || 1, GREY, gen.sin_determinar + ' · ' + (llegaron ? Math.round(gen.sin_determinar / llegaron * 100) : 0) + '%') + '</div>'
+    + (llegaron ? svgPie([['Mujeres', gen.mujeres, TEAL], ['Hombres', gen.hombres, NAVY], ['Sin determinar', gen.sin_determinar, GREY]])
+      : '<p class="destacado">Todavía no hay llegadas para clasificar por género.</p>') + '</div>'
     + '<p class="nota">En la lista completa de ' + total + ' confirmados la proporción era parecida: ' + genLista.mujeres + ' mujeres, ' + genLista.hombres + ' hombres y ' + genLista.sin_determinar + ' sin determinar. El género se infirió del primer nombre con un diccionario de nombres; los sin determinar son nombres ambiguos o poco comunes.</p>'
 
     + '<h2>¿De qué organizaciones vino más gente?</h2>';
