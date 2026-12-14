@@ -459,3 +459,124 @@ PERFILES_EX.push(
  "en": "Adriana Maldonado Ruiz is Minister and Alternate Representative of Colombia to the Organization of American States, at Colombia's Permanent Mission in Washington. In that role she supports the head of mission in the Permanent Council and in meetings of consultation of ministers of foreign affairs. She has also served as Colombia's interim representative and as alternate head of delegation in Summits of the Americas processes.\n\nHer career at the mission shows steady advancement within Colombia's diplomatic service. She was listed as first secretary and alternate representative at Permanent Council sessions (2012), then as counselor (2016) and minister counselor (2020). By 2022 she was minister plenipotentiary and alternate representative, speaking on inclusion, rights, and hemispheric political affairs. That continuity has given her a central role in Colombia's representation before the inter-American system.\n\nMaldonado Ruiz has also been linked to inter-American follow-up work, including the mechanism of the Belém do Pará Convention on violence against women. Her public work centers on multilateral diplomacy: preparing Colombia's positions, negotiating texts with other delegations, and sustaining the country's presence in the political bodies of the Organization of American States. In 2026 she was still listed in Colombia's delegation to meetings of consultation, alongside Ambassador Alejandro Ordóñez Maldonado as head of mission. Her name also appears in summit implementation review meetings as Colombia's alternate head of delegation."
 }
 );
+
+// Sincronización Hipopótamo tanda 2 14 dic 2026
+PERFILES_EX.push(
+{
+ "id": "tabai-belgacem",
+ "cat": "embajada",
+ "name": "Belgacem Tabai",
+ "fn": "Belgacem",
+ "ln": "Tabai",
+ "title": "Counselor, Permanent Mission of Algeria",
+ "title_es": "Consejero, Misión Permanente de Argelia",
+ "org": "Permanent Mission of Algeria",
+ "dep": "Ginebra",
+ "es": "Belgacem Tabai figura en el registro del evento vinculado a la Misión Permanente de Argelia. Listas oficiales de participantes de la Organización Mundial de la Propiedad Intelectual lo identifican como consejero de esa misión en Ginebra en reuniones celebradas entre 2023 y 2026.\n\nNo se localizó una biografía oficial pública con su formación o destinos anteriores. Esta ficha se limita, por tanto, al cargo diplomático comprobable en documentos multilaterales y a su vinculación institucional registrada en el evento.",
+ "en": "Belgacem Tabai appears in the event record linked to the Permanent Mission of Algeria. Official participant lists of the World Intellectual Property Organization identify him as a counselor of that mission in Geneva at meetings held between 2023 and 2026.\n\nNo public official biography with his education or previous postings was located. This entry is therefore limited to the diplomatic post verifiable in multilateral documents and to the institutional affiliation recorded at the event."
+},
+{
+ "id": "fosser-fredrik",
+ "cat": "embajada",
+ "name": "Fredrik Fosser",
+ "fn": "Fredrik",
+ "ln": "Fosser",
+ "title": "Linked to the Norwegian Embassy; Yale graduate (2026)",
+ "title_es": "Vinculado a la Embajada de Noruega; graduado de Yale (2026)",
+ "org": "Embassy of Norway",
+ "dep": "",
+ "es": "Fredrik Fosser figura en el registro del evento vinculado a la Embajada de Noruega, sin cargo especificado. Yale University lo identificó en mayo de 2026 como estudiante de último año, originario de Hærland, Noruega, y abanderado de Trumbull College en la ceremonia de graduación de su promoción.\n\nPhi Beta Kappa de Yale lo incluye entre los miembros de la promoción de 2026, con especialidad en Ciencia Política. No se verificó su cargo actual en la embajada, por lo que esta ficha no le atribuye una función diplomática concreta y se limita a su afiliación registrada y a su trayectoria universitaria comprobable.",
+ "en": "Fredrik Fosser appears in the event record linked to the Norwegian Embassy, with no title specified. Yale University identified him in May 2026 as a graduating senior from Hærland, Norway, and as a Trumbull College flag bearer at his class commencement ceremony.\n\nYale Phi Beta Kappa lists him among the members of the class of 2026, majoring in Political Science. His current embassy title was not verified, so this entry does not attribute a specific diplomatic function to him and is limited to his recorded affiliation and verifiable university background."
+},
+{
+ "id": "lukianchenko-yevheniia",
+ "cat": "embajada",
+ "name": "Yevheniia Lukianchenko",
+ "fn": "Yevheniia",
+ "ln": "Lukianchenko",
+ "title": "Public Diplomacy Counselor",
+ "title_es": "Consejera de Diplomacia Pública",
+ "org": "Embassy of Ukraine in the United States",
+ "dep": "",
+ "es": "Yevheniia Lukianchenko es consejera de Diplomacia Pública de la Embajada de Ucrania en los Estados Unidos. Desde ese cargo participa en iniciativas culturales y de comunicación dirigidas al público estadounidense, entre ellas la presentación de una audioguía en ucraniano del Museum of the American Revolution.\n\nAntes de llegar a Washington fue asesora de la Oficina de la Viceprimera Ministra para la Integración Europea y Euroatlántica de Ucrania. En 2019 trabajaba como asistente de asesoramiento de Mustafa Dzhemilev, diputado del pueblo de Ucrania y dirigente histórico del pueblo tártaro de Crimea.\n\nEse mismo año fue coautora, con Tymur Korotkyi y Nataliia Khendel, de un artículo sobre la Declaración de Crimea y su papel en la desocupación de la península. Su trayectoria combina trabajo parlamentario, integración europea y diplomacia pública en un momento marcado por la guerra y por la defensa internacional de la integridad territorial ucraniana.",
+ "en": "Yevheniia Lukianchenko is Public Diplomacy Counselor at the Embassy of Ukraine in the United States. In that role she takes part in cultural and communications initiatives aimed at the American public, including the launch of a Ukrainian-language audio tour at the Museum of the American Revolution.\n\nBefore coming to Washington she was an advisor in the Office of the Deputy Prime Minister for European and Euro-Atlantic Integration of Ukraine. In 2019 she worked as an advisory assistant to Mustafa Dzhemilev, a people's deputy of Ukraine and historic leader of the Crimean Tatar people.\n\nThat same year she co-authored, with Tymur Korotkyi and Nataliia Khendel, an article on the Crimea Declaration and its role in the de-occupation of the peninsula. Her career combines parliamentary work, European integration, and public diplomacy at a time marked by war and by the international defense of Ukraine's territorial integrity."
+},
+{
+ "id": "smid-maja",
+ "cat": "embajada",
+ "name": "Maja Smid",
+ "fn": "Maja",
+ "ln": "Smid",
+ "title": "Minister Counselor",
+ "title_es": "Ministra consejera",
+ "org": "Embassy of Slovenia",
+ "dep": "",
+ "es": "Maja Smid figura en el registro del evento vinculada a la Embajada de Eslovenia. Una crónica social de enero de 2025 la identifica como ministra consejera del Ministerio de Relaciones Exteriores y Asuntos Europeos de Eslovenia, cargo de alto nivel dentro del servicio diplomático de su país.\n\nEn 2015 era consejera de la Misión Permanente de Eslovenia ante la Oficina de las Naciones Unidas en Ginebra, según documentos oficiales de participantes. No se localizó una biografía completa ni confirmación independiente de su función exacta actual en Washington, por lo que esta ficha se limita a los cargos diplomáticos comprobables.",
+ "en": "Maja Smid appears in the event record linked to the Embassy of Slovenia. A social chronicle from January 2025 identifies her as a minister counselor of Slovenia's Ministry of Foreign and European Affairs, a senior rank within her country's diplomatic service.\n\nIn 2015 she was a counselor at the Permanent Mission of Slovenia to the United Nations Office at Geneva, according to official participant documents. No complete biography or independent confirmation of her exact current function in Washington was located, so this entry is limited to her verifiable diplomatic posts."
+},
+{
+ "id": "torres-nestor",
+ "cat": "embajada",
+ "name": "Nestor Torres",
+ "fn": "Nestor",
+ "ln": "Torres",
+ "title": "Spokesperson",
+ "title_es": "Portavoz",
+ "org": "Embassy of Guatemala",
+ "dep": "",
+ "es": "Nestor Torres es portavoz de la Embajada de Guatemala en Washington, según una nota de Capital News Service publicada en marzo de 2024 sobre el caso del periodista guatemalteco José Rubén Zamora. En esa función atiende consultas de medios y transmite la posición oficial de la misión diplomática.\n\nNo se localizó una biografía pública con su formación, destinos anteriores o fecha de llegada a Washington. Esta ficha se limita al cargo comprobable y no debe confundirse con el flautista puertorriqueño del mismo nombre.",
+ "en": "Nestor Torres is spokesperson for the Embassy of Guatemala in Washington, according to a Capital News Service article published in March 2024 on the case of Guatemalan journalist José Rubén Zamora. In that role he handles media inquiries and conveys the diplomatic mission's official position.\n\nNo public biography with his education, previous postings, or arrival date in Washington was located. This entry is limited to his verifiable post and he should not be confused with the Puerto Rican flutist of the same name."
+},
+{
+ "id": "reyes-maria",
+ "cat": "embajada",
+ "name": "Maria Eugenia Reyes",
+ "fn": "Maria Eugenia",
+ "ln": "Reyes",
+ "title": "Ecuador Delegation",
+ "title_es": "Delegación de Ecuador",
+ "org": "Embassy of Ecuador",
+ "dep": "",
+ "es": "Maria Eugenia Reyes figura en el registro del evento vinculada a la Embajada de Ecuador. Una lista de participantes de la Comisión Interamericana para el Control del Abuso de Drogas de 2020 incluye a Maria Eugenia Reyes Baquerizo dentro de la delegación ecuatoriana, junto al representante permanente ante la Organización de los Estados Americanos.\n\nNo se verificó su cargo exacto actual ni una biografía pública. Esta ficha se limita a su vinculación con la representación ecuatoriana en Washington y a su participación comprobable en una delegación oficial ante un órgano interamericano.",
+ "en": "Maria Eugenia Reyes appears in the event record linked to the Embassy of Ecuador. A 2020 participant list of the Inter-American Drug Abuse Control Commission includes Maria Eugenia Reyes Baquerizo within the Ecuadorian delegation, alongside the permanent representative to the Organization of American States.\n\nHer exact current title and a public biography were not verified. This entry is limited to her link with Ecuador's representation in Washington and her verifiable participation in an official delegation to an inter-American body."
+},
+{
+ "id": "stojanovic-petar",
+ "cat": "embajada",
+ "name": "Petar Stojanovic",
+ "fn": "Petar",
+ "ln": "Stojanovic",
+ "title": "First Counselor",
+ "title_es": "Primer consejero",
+ "org": "Embassy of the Republic of Serbia",
+ "dep": "",
+ "es": "Petar Stojanović fue nombrado primer consejero de la Embajada de Serbia en Washington, según una nota publicada el 20 de noviembre de 2026 que cita confirmación de la propia embajada. Su llegada llamó la atención porque no se le conocían destinos diplomáticos previos.\n\nStojanović es arquitecto y urbanista, con al menos diecisiete años de experiencia en el sector privado y en planificación municipal. Trabajó con la empresa griega Elvial y fue secretario de la Comisión de Planificación del municipio belgradense de Grocka, donde intervino en asuntos de ordenamiento urbano.\n\nSu perfil es inusual para un cargo diplomático de ese nivel, habitualmente ocupado por funcionarios de carrera. Esta ficha recoge el nombramiento y la trayectoria profesional comprobables, sin atribuirle funciones específicas dentro de la embajada que no consten en fuentes públicas.",
+ "en": "Petar Stojanović was appointed first counselor of the Embassy of Serbia in Washington, according to an article published on November 20, 2026, citing confirmation from the embassy itself. His arrival drew attention because no previous diplomatic postings were known for him.\n\nStojanović is an architect and urban planner, with at least seventeen years of experience in the private sector and in municipal planning. He worked with the Greek company Elvial and served as secretary of the Planning Commission of the Belgrade municipality of Grocka, where he dealt with urban planning matters.\n\nHis profile is unusual for a diplomatic post of that level, usually held by career officials. This entry records his appointment and verifiable professional background, without attributing specific embassy functions to him that are not documented in public sources."
+},
+{
+ "id": "carino-felipe",
+ "cat": "embajada",
+ "name": "Felipe Carino",
+ "fn": "Felipe",
+ "ln": "Carino",
+ "title": "Deputy Chief of Mission",
+ "title_es": "Jefe adjunto de misión",
+ "org": "Philippine Embassy",
+ "dep": "",
+ "es": "Felipe F. Cariño III es jefe adjunto de misión de la Embajada de Filipinas en Washington, segundo cargo de la representación diplomática. Asumió esa función hacia mayo de 2026, según comunicaciones de la propia embajada, y en noviembre de ese año actuó como encargado de negocios en un encuentro con líderes de la comunidad filipina.\n\nAntes de Washington, Cariño fue cónsul en Nueva York y director de la sección económica del Consulado General de Filipinas en esa ciudad, al menos en 2016. También consta vinculado en 2013 a la unidad de asistencia a nacionales del consulado neoyorquino, encargada de apoyar a ciudadanos filipinos en situaciones de vulnerabilidad.\n\nSu trayectoria combina trabajo consular, promoción económica y relación con la diáspora filipina en los Estados Unidos. En Washington participa en actividades comunitarias, asuntos consulares y de inmigración, y encuentros con estudiantes y organizaciones filipino-estadounidenses.",
+ "en": "Felipe F. Cariño III is deputy chief of mission of the Philippine Embassy in Washington, the second-ranking post in the diplomatic representation. He assumed that function around May 2026, according to the embassy's own communications, and in November of that year acted as chargé d'affaires at a meeting with Filipino community leaders.\n\nBefore Washington, Cariño served as consul in New York and director of the economic section of the Philippine Consulate General in that city, at least in 2016. He is also documented in 2013 with the New York consulate's assistance-to-nationals unit, which supports Filipino citizens in vulnerable situations.\n\nHis career combines consular work, economic promotion, and engagement with the Filipino diaspora in the United States. In Washington he takes part in community activities, consular and immigration matters, and meetings with Filipino American students and organizations."
+},
+{
+ "id": "manucharyan-zaruhi",
+ "cat": "embajada",
+ "name": "Zaruhi Manucharyan",
+ "fn": "Zaruhi",
+ "ln": "Manucharyan",
+ "title": "Linked to the Embassy of Armenia; former ministerial press secretary",
+ "title_es": "Vinculada a la Embajada de Armenia; exsecretaria de prensa ministerial",
+ "org": "Embassy of Armenia",
+ "dep": "",
+ "es": "Zaruhi Manucharyan figura en el registro del evento vinculada a la Embajada de Armenia, sin cargo especificado. Su trayectoria pública anterior se desarrolló en comunicación gubernamental en Ereván, como secretaria de prensa y portavoz principal del ministro de Trabajo y Asuntos Sociales de Armenia.\n\nConsta en ese cargo al menos entre 2021 y febrero de 2024. En esa función comunicó programas de empleo, vivienda y apoyo social, incluidos los dirigidos a personas desplazadas por la fuerza desde Nagorno Karabaj tras el conflicto con Azerbaiyán.\n\nNo se verificó su función exacta actual en la embajada en Washington. Esta ficha se centra, por tanto, en su experiencia comprobable en comunicación pública y política social, sin atribuirle un cargo diplomático concreto.",
+ "en": "Zaruhi Manucharyan appears in the event record linked to the Embassy of Armenia, with no title specified. Her previous public career developed in government communications in Yerevan, as press secretary and principal spokesperson for Armenia's Minister of Labor and Social Affairs.\n\nShe is documented in that post at least between 2021 and February 2024. In that role she communicated employment, housing, and social support programs, including those aimed at people forcibly displaced from Nagorno-Karabakh after the conflict with Azerbaijan.\n\nHer exact current function at the embassy in Washington was not verified. This entry therefore centers on her verifiable experience in public communication and social policy, without attributing a specific diplomatic title to her."
+}
+);
