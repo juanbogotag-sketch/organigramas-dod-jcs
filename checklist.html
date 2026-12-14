@@ -238,11 +238,11 @@ function renderLista() {
     const llego = !!checks[g.id];
     if (filtro === 'faltan' && llego) continue;
     if (filtro === 'llegaron' && !llego) continue;
-    if (q && !norm(g.n + ' ' + g.o).includes(q)) continue;
+    if (q && !norm(g.n + ' ' + (g.c || '') + ' ' + g.o).includes(q)) continue;
     visibles++;
     const row = document.createElement('div');
     row.className = 'invitado' + (llego ? ' llego' : '');
-    row.innerHTML = '<div class="check">✓</div><div class="quien"><div class="nombre">' + escH(g.n) + '</div><div class="org">' + escH(g.o || '') + '</div></div>' + (llego ? '<div class="hora">' + horaFmtH(checks[g.id].t) + '</div>' : '');
+    row.innerHTML = '<div class="check">✓</div><div class="quien"><div class="nombre">' + escH(g.n) + '</div><div class="org">' + escH([g.c, g.o].filter(Boolean).join(' · ')) + '</div></div>' + (llego ? '<div class="hora">' + horaFmtH(checks[g.id].t) + '</div>' : '');
     row.addEventListener('click', () => toggle(g.id));
     frag.appendChild(row);
   }
@@ -308,7 +308,7 @@ $('btnGuardarExtra').addEventListener('click', () => {
 });
 $('btnCsv').addEventListener('click', () => {
   const filas = [['Tipo', 'Nombre', 'Organización', 'Hora de llegada']];
-  for (const g of INVITADOS) if (checks[g.id]) filas.push(['Invitado', g.n, g.o || '', horaFmtH(checks[g.id].t)]);
+  for (const g of INVITADOS) if (checks[g.id]) filas.push(['Invitado', g.n, [g.c, g.o].filter(Boolean).join(' · '), horaFmtH(checks[g.id].t)]);
   const visCsv = extrasVisibles();
   for (const id of Object.keys(visCsv)) filas.push(['No estaba en lista', visCsv[id].n, [visCsv[id].cargo, visCsv[id].o].filter(Boolean).join(' · '), horaFmtH(visCsv[id].t)]);
   const csv = filas.map(f => f.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
@@ -373,7 +373,7 @@ if (FB_CONFIG && window.firebase) {
   db.ref('asistencia/hipopotamo/' + EVENTO_KEY + '/lista').on('value', s => {
     const v = s.val();
     if (v && typeof v === 'object') {
-      const arr = Object.keys(v).map(k => ({ id: k, n: (v[k] && v[k].n) || '', o: (v[k] && v[k].o) || '' })).filter(g => g.n);
+      const arr = Object.keys(v).map(k => ({ id: k, n: (v[k] && v[k].n) || '', o: (v[k] && v[k].o) || '', c: (v[k] && v[k].c) || '' })).filter(g => g.n);
       INVITADOS = arr; renderTodo();
     }
   });
