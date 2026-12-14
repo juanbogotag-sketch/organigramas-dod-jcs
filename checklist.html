@@ -168,7 +168,8 @@
 const EVENTOS_CHECKLIST = {
   'protegiendo-americas': { nombre: 'Protegiendo las Américas', fecha: 'Miércoles 9 de diciembre de 2026', hora: '9:30 a. m. – 12:30 p. m.', lugar: 'Residencia de la Embajadora de Colombia en Washington' },
   'clases-salsa': { nombre: 'Clases de Salsa', fecha: 'Jueves 3 de diciembre de 2026', hora: '6:30 p. m.', lugar: '' },
-  'clases-salsa-10': { nombre: 'Clases de Salsa', fecha: 'Jueves 10 de diciembre de 2026', hora: '6:30 p. m.', lugar: '' }
+  'clases-salsa-10': { nombre: 'Clases de Salsa', fecha: 'Jueves 10 de diciembre de 2026', hora: '6:30 p. m.', lugar: '' },
+  'musical-heritage': { nombre: "Colombia's Pacific Musical Heritage", fecha: 'Martes 15 de diciembre de 2026', hora: '6:30 p. m.', lugar: 'Residencia de la Embajadora de Colombia en Washington' }
 };
 const EVENTO = EVENTOS_CHECKLIST[new URLSearchParams(location.search).get('evento')] || EVENTOS_CHECKLIST['clases-salsa'];
 const EVENTO_KEY = new URLSearchParams(location.search).get('evento') in EVENTOS_CHECKLIST ? new URLSearchParams(location.search).get('evento') : 'clases-salsa';
@@ -284,8 +285,12 @@ document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', ()
   document.querySelectorAll('.chip').forEach(c => c.classList.remove('act'));
   ch.classList.add('act'); filtro = ch.dataset.f; renderLista();
 }));
-// QR de registro en puerta: solo para Protegiendo las Américas.
-if (EVENTO_KEY === 'protegiendo-americas') {
+// QR de registro en puerta: Protegiendo las Américas y Musical Heritage.
+if (EVENTO_KEY === 'protegiendo-americas' || EVENTO_KEY === 'musical-heritage') {
+  if (EVENTO_KEY === 'musical-heritage') {
+    document.querySelector('#qrPlaFondo img').src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeoAAAHqAQAAAADjFjCXAAAEiElEQVR4nO2dQY7jOAxFP8cGsrSBOUAdxbnBHKnRR6ob2EfJARqwlgXI4CxISnLXzs5MOvDnIqhYfnAMEJRIfqlEccKWv87QAHHixIn/b3gSt3sSkXvqISIiQBLBMgJ27Q4AiFER6Z/ydOIXxKG6dqqqqphUVechNwPA4AN2bY6vhs1v/e7EX4t75EoimNZOdR5URUYASD2wjJtg0hxQEpH7855O/NL4kN3DkERUVwAYvkRndIplBMwJ/6OnE78MvneiTmV63FQmm1A3sYXc9Ogzps+bypOfTvyauHmdl0/SCEUCFGkEps8uA+nvjGXsgOUjx32DAkhPeDrx6+KbeNKKTuUOQO7ozMHs648VwPToIffUA4uI+Krv9T+e+BvivUcuswxdRohacBs7KNK2m1aHEvCe8XTi18S9QGK1kSED0woA6NSziYh6mFavnHj5hJUT4ofNanW6AqqaoTOAKJ9k+AcQfw2q/hX0OuJHzZxuHrSENA9uNdaFT4bN6BjriJ8xcy5rN2hGnWs99A3Z2xczPBw6pkqvI34c71R/jiVzTT2AdFPLV2Et2M2aFljGWPBZ0fj1P574G+JNNrFrwQK1BRYLuTab4LqO+AmLHCKWanXlZtPsivbDJlx2/4mfsyotCUFJm7TaV/e6zkathkKvI37cosmv2l5T9z9zRxNDFeGT5bXMJogftkhQu9a5vHxSiya5nWFnsF5H/JS51w1FPGcNiq6IN8uSDsX/NIP1OuInrC7adv4X2cQcTtgW7daSzb71uxN/FR5ZwgoAqPlCvYYmw20weh3x47Zb10Ui0SQNa7kvKiwx4XKGJX7UmvRhWoFaG/kW8KI3VkfpdcQPWW/pAwCXES8CKJB7dX1dl2HS4kff3gfk808nfk287JvYBECXZdLNrklcgw3Y6Kffh+Wf9fzTiV8TD/EIqoIuOhJzCDqjD1Z1KOyIET9jve/RGX71AvQQDJ1iGX8BwCaY5q0H0q2kr53K9JCQsb/1uxN/FV5KdXVjfwiKzWrROOp1rUrgrd+d+KvwUDXVRFZz9GGLrzVdsir3ZOWE+GFr2hJFVVf7YLVB0VROUPXFb/3uxF+IDxkiHxm+xRWdyj3aYjqHtNhuXz6+JPTFz3k68WviSQTTo/d1nZ0fJjcVGetW2E3kx+Om5n+TZujPD9briB81b4Gh7TlUzYmfJNZoA0LBzhmW+HFr94hFR9aHSjN2Llr22QaodCJ+yuouCG/B1qIxgMgmfN9izWYZ64ifsNji2iayUTkpgiYgjqKo8Y+VE+KHrZlX6/bEKjwBdooUN8Y64qdMGytV4t8VxM0RJyUc0uuIH7aq24zug37vSKBu2aG+jvjTehNlK6LvR2xj3W7fxO6wHXod8UPmTS7UAl3e39BOqbvT7RjriD8F30T10Tf6OtV1Ez+c/eNLIpvdeEIs8Wfhqfdm7CK3OKF4yIhznnqgHN3py8E/6McTfzfci3ZDbYFt4rNp+QcT0wqIjJs0DYo/4scTfzv89xz221EANuAfXhsGKyfEz5jwP3USJ078Avi/6WiiN3O/AUgAAAAASUVORK5CYII=';
+    document.querySelector('.qrpla-url').textContent = 'juanbogotag-sketch.github.io/organigramas-dod-jcs/registro-musical-heritage.html?evento=musical-heritage';
+  }
   $('btnQrPla').style.display = 'inline-block';
   $('btnQrPla').addEventListener('click', () => $('qrPlaFondo').classList.add('abierto'));
   $('btnQrPlaCerrar').addEventListener('click', () => $('qrPlaFondo').classList.remove('abierto'));
