@@ -404,3 +404,4 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 14 dic 2026 ~12:14 EST — Monaguillo EN CURSO: sincronización gestores de eventos con base de perfiles (cotejo, perfiles nuevos ~250 palabras ES/EN con foto, revisión final de toda la base). Orden directa de Juan Pablo en chat.
 
 - 14 dic 2026 ~12:45 EST — Monaguillo PUBLICADO (tanda 1 sincronización eventos-perfiles): 136 perfiles nuevos + 60 completados a ~250 palabras + 19 fotos, verificado en vivo con ?verificacion=1. Quedan 218 faltantes de eventos (mayoría invitados privados/staffers sin biografía) y huecos de base; estado en workspace sincronizacion_eventos_perfiles/ESTADO.md. Sigue EN CURSO para continuar tras renovación.
+- 14 dic 2026 ~16:21 EST — Monaguillo EN CURSO (continuación hoy, orden de Juan Pablo «Sigue hoy»): sincronización eventos-perfiles, tandas siguientes de faltantes con biografía confiable y huecos de texto/foto de la base.
