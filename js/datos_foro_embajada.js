@@ -580,3 +580,84 @@ PERFILES_EX.push(
  "en": "Zaruhi Manucharyan appears in the event record linked to the Embassy of Armenia, with no title specified. Her previous public career developed in government communications in Yerevan, as press secretary and principal spokesperson for Armenia's Minister of Labor and Social Affairs.\n\nShe is documented in that post at least between 2021 and February 2024. In that role she communicated employment, housing, and social support programs, including those aimed at people forcibly displaced from Nagorno-Karabakh after the conflict with Azerbaijan.\n\nHer exact current function at the embassy in Washington was not verified. This entry therefore centers on her verifiable experience in public communication and social policy, without attributing a specific diplomatic title to her."
 }
 );
+
+PERFILES_EX.push(
+{
+ "id": "kenkadze-david",
+ "cat": "embajada",
+ "name": "David Kenkadze",
+ "fn": "David",
+ "ln": "Kenkadze",
+ "title": "First Secretary, Embassy of Georgia",
+ "title_es": "Primer secretario, Embajada de Georgia",
+ "org": "Embassy of Georgia",
+ "dep": "Washington",
+ "es": "David Kenkadze figura en el registro del evento vinculado a la Embajada de Georgia ante los Estados Unidos. Listas de participantes de las reuniones del Fondo Monetario Internacional y el Banco Mundial lo identifican como primer secretario de esa embajada.\n\nNo se localizó una biografía oficial pública con su formación o destinos anteriores, y los resultados homónimos corresponden a otra persona. Esta ficha se limita, por tanto, al cargo diplomático comprobable en la lista multilateral citada y a su vinculación institucional registrada en el evento.",
+ "en": "David Kenkadze appears in the event record linked to the Embassy of Georgia to the United States. Participant lists for the International Monetary Fund and World Bank Meetings identify him as first secretary of that embassy.\n\nNo public official biography with his education or previous postings was located, and results under the same name refer to a different person. This entry is therefore limited to the diplomatic post verifiable in the multilateral list cited and to the institutional affiliation recorded at the event."
+},
+{
+ "id": "baleitilagica-eva",
+ "cat": "embajada",
+ "name": "Eva Baleitilagica",
+ "fn": "Eva",
+ "ln": "Baleitilagica",
+ "title": "First Secretary, Embassy of Fiji",
+ "title_es": "Primera secretaria, Embajada de Fiji",
+ "org": "Embassy of Fiji",
+ "dep": "Washington",
+ "es": "Eva Baleitilagica es primera secretaria de la Embajada de Fiji en Washington, según el directorio oficial de personal del Ministerio de Relaciones Exteriores de Fiji. En el evento se registró con ese cargo y esa embajada.\n\nComunicaciones oficiales del mismo ministerio la muestran apoyando al embajador Ilisoni Vuidreketi junto al segundo secretario y al personal consular y ejecutivo de la misión, en funciones de política exterior, comercio, servicios consulares y cooperación regional. Una nota oficial anterior la ubica como tercera secretaria en la Misión Permanente de Fiji ante las Naciones Unidas, en Nueva York, acompañando la presentación de credenciales del embajador ante Cuba.\n\nNo se localizó una biografía oficial pública con su formación. Esta ficha se limita, por tanto, a los destinos diplomáticos comprobables en fuentes oficiales fiyianas.",
+ "en": "Eva Baleitilagica is first secretary of the Embassy of Fiji in Washington, according to the official staff directory of Fiji's Ministry of Foreign Affairs. At the event she was recorded with that post and embassy.\n\nOfficial communications from the same ministry show her supporting Ambassador Ilisoni Vuidreketi alongside the second secretary and the mission's consular and executive staff, in foreign policy, trade, consular services, and regional cooperation. An earlier official note places her as third secretary at Fiji's Permanent Mission to the United Nations, in New York, accompanying the ambassador's presentation of credentials to Cuba.\n\nNo public official biography with her education was located. This entry is therefore limited to the diplomatic postings verifiable in official Fijian sources."
+},
+{
+ "id": "arakelyan-tamar",
+ "cat": "embajada",
+ "name": "Tamar Arakelyan",
+ "fn": "Tamar",
+ "ln": "Arakelyan",
+ "title": "Third Secretary, Embassy of Armenia",
+ "title_es": "Tercera secretaria, Embajada de Armenia",
+ "org": "Embassy of Armenia",
+ "dep": "Washington",
+ "es": "Tamar Arakelyan figura en el registro del evento como tercera secretaria de la Embajada de Armenia. Actas oficiales del Comité de Ciudades Hermanas de Alexandria (2026) la incluyen entre los asistentes institucionales, y un documento de la Unesco la lista como miembro por Armenia en una sesión de 2024.\n\nNo se localizó una biografía oficial pública con su formación o destinos anteriores. Esta ficha se limita, por tanto, al cargo registrado en el evento y a su presencia comprobable en documentos institucionales citados.",
+ "en": "Tamar Arakelyan appears in the event record as third secretary of the Embassy of Armenia. Official minutes of the Alexandria Sister Cities Committee (2026) include her among institutional attendees, and a UNESCO document lists her as a member for Armenia at a 2024 session.\n\nNo public official biography with her education or previous postings was located. This entry is therefore limited to the post recorded at the event and to her verifiable presence in the institutional documents cited."
+},
+{
+ "id": "oxenford-alejandro",
+ "cat": "embajada",
+ "name": "Alejandro Oxenford",
+ "fn": "Alejandro",
+ "ln": "Oxenford",
+ "title": "Ambassador of Argentina to the United States",
+ "title_es": "Embajador de Argentina ante los Estados Unidos",
+ "org": "Embassy of Argentina",
+ "dep": "Washington, D.C.",
+ "es": "Alejandro Oxenford es embajador de la República Argentina ante los Estados Unidos desde febrero de 2025, designado por el presidente Javier Milei. Empresario, inversor y mecenas de las artes, aporta a la función diplomática su experiencia en la creación de empresas tecnológicas y en inversión, con el objetivo de fortalecer las relaciones entre los Estados Unidos y Argentina. Habla español, inglés y portugués.\n\nAntes de sus emprendimientos tecnológicos fue consultor senior de Boston Consulting Group. Fundó DeRemate, plataforma de comercio electrónico dirigida a América Latina, y cofundó OLX y letgo, mercados en línea con sede en Nueva York orientados, respectivamente, a Brasil, India y Europa del Este, y al mercado estadounidense. Ambas plataformas se convirtieron en líderes de su sector y alcanzaron la categoría de unicornio. Como inversor, lideró la salida a bolsa en Nasdaq de la sociedad de adquisición Alpha Capital y, más recientemente, ha invertido en empresas tecnológicas estadounidenses en etapa temprana a través de Myelin Venture Capital.\n\nOxenford es licenciado en administración de empresas por la Universidad Católica Argentina y tiene una maestría en administración de empresas con distinción de la Escuela de Negocios de Harvard. Apoya a artistas e instituciones argentinas por medio de la Colección Oxenford y presidió la Fundación arteBA. Es miembro del Consejo de Asesores del presidente argentino, del Consejo Asesor Económico de la Universidad Torcuato Di Tella y de la junta de Endeavor Argentina, y fue reconocido como Líder Global Joven por el Foro Económico Mundial.",
+ "en": "Alejandro Oxenford has been ambassador of the Argentine Republic to the United States since February 2025, appointed by President Javier Milei. An entrepreneur, investor, and arts patron, he brings to diplomacy his experience building technology companies and investing, with the aim of fostering strong United States-Argentina relations. He is fluent in Spanish, English, and Portuguese.\n\nBefore his technology ventures, he was a senior consultant at Boston Consulting Group. He founded DeRemate, an e-commerce platform targeting Latin America, and co-founded OLX and letgo, New York-based online marketplaces aimed respectively at Brazil, India, and Eastern Europe, and at the United States market. Both platforms became market leaders and reached unicorn status. As an investor, he led the Nasdaq initial public offering of the special-purpose acquisition company Alpha Capital and, more recently, has invested in early-stage United States technology companies through Myelin Venture Capital.\n\nOxenford holds a bachelor's degree in business administration from the Catholic University of Argentina and a master's degree in business administration with distinction from Harvard Business School. He supports Argentine artists and institutions through the Oxenford Collection and chaired the arteBA Foundation. He is a member of the Argentine president's Advisory Council, the Economic Advisory Council at Torcuato Di Tella University, and the board of Endeavor Argentina, and was recognized as a Young Global Leader by the World Economic Forum."
+},
+{
+ "id": "baez-maria",
+ "cat": "embajada",
+ "name": "María Isabel Castillo Báez",
+ "fn": "María",
+ "ln": "Isabel Castillo Báez",
+ "title": "Ambassador of the Dominican Republic to the United States",
+ "title_es": "Embajadora de la República Dominicana ante los Estados Unidos",
+ "org": "Embassy of the Dominican Republic",
+ "dep": "Washington, D.C.",
+ "es": "María Isabel Castillo Báez es embajadora de la República Dominicana ante los Estados Unidos desde abril de 2025. Cuenta con más de veinte años de experiencia diplomática, desde que se unió al servicio exterior dominicano en 2002. Antes de llegar a Washington fue embajadora ante los Estados Unidos Mexicanos (2025), donde fortaleció la cooperación y las relaciones comerciales y de inversión entre ambos países.\n\nAntes de ingresar al servicio diplomático trabajó como abogada de propiedad intelectual en Castillo y Castillo, en la República Dominicana; Ladas & Parry, en Nueva York, y González Calvillo, en Ciudad de México. Entre 2002 y 2005, y de nuevo entre 2009 y 2020, ocupó cargos en la Embajada dominicana en México, con amplia experiencia en las relaciones bilaterales, y lideró la iniciativa que creó la Cámara Binacional de Comercio México-República Dominicana, de cuya junta directiva sigue siendo miembro.\n\nEs doctora en derecho, magna cum laude, por la Universidad Iberoamericana de Santo Domingo. Tiene dos maestrías de la Universidad de Columbia: una en derecho, con reconocimiento al mérito de la Escuela Parker en Derecho Extranjero y Comparado, y otra en asuntos internacionales, con concentraciones en desarrollo latinoamericano y económico. También cursó el certificado de civilización francesa de La Sorbona y estudios de negocios e intercambios comerciales internacionales en la Universidad de Harvard. Ha recibido reconocimientos de la Alcaldía Miguel Hidalgo, la revista El Dinero, el Congreso mexicano y el Cabildo de Atlixco, además de la Medalla al Mérito a la Mujer Dominicana (2025). Domina el inglés y el francés, está casada y tiene tres hijos.",
+ "en": "María Isabel Castillo Báez has been ambassador of the Dominican Republic to the United States since April 2025. She has more than twenty years of diplomatic experience, having joined the Dominican foreign service in 2002. Before coming to Washington, she was ambassador to Mexico (2025), where she strengthened cooperation and trade and investment relations between the two countries.\n\nBefore joining the diplomatic service, she worked as an intellectual property lawyer at Castillo y Castillo in the Dominican Republic, Ladas & Parry in New York, and González Calvillo in Mexico City. From 2002 to 2005, and again from 2009 to 2020, she held posts at the Dominican Embassy in Mexico, gaining extensive experience in bilateral relations, and led the initiative that created the Mexico-Dominican Republic Binational Chamber of Commerce, on whose board she still serves.\n\nShe holds a doctorate in law, magna cum laude, from Universidad Iberoamericana in Santo Domingo. She has two master's degrees from Columbia University: one in law, with merit recognition from the Parker School of Foreign and Comparative Law, and one in international affairs, with concentrations in Latin American and economic development. She also completed the French civilization certificate at the Sorbonne and studies in business and international trade at Harvard University. She has received honors from the Miguel Hidalgo borough government, El Dinero magazine, the Mexican Congress, and the Atlixco municipal council, as well as the Dominican Women's Merit Medal (2025). She is fluent in English and French, is married, and has three children."
+},
+{
+ "id": "lavayen-sergio",
+ "cat": "embajada",
+ "name": "Sergio Rodrigo Gutiérrez Lavayén",
+ "fn": "Sergio",
+ "ln": "Rodrigo Gutiérrez Lavayén",
+ "title": "Chargé d'affaires ad interim of Bolivia to the United States",
+ "title_es": "Encargado de negocios interino de Bolivia en los Estados Unidos",
+ "org": "Embassy of the Plurinational State of Bolivia",
+ "dep": "Washington, D.C.",
+ "es": "Sergio Rodrigo Gutiérrez Lavayén es encargado de negocios interino de la Embajada del Estado Plurinacional de Bolivia en Washington. Fue presentado en ese cargo en junio de 2026, en la rendición pública de cuentas inicial de la embajada, y en agosto de 2026 encabezó la conmemoración de los 201 años de la independencia de Bolivia, donde destacó el nuevo enfoque del Gobierno del presidente Rodrigo Paz. Bolivia y los Estados Unidos no tienen embajadores desde 2008 y mantienen sus relaciones por medio de encargados de negocios. No se localizó una biografía oficial pública con su formación o destinos anteriores.",
+ "en": "Sergio Rodrigo Gutiérrez Lavayén is chargé d'affaires ad interim of the Embassy of the Plurinational State of Bolivia in Washington. He was introduced in that role in June 2026, at the embassy's initial public accountability report, and in August 2026 led the commemoration of the 201st anniversary of Bolivia's independence, highlighting the new approach of President Rodrigo Paz's government. Bolivia and the United States have had no ambassadors since 2008 and maintain relations through chargés d'affaires. No public official biography with his education or previous postings was located."
+}
+);
