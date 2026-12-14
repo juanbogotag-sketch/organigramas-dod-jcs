@@ -441,3 +441,20 @@ FICHAS_EX.push(
  "dep": ""
 }
 );
+
+// Sincronización eventos-perfiles tanda B 14 dic 2026
+PERFILES_EX.push(
+{
+ "id": "ruiz-adriana",
+ "cat": "embajada",
+ "name": "Adriana Maldonado Ruiz",
+ "fn": "Adriana Maldonado",
+ "ln": "Ruiz",
+ "title": "Minister, Alternate Representative of Colombia to the Organization of American States",
+ "title_es": "Ministra, representante alterna de Colombia ante la Organización de los Estados Americanos",
+ "org": "Misión Permanente de Colombia ante la OEA",
+ "dep": "Representación Alterna",
+ "es": "Adriana Maldonado Ruiz es ministra y representante alterna de Colombia ante la Organización de los Estados Americanos, en la Misión Permanente de Colombia en Washington. En esa función acompaña al jefe de misión en el Consejo Permanente y en reuniones de consulta de ministros de Relaciones Exteriores. También ha actuado como representante interina de Colombia y como jefa alterna de delegación en procesos de cumbres de las Américas.\n\nSu trayectoria en la misión muestra un ascenso sostenido dentro del servicio diplomático colombiano. Figuraba como primera secretaria y representante alterna en sesiones del Consejo Permanente (2012), luego como consejera (2016) y ministra consejera (2020). Para 2022 ya era ministra plenipotenciaria y representante alterna, con intervenciones sobre inclusión, derechos y asuntos políticos hemisféricos. Esa continuidad le ha dado un papel central en la representación colombiana ante el sistema interamericano.\n\nMaldonado Ruiz también ha estado vinculada a temas de seguimiento interamericano, entre ellos el mecanismo de la Convención de Belém do Pará sobre violencia contra las mujeres. Su trabajo público se concentra en la diplomacia multilateral: preparar posiciones de Colombia, negociar textos con otras delegaciones y sostener la presencia del país en los órganos políticos de la Organización de los Estados Americanos. En 2026 seguía figurando en la delegación colombiana ante reuniones de consulta, junto al embajador Alejandro Ordóñez Maldonado como jefe de misión.",
+ "en": "Adriana Maldonado Ruiz is Minister and Alternate Representative of Colombia to the Organization of American States, at Colombia's Permanent Mission in Washington. In that role she supports the head of mission in the Permanent Council and in meetings of consultation of ministers of foreign affairs. She has also served as Colombia's interim representative and as alternate head of delegation in Summits of the Americas processes.\n\nHer career at the mission shows steady advancement within Colombia's diplomatic service. She was listed as first secretary and alternate representative at Permanent Council sessions (2012), then as counselor (2016) and minister counselor (2020). By 2022 she was minister plenipotentiary and alternate representative, speaking on inclusion, rights, and hemispheric political affairs. That continuity has given her a central role in Colombia's representation before the inter-American system.\n\nMaldonado Ruiz has also been linked to inter-American follow-up work, including the mechanism of the Belém do Pará Convention on violence against women. Her public work centers on multilateral diplomacy: preparing Colombia's positions, negotiating texts with other delegations, and sustaining the country's presence in the political bodies of the Organization of American States. In 2026 she was still listed in Colombia's delegation to meetings of consultation, alongside Ambassador Alejandro Ordóñez Maldonado as head of mission. Her name also appears in summit implementation review meetings as Colombia's alternate head of delegation."
+}
+);
