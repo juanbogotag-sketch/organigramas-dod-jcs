@@ -1317,3 +1317,98 @@ PERFILES_EX.push(
  "en": "Antonio Leal Holguín is a consultant to the Latin America practice of Covington & Burling, the firm under which he registered for the event. He came to that role after directing the Latin America practice of Adam Smith, Esq., a law firm management consultancy, based in Bogotá and Santiago, Chile. There he led the firm's work in the region, including studies of the Latin American legal market based on interviews conducted in Spanish in several countries.\n\nBefore moving into consulting, Leal Holguín practiced law on corporate and project development teams at firms in New York and Bogotá, and worked as in-house counsel and as a government consultant. In the early 2010s he was practicing at a family-owned firm in Bogotá, where his interest in law firm management and innovation in the legal profession grew. He has also been a team leader at LawWithoutWalls, a global legal innovation initiative, and translated the book Tomorrowland, on the future of the profession, into Spanish.\n\nHe holds a law degree cum laude from Universidad de los Andes in Bogotá and a Master of Laws from Columbia University, where he was a Harlan Fiske Stone Scholar. He is fluent in English and Spanish. His career combines corporate practice, management consulting for law firms, and knowledge of the Latin American legal market."
 }
 );
+
+// Sincronización Hipopótamo tanda 2 14 dic 2026
+PERFILES_EX.push(
+{
+ "id": "blasco-antonio",
+ "cat": "otros",
+ "name": "Antonio Blasco",
+ "fn": "Antonio",
+ "ln": "Blasco",
+ "title": "Senior Governance Specialist (Financial Management), PEFA Secretariat",
+ "title_es": "Especialista sénior en gobernanza (gestión financiera), Secretaría PEFA",
+ "org": "World Bank",
+ "dep": "Secretaría PEFA",
+ "es": "Antonio Leonardo Blasco es especialista sénior en gobernanza, en el área de gestión financiera, de la Secretaría del programa de Gasto Público y Rendición de Cuentas Financieras, adscrita al Banco Mundial. Es argentino e integra esa secretaría desde 2020, donde apoya evaluaciones de sistemas de finanzas públicas y trabajos sobre gobernanza.\n\nBlasco ingresó al Banco Mundial en 1999, en la oficina de Buenos Aires. Su experiencia abarca América Latina, Europa del Este y África, con énfasis en gestión financiera pública, control interno y externo, contabilidad y auditoría. Ha sido líder de equipo y evaluador en evaluaciones realizadas en Azerbaiyán, Argentina, Colombia, Costa Rica, Guatemala, Panamá y Serbia.\n\nTambién ha participado como autor o colaborador en estudios sobre gobernanza y finanzas públicas. Su perfil combina trabajo técnico con gobiernos, evaluación comparada de instituciones presupuestales y difusión de buenas prácticas para fortalecer la rendición de cuentas en el uso de recursos públicos.",
+ "en": "Antonio Leonardo Blasco is a senior governance specialist, in financial management, with the Public Expenditure and Financial Accountability Secretariat, housed at the World Bank. He is Argentine and has been a member of that secretariat since 2020, where he supports assessments of public financial management systems and work on governance.\n\nBlasco joined the World Bank in 1999, in the Buenos Aires office. His experience covers Latin America, Eastern Europe, and Africa, with an emphasis on public financial management, internal and external control, accounting, and auditing. He has served as team leader and assessor in evaluations carried out in Azerbaijan, Argentina, Colombia, Costa Rica, Guatemala, Panama, and Serbia.\n\nHe has also contributed as an author or collaborator to studies on governance and public finance. His profile combines technical work with governments, comparative assessment of budget institutions, and dissemination of good practices to strengthen accountability in the use of public resources."
+},
+{
+ "id": "serrano-luz",
+ "cat": "otros",
+ "name": "Luz Angela Serrano",
+ "fn": "Luz Angela",
+ "ln": "Serrano",
+ "title": "Development Cooperation and Project Management",
+ "title_es": "Cooperación para el desarrollo y gestión de proyectos",
+ "org": "Organization of American States (OAS)",
+ "dep": "",
+ "es": "Luz Angela Serrano figura en el registro del evento vinculada a la Organización de los Estados Americanos. Una publicación de 2025 sobre transformación productiva la incluye entre sus contribuyentes identificada con esa organización, en un trabajo centrado en promoción y financiamiento del desarrollo.\n\nSu actividad pública se asocia con la cooperación para el desarrollo y la gestión de proyectos. No se localizó una biografía oficial completa con su cargo exacto, formación o trayectoria anterior, por lo que esta ficha se limita a la vinculación institucional y al ámbito profesional comprobables.",
+ "en": "Luz Angela Serrano appears in the event record linked to the Organization of American States. A 2025 publication on productive transformation lists her among its contributors identified with that organization, in work focused on promoting and financing development.\n\nHer public activity is associated with development cooperation and project management. No complete official biography with her exact title, education, or previous career was located, so this entry is limited to the verifiable institutional affiliation and professional field."
+},
+{
+ "id": "castillo-juan",
+ "cat": "otros",
+ "name": "Juan Castillo",
+ "fn": "Juan",
+ "ln": "Castillo",
+ "title": "Regional Advisor on Climate Change and Environmental Health",
+ "title_es": "Asesor regional de Cambio Climático y Salud Ambiental",
+ "org": "Pan American Health Organization (PAHO)",
+ "dep": "",
+ "es": "Juan Castillo es asesor regional de Cambio Climático y Salud Ambiental de la Organización Panamericana de la Salud y lidera su equipo de calidad del aire. Su trabajo se concentra en reducir la carga de enfermedad asociada a la contaminación atmosférica en América Latina y el Caribe, mediante cooperación técnica con gobiernos y ciudades.\n\nCastillo ha participado en la elaboración de una hoja de ruta regional de calidad del aire y salud, en el seguimiento de indicadores de los Objetivos de Desarrollo Sostenible y en discusiones sobre métodos de monitoreo de la contaminación. También promueve la colaboración entre ministerios de salud y de ambiente, porque las decisiones sobre transporte, energía e industria inciden directamente en la salud respiratoria y cardiovascular.\n\nEn foros técnicos recientes ha explicado cómo los datos de exposición a partículas finas pueden orientar políticas públicas y prioridades de inversión. No se localizó una biografía oficial detallada con su formación o cargos anteriores, por lo que el perfil se centra en sus funciones actuales comprobables.",
+ "en": "Juan Castillo is Regional Advisor on Climate Change and Environmental Health at the Pan American Health Organization and leads its air quality team. His work focuses on reducing the disease burden associated with air pollution in Latin America and the Caribbean, through technical cooperation with governments and cities.\n\nCastillo has taken part in developing a regional roadmap on air quality and health, in tracking Sustainable Development Goal indicators, and in discussions on pollution monitoring methods. He also promotes collaboration between health and environment ministries, because decisions on transport, energy, and industry directly affect respiratory and cardiovascular health.\n\nIn recent technical forums he has explained how data on exposure to fine particles can guide public policy and investment priorities. No detailed official biography with his education or previous posts was located, so the profile centers on his verifiable current functions."
+},
+{
+ "id": "restrepo-manuela",
+ "cat": "otros",
+ "name": "Manuela Reyes Restrepo",
+ "fn": "Manuela Reyes",
+ "ln": "Restrepo",
+ "title": "Creativity and Culture Unit",
+ "title_es": "Unidad de Creatividad y Cultura",
+ "org": "Inter-American Development Bank (IDB)",
+ "dep": "",
+ "es": "Manuela Reyes Restrepo está vinculada a la Unidad de Creatividad y Cultura del Banco Interamericano de Desarrollo. Desde esa unidad trabaja en iniciativas que conectan cultura, creatividad y desarrollo en América Latina y el Caribe, un ámbito en el que el banco promueve industrias creativas y proyectos de impacto social.\n\nEn abril de 2021 fue curadora, junto con Steven Henry Madoff, de la cumbre virtual del banco titulada \"Cómo sanar un mundo herido\", realizada durante la pandemia. En 2023 participó como tutora de una residencia artística en Madrid en su calidad de integrante de la Unidad de Creatividad y Cultura.\n\nNo se localizó una biografía oficial completa con su formación o trayectoria anterior. Esta ficha se centra, por tanto, en su vinculación institucional y en las actividades culturales comprobables que ha desarrollado para el banco.",
+ "en": "Manuela Reyes Restrepo is linked to the Creativity and Culture Unit of the Inter-American Development Bank. From that unit she works on initiatives connecting culture, creativity, and development in Latin America and the Caribbean, an area in which the bank promotes creative industries and social-impact projects.\n\nIn April 2021 she co-curated, with Steven Henry Madoff, the bank's virtual summit titled \"How to Heal a Wounded World,\" held during the pandemic. In 2023 she served as a tutor for an art residency in Madrid in her capacity as a member of the Creativity and Culture Unit.\n\nNo complete official biography with her education or previous career was located. This entry therefore centers on her institutional affiliation and on the verifiable cultural activities she has carried out for the bank."
+},
+{
+ "id": "figueroa-maria",
+ "cat": "otros",
+ "name": "María Paola Figueroa",
+ "fn": "María Paola",
+ "ln": "Figueroa",
+ "title": "Head of Frontier Latin America Research",
+ "title_es": "Jefa de Investigación de América Latina Fronteriza",
+ "org": "Institute of International Finance (IIF)",
+ "dep": "",
+ "es": "María Paola Figueroa es jefa de Investigación de América Latina Fronteriza del Institute of International Finance, con sede en Washington. Desde ese cargo sigue la deuda soberana, la sostenibilidad fiscal y los mercados de bonos de economías latinoamericanas de menor tamaño o acceso más limitado a los mercados internacionales.\n\nEn 2019 y 2020 ya era economista sénior del instituto, donde participaba en análisis sobre Brasil, México y otros mercados emergentes. Su trabajo combina seguimiento macroeconómico, evaluación de riesgos políticos y lectura de procesos electorales con efectos sobre el financiamiento externo de la región.\n\nEn octubre y noviembre de 2026 fue citada por LatinFinance y Reuters en su cargo actual, a propósito de la reacción de los mercados de bonos latinoamericanos ante presiones electorales y de la situación de la deuda venezolana. Es una voz frecuente en discusiones técnicas sobre flujos de capital hacia América Latina.",
+ "en": "María Paola Figueroa is Head of Frontier Latin America Research at the Institute of International Finance, based in Washington. In that role she tracks sovereign debt, fiscal sustainability, and bond markets in smaller Latin American economies or those with more limited access to international markets.\n\nIn 2019 and 2020 she was already a senior economist at the institute, where she contributed to analysis on Brazil, Mexico, and other emerging markets. Her work combines macroeconomic monitoring, political risk assessment, and reading of electoral processes with effects on the region's external financing.\n\nIn October and November 2026 she was quoted by LatinFinance and Reuters in her current role, regarding Latin American bond market reactions to election pressures and the situation of Venezuelan debt. She is a frequent voice in technical discussions on capital flows to Latin America."
+},
+{
+ "id": "ramos-patrick",
+ "cat": "otros",
+ "name": "Patrick Ramos",
+ "fn": "Patrick",
+ "ln": "Ramos",
+ "title": "Manager, Loudoun County Law Library",
+ "title_es": "Gerente de la Biblioteca Jurídica del Condado de Loudoun",
+ "org": "Loudoun County Law Library",
+ "dep": "",
+ "es": "Patrick Ramos es gerente de la Biblioteca Jurídica del Condado de Loudoun, en Virginia, según documentos de la junta de fideicomisarios de la biblioteca pública del condado. El directorio de bibliotecas jurídicas públicas de Virginia lo identifica además como bibliotecario de esa sede, ubicada en Leesburg.\n\nEn 2022, la biblioteca del condado destacó que Ramos fue nombrado \"Unsung Hero\" por Virginia Lawyers Weekly, reconocimiento a profesionales cuyo trabajo sostiene el acceso público a la información jurídica. En 2024, el sistema bibliotecario recibió premios por iniciativas que incluyeron la visibilización de la biblioteca jurídica.\n\nSu trabajo se centra en servicios de referencia legal para residentes, abogados y funcionarios locales, y en la planificación de la nueva sede de la biblioteca jurídica. No se localizó una biografía personal detallada con su formación o trayectoria anterior.",
+ "en": "Patrick Ramos is manager of the Loudoun County Law Library in Virginia, according to documents of the county public library board of trustees. The Virginia public law libraries directory also identifies him as librarian of that branch, located in Leesburg.\n\nIn 2022, the county library noted that Ramos was named an \"Unsung Hero\" by Virginia Lawyers Weekly, recognition for professionals whose work sustains public access to legal information. In 2024, the library system received awards for initiatives that included raising awareness of the law library.\n\nHis work centers on legal reference services for residents, attorneys, and local officials, and on planning the law library's new location. No detailed personal biography with his education or previous career was located."
+},
+{
+ "id": "mayorga-litza",
+ "cat": "otros",
+ "name": "Litza Mayorga",
+ "fn": "Litza",
+ "ln": "Mayorga",
+ "title": "Political Scientist; 2026 House Candidate for Colombians Abroad",
+ "title_es": "Politóloga; candidata a la Cámara por los colombianos en el exterior (2026)",
+ "org": "Asociación de Egresados de la Universidad de los Andes (Uniandinos)",
+ "dep": "",
+ "es": "Litza María Mayorga García es politóloga con estudios en economía de la Universidad de los Andes y figura en el registro del evento vinculada a Uniandinos. Ha vivido más de diecisiete años fuera de Colombia y en 2026 fue candidata a la Cámara de Representantes por la circunscripción de los colombianos en el exterior, por la coalición MIRA y Dignidad y Compromiso.\n\nSu trayectoria pública incluye trabajo en planificación y fortalecimiento institucional en América Latina. Fue consultora en Panamá en un programa apoyado por el Banco Interamericano de Desarrollo sobre gestión basada en resultados, delegada del Departamento Nacional de Planeación en procesos regionales en Nariño y directora de Planeación y de Políticas e Investigaciones del Departamento Administrativo Nacional de la Economía Solidaria.\n\nComo candidata propuso un consulado digital que centralice servicios del Estado para los colombianos en el exterior y defendió una representación sin sesgos ideológicos para la diáspora. Su perfil combina gestión pública, economía solidaria y activismo por los derechos de los migrantes colombianos.",
+ "en": "Litza María Mayorga García is a political scientist with studies in economics at Universidad de los Andes and appears in the event record linked to Uniandinos. She has lived outside Colombia for more than seventeen years and in 2026 was a candidate for the House of Representatives for the Colombians abroad constituency, for the MIRA and Dignidad y Compromiso coalition.\n\nHer public career includes work in planning and institutional strengthening in Latin America. She was a consultant in Panama on an Inter-American Development Bank supported program on results-based management, a delegate of the National Planning Department in regional processes in Nariño, and director of Planning and of Policies and Research at the National Administrative Department of the Solidarity Economy.\n\nAs a candidate she proposed a digital consulate centralizing state services for Colombians abroad and defended representation without ideological bias for the diaspora. Her profile combines public management, solidarity economy, and activism for Colombian migrant rights."
+}
+);
