@@ -266,7 +266,7 @@ $('formRegistro').addEventListener('submit', async ev => {
     }
 
     updates['estados/' + idPersona] = { e: 'confirmado', d: '', t: ahora };
-    updates['lista/' + idPersona] = { n: nombreLista, o: orgLista };
+    updates['lista/' + idPersona] = { n: nombreLista, o: datos.org || orgLista, c: datos.cargo || '' };
     updates['checks/' + idPersona] = { t: firebase.database.ServerValue.TIMESTAMP };
     if (!extraPrevio) {
       const pushId = db.ref(BASE + '/extras').push().key;
