@@ -624,3 +624,46 @@ PERFILES_EX.push(
  "en": "Eric J. Geressy is Director of the Americas Counter Cartel Coalition and Senior Advisor to the Secretary of War for Strategy at the United States Department of War. Before taking that position he served in the plans and partnerships directorate of United States Southern Command as Program Manager for Special Operations Forces and Interagency Integration, after fifteen years at that command in several positions.\n\nBorn in Staten Island, New York, he enlisted in the Army at seventeen (1988) as an infantryman. He held every noncommissioned officer leadership position in infantry units over more than twenty-six years and served eleven years overseas. He completed three combat deployments in Iraq (2003-2009), totaling thirty-eight months of combat, in the initial invasion with the 101st Airborne Division and in Baghdad during the surge with the 2nd Stryker Cavalry Regiment. After retiring he worked as a Department of Defense contractor and as an Army civilian, before being appointed to the Senior Executive Service.\n\nGeressy is a graduate of the Army Sergeants Major Academy and holds a Bachelor of Science in Criminal Justice from Troy University and a Master of Arts in Intelligence Studies from American Military University. He received the Distinguished Service Cross, the Army's second-highest award for valor, for his actions during an ambush in Baghdad (2007), as well as three Bronze Star Medals."
 }
 );
+
+// Sincronización Hipopótamo tanda 2 14 dic 2026
+PERFILES_EX.push(
+{
+ "id": "dewindt-katrin",
+ "cat": "ejecutivo",
+ "name": "Katrin DeWindt",
+ "fn": "Katrin",
+ "ln": "DeWindt",
+ "title": "International Education; linked to the Department of State",
+ "title_es": "Educación internacional; vinculada al Departamento de Estado",
+ "org": "U.S. Department of State",
+ "dep": "",
+ "es": "Katrin DeWindt figura en el registro del evento vinculada al Departamento de Estado de los Estados Unidos, sin cargo especificado. Su trayectoria pública se ha desarrollado en educación internacional e intercambio académico, con trabajo en programas financiados o promovidos por el gobierno estadounidense.\n\nEn 2013 era directora adjunta del Programa Fulbright para Académicos en la región del Hemisferio Occidental, dentro del Council for International Exchange of Scholars del Institute of International Education. Se había incorporado a esa entidad en 2009, tras trasladarse desde Colombia, cuando ya acumulaba más de diez años de experiencia en el sector.\n\nEn 2019 era oficial sénior de programas en IREX y contacto para los institutos de liderazgo de la Mandela Washington Fellowship, programa del Departamento de Estado administrado por esa organización. No se verificó su cargo actual exacto, por lo que esta ficha no se lo atribuye.",
+ "en": "Katrin DeWindt appears in the event record linked to the United States Department of State, with no title specified. Her public career has developed in international education and academic exchange, working on programs funded or promoted by the United States government.\n\nIn 2013 she was deputy director of the Fulbright Scholar Program for the Western Hemisphere region, within the Council for International Exchange of Scholars of the Institute of International Education. She had joined that organization in 2009, after moving from Colombia, when she already had more than ten years of experience in the field.\n\nIn 2019 she was a senior program officer at IREX and a contact for the Mandela Washington Fellowship leadership institutes, a Department of State program administered by that organization. Her exact current title was not verified, so this entry does not attribute one to her."
+},
+{
+ "id": "pena-liza",
+ "cat": "ejecutivo",
+ "name": "Liza Beatriz Pena Pena",
+ "fn": "Liza Beatriz Pena",
+ "ln": "Pena",
+ "title": "Economist; linked to the Federal Housing Finance Agency",
+ "title_es": "Economista; vinculada a la Agencia Federal de Financiación de la Vivienda",
+ "org": "Federal Housing Finance Agency (FHFA)",
+ "dep": "",
+ "es": "Liza Beatriz Pena Pena figura en el registro del evento vinculada a la Agencia Federal de Financiación de la Vivienda de los Estados Unidos, sin cargo especificado. Es economista y obtuvo su doctorado en Economía en la University of South Florida, donde se graduó en 2014.\n\nSu disertación doctoral estudió las discrepancias en los resultados laborales derivadas de la migración, con evidencia de Colombia. Analizó efectos de la migración interregional sobre el empleo y los ingresos entre 1993 y 2005, en un contexto en el que hacia 2012 cerca del diez por ciento de la población colombiana había sido desplazada por la violencia.\n\nNo se verificó su cargo exacto actual en la agencia federal. Esta ficha se limita a su vinculación institucional registrada y a su formación e investigación doctoral comprobables en economía laboral y migración.",
+ "en": "Liza Beatriz Pena Pena appears in the event record linked to the United States Federal Housing Finance Agency, with no title specified. She is an economist and earned her doctorate in Economics at the University of South Florida, where she graduated in 2014.\n\nHer doctoral dissertation studied discrepancies in labor market outcomes from migration, with evidence from Colombia. She analyzed effects of interregional migration on employment and earnings between 1993 and 2005, in a context in which by 2012 nearly ten percent of Colombia's population had been displaced by violence.\n\nHer exact current title at the federal agency was not verified. This entry is limited to her recorded institutional affiliation and her verifiable doctoral training and research in labor economics and migration."
+},
+{
+ "id": "foudhil-hadjira",
+ "cat": "ejecutivo",
+ "name": "Hadjira Foudhil",
+ "fn": "Hadjira",
+ "ln": "Foudhil",
+ "title": "Energy and Climate Specialist",
+ "title_es": "Especialista en energía y clima",
+ "org": "United States Arctic Research Commission (USARC)",
+ "dep": "",
+ "es": "Hadjira Foudhil es especialista en energía y clima de la Comisión de Investigación Ártica de los Estados Unidos, según registros profesionales públicos. Apoya a los comisionados y al personal en la misión de desarrollar y recomendar una política nacional integrada de investigación ártica orientada a un Ártico sostenible, próspero, pacífico y cooperativo.\n\nSu formación es científica. En 2002 presentó en la Universidad de Burdeos I una tesis doctoral sobre el desarrollo de un modelo numérico de dispersión atmosférica de partículas a escala de paisaje heterogéneo. También fue asistente temporal de docencia e investigación en esa universidad, en mecánica de fluidos, transferencia de calor y resistencia mecánica.\n\nFoudhil ha participado en trabajos de modelación de calidad del aire, entre ellos el sistema Polyphemus, desarrollado con instituciones francesas de investigación. Su trayectoria une modelación atmosférica, energía y clima, experiencia que ahora aplica a la política científica ártica estadounidense.",
+ "en": "Hadjira Foudhil is an energy and climate specialist at the United States Arctic Research Commission, according to public professional records. She supports the commissioners and staff in the mission to develop and recommend an integrated national Arctic research policy aimed at a sustainable, prosperous, peaceful, and cooperative Arctic.\n\nHer training is scientific. In 2002 she presented at the University of Bordeaux I a doctoral thesis on developing a numerical model of atmospheric particle dispersion at heterogeneous landscape scale. She also served as a temporary teaching and research assistant at that university, in fluid mechanics, heat transfer, and mechanical resistance.\n\nFoudhil has taken part in air quality modeling work, including the Polyphemus system, developed with French research institutions. Her career joins atmospheric modeling, energy, and climate, experience she now applies to United States Arctic science policy."
+}
+);
