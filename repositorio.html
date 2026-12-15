@@ -163,14 +163,22 @@
         </div>
         <div id="orgUSSub" class="sen-subtabs" role="group" aria-label="United States" hidden>
           <button type="button" id="orgSubChart" class="sen-subtab">Organigrama</button>
-          <button type="button" id="orgSubSenate" class="sen-subtab">Senado</button>
+          <button type="button" id="orgSubCongress" class="sen-subtab">Congreso</button>
         </div>
         <div id="orgUSWrap" hidden>
           <iframe id="frameOrganigrama" title="Organigrama Estados Unidos" src="organigrama.html"></iframe>
         </div>
+        <div id="orgCongSub" class="sen-subtabs" role="group" aria-label="Congreso" hidden>
+          <button type="button" id="orgSubSenate" class="sen-subtab">Senado</button>
+          <button type="button" id="orgSubHouse" class="sen-subtab">Cámara de Representantes</button>
+        </div>
         <div id="orgSenateWrap" hidden>
           <p class="sub sen-sub" id="senSub">100 puestos · pasa el cursor o toca un puesto para ver al senador</p>
           <div id="senateHemi" class="senh-wrap"></div>
+        </div>
+        <div id="orgHouseWrap" hidden>
+          <p class="sub sen-sub" id="houSub">432 representantes · pasa el cursor o toca un puesto para ver al representante</p>
+          <div id="houseHemi" class="senh-wrap"></div>
         </div>
         <div id="orgCOSub" class="sen-subtabs" role="group" aria-label="Colombia" hidden>
           <button type="button" id="orgSubCOChart" class="sen-subtab">Organigrama</button>
@@ -466,6 +474,7 @@
   <script src="js/datos_foro.js?v=10"></script>
   <script src="js/datos_foro_ejecutivo.js?v=9"></script>
   <script src="js/datos_senado.js?v=1"></script>
+  <script src="js/datos_camara.js?v=1"></script>
   <script src="js/datos_foro_legislativo.js?v=10"></script>
   <script src="js/datos_foro_centros.js?v=8"></script>
   <script src="js/datos_foro_academia.js?v=7"></script>
@@ -473,7 +482,7 @@
   <script src="js/datos_foro_otros.js?v=16"></script>
   <script src="js/datos_foro_otros2.js?v=1"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=93"></script>
+  <script src="js/repositorio.js?v=94"></script>
   <script src="js/importar-invitados.js?v=4"></script>
 
 <script>
