@@ -3242,8 +3242,15 @@
     $('#orgSenadoWrap').hidden = which !== 'senado';
     if (which === 'chart') paintColMin();
   }
+  // Acordeón por país (15 dic 2026, orden de Juan Pablo): clic en
+  // Estados Unidos o Colombia pliega/despliega sus botones
+  // dependientes, independiente por país (abrir uno no pliega el otro).
+  const orgOpen = { us: false, co: false };
   function showOrgChoice() {
     senMode = 'hoy'; usSub = 'chart'; coSub = 'chart';
+    orgOpen.us = false; orgOpen.co = false;
+    $('#orgTabUS').setAttribute('aria-expanded', 'false');
+    $('#orgTabCO').setAttribute('aria-expanded', 'false');
     ['orgTabUS', 'orgTabCO', 'orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse', 'orgSubCOChart', 'orgSubCOSenado']
       .forEach(id => document.getElementById(id).classList.remove('on'));
     ['orgUSSub', 'orgCongSub', 'orgCongModes', 'orgCOSub', 'orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap']
@@ -3251,19 +3258,38 @@
     const hint = $('#orgChoiceHint'); if (hint) hint.hidden = false;
   }
   function showOrgTab(which) {
-    // Escoger país solo muestra sus subopciones; el contenido se abre
-    // al escoger Organigrama/Senado, sin recordar la selección anterior.
     const us = which === 'us';
-    $('#orgTabUS').classList.toggle('on', us);
-    $('#orgTabCO').classList.toggle('on', !us);
-    $('#orgUSSub').hidden = !us;
-    $('#orgCOSub').hidden = us;
-    ['orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse', 'orgSubCOChart', 'orgSubCOSenado']
-      .forEach(id => document.getElementById(id).classList.remove('on'));
-    $('#orgCongSub').hidden = true;
-    const cm2 = $('#orgCongModes'); if (cm2) cm2.hidden = true;
-    ['orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap']
-      .forEach(id => { document.getElementById(id).hidden = true; });
+    const tab = $(us ? '#orgTabUS' : '#orgTabCO');
+    const sub = $(us ? '#orgUSSub' : '#orgCOSub');
+    if (orgOpen[which]) {
+      // Plegar: se ocultan los botones dependientes de este país y su
+      // contenido; el otro país queda como estaba.
+      orgOpen[which] = false;
+      sub.hidden = true;
+      tab.classList.remove('on');
+      tab.setAttribute('aria-expanded', 'false');
+      if (us) {
+        ['orgCongSub', 'orgCongModes', 'orgUSWrap', 'orgSenateWrap', 'orgHouseWrap']
+          .forEach(id => { document.getElementById(id).hidden = true; });
+        ['orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse']
+          .forEach(id => document.getElementById(id).classList.remove('on'));
+      } else {
+        ['orgCOWrap', 'orgSenadoWrap']
+          .forEach(id => { document.getElementById(id).hidden = true; });
+        ['orgSubCOChart', 'orgSubCOSenado']
+          .forEach(id => document.getElementById(id).classList.remove('on'));
+      }
+      const hint = $('#orgChoiceHint');
+      if (hint) hint.hidden = orgOpen.us || orgOpen.co;
+      return;
+    }
+    // Desplegar: solo aparecen los botones dependientes de este país;
+    // el contenido se abre al escoger una opción, sin recordar la
+    // selección anterior y sin plegar el otro país.
+    orgOpen[which] = true;
+    sub.hidden = false;
+    tab.classList.add('on');
+    tab.setAttribute('aria-expanded', 'true');
     const hint = $('#orgChoiceHint'); if (hint) hint.hidden = true;
   }
   $('#orgTabUS').addEventListener('click', () => showOrgTab('us'));
