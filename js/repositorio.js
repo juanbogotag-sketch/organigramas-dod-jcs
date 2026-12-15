@@ -467,6 +467,9 @@
     fn: p.fn || '', ln: p.ln || ''
   }));
 
+  // Expuesto para js/importar-invitados.js (modo selección ?importar=<evento>).
+  window.__PEOPLE = PEOPLE;
+
   // Subgrupos de segundo nivel: árboles que cuelgan de un nodo de otro árbol
   // (p. ej., Department of War -> Army, Air Force, Navy, JCS, DIA, Policy)
   const CHILDREN = {};
