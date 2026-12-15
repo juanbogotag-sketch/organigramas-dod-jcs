@@ -475,3 +475,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 15 dic 2026 ~10:30 EST — Monaguillo EN CURSO: nutrir Colombia con respuesta Vicepresidencia derecho de petición OFI26-00110834 / EXT26-00211000 (Excel dependencias + Decretos 2647 de 2022 y 1373 de 2026): organigrama Colombia Vicepresidencia jerárquico bilingüe, perfiles/fichas solo datos verificables. Orden de Juan Pablo; en paralelo Staffers, releer fresco antes de publicar.
 
 - 15 dic 2026 ~10:27 EST — Monaguillo EN CURSO: estrado/mesa directiva del Senado un poquito más alto (borde inferior pisaba el cargo de cada senador; corregir también Cámara si aplica) + navegación acordeón: clic en Estados Unidos o Colombia pliega/despliega sus botones dependientes, independiente por país. Órdenes de Juan Pablo; sobre la tanda Staffers recién publicada, releer fresco antes de publicar.
+
+- 15 dic 2026 ~10:32 EST — Monaguillo EN CURSO: bug Colombia muestra Senado/Cámara EE.UU.; Colombia debe desplegar Congreso de Colombia con Senado (103, borrador) y Cámara de Representantes de Colombia (borrador 183, mesa/composición verificables), sin vistas EE.UU. Coordina acordeón/staffers, releer fresco.
