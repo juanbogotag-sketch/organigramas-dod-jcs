@@ -103,6 +103,15 @@
     if (bp) { bp.title = tx('Iniciar sesión', 'Sign in'); bp.setAttribute('aria-label', tx('Iniciar sesión', 'Sign in')); }
     const fl = $('#footlogo');
     if (fl) fl.alt = tx('Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States');
+    // Interruptor Hoy/Desde el 3 ene 2027: siempre en el idioma del botón
+    // principal, también al cargar y al alternar ES/EN sin repintar cámara
+    // (15 dic 2026, orden de Juan Pablo).
+    document.querySelectorAll('[data-congmode]').forEach(b => {
+      b.textContent = b.dataset.congmode === 'hoy' ? tx('Hoy', 'Today')
+        : tx('Desde el 3 de enero de 2027', 'From January 3, 2027');
+    });
+    const cmLang = document.getElementById('orgCongModes');
+    if (cmLang) cmLang.setAttribute('aria-label', tx('Periodo del Congreso', 'Congress term'));
   }
 
   // ---------- Membrete de la Embajada ----------
@@ -2936,6 +2945,8 @@
     $('#orgSubChart').classList.toggle('on', which === 'chart');
     $('#orgSubCongress').classList.toggle('on', which === 'congress');
     $('#orgCongSub').hidden = which !== 'congress';
+    // El interruptor de periodo aparece solo tras oprimir Congreso:
+    // ni en «Escoge un país» ni solo en Estados Unidos (15 dic 2026).
     const cm = $('#orgCongModes'); if (cm) { cm.hidden = which !== 'congress'; syncCongModes(); }
     $('#orgUSWrap').hidden = which !== 'chart';
     $('#orgSenateWrap').hidden = true;
