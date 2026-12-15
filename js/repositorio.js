@@ -2203,8 +2203,9 @@
   $('#tileOrg').addEventListener('click', () => {
     const opening = $('#organigramaView').hidden;
     showPanel('organigrama');
-    // Al abrir, primero las opciones para escoger: no abrir directo
-    // Estados Unidos ni Senate/Org Chart recordando la selección.
+    // Al abrir, simplemente «Escoge un país» con Estados Unidos y
+    // Colombia: ninguna vista abierta ni selección recordada (bug
+    // reportado en vivo 15 dic 2026: se abría directo el Senado).
     if (opening && !$('#organigramaView').hidden) showOrgChoice();
   });
   // Botón «Edificio Colombia, Washington D.C.» (2 dic 2026, orden de
@@ -2300,18 +2301,36 @@
     'Small Business and Entrepreneurship': 'Pequeñas Empresas y Emprendimiento',
     "Veterans' Affairs": 'Asuntos de Veteranos'
   };
+  let senMode = 'hoy'; // 'hoy' vigente 15 dic 2026 | 'ene' desde 3 ene 2027
+  // Salientes el 3 ene 2027 (reemplazados por los electos del 3 nov 2026;
+  // 9 escaños volteados R→D: AK NC SC IA KS ME MS OH TX).
+  const SEN_OUT_2027 = ['tuberville','sullivan','durbin','ernst','marshall','mcconnell',
+    'cassidy','collins','gary-peters','tina-smith','cindy-hyde-smith','steve-daines',
+    'jeanne-shaheen','tillis','graham','cornyn','cynthia-lummis'];
   let senCloudKey = null;
   let senFadeTimer = null, senPinned = false;
   function paintSenate() {
     const wrap = $('#senateHemi');
     if (!wrap) return;
-    const sens = PEOPLE.filter(p => p.title === 'U.S. Senator');
+    const sensHoy = PEOPLE.filter(p => p.title === 'U.S. Senator');
+    const sens = senMode === 'ene'
+      ? sensHoy.filter(p => SEN_OUT_2027.indexOf(p.key.replace(/^ex\|/, '')) === -1)
+          .concat(PEOPLE.filter(p => p.title === 'U.S. Senator-elect'))
+      : sensHoy;
     const partyOf = p => { const m = /\(([RDI])-[A-Z]{2}\)/.exec(p.name); return m ? m[1] : 'I'; };
     const stOf = p => { const m = /\([RDI]-([A-Z]{2})\)/.exec(p.name); return m ? m[1] : ''; };
     // Liderazgo especial (15 dic 2026, orden de Juan): no van como
     // puestos ordinarios del hemiciclo; van destacados en el estrado
     // (mesa directiva) con su cargo. Conteo total sigue siendo 100.
-    const SEN_LEADERS = [
+    // Liderazgo enero 2027 (120.º Congreso): Schumer líder de mayoría,
+    // Schatz whip de mayoría, Thune/Barrasso minoría; presidente pro
+    // tempore aún por definir, por eso el estrado lleva 4.
+    const SEN_LEADERS = senMode === 'ene' ? [
+      { id: 'schumer', es: 'Líder mayoría', en: 'Majority Leader' },
+      { id: 'schatz', es: 'Whip mayoría', en: 'Majority Whip' },
+      { id: 'thune', es: 'Líder minoría', en: 'Minority Leader' },
+      { id: 'john-barrasso', es: 'Whip minoría', en: 'Minority Whip' }
+    ] : [
       { id: 'schumer', es: 'Líder minoría', en: 'Minority Leader' },
       { id: 'durbin', es: 'Whip minoría', en: 'Minority Whip' },
       { id: 'grassley', es: 'Pte. pro tempore', en: 'President pro tempore' },
@@ -2325,7 +2344,7 @@
     const dem = ordinary.filter(p => partyOf(p) !== 'R'); // demócratas + independientes
     const rep = ordinary.filter(p => partyOf(p) === 'R');
     // Puestos: arcos concéntricos tipo hemiciclo clásico (punticos).
-    const rows = [11, 15, 19, 23, 27]; // 95 puestos ordinarios + 5 en el estrado = 100
+    const rows = ordinary.length === 96 ? [12, 15, 19, 23, 27] : [11, 15, 19, 23, 27]; // ordinarios + estrado = 100
     const cx = 500, cy = 470;
     const seats = [];
     rows.forEach((n, ri) => {
@@ -2363,7 +2382,7 @@
       '<text class="senh-desk-t" x="500" y="518" text-anchor="middle">' +
       esc(tx('ESTRADO · MESA DIRECTIVA', 'DAIS · SENATE LEADERSHIP')) + '</text>';
     leaders.forEach((p, i) => {
-      const x = 285 + i * 107.5, y = 552;
+      const x = 500 + (i - (leaders.length - 1) / 2) * 140, y = 552;
       const l = leaderIds[idOf(p)];
       svg += '<circle class="senh-seat senh-leader" tabindex="0" role="button" data-key="' + esc(p.key) +
         '" cx="' + x + '" cy="' + y + '" r="25" fill="' + color[partyOf(p)] +
@@ -2378,6 +2397,15 @@
     const nR = sens.filter(p => partyOf(p) === 'R').length, nD = sens.filter(p => partyOf(p) === 'D').length,
       nI = sens.filter(p => partyOf(p) === 'I').length;
     wrap.innerHTML =
+      '<div class="senh-modes" role="group" aria-label="' + esc(tx('Composición del Senado', 'Senate composition')) + '">' +
+      '<button type="button" class="senh-mode' + (senMode === 'hoy' ? ' on' : '') + '" data-senmode="hoy">' +
+        esc(tx('Hoy', 'Today')) + '</button>' +
+      '<button type="button" class="senh-mode' + (senMode === 'ene' ? ' on' : '') + '" data-senmode="ene">' +
+        esc(tx('Desde el 3 de enero de 2027', 'From January 3, 2027')) + '</button></div>' +
+      '<p class="senh-modenote">' + esc(senMode === 'ene'
+        ? tx('Electos el 3 de noviembre de 2026 · bloque demócrata 56 (54 demócratas + 2 independientes) · 44 republicanos',
+             'Elected November 3, 2026 · Democratic bloc 56 (54 Democrats + 2 independents) · 44 Republicans')
+        : tx('Composición vigente al 15 de diciembre de 2026', 'Composition in office as of December 15, 2026')) + '</p>' +
       '<div class="senh-search"><label class="senh-search-l" for="senSearch">' +
       esc(tx('Buscar senador', 'Search senator')) + '</label>' +
       '<input type="search" id="senSearch" class="senh-search-i" autocomplete="off" placeholder="' +
@@ -2389,6 +2417,10 @@
       '<div class="senh-count senh-count-r"><b>' + nR + '</b><span>' + esc(tx('REPUBLICANOS', 'REPUBLICANS')) + '</span></div>' +
       '</div>' + svg +
       '<div class="senh-cloud" id="senCloud" hidden></div>';
+    wrap.querySelectorAll('.senh-mode').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      if (senMode !== b.dataset.senmode) { senMode = b.dataset.senmode; paintSenate(); }
+    }));
     const cloud = $('#senCloud');
     const byKey = {}; sens.forEach(p => { byKey[p.key] = p; });
     function showCloud(p, seatEl) {
@@ -2410,9 +2442,14 @@
         '<button type="button" class="senh-btn" id="senBtnComite">' +
           esc(tx('Ver comité', 'View committee')) + '</button></div>' +
         '<div class="senh-coms" id="senComs" hidden>' +
-        (coms.length
+        (senMode === 'ene' && p.title === 'U.S. Senator-elect'
+          ? esc(tx('Asignación de comités del 120.º Congreso aún no publicada.',
+                   'Committee assignment for the 120th Congress not yet published.'))
+          : coms.length
           ? '<b>' + esc(tx('Comités (Committee)', 'Committees')) + '</b><ul>' +
-            coms.map(c => '<li>' + esc(uiLang === 'es' && SEN_COM_ES[c] ? SEN_COM_ES[c] + ' (' + c + ')' : c) + '</li>').join('') + '</ul>'
+            coms.map(c => '<li>' + esc(uiLang === 'es' && SEN_COM_ES[c] ? SEN_COM_ES[c] + ' (' + c + ')' : c) + '</li>').join('') + '</ul>' +
+            (senMode === 'ene' ? '<div>' + esc(tx('Asignaciones del Congreso actual; las del 120.º aún no se publican.',
+              'Current Congress assignments; 120th Congress assignments not yet published.')) + '</div>' : '')
           : esc(tx('Asignación de comités aún no publicada en el calendario oficial del Senado.',
                    'Committee assignment not yet published in the official Senate calendar.'))) +
         '</div>';
@@ -2607,7 +2644,7 @@
       '<text class="senh-desk-t" x="500" y="518" text-anchor="middle">' +
       esc(tx('ESTRADO · MESA DIRECTIVA', 'DAIS · HOUSE LEADERSHIP')) + '</text>';
     leaders.forEach((p, i) => {
-      const x = 285 + i * 107.5, y = 552;
+      const x = 500 + (i - (leaders.length - 1) / 2) * 140, y = 552;
       const l = leaderIds[idOf(p)];
       svg += '<circle class="senh-seat senh-leader" tabindex="0" role="button" data-key="' + esc(p.key) +
         '" cx="' + x + '" cy="' + y + '" r="25" fill="' + color[partyOf(p)] +
@@ -2622,6 +2659,15 @@
     const nR = reps.filter(p => partyOf(p) === 'R').length, nD = reps.filter(p => partyOf(p) === 'D').length,
       nI = reps.filter(p => partyOf(p) === 'I').length;
     wrap.innerHTML =
+      '<div class="senh-modes" role="group" aria-label="' + esc(tx('Composición del Senado', 'Senate composition')) + '">' +
+      '<button type="button" class="senh-mode' + (senMode === 'hoy' ? ' on' : '') + '" data-senmode="hoy">' +
+        esc(tx('Hoy', 'Today')) + '</button>' +
+      '<button type="button" class="senh-mode' + (senMode === 'ene' ? ' on' : '') + '" data-senmode="ene">' +
+        esc(tx('Desde el 3 de enero de 2027', 'From January 3, 2027')) + '</button></div>' +
+      '<p class="senh-modenote">' + esc(senMode === 'ene'
+        ? tx('Electos el 3 de noviembre de 2026 · bloque demócrata 56 (54 demócratas + 2 independientes) · 44 republicanos',
+             'Elected November 3, 2026 · Democratic bloc 56 (54 Democrats + 2 independents) · 44 Republicans')
+        : tx('Composición vigente al 15 de diciembre de 2026', 'Composition in office as of December 15, 2026')) + '</p>' +
       '<div class="senh-search"><label class="senh-search-l" for="houSearch">' +
       esc(tx('Buscar representante', 'Search representative')) + '</label>' +
       '<input type="search" id="houSearch" class="senh-search-i" autocomplete="off" placeholder="' +
@@ -2771,7 +2817,11 @@
     ['orgSubSenate', 'orgSubHouse'].forEach(id => document.getElementById(id).classList.remove('on'));
     if (which === 'chart') {
       const fr = $('#frameOrganigrama');
-      if (fr) requestAnimationFrame(() => sizeFrame(fr));
+      if (fr) requestAnimationFrame(() => {
+        sizeFrame(fr);
+        try { if (fr.contentWindow && fr.contentWindow.__fitGeneral) fr.contentWindow.__fitGeneral(); } catch (e) {}
+        setTimeout(() => sizeFrame(fr), 80);
+      });
     }
   }
   function showCongSub(which) {
@@ -2786,6 +2836,9 @@
   let coSub = 'chart';
   function showCOSub(which) {
     coSub = which;
+    // Al pasar a Colombia desaparece toda vista de EE.UU.
+    ['orgUSWrap','orgSenateWrap','orgHouseWrap','orgCongSub'].forEach(id => { document.getElementById(id).hidden = true; });
+    ['orgSubChart','orgSubCongress','orgSubSenate','orgSubHouse'].forEach(id => document.getElementById(id).classList.remove('on'));
     $('#orgSubCOChart').classList.toggle('on', which === 'chart');
     $('#orgSubCOSenado').classList.toggle('on', which === 'senado');
     $('#orgCOWrap').hidden = which !== 'chart';
@@ -2793,6 +2846,7 @@
     if (which === 'chart') paintColMin();
   }
   function showOrgChoice() {
+    senMode = 'hoy'; usSub = 'chart'; coSub = 'chart';
     ['orgTabUS', 'orgTabCO', 'orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse', 'orgSubCOChart', 'orgSubCOSenado']
       .forEach(id => document.getElementById(id).classList.remove('on'));
     ['orgUSSub', 'orgCongSub', 'orgCOSub', 'orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap']
@@ -2822,6 +2876,8 @@
   $('#orgSubHouse').addEventListener('click', () => showCongSub('house'));
   $('#orgSubCOChart').addEventListener('click', () => showCOSub('chart'));
   $('#orgSubCOSenado').addEventListener('click', () => showCOSub('senado'));
+  // Estado inicial: solo «Escoge un país», sin vista ni selección.
+  showOrgChoice();
   $('#tileInformes').addEventListener('click', () => {
     const fr = $('#frameInformes');
     const view = document.getElementById(PANEL_VIEWS.informes);
