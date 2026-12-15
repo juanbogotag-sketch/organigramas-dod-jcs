@@ -2294,10 +2294,24 @@
     const sens = PEOPLE.filter(p => p.title === 'U.S. Senator');
     const partyOf = p => { const m = /\(([RDI])-[A-Z]{2}\)/.exec(p.name); return m ? m[1] : 'I'; };
     const stOf = p => { const m = /\([RDI]-([A-Z]{2})\)/.exec(p.name); return m ? m[1] : ''; };
-    const dem = sens.filter(p => partyOf(p) !== 'R'); // demócratas + independientes
-    const rep = sens.filter(p => partyOf(p) === 'R');
+    // Liderazgo especial (15 dic 2026, orden de Juan): no van como
+    // puestos ordinarios del hemiciclo; van destacados en el estrado
+    // (mesa directiva) con su cargo. Conteo total sigue siendo 100.
+    const SEN_LEADERS = [
+      { id: 'schumer', es: 'Líder minoría', en: 'Minority Leader' },
+      { id: 'durbin', es: 'Whip minoría', en: 'Minority Whip' },
+      { id: 'grassley', es: 'Pte. pro tempore', en: 'President pro tempore' },
+      { id: 'thune', es: 'Líder mayoría', en: 'Majority Leader' },
+      { id: 'john-barrasso', es: 'Whip mayoría', en: 'Majority Whip' }
+    ];
+    const leaderIds = {}; SEN_LEADERS.forEach(l => { leaderIds[l.id] = l; });
+    const idOf = p => p.key.replace(/^ex\|/, '');
+    const leaders = SEN_LEADERS.map(l => sens.find(p => idOf(p) === l.id)).filter(Boolean);
+    const ordinary = sens.filter(p => !leaderIds[idOf(p)]);
+    const dem = ordinary.filter(p => partyOf(p) !== 'R'); // demócratas + independientes
+    const rep = ordinary.filter(p => partyOf(p) === 'R');
     // Puestos: arcos concéntricos tipo hemiciclo clásico (punticos).
-    const rows = [12, 16, 20, 24, 28]; // 100 puestos
+    const rows = [11, 15, 19, 23, 27]; // 95 puestos ordinarios + 5 en el estrado = 100
     const cx = 500, cy = 470;
     const seats = [];
     rows.forEach((n, ri) => {
@@ -2318,7 +2332,7 @@
     orderBlock(left).forEach((s, i) => assign.push({ s, p: dem[i] }));
     orderBlock(right).forEach((s, i) => assign.push({ s, p: rep[i] }));
     const color = { R: '#d93a3a', D: '#14607c', I: '#8a8f98' };
-    let svg = '<svg class="senh-svg" viewBox="0 0 1000 520" role="group" aria-label="' +
+    let svg = '<svg class="senh-svg" viewBox="0 0 1000 640" role="group" aria-label="' +
       esc(tx('Hemiciclo del Senado de Estados Unidos', 'United States Senate chamber')) + '">';
     // Estrado central
     svg += '<path class="senh-podium" d="M 415 470 A 85 85 0 0 1 585 470 Z"/>' +
@@ -2330,8 +2344,24 @@
         '" cx="' + s.x.toFixed(1) + '" cy="' + s.y.toFixed(1) + '" r="17" fill="' + color[partyOf(p)] +
         '" aria-label="' + esc(p.name) + '"><title>' + esc(p.name) + '</title></circle>';
     });
+    // Estrado / mesa directiva: liderazgo destacado bajo el hemiciclo.
+    svg += '<rect class="senh-desk" x="190" y="492" width="620" height="118" rx="18"/>' +
+      '<text class="senh-desk-t" x="500" y="518" text-anchor="middle">' +
+      esc(tx('ESTRADO · MESA DIRECTIVA', 'DAIS · SENATE LEADERSHIP')) + '</text>';
+    leaders.forEach((p, i) => {
+      const x = 285 + i * 107.5, y = 552;
+      const l = leaderIds[idOf(p)];
+      svg += '<circle class="senh-seat senh-leader" tabindex="0" role="button" data-key="' + esc(p.key) +
+        '" cx="' + x + '" cy="' + y + '" r="25" fill="' + color[partyOf(p)] +
+        '" aria-label="' + esc(p.name + ', ' + tx(l.es, l.en)) + '"><title>' + esc(p.name) + '</title></circle>' +
+        '<text class="senh-leader-i" x="' + x + '" y="' + (y + 6) + '" text-anchor="middle">' + esc(initials(p.name)) + '</text>' +
+        '<text class="senh-leader-n" x="' + x + '" y="' + (y + 42) + '" text-anchor="middle">' +
+        esc(p.name.replace(/\s*\([RDI]-[A-Z]{2}\)/, '').split(' ').slice(-1)[0]) + '</text>' +
+        '<text class="senh-leader-r" x="' + x + '" y="' + (y + 57) + '" text-anchor="middle">' +
+        esc(tx(l.es, l.en)) + '</text>';
+    });
     svg += '</svg>';
-    const nR = rep.length, nD = sens.filter(p => partyOf(p) === 'D').length,
+    const nR = sens.filter(p => partyOf(p) === 'R').length, nD = sens.filter(p => partyOf(p) === 'D').length,
       nI = sens.filter(p => partyOf(p) === 'I').length;
     wrap.innerHTML =
       '<div class="senh-search"><label class="senh-search-l" for="senSearch">' +
