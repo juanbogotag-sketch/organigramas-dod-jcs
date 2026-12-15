@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/repositorio.css?v=56">
+  <link rel="stylesheet" href="css/repositorio.css?v=57">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a1d38">
 <meta name="mobile-web-app-capable" content="yes">
@@ -78,7 +78,7 @@
              tiles, como los demás paneles. -->
         <button id="tileOrg" type="button" class="tile tile-main">
           <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="6" width="20" height="12" rx="3"/><rect x="6" y="44" width="14" height="12" rx="3"/><rect x="25" y="44" width="14" height="12" rx="3"/><rect x="44" y="44" width="14" height="12" rx="3"/><path d="M32 18v8M13 26h38M13 26v18M32 26v18M51 26v18"/></svg>
-          <span class="tlab" id="tOrgL">Organigramas</span>
+          <span class="tlab" id="tOrgL">Estados Unidos y Colombia</span>
           <span class="tsub" id="tOrgS">Estados Unidos y Colombia</span>
         </button>
         <button id="tilePerfiles" type="button" class="tile tile-main">
@@ -148,7 +148,7 @@
       </div>
       <div id="organigramaView" class="panelView" hidden>
         <div class="panelhead">
-          <h2 id="orgH">Organigramas</h2>
+          <h2 id="orgH">Estados Unidos y Colombia</h2>
           <p class="emb" id="orgEmb">Embajada de Colombia en Estados Unidos</p>
           <p class="sub" id="orgSub">Estados Unidos y Colombia</p>
         </div>
@@ -158,7 +158,7 @@
              pestaña visible a la vez. -->
         <div class="org-tabs" role="group" aria-label="Organigramas">
           <button type="button" id="orgTabUS" class="org-tab on">United States</button>
-          <button type="button" id="orgTabCO" class="org-tab">Colombia Org Chart</button>
+          <button type="button" id="orgTabCO" class="org-tab">Colombia</button>
         </div>
         <div id="orgUSSub" class="sen-subtabs" role="group" aria-label="United States">
           <button type="button" id="orgSubChart" class="sen-subtab on">Org Chart</button>
@@ -170,6 +170,34 @@
         <div id="orgSenateWrap" hidden>
           <p class="sub sen-sub" id="senSub">100 senadores vigentes · liderazgo primero y luego por estado</p>
           <div id="senateList"></div>
+        </div>
+        <div id="orgCOSub" class="sen-subtabs" role="group" aria-label="Colombia" hidden>
+          <button type="button" id="orgSubCOChart" class="sen-subtab on">Org Chart</button>
+          <button type="button" id="orgSubCOSenado" class="sen-subtab">Senado</button>
+        </div>
+        <div id="orgSenadoWrap" hidden>
+          <p class="sub sen-sub">Senado de la República de Colombia · periodo 2026–2030 · 103 senadores · primer borrador</p>
+          <div class="gname"><span>Mesa directiva 2026–2027</span></div>
+          <div class="sen-co-grid">
+            <div class="sen-co-card"><div class="sen-co-name">Honorio Henríquez</div><div class="sen-co-role">Presidente del Senado</div><div class="sen-co-party">Centro Democrático</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Manuel Virgüez Piraquive</div><div class="sen-co-role">Primer vicepresidente</div><div class="sen-co-party">MIRA</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Alejandro Ocampo</div><div class="sen-co-role">Segundo vicepresidente</div><div class="sen-co-party">Pacto Histórico</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Iván Cepeda</div><div class="sen-co-role">Curul del Estatuto de la Oposición</div><div class="sen-co-party">Pacto Histórico</div></div>
+          </div>
+          <div class="gname"><span>Composición por bancada</span></div>
+          <div class="sen-co-grid">
+            <div class="sen-co-card"><div class="sen-co-name">Pacto Histórico</div><div class="sen-co-role">26 curules</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Centro Democrático</div><div class="sen-co-role">17 curules</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Partido Liberal</div><div class="sen-co-role">13 curules</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Alianza por Colombia</div><div class="sen-co-role">11 curules</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Partido Conservador</div><div class="sen-co-role">10 curules</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Partido de la U</div><div class="sen-co-role">8 curules</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Cambio Radical-ALMA</div><div class="sen-co-role">7 curules</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Ahora Colombia</div><div class="sen-co-role">5 curules</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Salvación Nacional</div><div class="sen-co-role">4 curules</div></div>
+            <div class="sen-co-card"><div class="sen-co-name">Circunscripción indígena</div><div class="sen-co-role">2 curules</div></div>
+          </div>
+          <p class="sub sen-sub">Perfiles de los 103 senadores en construcción.</p>
         </div>
         <div id="orgCOWrap" hidden>
           <p class="sub org-co-sub" id="orgCOSub">Ministerios y entidades del Gobierno de Colombia</p>
@@ -445,7 +473,7 @@
   <script src="js/datos_foro_otros.js?v=16"></script>
   <script src="js/datos_foro_otros2.js?v=1"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=87"></script>
+  <script src="js/repositorio.js?v=88"></script>
   <script src="js/importar-invitados.js?v=4"></script>
 
 <script>
