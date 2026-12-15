@@ -2262,9 +2262,7 @@
         b.dataset.mid = m.id;
         b.addEventListener('click', () => {
           colMinSel = m.id;
-          const msg = $('#colMinMsg');
-          msg.textContent = colMinMsgText(m);
-          msg.hidden = false;
+          paintColMin();
         });
         grid.appendChild(b);
       });
@@ -2273,11 +2271,62 @@
       const m = COL_MINISTERIOS.find(x => x.id === b.dataset.mid);
       if (m) b.textContent = tx(m.es, m.en);
     });
-    if (colMinSel) {
-      const m = COL_MINISTERIOS.find(x => x.id === colMinSel);
-      const msg = $('#colMinMsg');
-      if (m && msg && !msg.hidden) msg.textContent = colMinMsgText(m);
+    const msg = $('#colMinMsg'), vp = $('#colVP');
+    if (colMinSel === 'vicepresidencia') { if (msg) msg.hidden = true; paintVP(); }
+    else {
+      if (vp) vp.hidden = true;
+      if (colMinSel && msg) {
+        const m = COL_MINISTERIOS.find(x => x.id === colMinSel);
+        if (m) { msg.textContent = colMinMsgText(m); msg.hidden = false; }
+      }
     }
+  }
+  // Vicepresidencia de Colombia: respuesta OFI26-00110834 al derecho de
+  // petición EXT26-00211000 (Excel de dependencias + Decretos 2647 de 2022
+  // y 1373 de 2026). Solo datos verificables de esa respuesta.
+  function paintVP() {
+    const vp = $('#colVP'); if (!vp) return;
+    const card = (dep, depEn, name, role, roleEn, body, bodyEn) =>
+      '<div class="vp-card"><h4>' + tx(dep, depEn) + '</h4>' +
+      (name ? '<p class="vp-role">' + name + ' · ' + tx(role, roleEn) + '</p>' : '') +
+      '<p>' + tx(body, bodyEn) + '</p></div>';
+    vp.innerHTML =
+      '<h3 class="vp-title">' + tx('Vicepresidencia de la República', 'Vice Presidency of the Republic') + '</h3>' +
+      '<p class="vp-sub">' + tx('No es una entidad con personería jurídica independiente: su estructura hace parte del Departamento Administrativo de la Presidencia de la República (DAPRE), según el Decreto 2647 de 2022, modificado por el Decreto 438 de 2024. Sin vacantes a la fecha de la respuesta (9 de diciembre de 2026).',
+        'It is not an entity with independent legal personality: its structure is part of the Administrative Department of the Presidency of the Republic (DAPRE), under Decree 2647 of 2022, amended by Decree 438 of 2024. No vacancies as of the response date (December 9, 2026).') + '</p>' +
+      '<div class="vp-tree">' +
+      card('Despacho del Presidente de la República', 'Office of the President of the Republic', '', '', '',
+        'Dependencia superior. El Presidente confía al Vicepresidente las misiones o encargos especiales (artículo 202 de la Constitución).',
+        'Superior office. The President entrusts the Vice President with special missions or assignments (Article 202 of the Constitution).') +
+      '<div class="vp-line"></div>' +
+      card('Despacho del Vicepresidente de la República', 'Office of the Vice President of the Republic',
+        'José Manuel Restrepo Abondano', 'Vicepresidente de la República, titular por elección popular, posesionado el 7 de agosto de 2026',
+        'Vice President of the Republic, elected officeholder, took office on August 7, 2026',
+        'Economista de la Universidad del Rosario, especialista en Finanzas Privadas, magíster en Economía de la London School of Economics y doctor en Dirección de Instituciones de Educación Superior de la Universidad de Bath. Fue ministro de Comercio, Industria y Turismo (2018–2021), ministro de Hacienda y Crédito Público (2021–2022) y rector universitario. Ejerce las misiones que le confía el Presidente, hoy las del Decreto 1373 del 9 de septiembre de 2026.',
+        'Economist from Universidad del Rosario, specialist in Private Finance, master in Economics from the London School of Economics, and doctorate in Higher Education Institution Management from the University of Bath. He served as Minister of Commerce, Industry and Tourism (2018–2021), Minister of Finance and Public Credit (2021–2022), and university rector. He carries out the missions entrusted by the President, currently those in Decree 1373 of September 9, 2026.') +
+      '<div class="vp-line"></div><div class="vp-row">' +
+      card('Oficina de Despacho de la Vicepresidencia de la República', 'Office of the Vice Presidency',
+        'Juan Felipe Celia', 'Jefe de Oficina de Despacho (código 1176), titular de libre nombramiento y remoción',
+        'Head of the Office (code 1176), freely appointed officeholder',
+        'Depende jerárquicamente del Despacho del Vicepresidente. Coordina la agenda, las intervenciones oficiales y los asuntos internacionales. La respuesta no indica su fecha de posesión: remite al acta en Talento Humano del DAPRE.',
+        'Reports to the Office of the Vice President. Coordinates the agenda, official interventions, and international affairs. The response does not state his start date: it refers to the record held by DAPRE Human Talent.') +
+      card('Dirección de Proyectos Especiales', 'Special Projects Directorate',
+        'Andrea Catalina Lasso', 'Directora de Proyectos Especiales (código 1131), titular de libre nombramiento y remoción',
+        'Director of Special Projects (code 1131), freely appointed officeholder',
+        'Depende jerárquicamente del Despacho del Vicepresidente. Ejecuta y hace seguimiento a las misiones y proyectos especiales del Vicepresidente. La respuesta no indica su fecha de posesión: remite al acta en Talento Humano del DAPRE.',
+        'Reports to the Office of the Vice President. Executes and monitors the Vice President special missions and projects. The response does not state her start date: it refers to the record held by DAPRE Human Talent.') +
+      '</div></div>' +
+      '<div class="vp-missions"><h4>' + tx('Misiones del Vicepresidente (Decreto 1373 del 9 de septiembre de 2026)', 'Missions of the Vice President (Decree 1373 of September 9, 2026)') + '</h4>' +
+      '<p>' + tx('Misión general: coordinación interinstitucional e intersectorial de iniciativas de interés nacional en transformación del Estado, educación, recursos estratégicos, seguridad energética, crecimiento económico, competitividad, productividad, estabilidad macroeconómica, inversión nacional y extranjera e inserción estratégica de Colombia en el contexto internacional, sin sustituir ni subordinar las competencias de las entidades.',
+        'General mission: inter-institutional and intersectoral coordination of national-interest initiatives on State transformation, education, strategic resources, energy security, economic growth, competitiveness, productivity, macroeconomic stability, domestic and foreign investment, and Colombia strategic insertion in the international context, without replacing or subordinating agency competencies.') + '</p><ul>' +
+      '<li>' + tx('Estrategia Talento ColombiA: cerrar la brecha entre formación del talento humano, economía del conocimiento, inteligencia artificial, tecnologías y exportación de servicios.', 'Talento ColombiA Strategy: closing the gap between human-talent training, the knowledge economy, artificial intelligence, technologies, and services exports.') + '</li>' +
+      '<li>' + tx('Modernización, simplificación e interoperabilidad del Estado: Estado inteligente y sin barreras, con inteligencia artificial, analítica de datos y gestión basada en evidencia.', 'Modernization, simplification, and interoperability of the State: a smart, barrier-free State using artificial intelligence, data analytics, and evidence-based management.') + '</li>' +
+      '<li>' + tx('Recursos estratégicos: generación y transmisión de energía, hidrocarburos, minerales críticos y energías renovables.', 'Strategic resources: energy generation and transmission, hydrocarbons, critical minerals, and renewable energy.') + '</li>' +
+      '<li>' + tx('Inversiones estratégicas y Proyectos de Interés Nacional Estratégico (PINES), internacionalización de la economía y Semanas de Inversión «Semanas Milagro».', 'Strategic investment and Projects of National Strategic Interest (PINES), internationalization of the economy, and Investment Weeks (Milagro Weeks).') + '</li>' +
+      '<li>' + tx('Productividad, competitividad, agroindustria, innovación financiera, estabilidad macroeconómica y crecimiento económico.', 'Productivity, competitiveness, agro-industry, financial innovation, macroeconomic stability, and economic growth.') + '</li></ul></div>' +
+      '<p class="vp-src">' + tx('Fuente: respuesta oficial OFI26-00110834 del 9 de diciembre de 2026 al derecho de petición EXT26-00211000, Excel de dependencias de la Vicepresidencia y Decretos 2647 de 2022 y 1373 de 2026.',
+        'Source: official response OFI26-00110834 of December 9, 2026 to petition EXT26-00211000, Vice Presidency dependencies spreadsheet, and Decrees 2647 of 2022 and 1373 of 2026.') + '</p>';
+    vp.hidden = false;
   }
   // United States tiene dos subbotones (15 dic 2026, orden de Juan):
   // «Org Chart» (el organigrama actual) y «Senate» (los 100 senadores,
