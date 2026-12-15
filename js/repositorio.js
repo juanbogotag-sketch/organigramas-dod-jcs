@@ -28,7 +28,7 @@
     tOrgS: ['Estados Unidos y Colombia', 'United States and Colombia'],
     orgTabUS: ['United States', 'United States'],
     orgTabCO: ['Colombia', 'Colombia'],
-    senSub: ['100 senadores vigentes · liderazgo primero y luego por estado', '100 sitting senators · leadership first, then by state'],
+    senSub: ['100 puestos · pasa el cursor o toca un puesto para ver al senador', '100 seats · hover or tap a seat to see the senator'],
     orgCOSub: ['Ministerios y entidades del Gobierno de Colombia', 'Ministries and entities of the Government of Colombia'],
     btnEdif: ['Edificio Colombia, Washington D.C.', 'Colombia Building, Washington D.C.'],
     tPerfL: ['Perfiles', 'Profiles'],
@@ -2259,23 +2259,143 @@
   // liderazgo primero y luego por estado; cada tarjeta abre su perfil).
   let usSub = 'chart';
   const SEN_STATES = { AL:'Alabama', AK:'Alaska', AZ:'Arizona', AR:'Arkansas', CA:'California', CO:'Colorado', CT:'Connecticut', DE:'Delaware', FL:'Florida', GA:'Georgia', HI:'Hawaii', ID:'Idaho', IL:'Illinois', IN:'Indiana', IA:'Iowa', KS:'Kansas', KY:'Kentucky', LA:'Louisiana', ME:'Maine', MD:'Maryland', MA:'Massachusetts', MI:'Michigan', MN:'Minnesota', MS:'Mississippi', MO:'Missouri', MT:'Montana', NE:'Nebraska', NV:'Nevada', NH:'New Hampshire', NJ:'New Jersey', NM:'New Mexico', NY:'New York', NC:'North Carolina', ND:'North Dakota', OH:'Ohio', OK:'Oklahoma', OR:'Oregon', PA:'Pennsylvania', RI:'Rhode Island', SC:'South Carolina', SD:'South Dakota', TN:'Tennessee', TX:'Texas', UT:'Utah', VT:'Vermont', VA:'Virginia', WA:'Washington', WV:'West Virginia', WI:'Wisconsin', WY:'Wyoming' };
+  // Hemiciclo del Senado (15 dic 2026, orden de Juan): ilustración con
+  // los 100 puestos en punticos (referencia suya: arcos, azul a la
+  // izquierda y rojo a la derecha; fondo y resto en el estilo de la
+  // página). Los perfiles como lista quedan en Perfiles → Poder
+  // Legislativo; aquí cada puesto abre una nube con foto, estado, rol
+  // y botones «Ver o descargar perfil» y «Ver comité».
+  // Comités permanentes por id de senador (asignaciones oficiales,
+  // Senate Calendars 1 dic 2026; Brown y Hern asumieron después).
+  const SEN_COMITES = {"grassley":["Agriculture, Nutrition, and Forestry","Budget","Finance","Judiciary"],"thune":["Agriculture, Nutrition, and Forestry","Commerce, Science, and Transportation","Finance"],"schumer":["Rules and Administration"],"john-barrasso":["Energy and Natural Resources","Finance","Foreign Relations"],"durbin":["Agriculture, Nutrition, and Forestry","Appropriations","Judiciary"],"patty-murray":["Appropriations","Budget","Health, Education, Labor, and Pensions","Veterans' Affairs"],"tuberville":["Agriculture, Nutrition, and Forestry","Armed Services","Health, Education, Labor, and Pensions","Veterans' Affairs"],"britt":["Appropriations","Banking, Housing, and Urban Affairs","Judiciary","Rules and Administration"],"murkowski":["Appropriations","Energy and Natural Resources","Health, Education, Labor, and Pensions"],"sullivan":["Armed Services","Commerce, Science, and Transportation","Environment and Public Works","Veterans' Affairs"],"kelly":["Armed Services","Environment and Public Works"],"gallego":["Banking, Housing, and Urban Affairs","Energy and Natural Resources","Homeland Security and Governmental Affairs","Veterans' Affairs"],"boozman":["Agriculture, Nutrition, and Forestry","Appropriations","Environment and Public Works","Rules and Administration","Veterans' Affairs"],"cotton":["Armed Services","Energy and Natural Resources"],"padilla":["Budget","Energy and Natural Resources","Environment and Public Works","Judiciary","Rules and Administration"],"schiff":["Agriculture, Nutrition, and Forestry","Environment and Public Works","Judiciary","Small Business and Entrepreneurship"],"bennet":["Agriculture, Nutrition, and Forestry","Finance","Rules and Administration"],"hickenlooper":["Commerce, Science, and Transportation","Energy and Natural Resources","Health, Education, Labor, and Pensions","Small Business and Entrepreneurship"],"blumenthal":["Armed Services","Homeland Security and Governmental Affairs","Judiciary","Veterans' Affairs"],"murphy":["Appropriations","Foreign Relations","Health, Education, Labor, and Pensions"],"coons":["Appropriations","Foreign Relations","Judiciary","Small Business and Entrepreneurship"],"bluntrochester":["Banking, Housing, and Urban Affairs","Commerce, Science, and Transportation","Environment and Public Works","Health, Education, Labor, and Pensions"],"rick-scott":["Armed Services","Budget","Foreign Relations","Homeland Security and Governmental Affairs"],"moody":["Armed Services","Health, Education, Labor, and Pensions","Homeland Security and Governmental Affairs","Judiciary"],"ossoff":["Appropriations","Rules and Administration"],"warnock":["Agriculture, Nutrition, and Forestry","Banking, Housing, and Urban Affairs","Finance"],"schatz":["Appropriations","Commerce, Science, and Transportation","Foreign Relations"],"hirono":["Armed Services","Energy and Natural Resources","Judiciary","Small Business and Entrepreneurship","Veterans' Affairs"],"crapo":["Banking, Housing, and Urban Affairs","Budget","Finance"],"risch":["Energy and Natural Resources","Foreign Relations","Small Business and Entrepreneurship"],"duckworth":["Armed Services","Commerce, Science, and Transportation","Foreign Relations","Veterans' Affairs"],"young":["Commerce, Science, and Transportation","Finance","Small Business and Entrepreneurship"],"banks":["Armed Services","Banking, Housing, and Urban Affairs","Health, Education, Labor, and Pensions","Veterans' Affairs"],"ernst":["Agriculture, Nutrition, and Forestry","Armed Services","Homeland Security and Governmental Affairs","Small Business and Entrepreneurship"],"moran":["Agriculture, Nutrition, and Forestry","Appropriations","Commerce, Science, and Transportation","Veterans' Affairs"],"marshall":["Agriculture, Nutrition, and Forestry","Budget","Finance","Health, Education, Labor, and Pensions"],"mcconnell":["Agriculture, Nutrition, and Forestry","Appropriations","Rules and Administration"],"paul":["Foreign Relations","Health, Education, Labor, and Pensions","Homeland Security and Governmental Affairs","Small Business and Entrepreneurship"],"cassidy":["Energy and Natural Resources","Finance","Health, Education, Labor, and Pensions","Veterans' Affairs"],"kennedy":["Appropriations","Banking, Housing, and Urban Affairs","Budget","Judiciary"],"collins":["Appropriations","Health, Education, Labor, and Pensions"],"king":["Armed Services","Energy and Natural Resources","Veterans' Affairs"],"vanhollen":["Appropriations","Banking, Housing, and Urban Affairs","Budget","Foreign Relations"],"alsobrooks":["Banking, Housing, and Urban Affairs","Environment and Public Works","Health, Education, Labor, and Pensions"],"elizabeth-warren":["Armed Services","Banking, Housing, and Urban Affairs","Finance"],"ed-markey":["Commerce, Science, and Transportation","Environment and Public Works","Health, Education, Labor, and Pensions","Small Business and Entrepreneurship"],"gary-peters":["Appropriations","Armed Services","Commerce, Science, and Transportation","Homeland Security and Governmental Affairs"],"elissa-slotkin":["Agriculture, Nutrition, and Forestry","Armed Services","Homeland Security and Governmental Affairs","Veterans' Affairs"],"amy-klobuchar":["Agriculture, Nutrition, and Forestry","Commerce, Science, and Transportation","Judiciary","Rules and Administration"],"tina-smith":["Agriculture, Nutrition, and Forestry","Banking, Housing, and Urban Affairs","Finance"],"cindy-hyde-smith":["Agriculture, Nutrition, and Forestry","Appropriations","Energy and Natural Resources","Rules and Administration"],"wicker":["Armed Services","Commerce, Science, and Transportation","Environment and Public Works","Rules and Administration"],"josh-hawley":["Health, Education, Labor, and Pensions","Homeland Security and Governmental Affairs","Judiciary","Small Business and Entrepreneurship"],"eric-schmitt":["Armed Services","Commerce, Science, and Transportation","Judiciary"],"steve-daines":["Energy and Natural Resources","Finance","Foreign Relations"],"tim-sheehy":["Armed Services","Commerce, Science, and Transportation","Veterans' Affairs"],"deb-fischer":["Agriculture, Nutrition, and Forestry","Appropriations","Armed Services","Commerce, Science, and Transportation","Rules and Administration"],"ricketts":["Banking, Housing, and Urban Affairs","Budget","Environment and Public Works","Foreign Relations"],"catherine-cortez-masto":["Banking, Housing, and Urban Affairs","Energy and Natural Resources","Finance"],"jacky-rosen":["Armed Services","Commerce, Science, and Transportation","Foreign Relations","Small Business and Entrepreneurship"],"jeanne-shaheen":["Appropriations","Armed Services","Foreign Relations","Small Business and Entrepreneurship"],"maggie-hassan":["Finance","Health, Education, Labor, and Pensions","Homeland Security and Governmental Affairs","Veterans' Affairs"],"cory-booker":["Agriculture, Nutrition, and Forestry","Foreign Relations","Judiciary","Small Business and Entrepreneurship"],"andy-kim":["Banking, Housing, and Urban Affairs","Commerce, Science, and Transportation","Health, Education, Labor, and Pensions","Homeland Security and Governmental Affairs"],"martin-heinrich":["Appropriations","Energy and Natural Resources"],"gillibrand":["Appropriations","Armed Services"],"tillis":["Banking, Housing, and Urban Affairs","Finance","Judiciary","Veterans' Affairs"],"budd":["Armed Services","Commerce, Science, and Transportation","Small Business and Entrepreneurship"],"hoeven":["Agriculture, Nutrition, and Forestry","Appropriations","Energy and Natural Resources"],"cramer":["Armed Services","Banking, Housing, and Urban Affairs","Environment and Public Works","Veterans' Affairs"],"moreno":["Banking, Housing, and Urban Affairs","Budget","Commerce, Science, and Transportation","Homeland Security and Governmental Affairs"],"lankford":["Finance","Homeland Security and Governmental Affairs"],"wyden":["Budget","Energy and Natural Resources","Finance"],"merkley":["Appropriations","Budget","Environment and Public Works","Foreign Relations","Rules and Administration"],"fetterman":["Agriculture, Nutrition, and Forestry","Commerce, Science, and Transportation","Homeland Security and Governmental Affairs"],"mccormick":["Banking, Housing, and Urban Affairs","Energy and Natural Resources","Foreign Relations"],"reed":["Appropriations","Armed Services","Banking, Housing, and Urban Affairs"],"whitehouse":["Budget","Environment and Public Works","Finance","Judiciary"],"tim-scott":["Banking, Housing, and Urban Affairs","Finance","Health, Education, Labor, and Pensions","Small Business and Entrepreneurship"],"graham":["Appropriations","Budget","Environment and Public Works","Judiciary"],"rounds":["Appropriations","Armed Services","Banking, Housing, and Urban Affairs"],"blackburn":["Commerce, Science, and Transportation","Finance","Judiciary","Veterans' Affairs"],"hagerty":["Appropriations","Banking, Housing, and Urban Affairs","Foreign Relations","Rules and Administration"],"ted-cruz":["Commerce, Science, and Transportation","Foreign Relations","Judiciary","Rules and Administration"],"cornyn":["Budget","Finance","Foreign Relations","Judiciary"],"mike-lee":["Budget","Energy and Natural Resources","Foreign Relations","Judiciary"],"john-curtis":["Commerce, Science, and Transportation","Environment and Public Works","Foreign Relations","Small Business and Entrepreneurship"],"bernie-sanders":["Budget","Environment and Public Works","Finance","Health, Education, Labor, and Pensions","Veterans' Affairs"],"peter-welch":["Agriculture, Nutrition, and Forestry","Finance","Judiciary","Rules and Administration"],"warner":["Banking, Housing, and Urban Affairs","Budget","Finance","Rules and Administration"],"kaine":["Armed Services","Budget","Foreign Relations","Health, Education, Labor, and Pensions"],"maria-cantwell":["Commerce, Science, and Transportation","Energy and Natural Resources","Finance","Small Business and Entrepreneurship"],"shelley-moore-capito":["Appropriations","Commerce, Science, and Transportation","Environment and Public Works","Rules and Administration"],"jim-justice":["Agriculture, Nutrition, and Forestry","Energy and Natural Resources","Small Business and Entrepreneurship"],"ron-johnson":["Budget","Finance","Homeland Security and Governmental Affairs"],"tammy-baldwin":["Appropriations","Commerce, Science, and Transportation","Health, Education, Labor, and Pensions"],"cynthia-lummis":["Banking, Housing, and Urban Affairs","Commerce, Science, and Transportation","Environment and Public Works"],"ben-ray-lujan":["Agriculture, Nutrition, and Forestry","Budget","Commerce, Science, and Transportation","Finance"]};
+  const SEN_COM_ES = {
+    'Agriculture, Nutrition, and Forestry': 'Agricultura, Nutrición y Silvicultura',
+    'Appropriations': 'Asignaciones',
+    'Armed Services': 'Servicios Armados',
+    'Banking, Housing, and Urban Affairs': 'Banca, Vivienda y Asuntos Urbanos',
+    'Budget': 'Presupuesto',
+    'Commerce, Science, and Transportation': 'Comercio, Ciencia y Transporte',
+    'Energy and Natural Resources': 'Energía y Recursos Naturales',
+    'Environment and Public Works': 'Medio Ambiente y Obras Públicas',
+    'Finance': 'Finanzas',
+    'Foreign Relations': 'Relaciones Exteriores',
+    'Health, Education, Labor, and Pensions': 'Salud, Educación, Trabajo y Pensiones',
+    'Homeland Security and Governmental Affairs': 'Seguridad Nacional y Asuntos Gubernamentales',
+    'Judiciary': 'Judicial',
+    'Rules and Administration': 'Reglas y Administración',
+    'Small Business and Entrepreneurship': 'Pequeñas Empresas y Emprendimiento',
+    "Veterans' Affairs": 'Asuntos de Veteranos'
+  };
+  let senCloudKey = null;
   function paintSenate() {
+    const wrap = $('#senateHemi');
+    if (!wrap) return;
     const sens = PEOPLE.filter(p => p.title === 'U.S. Senator');
-    const stOf = p => { const m = /\(([RDI])-([A-Z]{2})\)/.exec(p.name); return m ? m[2] : ''; };
-    let html = '', lastGroup = null;
-    sens.forEach((p, i) => {
-      const group = i < 6 ? tx('Liderazgo', 'Leadership') : (SEN_STATES[stOf(p)] || stOf(p));
-      if (group !== lastGroup) { html += '<div class="gname"><span>' + esc(group) + '</span></div>'; lastGroup = group; }
-      html += '<div class="row sen-row" data-key="' + esc(p.key) + '">' +
-        (p.photo ? '<img class="ph" src="' + p.photo + '" alt="">' : '<div class="phx">' + esc(initials(p.name)) + '</div>') +
-        '<div class="info"><div class="nm">' + esc(p.name) + '</div>' +
-        '<div class="ti">' + esc(titleFor(p, uiLang)) + '</div>' +
-        (p.dep ? '<div class="og">' + esc(p.dep) + '</div>' : '') +
-        '</div>' +
-        '<button type="button" class="ver sen-ver" data-key="' + esc(p.key) + '">' + tx('Ver o descargar', 'View or download') + '</button></div>';
+    const partyOf = p => { const m = /\(([RDI])-[A-Z]{2}\)/.exec(p.name); return m ? m[1] : 'I'; };
+    const stOf = p => { const m = /\([RDI]-([A-Z]{2})\)/.exec(p.name); return m ? m[1] : ''; };
+    const dem = sens.filter(p => partyOf(p) !== 'R'); // demócratas + independientes
+    const rep = sens.filter(p => partyOf(p) === 'R');
+    // Puestos: arcos concéntricos tipo hemiciclo clásico (punticos).
+    const rows = [12, 16, 20, 24, 28]; // 100 puestos
+    const cx = 500, cy = 470;
+    const seats = [];
+    rows.forEach((n, ri) => {
+      const r = 150 + ri * 62;
+      for (let i = 0; i < n; i++) {
+        const ang = Math.PI - (i + 0.5) * Math.PI / n; // izquierda → derecha
+        seats.push({ x: cx + r * Math.cos(ang), y: cy - r * Math.sin(ang), ang, row: ri });
+      }
     });
-    $('#senateList').innerHTML = html;
-    document.querySelectorAll('.sen-ver').forEach(b => b.addEventListener('click', () => openProfile(b.dataset.key)));
+    // Izquierda demócrata/independiente, derecha republicana.
+    const byAngle = seats.slice().sort((a, b) => b.ang - a.ang);
+    const left = byAngle.slice(0, dem.length), right = byAngle.slice(dem.length);
+    // Dentro de cada bloque: filas internas y cercanía al pasillo
+    // central primero (liderazgo al frente, como en la cámara).
+    const orderBlock = arr => arr.slice().sort((a, b) =>
+      a.row - b.row || Math.abs(a.ang - Math.PI / 2) - Math.abs(b.ang - Math.PI / 2));
+    const assign = [];
+    orderBlock(left).forEach((s, i) => assign.push({ s, p: dem[i] }));
+    orderBlock(right).forEach((s, i) => assign.push({ s, p: rep[i] }));
+    const color = { R: '#d93a3a', D: '#14607c', I: '#8a8f98' };
+    let svg = '<svg class="senh-svg" viewBox="0 0 1000 520" role="group" aria-label="' +
+      esc(tx('Hemiciclo del Senado de Estados Unidos', 'United States Senate chamber')) + '">';
+    // Estrado central
+    svg += '<path class="senh-podium" d="M 415 470 A 85 85 0 0 1 585 470 Z"/>' +
+      '<text class="senh-podium-t" x="500" y="452" text-anchor="middle">' +
+      esc(tx('SENADO', 'SENATE')) + '</text>';
+    assign.forEach(({ s, p }) => {
+      if (!p) return;
+      svg += '<circle class="senh-seat" tabindex="0" role="button" data-key="' + esc(p.key) +
+        '" cx="' + s.x.toFixed(1) + '" cy="' + s.y.toFixed(1) + '" r="17" fill="' + color[partyOf(p)] +
+        '" aria-label="' + esc(p.name) + '"><title>' + esc(p.name) + '</title></circle>';
+    });
+    svg += '</svg>';
+    const nR = rep.length, nD = sens.filter(p => partyOf(p) === 'D').length,
+      nI = sens.filter(p => partyOf(p) === 'I').length;
+    wrap.innerHTML =
+      '<div class="senh-counts">' +
+      '<div class="senh-count senh-count-d"><b>' + nD + '</b><span>' + esc(tx('DEMÓCRATAS', 'DEMOCRATS')) + '</span></div>' +
+      '<div class="senh-count senh-count-i"><b>' + nI + '</b><span>' + esc(tx('INDEPENDIENTES', 'INDEPENDENTS')) + '</span></div>' +
+      '<div class="senh-count senh-count-r"><b>' + nR + '</b><span>' + esc(tx('REPUBLICANOS', 'REPUBLICANS')) + '</span></div>' +
+      '</div>' + svg +
+      '<div class="senh-cloud" id="senCloud" hidden></div>';
+    const cloud = $('#senCloud');
+    const byKey = {}; sens.forEach(p => { byKey[p.key] = p; });
+    function showCloud(p, seatEl) {
+      senCloudKey = p.key;
+      const st = SEN_STATES[stOf(p)] || stOf(p);
+      const role = p.dep || tx('Senador por ', 'Senator for ') + st;
+      const id = p.key.replace(/^ex\|/, '');
+      const coms = SEN_COMITES[id] || [];
+      cloud.innerHTML =
+        '<button type="button" class="senh-x" aria-label="' + esc(tx('Cerrar', 'Close')) + '">✕</button>' +
+        (p.photo ? '<img class="senh-ph" src="' + p.photo + '" alt="">'
+                 : '<div class="senh-phx">' + esc(initials(p.name)) + '</div>') +
+        '<div class="senh-nm">' + esc(p.name) + '</div>' +
+        '<div class="senh-st">' + esc(tx('Representa a ', 'Represents ') + st) + '</div>' +
+        '<div class="senh-role">' + esc(role) + '</div>' +
+        '<div class="senh-btns">' +
+        '<button type="button" class="senh-btn senh-btn-p" id="senBtnPerfil">' +
+          esc(tx('Ver o descargar perfil', 'View or download profile')) + '</button>' +
+        '<button type="button" class="senh-btn" id="senBtnComite">' +
+          esc(tx('Ver comité', 'View committee')) + '</button></div>' +
+        '<div class="senh-coms" id="senComs" hidden>' +
+        (coms.length
+          ? '<b>' + esc(tx('Comités (Committee)', 'Committees')) + '</b><ul>' +
+            coms.map(c => '<li>' + esc(uiLang === 'es' && SEN_COM_ES[c] ? SEN_COM_ES[c] + ' (' + c + ')' : c) + '</li>').join('') + '</ul>'
+          : esc(tx('Asignación de comités aún no publicada en el calendario oficial del Senado.',
+                   'Committee assignment not yet published in the official Senate calendar.'))) +
+        '</div>';
+      cloud.hidden = false;
+      // Posición junto al puesto, sin salirse del contenedor.
+      const wr = wrap.getBoundingClientRect(), sr = seatEl.getBoundingClientRect();
+      const cw = cloud.offsetWidth, ch = cloud.offsetHeight;
+      let x = sr.left - wr.left + sr.width / 2 - cw / 2;
+      let y = sr.top - wr.top - ch - 12;
+      if (y < 0) y = sr.top - wr.top + sr.height + 12;
+      x = Math.max(4, Math.min(x, wr.width - cw - 4));
+      cloud.style.left = x + 'px'; cloud.style.top = y + 'px';
+      cloud.querySelector('.senh-x').addEventListener('click', hideCloud);
+      $('#senBtnPerfil').addEventListener('click', () => openProfile(p.key));
+      $('#senBtnComite').addEventListener('click', () => { $('#senComs').hidden = !$('#senComs').hidden; });
+      wrap.querySelectorAll('.senh-seat').forEach(el =>
+        el.classList.toggle('senh-on', el.dataset.key === p.key));
+    }
+    function hideCloud() {
+      senCloudKey = null; cloud.hidden = true;
+      wrap.querySelectorAll('.senh-seat.senh-on').forEach(el => el.classList.remove('senh-on'));
+    }
+    wrap.querySelectorAll('.senh-seat').forEach(el => {
+      const p = byKey[el.dataset.key];
+      el.addEventListener('mouseenter', () => showCloud(p, el));
+      el.addEventListener('focus', () => showCloud(p, el));
+      el.addEventListener('click', e => {
+        e.stopPropagation();
+        if (senCloudKey === p.key && !cloud.hidden) hideCloud(); else showCloud(p, el);
+      });
+    });
+    cloud.addEventListener('click', e => e.stopPropagation());
+    wrap.addEventListener('click', hideCloud);
   }
   function showUSSub(which) {
     usSub = which;
