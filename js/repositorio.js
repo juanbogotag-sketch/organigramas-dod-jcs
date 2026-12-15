@@ -2475,12 +2475,14 @@
         '" cx="' + s.x.toFixed(1) + '" cy="' + s.y.toFixed(1) + '" r="17" fill="' + color[partyOf(p)] +
         '" aria-label="' + esc(p.name) + '"><title>' + esc(p.name) + '</title></circle>';
     });
-    // Estrado / mesa directiva: liderazgo destacado bajo el hemiciclo.
-    svg += '<rect class="senh-desk" x="190" y="492" width="620" height="118" rx="18"/>' +
+    // Estrado mucho más ancho, como el de la Cámara (15 dic 2026,
+    // orden de Juan): usa todo el ancho para que los cargos no se
+    // pisen; en móvil el SVG escala completo, sin solapes.
+    svg += '<rect class="senh-desk" x="15" y="492" width="970" height="118" rx="18"/>' +
       '<text class="senh-desk-t" x="500" y="518" text-anchor="middle">' +
       esc(tx('ESTRADO · MESA DIRECTIVA', 'DAIS · SENATE LEADERSHIP')) + '</text>';
     leaders.forEach((p, i) => {
-      const x = 500 + (i - (leaders.length - 1) / 2) * 140, y = 552;
+      const x = 500 + (i - (leaders.length - 1) / 2) * 192, y = 552;
       const l = leaderIds[idOf(p)];
       svg += '<circle class="senh-seat senh-leader" tabindex="0" role="button" data-key="' + esc(p.key) +
         '" cx="' + x + '" cy="' + y + '" r="25" fill="' + color[partyOf(p)] +
@@ -2495,11 +2497,7 @@
     const nR = sens.filter(p => partyOf(p) === 'R').length, nD = sens.filter(p => partyOf(p) === 'D').length,
       nI = sens.filter(p => partyOf(p) === 'I').length;
     wrap.innerHTML =
-      '<div class="senh-modes" role="group" aria-label="' + esc(tx('Composición del Senado', 'Senate composition')) + '">' +
-      '<button type="button" class="senh-mode' + (senMode === 'hoy' ? ' on' : '') + '" data-senmode="hoy">' +
-        esc(tx('Hoy', 'Today')) + '</button>' +
-      '<button type="button" class="senh-mode' + (senMode === 'ene' ? ' on' : '') + '" data-senmode="ene">' +
-        esc(tx('Desde el 3 de enero de 2027', 'From January 3, 2027')) + '</button></div>' +
+      // Un solo interruptor de periodo: el de Congreso (#orgCongModes).
       '<p class="senh-modenote">' + esc(senMode === 'ene'
         ? tx('Electos el 3 de noviembre de 2026 · bloque demócrata 56 (54 demócratas + 2 independientes) · 44 republicanos',
              'Elected November 3, 2026 · Democratic bloc 56 (54 Democrats + 2 independents) · 44 Republicans')
@@ -2516,10 +2514,6 @@
       '</div>' + svg + comitesBtn('sen') +
       comitesHTML('sen', sensHoy, SEN_COMITES, SEN_STANDING, SEN_COM_ES) +
       '<div class="senh-cloud" id="senCloud" hidden></div>';
-    wrap.querySelectorAll('.senh-mode').forEach(b => b.addEventListener('click', e => {
-      e.stopPropagation();
-      if (senMode !== b.dataset.senmode) { senMode = b.dataset.senmode; syncCongModes(); paintSenate(); }
-    }));
     wireComites(wrap, 'sen');
     const cloud = $('#senCloud');
     const byKey = {}; sens.forEach(p => { byKey[p.key] = p; });
@@ -2778,11 +2772,7 @@
     const nR = reps.filter(p => partyOf(p) === 'R').length, nD = reps.filter(p => partyOf(p) === 'D').length,
       nI = reps.filter(p => partyOf(p) === 'I').length;
     wrap.innerHTML =
-      '<div class="senh-modes" role="group" aria-label="' + esc(tx('Composición de la Cámara', 'House composition')) + '">' +
-      '<button type="button" class="senh-mode' + (senMode === 'hoy' ? ' on' : '') + '" data-houmode="hoy">' +
-        esc(tx('Hoy', 'Today')) + '</button>' +
-      '<button type="button" class="senh-mode' + (senMode === 'ene' ? ' on' : '') + '" data-houmode="ene">' +
-        esc(tx('Desde el 3 de enero de 2027', 'From January 3, 2027')) + '</button></div>' +
+      // Un solo interruptor de periodo: el de Congreso (#orgCongModes).
       '<p class="senh-modenote">' + esc(senMode === 'ene'
         ? tx('Electos el 3 de noviembre de 2026 · 260 demócratas · 175 republicanos · Presidencia de la Cámara por definir',
              'Elected November 3, 2026 · 260 Democrats · 175 Republicans · Speaker to be determined')
@@ -2800,9 +2790,6 @@
       comitesHTML('hou', repsHoy, HOU_COMITES, HOU_STANDING, HOU_COM_ES) +
       '<div class="senh-cloud" id="houCloud" hidden></div>';
     wireComites(wrap, 'hou');
-    wrap.querySelectorAll('[data-houmode]').forEach(b => b.addEventListener('click', () => {
-      if (senMode !== b.dataset.houmode) { senMode = b.dataset.houmode; syncCongModes(); paintHouse(); }
-    }));
     const cloud = $('#houCloud');
     const byKey = {}; reps.forEach(p => { byKey[p.key] = p; });
     function showCloud(p, seatEl) {
