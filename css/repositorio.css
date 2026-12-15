@@ -853,6 +853,9 @@ a.tile { text-decoration: none; }
 /* Interruptor Hoy / Desde el 3 de enero de 2027 en el hemiciclo (15 dic 2026) */
 #organigramaView[hidden] { display: none; }
 .senh-modes { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0 0 8px; }
+/* Sin esto, display:flex pisa el atributo hidden y el interruptor se ve
+   antes de oprimir Congreso (bug 15 dic 2026). */
+.senh-modes[hidden] { display: none; }
 .senh-mode { background: #fff; color: var(--blue); border: 2px solid var(--blue); border-radius: 999px;
   padding: 9px 18px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; }
 .senh-mode:hover { background: #eef1f3; }
