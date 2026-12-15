@@ -158,7 +158,10 @@
       '.impinv-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}' +
       '.impinv-tools input[type=search]{flex:1;min-width:200px;padding:9px;border:1px solid #b9c4d6;border-radius:8px}' +
       '.impinv-tools select{padding:9px;border:1px solid #b9c4d6;border-radius:8px;background:#fff;color:#14213d}' +
-      '.impinv-lista{max-height:52vh;overflow:auto;border:1px solid #d7deea;border-radius:10px}' +
+      '.impinv-all{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid #d7deea;border-bottom:0;border-radius:10px 10px 0 0;background:#f4f7fc;cursor:pointer;font-weight:700}' +
+      '.impinv-all input{width:17px;height:17px;flex:none}' +
+      '.impinv-all span{font-size:13px;color:#445;font-weight:400}' +
+      '.impinv-lista{max-height:52vh;overflow:auto;border:1px solid #d7deea;border-radius:0 0 10px 10px}' +
       '.impinv-row{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-bottom:1px solid #edf1f7;cursor:pointer}' +
       '.impinv-row:hover{background:#f4f7fc}.impinv-row input{margin-top:3px;width:17px;height:17px;flex:none}' +
       '.impinv-nom{font-weight:700}.impinv-det{font-size:13px;color:#445}.impinv-badge{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;margin-left:6px;background:#e3ecfb;color:#0a3d91}' +
@@ -176,6 +179,7 @@
       '<div class="impinv-tools"><input type="search" id="impinvQ" placeholder="Buscar por nombre, cargo u organización…" autocomplete="off">' +
       '<select id="impinvCat"><option value="">Todas las categorías</option></select>' +
       '<select id="impinvGrupo" title="Grupo del evento destino"></select></div>' +
+      '<label class="impinv-all"><input type="checkbox" id="impinvAll"> Seleccionar todos <span id="impinvAllInfo"></span></label>' +
       '<div class="impinv-lista" id="impinvLista"><p style="padding:14px">Cargando personas…</p></div>' +
       '<div class="impinv-pie"><button class="impinv-btn" id="impinvOk" disabled>Agregar 0 al evento</button>' +
       '<a class="impinv-btn sec" style="text-decoration:none" href="' + esc(ev.gestor) + '">← Volver al gestor</a>' +
@@ -242,16 +246,20 @@
       $('impinvLista').innerHTML = '<p style="padding:14px">No se pudo cargar la lista. Revisa la conexión y recarga.</p>';
     });
 
-    function render() {
+    function filtradas() {
       var q = norm($('impinvQ').value), cat = $('impinvCat').value;
-      var vis = personas.filter(function (p) {
+      return personas.filter(function (p) {
         if (cat && (p.cat || 'otros') !== cat) return false;
         if (q && norm(p.nombre + ' ' + (p.cargo || '') + ' ' + (p.org || '')).indexOf(q) < 0) return false;
         return true;
-      }).slice(0, 400);
+      });
+    }
+    function esYa(p) { return !!yaEnEvento[norm(p.nombre)] || (p.mail && yaEnEvento['mail:' + norm(p.mail)]); }
+    function render() {
+      var vis = filtradas().slice(0, 400);
       $('impinvLista').innerHTML = vis.map(function (p) {
         var k = norm(p.nombre);
-        var ya = !!yaEnEvento[k] || (p.mail && yaEnEvento['mail:' + norm(p.mail)]);
+        var ya = esYa(p);
         var evs = Object.keys(p.eventos || {}).map(function (e) { return (EVENTOS[e] || {}).nombre || e; }).join(' · ');
         var badge = ya ? '<span class="impinv-badge ya">Ya está en el evento</span>'
           : (p.perfil ? '<span class="impinv-badge">' + (p.conTexto ? 'Perfil' : 'Ficha en Repositorio') + '</span>' : '<span class="impinv-badge ficha">Ficha básica RSVP</span>');
@@ -271,11 +279,28 @@
       pintarContador();
     }
     function pintarContador() {
+      var elegibles = filtradas().filter(function (p) { return !esYa(p); });
+      var selVis = elegibles.filter(function (p) { return seleccion[norm(p.nombre)]; }).length;
+      var all = $('impinvAll');
+      all.checked = elegibles.length > 0 && selVis === elegibles.length;
+      all.indeterminate = selVis > 0 && selVis < elegibles.length;
+      all.disabled = !elegibles.length;
+      var catSel = $('impinvCat');
+      var donde = catSel.value ? catSel.options[catSel.selectedIndex].textContent.replace(/ \(\d+\)$/, '') : 'todas las categorías';
+      $('impinvAllInfo').textContent = elegibles.length ? '(' + selVis + ' de ' + elegibles.length + ' en ' + donde + ($('impinvQ').value ? ', según la búsqueda' : '') + ')' : '(sin personas seleccionables en este filtro)';
       var n = Object.keys(seleccion).length;
       $('impinvOk').disabled = !n;
       $('impinvOk').textContent = 'Agregar ' + n + ' al evento';
       $('impinvCount').textContent = n ? n + ' seleccionado(s)' : '';
     }
+    $('impinvAll').addEventListener('change', function () {
+      var marcar = this.checked;
+      filtradas().forEach(function (p) {
+        if (esYa(p)) return;
+        if (marcar) seleccion[norm(p.nombre)] = true; else delete seleccion[norm(p.nombre)];
+      });
+      render();
+    });
     $('impinvQ').addEventListener('input', render);
     $('impinvCat').addEventListener('change', render);
     $('impinvOk').addEventListener('click', function () {
