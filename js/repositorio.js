@@ -28,7 +28,10 @@
     tOrgS: ['Estados Unidos y Colombia', 'United States and Colombia'],
     orgTabUS: ['Estados Unidos', 'United States'],
     orgSubChart: ['Organigrama', 'Org Chart'],
+    orgSubCongress: ['Congreso', 'Congress'],
     orgSubSenate: ['Senado', 'Senate'],
+    orgSubHouse: ['Cámara de Representantes', 'House of Representatives'],
+    houSub: ['432 representantes · 3 vacantes · pasa el cursor o toca un puesto para ver al representante', '432 representatives · 3 vacancies · hover or tap a seat to see the representative'],
     orgSubCOChart: ['Organigrama', 'Org Chart'],
     orgSubCOSenado: ['Senado', 'Senate'],
     orgChoiceHint: ['Escoge un país', 'Choose a country'],
@@ -2509,20 +2512,274 @@
       if (e.key === 'Escape') { senInput.value = ''; senInput.dispatchEvent(new Event('input')); hideCloud(); }
     });
   }
+
+  // Cámara de Representantes (15 dic 2026, orden de Juan): mismo
+  // hemiciclo de punticos que el Senado, con los 432 representantes
+  // vigentes (218R, 213D, 1I; 3 vacantes). Liderazgo en el estrado,
+  // buscador, nube grande con fade, botones perfil y comité.
+  // Comités por id (lista oficial del Clerk, 3 dic 2026).
+  const HOU_COMITES = {"nicholas-j-begich": ["Natural Resources", "Transportation and Infrastructure", "Science, Space, and Technology"], "barry-moore": ["Agriculture", "Judiciary"], "figures": ["Agriculture", "Transportation and Infrastructure"], "rogers": ["Armed Services — Chair"], "robert-b-aderholt": ["Appropriations"], "dale-w-strong": ["Appropriations", "Homeland Security"], "gary-j-palmer": ["Oversight and Government Reform", "Energy and Commerce"], "terri-a-sewell": ["House Administration", "Joint Committee on Printing", "Ways and Means"], "eric-a-rick-crawford": ["Agriculture", "Permanent Select Committee on Intelligence — Chair", "Transportation and Infrastructure — Chair"], "j-french-hill": ["Financial Services — Chair", "Permanent Select Committee on Intelligence"], "steve-womack": ["Appropriations"], "bruce-westerman": ["Natural Resources — Chair", "Transportation and Infrastructure"], "david-schweikert": ["Joint Economic Committee — Chair", "Ways and Means"], "elijah-crane": ["Oversight and Government Reform", "Homeland Security"], "yassamin-ansari": ["Oversight and Government Reform", "Natural Resources"], "greg-stanton": ["Foreign Affairs", "Transportation and Infrastructure", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "andy-biggs": ["Oversight and Government Reform", "Judiciary"], "juan-ciscomani": ["Appropriations", "Veterans' Affairs"], "adelita-s-grijalva": ["Education and Workforce", "Natural Resources"], "abraham-j-hamadeh": ["Armed Services", "Veterans' Affairs"], "paul-a-gosar": ["Oversight and Government Reform", "Natural Resources"], "james-gallagher": ["Foreign Affairs", "Transportation and Infrastructure", "Science, Space, and Technology"], "jared-huffman": ["Natural Resources", "Transportation and Infrastructure"], "kevin-kiley": ["Education and Workforce", "Judiciary", "Transportation and Infrastructure"], "mike-thompson": ["Ways and Means"], "tom-mcclintock": ["Budget", "Natural Resources", "Judiciary"], "bera": ["Foreign Affairs", "Permanent Select Committee on Intelligence"], "doris-o-matsui": ["Energy and Commerce"], "john-garamendi": ["Armed Services", "Transportation and Infrastructure"], "josh-harder": ["Appropriations"], "mark-desaulnier": ["Education and Workforce", "Transportation and Infrastructure", "Ethics"], "nancy-pelosi": [], "lateefah-simon": ["Oversight and Government Reform", "Small Business"], "adam-gray": ["Agriculture", "Natural Resources"], "aisha-wahab": [], "kevin-mullin": ["Energy and Commerce"], "sam-t-liccardo": ["Financial Services"], "ro-khanna": ["Armed Services", "Oversight and Government Reform", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "zoe-lofgren": ["Judiciary", "Science, Space, and Technology"], "jimmy-panetta": ["Budget", "Ways and Means"], "vince-fong": ["Homeland Security", "Transportation and Infrastructure", "Science, Space, and Technology"], "jim-costa": ["Agriculture", "Foreign Affairs"], "david-g-valadao": ["Agriculture", "Appropriations", "Joint Committee on the Library"], "jay-obernolte": ["Budget", "Energy and Commerce", "Science, Space, and Technology"], "salud-o-carbajal": ["Agriculture", "Armed Services", "Transportation and Infrastructure"], "raul-ruiz": ["Energy and Commerce"], "julia-brownley": ["Natural Resources", "Transportation and Infrastructure", "Veterans' Affairs"], "george-whitesides": ["Armed Services", "Science, Space, and Technology"], "judy-chu": ["Budget", "Ways and Means"], "luz-m-rivas": ["Natural Resources", "Science, Space, and Technology"], "laura-friedman": ["Transportation and Infrastructure", "Science, Space, and Technology"], "gilbert-ray-cisneros": ["Armed Services", "Small Business"], "brad-sherman": ["Financial Services", "Foreign Affairs"], "pete-aguilar": ["Appropriations"], "norma-j-torres": ["Appropriations", "House Administration"], "ted-lieu": ["Foreign Affairs", "Judiciary"], "sydney-kamlager-dove": ["Foreign Affairs", "Judiciary"], "linda-t-sanchez": ["Ways and Means"], "mark-takano": ["Education and Workforce", "Veterans' Affairs"], "young-kim": ["Financial Services", "Foreign Affairs", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "ken-calvert": ["Appropriations"], "robert-garcia": ["Oversight and Government Reform", "Transportation and Infrastructure"], "maxine-waters": ["Financial Services"], "nanette-diaz-barragan": ["Energy and Commerce"], "derek-tran": ["Armed Services", "Small Business"], "j-luis-correa": ["Homeland Security", "Judiciary"], "dave-min": ["Joint Economic Committee", "Oversight and Government Reform", "Natural Resources"], "darrell-issa": ["Foreign Affairs", "Judiciary", "Science, Space, and Technology"], "mike-levin": ["Appropriations"], "scott-h-peters": ["Budget", "Energy and Commerce"], "jacobs": ["Armed Services", "Foreign Affairs"], "juan-vargas": ["Financial Services"], "diana-degette": ["Energy and Commerce"], "joe-neguse": ["Natural Resources", "Judiciary", "Rules"], "jeff-hurd": ["Natural Resources", "Transportation and Infrastructure", "Science, Space, and Technology"], "lauren-boebert": ["Oversight and Government Reform", "Natural Resources"], "jeff-crank": ["Armed Services", "Natural Resources"], "jason-crow": ["Armed Services", "Permanent Select Committee on Intelligence"], "brittany-pettersen": ["Financial Services"], "gabe-evans": ["Homeland Security", "Energy and Commerce"], "john-b-larson": ["Ways and Means"], "joe-courtney": ["Armed Services", "Education and Workforce"], "rosa-l-delauro": ["Appropriations"], "james-a-himes": ["Financial Services", "Permanent Select Committee on Intelligence"], "jahana-hayes": ["Agriculture", "Education and Workforce"], "sarah-mcbride": ["Foreign Affairs", "Science, Space, and Technology"], "jimmy-patronis": ["Transportation and Infrastructure", "Small Business"], "neal-p-dunn": ["Energy and Commerce — Chair", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "kat-cammack": ["Agriculture", "Energy and Commerce"], "aaron-bean": ["Ways and Means"], "john-h-rutherford": ["Appropriations"], "randy-fine": ["Education and Workforce", "Foreign Affairs"], "cory-mills": ["Armed Services", "Foreign Affairs"], "mike-haridopolos": ["Financial Services", "Science, Space, and Technology"], "darren-soto": ["Energy and Commerce", "Natural Resources"], "maxwell-frost": ["Oversight and Government Reform", "Transportation and Infrastructure"], "daniel-webster": ["Natural Resources", "Transportation and Infrastructure", "Science, Space, and Technology"], "gus-m-bilirakis": ["Energy and Commerce", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "anna-paulina-luna": ["Foreign Affairs", "Oversight and Government Reform"], "kathy-castor": ["Energy and Commerce", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "laurel-m-lee": ["House Administration — Chair", "Energy and Commerce", "Judiciary"], "vern-buchanan": ["Joint Committee on Taxation", "Ways and Means"], "w-gregory-steube": ["Permanent Select Committee on Intelligence", "Ways and Means"], "scott-franklin": ["Appropriations", "Science, Space, and Technology"], "byron-donalds": ["Financial Services", "Oversight and Government Reform"], "mast": ["Foreign Affairs — Chair", "Transportation and Infrastructure"], "frankel": ["Appropriations"], "jared-moskowitz": ["Foreign Affairs", "Judiciary", "Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"], "frederica-s-wilson": ["Education and Workforce", "Transportation and Infrastructure"], "debbie-wasserman-schultz": ["Appropriations", "Foreign Affairs"], "diaz-balart": ["Appropriations — Chair"], "maria-elvira-salazar": ["Financial Services", "Foreign Affairs"], "carlos-a-gimenez": ["Armed Services", "Homeland Security", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "earl-l-buddy-carter": ["Budget", "Energy and Commerce"], "sanford-d-bishop": ["Appropriations"], "brian-jack": ["Oversight and Government Reform", "Rules", "Small Business"], "henry-c-hank-johnson": ["Judiciary", "Transportation and Infrastructure"], "nikema-williams": ["Financial Services"], "lucy-mcbath": ["Education and Workforce", "Judiciary"], "richard-mccormick": ["Armed Services", "Oversight and Government Reform", "Science, Space, and Technology"], "austin-scott": ["Agriculture — Chair", "Armed Services", "Permanent Select Committee on Intelligence", "Rules"], "andrew-s-clyde": ["Appropriations", "Budget"], "mike-collins": ["Natural Resources", "Transportation and Infrastructure", "Science, Space, and Technology"], "barry-loudermilk": ["Financial Services", "House Administration", "Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021 — Chair"], "rick-w-allen": ["Education and Workforce", "Energy and Commerce"], "everton-blair": ["Financial Services"], "clay-fuller": ["Transportation and Infrastructure", "Small Business"], "ed-case": ["Appropriations"], "jill-n-tokuda": ["Agriculture", "Armed Services", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "mariannette-miller-meeks": ["Energy and Commerce", "Veterans' Affairs"], "ashley-hinson": ["Appropriations", "Ethics", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "zachary-nunn": ["Agriculture", "Financial Services", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "randy-feenstra": ["Agriculture", "Ways and Means"], "russ-fulcher": ["Energy and Commerce", "Natural Resources"], "michael-k-simpson": ["Appropriations"], "jonathan-l-jackson": ["Agriculture", "Foreign Affairs"], "robin-l-kelly": ["Energy and Commerce"], "delia-c-ramirez": ["Homeland Security", "Veterans' Affairs"], "jesus-g-chuy-garcia": ["Judiciary", "Transportation and Infrastructure"], "quigley": ["Appropriations", "Permanent Select Committee on Intelligence"], "sean-casten": ["Financial Services", "Joint Economic Committee"], "danny-k-davis": ["Ways and Means"], "raja-krishnamoorthi": ["Oversight and Government Reform", "Permanent Select Committee on Intelligence", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "janice-d-schakowsky": ["Energy and Commerce"], "bradley-scott-schneider": ["Foreign Affairs", "Ways and Means"], "bill-foster": ["Financial Services", "Science, Space, and Technology"], "mike-bost": ["Agriculture", "Transportation and Infrastructure", "Veterans' Affairs — Chair"], "nikki-budzinski": ["Agriculture", "Veterans' Affairs"], "lauren-underwood": ["Appropriations"], "mary-e-miller": ["Agriculture", "Education and Workforce", "House Administration", "Joint Committee on Printing"], "darin-lahood": ["Permanent Select Committee on Intelligence", "Ways and Means", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "eric-sorensen": ["Agriculture", "Armed Services"], "frank-j-mrvan": ["Appropriations"], "rudy-yakym": ["Ways and Means"], "marlin-a-stutzman": ["Financial Services", "Budget"], "james-r-baird": ["Agriculture", "Foreign Affairs", "Science, Space, and Technology"], "victoria-spartz": ["Joint Economic Committee"], "jefferson-shreve": ["Appropriations"], "andre-carson": ["Permanent Select Committee on Intelligence", "Transportation and Infrastructure", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "mark-b-messmer": ["Agriculture", "Armed Services", "Education and Workforce"], "erin-houchin": ["Budget", "Energy and Commerce", "Rules"], "tracey-mann": ["Agriculture", "Transportation and Infrastructure"], "derek-schmidt": ["Armed Services", "Judiciary", "Small Business"], "sharice-davids": ["Agriculture", "Transportation and Infrastructure"], "ron-estes": ["Budget", "Joint Economic Committee", "Ways and Means"], "james-comer": ["Education and Workforce", "Oversight and Government Reform — Chair"], "brett-guthrie": ["Energy and Commerce — Chair"], "morgan-mcgarvey": ["Budget", "Small Business", "Veterans' Affairs"], "thomas-massie": ["Judiciary", "Transportation and Infrastructure"], "harold-rogers": ["Appropriations"], "andy-barr": ["Financial Services", "Foreign Affairs", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "steve-scalise": [], "troy-a-carter": ["Homeland Security", "Energy and Commerce"], "clay-higgins": ["Armed Services", "Oversight and Government Reform", "Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"], "mike-johnson": [], "julia-letlow": ["Appropriations", "Education and Workforce"], "cleo-fields": ["Financial Services"], "richard-e-neal": ["Joint Committee on Taxation", "Ways and Means"], "mcgovern": ["Agriculture", "Rules"], "lori-trahan": ["Energy and Commerce"], "jake-auchincloss": ["Energy and Commerce"], "katherine-m-clark": [], "seth-moulton": ["Armed Services", "Transportation and Infrastructure", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "ayanna-pressley": ["Financial Services", "Oversight and Government Reform"], "stephen-f-lynch": ["Financial Services", "Oversight and Government Reform"], "william-r-keating": ["Armed Services", "Foreign Affairs"], "andy-harris": ["Appropriations"], "johnny-olszewski": ["Foreign Affairs", "Small Business"], "sarah-elfreth": ["Armed Services", "Natural Resources"], "glenn-ivey": ["Appropriations", "Ethics"], "steny-h-hoyer": ["Appropriations"], "april-mcclain-delaney": ["Agriculture", "Science, Space, and Technology"], "kweisi-mfume": ["Foreign Affairs", "Oversight and Government Reform"], "jamie-raskin": ["Judiciary"], "chellie-pingree": ["Agriculture", "Appropriations"], "jared-f-golden": ["Armed Services", "Natural Resources"], "jack-bergman": ["Armed Services", "Budget", "Veterans' Affairs"], "john-r-moolenaar": ["Appropriations", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party — Chair"], "hillary-j-scholten": ["Transportation and Infrastructure", "Small Business"], "bill-huizenga": ["Financial Services", "Foreign Affairs"], "tim-walberg": ["Education and Workforce — Chair", "Natural Resources"], "debbie-dingell": ["Energy and Commerce", "Natural Resources"], "tom-barrett": ["Transportation and Infrastructure", "Veterans' Affairs"], "kristen-mcdonald-rivet": ["Agriculture", "Transportation and Infrastructure"], "lisa-c-mcclain": ["Financial Services", "Education and Workforce"], "john-james": ["Energy and Commerce"], "haley-m-stevens": ["Education and Workforce", "Science, Space, and Technology", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "rashida-tlaib": ["Financial Services", "Oversight and Government Reform"], "shri-thanedar": ["Agriculture", "Homeland Security"], "brad-finstad": ["Agriculture", "Armed Services", "Small Business"], "angie-craig": ["Agriculture"], "kelly-morrison": ["Small Business", "Veterans' Affairs"], "betty-mccollum": ["Appropriations"], "ilhan-omar": ["Budget", "Education and Workforce"], "tom-emmer": ["Financial Services"], "michelle-fischbach": ["Rules", "Ways and Means"], "pete-stauber": ["Natural Resources", "Transportation and Infrastructure", "Small Business"], "wesley-bell": ["Armed Services", "Foreign Affairs", "Oversight and Government Reform"], "ann-wagner": ["Financial Services", "Permanent Select Committee on Intelligence"], "robert-f-onder": ["Education and Workforce", "Judiciary", "Transportation and Infrastructure"], "mark-alford": ["Appropriations", "Small Business"], "emanuel-cleaver": ["Financial Services"], "sam-graves": ["Armed Services", "Transportation and Infrastructure — Chair"], "eric-burlison": ["Oversight and Government Reform", "Transportation and Infrastructure"], "jason-smith": ["Joint Committee on Taxation — Chair", "Ways and Means — Chair"], "trent-kelly": ["Agriculture", "Armed Services", "Permanent Select Committee on Intelligence"], "bennie-g-thompson": ["Homeland Security"], "michael-guest": ["Appropriations", "Homeland Security", "Ethics — Chair"], "mike-ezell": ["Natural Resources", "Transportation and Infrastructure"], "ryan-k-zinke": ["Appropriations", "Foreign Affairs"], "troy-downing": ["Financial Services", "Natural Resources"], "donald-g-davis": ["Agriculture", "Armed Services"], "deborah-k-ross": ["Judiciary", "Ethics", "Science, Space, and Technology"], "gregory-f-murphy": ["House Administration", "Joint Committee on Printing", "Veterans' Affairs", "Ways and Means"], "valerie-p-foushee": ["Transportation and Infrastructure", "Science, Space, and Technology"], "virginia-foxx": ["Education and Workforce", "Oversight and Government Reform", "Rules — Chair"], "addison-p-mcdowell": ["Budget", "Natural Resources", "Transportation and Infrastructure"], "david-rouzer": ["Agriculture", "Transportation and Infrastructure", "Science, Space, and Technology"], "mark-harris": ["Agriculture", "Education and Workforce", "Judiciary"], "richard-hudson": ["Energy and Commerce"], "pat-harrigan": ["Armed Services", "Science, Space, and Technology"], "chuck-edwards": ["Appropriations", "Budget"], "alma-s-adams": ["Agriculture", "Education and Workforce"], "brad-knott": ["Homeland Security", "Judiciary", "Transportation and Infrastructure", "Ethics"], "tim-moore": ["Financial Services", "Budget"], "julie-fedorchak": ["Energy and Commerce"], "mike-flood": ["Financial Services"], "don-bacon": ["Agriculture", "Armed Services"], "adrian-smith": ["Joint Committee on Taxation", "Ways and Means"], "chris-pappas": ["Transportation and Infrastructure", "Veterans' Affairs"], "maggie-goodlander": ["Armed Services", "Small Business", "Veterans' Affairs"], "donald-norcross": ["Armed Services", "Education and Workforce"], "jefferson-van-drew": ["Judiciary", "Transportation and Infrastructure"], "herbert-c-conaway": ["Armed Services", "Veterans' Affairs"], "christopher-h-smith": ["Foreign Affairs"], "josh-gottheimer": ["Financial Services", "Permanent Select Committee on Intelligence"], "frank-pallone": ["Energy and Commerce"], "thomas-h-kean": ["Foreign Affairs", "Energy and Commerce"], "robert-menendez": ["Energy and Commerce"], "nellie-pou": ["Homeland Security", "Transportation and Infrastructure"], "lamonica-mciver": ["Homeland Security", "Small Business"], "analilia-mejia": ["Homeland Security", "Small Business"], "bonnie-watson-coleman": ["Appropriations", "Budget"], "melanie-a-stansbury": ["Oversight and Government Reform", "Natural Resources"], "gabe-vasquez": ["Agriculture", "Armed Services"], "teresa-leger-fernandez": ["Natural Resources", "Rules"], "dina-titus": ["Foreign Affairs", "Transportation and Infrastructure"], "mark-e-amodei": ["Appropriations", "Natural Resources"], "susie-lee": ["Appropriations", "Natural Resources"], "steven-horsford": ["Ways and Means"], "nick-lalota": ["Appropriations", "Homeland Security"], "andrew-r-garbarino": ["Financial Services", "Homeland Security — Chair", "Ethics"], "thomas-r-suozzi": ["Ways and Means", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "laura-gillen": ["Transportation and Infrastructure", "Science, Space, and Technology"], "meeks": ["Financial Services", "Foreign Affairs"], "grace-meng": ["Appropriations"], "nydia-m-velazquez": ["Financial Services", "Small Business"], "hakeem-s-jeffries": [], "yvette-d-clarke": ["Energy and Commerce"], "daniel-s-goldman": ["Homeland Security", "Judiciary"], "nicole-malliotakis": ["Joint Economic Committee", "Ways and Means"], "jerrold-nadler": ["Judiciary", "Transportation and Infrastructure"], "adriano-espaillat": ["Appropriations"], "alexandria-ocasio-cortez": ["Energy and Commerce"], "ritchie-torres": ["Financial Services", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "george-latimer": ["Foreign Affairs", "Small Business"], "michael-lawler": ["Financial Services", "Foreign Affairs"], "patrick-ryan": ["Armed Services", "Transportation and Infrastructure"], "josh-riley": ["Agriculture", "Science, Space, and Technology"], "paul-tonko": ["Budget", "Energy and Commerce"], "elise-m-stefanik": ["Armed Services", "Education and Workforce", "Permanent Select Committee on Intelligence"], "john-w-mannion": ["Agriculture", "Education and Workforce"], "nicholas-a-langworthy": ["Oversight and Government Reform", "Energy and Commerce", "Rules"], "claudia-tenney": ["Permanent Select Committee on Intelligence", "Science, Space, and Technology", "Ways and Means"], "joseph-d-morelle": ["Appropriations", "House Administration", "Joint Committee on the Library", "Joint Committee on Printing"], "timothy-m-kennedy": ["Homeland Security", "Veterans' Affairs"], "greg-landsman": ["Energy and Commerce"], "david-j-taylor": ["Agriculture", "Transportation and Infrastructure"], "joyce-beatty": ["Financial Services"], "jim-jordan": ["Oversight and Government Reform", "Judiciary — Chair"], "robert-e-latta": ["Energy and Commerce"], "michael-a-rulli": ["Education and Workforce", "Energy and Commerce"], "max-l-miller": ["Foreign Affairs", "Ways and Means"], "warren-davidson": ["Financial Services", "Foreign Affairs"], "marcy-kaptur": ["Appropriations", "Budget"], "michael-r-turner": ["Armed Services", "Oversight and Government Reform"], "shontel-m-brown": ["Agriculture", "Oversight and Government Reform", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "troy-balderson": ["Energy and Commerce"], "emilia-strong-sykes": ["Transportation and Infrastructure", "Science, Space, and Technology"], "david-p-joyce": ["Appropriations"], "mike-carey": ["Budget", "House Administration", "Joint Committee on the Library", "Ways and Means"], "mark-tedford": ["Homeland Security", "Small Business"], "josh-brecheen": ["Budget", "Homeland Security"], "frank-d-lucas": ["Agriculture", "Financial Services"], "tom-cole": ["Appropriations — Chair"], "stephanie-i-bice": ["Appropriations", "House Administration"], "suzanne-bonamici": ["Education and Workforce", "Science, Space, and Technology"], "cliff-bentz": ["Energy and Commerce", "Natural Resources"], "maxine-dexter": ["Natural Resources", "Veterans' Affairs"], "val-t-hoyle": ["Natural Resources", "Transportation and Infrastructure"], "janelle-s-bynum": ["Financial Services"], "andrea-salinas": ["Agriculture", "Science, Space, and Technology"], "brian-k-fitzpatrick": ["Permanent Select Committee on Intelligence", "Ways and Means"], "brendan-f-boyle": ["Budget", "Ways and Means"], "dwight-evans": ["Ways and Means"], "madeleine-dean": ["Appropriations", "Foreign Affairs"], "mary-gay-scanlon": ["Judiciary", "Rules"], "chrissy-houlahan": ["Armed Services", "Permanent Select Committee on Intelligence"], "ryan-mackenzie": ["Education and Workforce", "Foreign Affairs", "Homeland Security"], "robert-p-bresnahan": ["Agriculture", "Transportation and Infrastructure", "Small Business"], "daniel-meuser": ["Financial Services", "Small Business"], "scott-perry": ["Foreign Affairs", "Oversight and Government Reform", "Permanent Select Committee on Intelligence", "Transportation and Infrastructure"], "lloyd-smucker": ["Budget", "Joint Economic Committee", "Ways and Means"], "summer-l-lee": ["Education and Workforce", "Judiciary"], "john-joyce": ["Energy and Commerce"], "guy-reschenthaler": ["Appropriations"], "glenn-thompson": ["Agriculture — Chair", "Education and Workforce"], "mike-kelly": ["Ways and Means"], "christopher-r-deluzio": ["Armed Services", "Transportation and Infrastructure"], "gabe-amo": ["Budget", "Foreign Affairs", "Science, Space, and Technology"], "seth-magaziner": ["Homeland Security", "Natural Resources"], "nancy-mace": ["Armed Services", "Oversight and Government Reform", "Veterans' Affairs"], "joe-wilson": ["Armed Services", "Education and Workforce", "Foreign Affairs"], "sheri-biggs": ["Foreign Affairs", "Homeland Security", "Science, Space, and Technology"], "william-r-timmons": ["Financial Services", "Oversight and Government Reform"], "ralph-norman": ["Financial Services", "Budget", "Rules"], "james-e-clyburn": ["Appropriations"], "russell-fry": ["Energy and Commerce", "Judiciary"], "dusty-johnson": ["Agriculture", "Transportation and Infrastructure", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "diana-harshbarger": ["Energy and Commerce"], "tim-burchett": ["Foreign Affairs", "Oversight and Government Reform", "Transportation and Infrastructure"], "charles-j-chuck-fleischmann": ["Appropriations", "Science, Space, and Technology"], "scott-desjarlais": ["Agriculture", "Armed Services"], "andrew-ogles": ["Financial Services", "Homeland Security"], "john-w-rose": ["Agriculture", "Financial Services"], "matt-van-epps": ["Homeland Security", "Science, Space, and Technology"], "david-kustoff": ["Ways and Means"], "steve-cohen": ["Permanent Select Committee on Intelligence", "Judiciary"], "nathaniel-moran": ["Ethics", "Ways and Means", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "crenshaw": ["Energy and Commerce", "Permanent Select Committee on Intelligence"], "keith-self": ["Foreign Affairs", "Science, Space, and Technology", "Veterans' Affairs"], "pat-fallon": ["Armed Services", "Oversight and Government Reform", "Permanent Select Committee on Intelligence"], "lance-gooden": ["Armed Services", "Judiciary"], "jake-ellzey": ["Appropriations", "Small Business"], "lizzie-fletcher": ["Energy and Commerce"], "morgan-luttrell": ["Armed Services", "Homeland Security", "Veterans' Affairs"], "al-green": ["Financial Services", "Homeland Security"], "michael-t-mccaul": ["Foreign Affairs", "Homeland Security — Chair"], "august-pfluger": ["Homeland Security", "Energy and Commerce"], "craig-a-goldman": ["Energy and Commerce"], "ronny-jackson": ["Agriculture", "Armed Services", "Foreign Affairs", "Permanent Select Committee on Intelligence"], "randy-k-weber": ["Energy and Commerce", "Science, Space, and Technology"], "monica-de-la-cruz": ["Agriculture", "Financial Services"], "veronica-escobar": ["Appropriations", "Budget"], "pete-sessions": ["Financial Services", "Oversight and Government Reform"], "christian-d-menefee": ["Oversight and Government Reform", "Science, Space, and Technology"], "jodey-c-arrington": ["Budget — Chair", "Joint Economic Committee", "Ways and Means"], "joaquin-castro": ["Foreign Affairs", "Permanent Select Committee on Intelligence"], "chip-roy": ["Budget", "Judiciary", "Rules"], "troy-e-nehls": ["Judiciary", "Transportation and Infrastructure", "Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"], "beth-van-duyne": ["Small Business", "Ways and Means"], "roger-williams": ["Financial Services", "Small Business — Chair"], "brandon-gill": ["Budget", "Oversight and Government Reform", "Judiciary"], "michael-cloud": ["Appropriations", "Oversight and Government Reform"], "henry-cuellar": ["Appropriations"], "sylvia-r-garcia": ["Financial Services", "Ethics"], "jasmine-crockett": ["Oversight and Government Reform", "Judiciary", "Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"], "john-r-carter": ["Appropriations"], "julie-johnson": ["Foreign Affairs", "House Administration", "Homeland Security", "Joint Committee on the Library"], "marc-a-veasey": ["Energy and Commerce"], "vicente-gonzalez": ["Financial Services"], "greg-casar": ["Education and Workforce", "Oversight and Government Reform"], "brian-babin": ["Transportation and Infrastructure", "Science, Space, and Technology — Chair"], "lloyd-doggett": ["Budget", "Joint Committee on Taxation", "Ways and Means"], "wesley-hunt": ["Natural Resources", "Judiciary"], "blake-d-moore": ["Budget", "Ways and Means"], "celeste-maloy": ["Appropriations", "Natural Resources"], "mike-kennedy": ["Natural Resources", "Transportation and Infrastructure", "Science, Space, and Technology"], "burgess-owens": ["Education and Workforce", "Transportation and Infrastructure"], "robert-j-wittman": ["Armed Services", "Natural Resources — Chair", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "jennifer-a-kiggans": ["Armed Services", "Natural Resources", "Veterans' Affairs"], "robert-c-bobby-scott": ["Budget", "Education and Workforce"], "jennifer-l-mcclellan": ["Energy and Commerce"], "john-j-mcguire": ["Armed Services", "Oversight and Government Reform"], "ben-cline": ["Appropriations", "Budget", "Permanent Select Committee on Intelligence", "Judiciary"], "eugene-simon-vindman": ["Agriculture", "Armed Services"], "donald-s-beyer": ["Joint Economic Committee", "Ways and Means"], "h-morgan-griffith": ["House Administration", "Energy and Commerce", "Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021", "Rules"], "suhas-subramanyam": ["Oversight and Government Reform", "Ethics", "Science, Space, and Technology"], "james-r-walkinshaw": ["Oversight and Government Reform", "Homeland Security"], "becca-balint": ["Budget", "Judiciary"], "suzan-k-delbene": ["Ways and Means"], "rick-larsen": ["Transportation and Infrastructure"], "marie-gluesenkamp-perez": ["Appropriations"], "dan-newhouse": ["Agriculture", "Appropriations", "Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"], "michael-baumgartner": ["Education and Workforce", "Foreign Affairs", "Judiciary"], "emily-randall": ["Oversight and Government Reform", "Natural Resources"], "pramila-jayapal": ["Budget", "Foreign Affairs", "Judiciary"], "kim-schrier": ["Energy and Commerce"], "adam-smith": ["Armed Services"], "marilyn-strickland": ["Armed Services", "Transportation and Infrastructure"], "bryan-steil": ["Financial Services", "House Administration — Chair", "Joint Committee on the Library — Chair", "Joint Committee on Printing — Chair"], "pocan": ["Appropriations", "Foreign Affairs"], "derrick-van-orden": ["Agriculture", "Armed Services", "Veterans' Affairs"], "gwen-moore": ["Joint Economic Committee", "Ways and Means"], "scott-fitzgerald": ["Financial Services", "Judiciary"], "glenn-grothman": ["Budget", "Education and Workforce", "Oversight and Government Reform", "Judiciary"], "thomas-p-tiffany": ["Natural Resources", "Judiciary"], "tony-wied": ["Agriculture", "Transportation and Infrastructure", "Small Business"], "carol-d-miller": ["Ways and Means"], "riley-m-moore": ["Appropriations"], "harriet-m-hageman": ["Natural Resources", "Judiciary", "Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021"]};
+  const HOU_COM_ES = {
+    'Agriculture': 'Agricultura',
+    'Appropriations': 'Asignaciones',
+    'Armed Services': 'Servicios Armados',
+    'Budget': 'Presupuesto',
+    'Education and Workforce': 'Educación y Fuerza Laboral',
+    'Energy and Commerce': 'Energía y Comercio',
+    'Ethics': 'Ética',
+    'Financial Services': 'Servicios Financieros',
+    'Foreign Affairs': 'Asuntos Exteriores',
+    'Homeland Security': 'Seguridad Nacional',
+    'House Administration': 'Administración de la Cámara',
+    'Joint Committee on Printing': 'Comité Conjunto de Imprenta',
+    'Joint Committee on Taxation': 'Comité Conjunto de Tributación',
+    'Joint Committee on the Library': 'Comité Conjunto de la Biblioteca',
+    'Joint Economic Committee': 'Comité Económico Conjunto',
+    'Judiciary': 'Judicial',
+    'Natural Resources': 'Recursos Naturales',
+    'Oversight and Government Reform': 'Supervisión y Reforma Gubernamental',
+    'Permanent Select Committee on Intelligence': 'Comité Selecto Permanente de Inteligencia',
+    'Rules': 'Reglas',
+    'Science, Space, and Technology': 'Ciencia, Espacio y Tecnología',
+    'Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party': 'Comité Selecto sobre la Competencia Estratégica entre Estados Unidos y el Partido Comunista Chino',
+    'Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021': 'Subcomité Selecto sobre el 6 de enero de 2021',
+    'Small Business': 'Pequeñas Empresas',
+    'Transportation and Infrastructure': 'Transporte e Infraestructura',
+    "Veterans' Affairs": 'Asuntos de Veteranos',
+    'Ways and Means': 'Medios y Arbitrios'
+  };
+  let houCloudKey = null;
+  let houFadeTimer = null, houPinned = false;
+  function paintHouse() {
+    const wrap = $('#houseHemi');
+    if (!wrap) return;
+    const reps = PEOPLE.filter(p => p.title === 'U.S. Representative');
+    const partyOf = p => { const m = /\(([RDI])-[A-Z]{2}\)/.exec(p.name); return m ? m[1] : 'I'; };
+    const stOf = p => { const m = /\([RDI]-([A-Z]{2})\)/.exec(p.name); return m ? m[1] : ''; };
+    const HOU_LEADERS = [
+      { id: 'hakeem-s-jeffries', es: 'Líder minoría', en: 'Minority Leader' },
+      { id: 'katherine-m-clark', es: 'Whip minoría', en: 'Minority Whip' },
+      { id: 'mike-johnson', es: 'Presidente de la Cámara', en: 'Speaker of the House' },
+      { id: 'steve-scalise', es: 'Líder mayoría', en: 'Majority Leader' },
+      { id: 'tom-emmer', es: 'Whip mayoría', en: 'Majority Whip' }
+    ];
+    const leaderIds = {}; HOU_LEADERS.forEach(l => { leaderIds[l.id] = l; });
+    const idOf = p => p.key.replace(/^ex\|/, '');
+    const leaders = HOU_LEADERS.map(l => reps.find(p => idOf(p) === l.id)).filter(Boolean);
+    const ordinary = reps.filter(p => !leaderIds[idOf(p)]);
+    const dem = ordinary.filter(p => partyOf(p) !== 'R');
+    const rep = ordinary.filter(p => partyOf(p) === 'R');
+    // Puestos ordinarios en arcos concéntricos (punticos pequeños).
+    const nRows = 11, cx = 500, cy = 470;
+    const radii = []; for (let i = 0; i < nRows; i++) radii.push(105 + i * 32);
+    const wSum = radii.reduce((a, b) => a + b, 0);
+    const counts = radii.map(r => Math.floor(ordinary.length * r / wSum));
+    let rest = ordinary.length - counts.reduce((a, b) => a + b, 0);
+    for (let i = nRows - 1; rest > 0; i = (i + nRows - 1) % nRows) { counts[i]++; rest--; }
+    const seats = [];
+    counts.forEach((n, ri) => {
+      const r = radii[ri];
+      for (let i = 0; i < n; i++) {
+        const ang = Math.PI - (i + 0.5) * Math.PI / n;
+        seats.push({ x: cx + r * Math.cos(ang), y: cy - r * Math.sin(ang), ang, row: ri });
+      }
+    });
+    const byAngle = seats.slice().sort((a, b) => b.ang - a.ang);
+    const left = byAngle.slice(0, dem.length), right = byAngle.slice(dem.length);
+    const orderBlock = arr => arr.slice().sort((a, b) =>
+      a.row - b.row || Math.abs(a.ang - Math.PI / 2) - Math.abs(b.ang - Math.PI / 2));
+    const assign = [];
+    orderBlock(left).forEach((s, i) => assign.push({ s, p: dem[i] }));
+    orderBlock(right).forEach((s, i) => assign.push({ s, p: rep[i] }));
+    const color = { R: '#d93a3a', D: '#14607c', I: '#8a8f98' };
+    let svg = '<svg class="senh-svg" viewBox="0 0 1000 640" role="group" aria-label="' +
+      esc(tx('Hemiciclo de la Cámara de Representantes', 'United States House of Representatives chamber')) + '">';
+    svg += '<path class="senh-podium" d="M 430 470 A 70 70 0 0 1 570 470 Z"/>' +
+      '<text class="senh-podium-t" x="500" y="456" text-anchor="middle">' +
+      esc(tx('CÁMARA', 'HOUSE')) + '</text>';
+    assign.forEach(({ s, p }) => {
+      if (!p) return;
+      svg += '<circle class="senh-seat" tabindex="0" role="button" data-key="' + esc(p.key) +
+        '" cx="' + s.x.toFixed(1) + '" cy="' + s.y.toFixed(1) + '" r="8.5" fill="' + color[partyOf(p)] +
+        '" aria-label="' + esc(p.name) + '"><title>' + esc(p.name) + '</title></circle>';
+    });
+    svg += '<rect class="senh-desk" x="190" y="492" width="620" height="118" rx="18"/>' +
+      '<text class="senh-desk-t" x="500" y="518" text-anchor="middle">' +
+      esc(tx('ESTRADO · MESA DIRECTIVA', 'DAIS · HOUSE LEADERSHIP')) + '</text>';
+    leaders.forEach((p, i) => {
+      const x = 285 + i * 107.5, y = 552;
+      const l = leaderIds[idOf(p)];
+      svg += '<circle class="senh-seat senh-leader" tabindex="0" role="button" data-key="' + esc(p.key) +
+        '" cx="' + x + '" cy="' + y + '" r="25" fill="' + color[partyOf(p)] +
+        '" aria-label="' + esc(p.name + ', ' + tx(l.es, l.en)) + '"><title>' + esc(p.name) + '</title></circle>' +
+        '<text class="senh-leader-i" x="' + x + '" y="' + (y + 6) + '" text-anchor="middle">' + esc(initials(p.name)) + '</text>' +
+        '<text class="senh-leader-n" x="' + x + '" y="' + (y + 42) + '" text-anchor="middle">' +
+        esc(p.name.replace(/\s*\([RDI]-[A-Z]{2}\)/, '').split(' ').slice(-1)[0]) + '</text>' +
+        '<text class="senh-leader-r" x="' + x + '" y="' + (y + 57) + '" text-anchor="middle">' +
+        esc(tx(l.es, l.en)) + '</text>';
+    });
+    svg += '</svg>';
+    const nR = reps.filter(p => partyOf(p) === 'R').length, nD = reps.filter(p => partyOf(p) === 'D').length,
+      nI = reps.filter(p => partyOf(p) === 'I').length;
+    wrap.innerHTML =
+      '<div class="senh-search"><label class="senh-search-l" for="houSearch">' +
+      esc(tx('Buscar representante', 'Search representative')) + '</label>' +
+      '<input type="search" id="houSearch" class="senh-search-i" autocomplete="off" placeholder="' +
+      esc(tx('Nombre, estado o partido…', 'Name, state or party…')) + '">' +
+      '<div class="senh-results" id="houResults" hidden></div></div>' +
+      '<div class="senh-counts">' +
+      '<div class="senh-count senh-count-d"><b>' + nD + '</b><span>' + esc(tx('DEMÓCRATAS', 'DEMOCRATS')) + '</span></div>' +
+      '<div class="senh-count senh-count-i"><b>' + nI + '</b><span>' + esc(tx('INDEPENDIENTES', 'INDEPENDENTS')) + '</span></div>' +
+      '<div class="senh-count senh-count-r"><b>' + nR + '</b><span>' + esc(tx('REPUBLICANOS', 'REPUBLICANS')) + '</span></div>' +
+      '</div>' + svg +
+      '<div class="senh-cloud" id="houCloud" hidden></div>';
+    const cloud = $('#houCloud');
+    const byKey = {}; reps.forEach(p => { byKey[p.key] = p; });
+    function showCloud(p, seatEl) {
+      houCloudKey = p.key;
+      const st = SEN_STATES[stOf(p)] || stOf(p);
+      const role = p.dep || tx('Representante por ', 'Representative for ') + st;
+      const coms = HOU_COMITES[idOf(p)] || [];
+      cloud.innerHTML =
+        '<button type="button" class="senh-x" aria-label="' + esc(tx('Cerrar', 'Close')) + '">✕</button>' +
+        (p.photo ? '<img class="senh-ph" src="' + p.photo + '" alt="">'
+                 : '<div class="senh-phx">' + esc(initials(p.name)) + '</div>') +
+        '<div class="senh-nm">' + esc(p.name) + '</div>' +
+        '<div class="senh-st">' + esc(tx('Representa a ', 'Represents ') + st) + '</div>' +
+        '<div class="senh-role">' + esc(role) + '</div>' +
+        '<div class="senh-btns">' +
+        '<button type="button" class="senh-btn senh-btn-p" id="houBtnPerfil">' +
+          esc(tx('Ver o descargar perfil', 'View or download profile')) + '</button>' +
+        '<button type="button" class="senh-btn" id="houBtnComite">' +
+          esc(tx('Ver comité', 'View committee')) + '</button></div>' +
+        '<div class="senh-coms" id="houComs" hidden>' +
+        (coms.length
+          ? '<b>' + esc(tx('Comités (Committee)', 'Committees')) + '</b><ul>' +
+            coms.map(c => {
+              const base = c.replace(' — Chair', '');
+              const label = uiLang === 'es' && HOU_COM_ES[base] ? HOU_COM_ES[base] + ' (' + base + ')' : base;
+              return '<li>' + esc(label + (c.indexOf('— Chair') !== -1 ? tx(' — presidente', ' — Chair') : '')) + '</li>';
+            }).join('') + '</ul>'
+          : esc(tx('Sin asignación de comités en la lista oficial del Clerk (liderazgo de la Cámara).',
+                   'No committee assignment in the official Clerk list (House leadership).'))) +
+        '</div>';
+      clearTimeout(houFadeTimer); cloud.classList.remove('senh-fade');
+      cloud.hidden = false;
+      const wr = wrap.getBoundingClientRect(), sr = seatEl.getBoundingClientRect();
+      const cw = cloud.offsetWidth, ch = cloud.offsetHeight;
+      let x = sr.left - wr.left + sr.width / 2 - cw / 2;
+      let y = sr.top - wr.top - ch - 12;
+      if (y < 0) y = sr.top - wr.top + sr.height + 12;
+      x = Math.max(4, Math.min(x, wr.width - cw - 4));
+      cloud.style.left = x + 'px'; cloud.style.top = y + 'px';
+      cloud.querySelector('.senh-x').addEventListener('click', hideCloud);
+      $('#houBtnPerfil').addEventListener('click', () => openProfile(p.key));
+      $('#houBtnComite').addEventListener('click', () => { $('#houComs').hidden = !$('#houComs').hidden; });
+      wrap.querySelectorAll('.senh-seat').forEach(el =>
+        el.classList.toggle('senh-on', el.dataset.key === p.key));
+    }
+    function hideCloud() {
+      clearTimeout(houFadeTimer); houPinned = false;
+      houCloudKey = null; cloud.hidden = true; cloud.classList.remove('senh-fade');
+      wrap.querySelectorAll('.senh-seat.senh-on').forEach(el => el.classList.remove('senh-on'));
+    }
+    wrap.querySelectorAll('.senh-seat').forEach(el => {
+      const p = byKey[el.dataset.key];
+      el.addEventListener('mouseenter', () => { houPinned = false; showCloud(p, el); });
+      el.addEventListener('mouseleave', () => {
+        if (houPinned) return;
+        clearTimeout(houFadeTimer);
+        houFadeTimer = setTimeout(() => {
+          if (cloud.matches(':hover')) return;
+          cloud.classList.add('senh-fade');
+          houFadeTimer = setTimeout(hideCloud, 280);
+        }, 120);
+      });
+      el.addEventListener('focus', () => showCloud(p, el));
+      el.addEventListener('click', e => {
+        e.stopPropagation();
+        if (houCloudKey === p.key && !cloud.hidden && houPinned) hideCloud();
+        else { houPinned = true; showCloud(p, el); }
+      });
+    });
+    cloud.addEventListener('click', e => e.stopPropagation());
+    cloud.addEventListener('mouseenter', () => { clearTimeout(houFadeTimer); cloud.classList.remove('senh-fade'); });
+    cloud.addEventListener('mouseleave', () => {
+      if (houPinned) return;
+      cloud.classList.add('senh-fade');
+      houFadeTimer = setTimeout(hideCloud, 280);
+    });
+    wrap.addEventListener('click', hideCloud);
+    const houInput = $('#houSearch'), houRes = $('#houResults');
+    const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const partyTerms = { R: 'r republicano republicanos republican republicans gop',
+      D: 'd democrata democratas democrat democrats',
+      I: 'i independiente independientes independent independents' };
+    function houMatches(q) {
+      q = norm(q).trim(); if (!q) return [];
+      return reps.filter(p => {
+        const hay = norm(p.name + ' ' + (SEN_STATES[stOf(p)] || '') + ' ' + stOf(p) +
+          ' ' + partyTerms[partyOf(p)]);
+        return q.split(/\s+/).every(w => hay.indexOf(w) !== -1);
+      });
+    }
+    function houPick(p) {
+      const el = wrap.querySelector('.senh-seat[data-key="' + p.key + '"]');
+      if (!el) return;
+      houRes.hidden = true;
+      wrap.querySelectorAll('.senh-seat').forEach(x => x.classList.remove('senh-dim', 'senh-found'));
+      el.classList.add('senh-found');
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      setTimeout(() => { houPinned = true; showCloud(p, el); }, 250);
+    }
+    houInput.addEventListener('click', e => e.stopPropagation());
+    houInput.addEventListener('input', () => {
+      const ms = houMatches(houInput.value);
+      const keys = {}; ms.forEach(p => { keys[p.key] = 1; });
+      wrap.querySelectorAll('.senh-seat').forEach(el => {
+        el.classList.toggle('senh-dim', !!houInput.value.trim() && !keys[el.dataset.key]);
+        el.classList.remove('senh-found');
+      });
+      if (!houInput.value.trim()) { houRes.hidden = true; houRes.innerHTML = ''; return; }
+      houRes.innerHTML = ms.length
+        ? ms.slice(0, 12).map(p => '<button type="button" class="senh-res" data-key="' + esc(p.key) + '">' +
+            '<span class="senh-dot senh-dot-' + partyOf(p).toLowerCase() + '"></span>' +
+            esc(p.name) + ' · ' + esc(SEN_STATES[stOf(p)] || stOf(p)) + '</button>').join('')
+        : '<div class="senh-nores">' + esc(tx('Sin resultados', 'No results')) + '</div>';
+      houRes.hidden = false;
+      houRes.querySelectorAll('.senh-res').forEach(b =>
+        b.addEventListener('click', e => { e.stopPropagation(); houPick(byKey[b.dataset.key]); }));
+    });
+    houInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { const ms = houMatches(houInput.value); if (ms.length) houPick(ms[0]); }
+      if (e.key === 'Escape') { houInput.value = ''; houInput.dispatchEvent(new Event('input')); hideCloud(); }
+    });
+  }
   function showUSSub(which) {
+    // United States: «Organigrama» y «Congreso» (15 dic 2026, orden de
+    // Juan); de Congreso se desprenden Senado y Cámara de
+    // Representantes, sin abrir ninguno directamente.
     usSub = which;
     $('#orgSubChart').classList.toggle('on', which === 'chart');
-    $('#orgSubSenate').classList.toggle('on', which === 'senate');
+    $('#orgSubCongress').classList.toggle('on', which === 'congress');
+    $('#orgCongSub').hidden = which !== 'congress';
     $('#orgUSWrap').hidden = which !== 'chart';
-    $('#orgSenateWrap').hidden = which !== 'senate';
+    $('#orgSenateWrap').hidden = true;
+    $('#orgHouseWrap').hidden = true;
     $('#orgCOWrap').hidden = true;
     $('#orgSenadoWrap').hidden = true;
+    ['orgSubSenate', 'orgSubHouse'].forEach(id => document.getElementById(id).classList.remove('on'));
     if (which === 'chart') {
       const fr = $('#frameOrganigrama');
       if (fr) requestAnimationFrame(() => sizeFrame(fr));
-    } else {
-      paintSenate();
     }
+  }
+  function showCongSub(which) {
+    $('#orgSubSenate').classList.toggle('on', which === 'senate');
+    $('#orgSubHouse').classList.toggle('on', which === 'house');
+    $('#orgSenateWrap').hidden = which !== 'senate';
+    $('#orgHouseWrap').hidden = which !== 'house';
+    if (which === 'senate') paintSenate(); else paintHouse();
   }
   // Colombia replica el modelo (15 dic 2026, orden de Juan): subbotones
   // «Org Chart» (ministerios) y «Senado» (primer borrador).
@@ -2536,9 +2793,9 @@
     if (which === 'chart') paintColMin();
   }
   function showOrgChoice() {
-    ['orgTabUS', 'orgTabCO', 'orgSubChart', 'orgSubSenate', 'orgSubCOChart', 'orgSubCOSenado']
+    ['orgTabUS', 'orgTabCO', 'orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse', 'orgSubCOChart', 'orgSubCOSenado']
       .forEach(id => document.getElementById(id).classList.remove('on'));
-    ['orgUSSub', 'orgCOSub', 'orgUSWrap', 'orgSenateWrap', 'orgCOWrap', 'orgSenadoWrap']
+    ['orgUSSub', 'orgCongSub', 'orgCOSub', 'orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap']
       .forEach(id => { document.getElementById(id).hidden = true; });
     const hint = $('#orgChoiceHint'); if (hint) hint.hidden = false;
   }
@@ -2550,16 +2807,19 @@
     $('#orgTabCO').classList.toggle('on', !us);
     $('#orgUSSub').hidden = !us;
     $('#orgCOSub').hidden = us;
-    ['orgSubChart', 'orgSubSenate', 'orgSubCOChart', 'orgSubCOSenado']
+    ['orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse', 'orgSubCOChart', 'orgSubCOSenado']
       .forEach(id => document.getElementById(id).classList.remove('on'));
-    ['orgUSWrap', 'orgSenateWrap', 'orgCOWrap', 'orgSenadoWrap']
+    $('#orgCongSub').hidden = true;
+    ['orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap']
       .forEach(id => { document.getElementById(id).hidden = true; });
     const hint = $('#orgChoiceHint'); if (hint) hint.hidden = true;
   }
   $('#orgTabUS').addEventListener('click', () => showOrgTab('us'));
   $('#orgTabCO').addEventListener('click', () => showOrgTab('co'));
   $('#orgSubChart').addEventListener('click', () => showUSSub('chart'));
-  $('#orgSubSenate').addEventListener('click', () => showUSSub('senate'));
+  $('#orgSubCongress').addEventListener('click', () => showUSSub('congress'));
+  $('#orgSubSenate').addEventListener('click', () => showCongSub('senate'));
+  $('#orgSubHouse').addEventListener('click', () => showCongSub('house'));
   $('#orgSubCOChart').addEventListener('click', () => showCOSub('chart'));
   $('#orgSubCOSenado').addEventListener('click', () => showCOSub('senado'));
   $('#tileInformes').addEventListener('click', () => {
@@ -2813,6 +3073,7 @@
     renderAlianzas();
     paintColMin();
     if (!$('#orgSenateWrap').hidden) paintSenate();
+    if (!$('#orgHouseWrap').hidden) paintHouse();
     const pc2 = $('#perfilesCount');
     if (pc2) pc2.textContent = tx('Base de datos de perfiles · ', 'Profile database · ') + PEOPLE.filter(p => p.visible).length + tx(' personas', ' people');
     renderCats();
