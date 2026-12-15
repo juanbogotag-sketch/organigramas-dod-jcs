@@ -26,8 +26,9 @@
     orgSub: ['Estados Unidos y Colombia', 'United States and Colombia'],
     tOrgL: ['Organigramas', 'Org Charts'],
     tOrgS: ['Estados Unidos y Colombia', 'United States and Colombia'],
-    orgTabUS: ['Organigrama Estados Unidos', 'United States Org Chart'],
-    orgTabCO: ['Organigrama Colombia', 'Colombia Org Chart'],
+    orgTabUS: ['United States', 'United States'],
+    orgTabCO: ['Colombia Org Chart', 'Colombia Org Chart'],
+    senSub: ['100 senadores vigentes · liderazgo primero y luego por estado', '100 sitting senators · leadership first, then by state'],
     orgCOSub: ['Ministerios y entidades del Gobierno de Colombia', 'Ministries and entities of the Government of Colombia'],
     btnEdif: ['Edificio Colombia, Washington D.C.', 'Colombia Building, Washington D.C.'],
     tPerfL: ['Perfiles', 'Profiles'],
@@ -688,7 +689,7 @@
       '<div class="info"><div class="nm">' + esc(p.name) + '</div>' +
       (p.title ? '<div class="ti">' + esc(titleFor(p, uiLang)) + '</div>' : '') +
       (isCongress(p)
-        ? (p.dep ? '<div class="og">' + tx('Depende de: ', 'Reports to: ') + esc(p.dep) + '</div>' : '')
+        ? (p.dep ? '<div class="og">' + esc(p.dep) + '</div>' : '')
         : '<div class="og">' + esc(p.org) + (p.dep ? ' · ' + tx('Depende de: ', 'Reports to: ') + esc(p.dep) : '') + '</div>') +
       ((uiLang === 'en' ? (p.en || p.es) : p.es) ? '<p class="fp">' + esc(firstPara(uiLang === 'en' ? (p.en || p.es) : p.es)) + '</p>' : '<p class="fp"><em>' + tx('Sin perfil todavía.', 'No profile yet.') + '</em></p>') +
       '</div>' +
@@ -928,7 +929,7 @@
     if (cur.photo) { img.src = cur.photo; img.style.display = ''; } else img.style.display = 'none';
     $('#mname').textContent = cur.name;
     $('#morg').textContent = isCongress(cur) ? '' : cur.org;
-    $('#mdep').textContent = cur.dep ? tx('Depende de: ', 'Reports to: ') + cur.dep : '';
+    $('#mdep').textContent = cur.dep ? (isCongress(cur) ? cur.dep : tx('Depende de: ', 'Reports to: ') + cur.dep) : '';
     $('#mmsg').textContent = '';
     const lk3 = $('#mdl'); if (lk3) lk3.hidden = true;
     const sh3 = $('#mshare'); if (sh3) sh3.hidden = true;
@@ -2253,21 +2254,60 @@
       if (m && msg && !msg.hidden) msg.textContent = colMinMsgText(m);
     }
   }
+  // United States tiene dos subbotones (15 dic 2026, orden de Juan):
+  // «Org Chart» (el organigrama actual) y «Senate» (los 100 senadores,
+  // liderazgo primero y luego por estado; cada tarjeta abre su perfil).
+  let usSub = 'chart';
+  const SEN_STATES = { AL:'Alabama', AK:'Alaska', AZ:'Arizona', AR:'Arkansas', CA:'California', CO:'Colorado', CT:'Connecticut', DE:'Delaware', FL:'Florida', GA:'Georgia', HI:'Hawaii', ID:'Idaho', IL:'Illinois', IN:'Indiana', IA:'Iowa', KS:'Kansas', KY:'Kentucky', LA:'Louisiana', ME:'Maine', MD:'Maryland', MA:'Massachusetts', MI:'Michigan', MN:'Minnesota', MS:'Mississippi', MO:'Missouri', MT:'Montana', NE:'Nebraska', NV:'Nevada', NH:'New Hampshire', NJ:'New Jersey', NM:'New Mexico', NY:'New York', NC:'North Carolina', ND:'North Dakota', OH:'Ohio', OK:'Oklahoma', OR:'Oregon', PA:'Pennsylvania', RI:'Rhode Island', SC:'South Carolina', SD:'South Dakota', TN:'Tennessee', TX:'Texas', UT:'Utah', VT:'Vermont', VA:'Virginia', WA:'Washington', WV:'West Virginia', WI:'Wisconsin', WY:'Wyoming' };
+  function paintSenate() {
+    const sens = PEOPLE.filter(p => p.title === 'U.S. Senator');
+    const stOf = p => { const m = /\(([RDI])-([A-Z]{2})\)/.exec(p.name); return m ? m[2] : ''; };
+    let html = '', lastGroup = null;
+    sens.forEach((p, i) => {
+      const group = i < 6 ? tx('Liderazgo', 'Leadership') : (SEN_STATES[stOf(p)] || stOf(p));
+      if (group !== lastGroup) { html += '<div class="gname"><span>' + esc(group) + '</span></div>'; lastGroup = group; }
+      html += '<div class="row sen-row" data-key="' + esc(p.key) + '">' +
+        (p.photo ? '<img class="ph" src="' + p.photo + '" alt="">' : '<div class="phx">' + esc(initials(p.name)) + '</div>') +
+        '<div class="info"><div class="nm">' + esc(p.name) + '</div>' +
+        '<div class="ti">' + esc(titleFor(p, uiLang)) + '</div>' +
+        (p.dep ? '<div class="og">' + esc(p.dep) + '</div>' : '') +
+        '</div>' +
+        '<button type="button" class="ver sen-ver" data-key="' + esc(p.key) + '">' + tx('Ver o descargar', 'View or download') + '</button></div>';
+    });
+    $('#senateList').innerHTML = html;
+    document.querySelectorAll('.sen-ver').forEach(b => b.addEventListener('click', () => openProfile(b.dataset.key)));
+  }
+  function showUSSub(which) {
+    usSub = which;
+    $('#orgSubChart').classList.toggle('on', which === 'chart');
+    $('#orgSubSenate').classList.toggle('on', which === 'senate');
+    $('#orgUSWrap').hidden = which !== 'chart';
+    $('#orgSenateWrap').hidden = which !== 'senate';
+    if (which === 'chart') {
+      const fr = $('#frameOrganigrama');
+      if (fr) requestAnimationFrame(() => sizeFrame(fr));
+    } else {
+      paintSenate();
+    }
+  }
   function showOrgTab(which) {
     const us = which === 'us';
     $('#orgTabUS').classList.toggle('on', us);
     $('#orgTabCO').classList.toggle('on', !us);
-    $('#orgUSWrap').hidden = !us;
+    $('#orgUSSub').hidden = !us;
     $('#orgCOWrap').hidden = us;
     if (us) {
-      const fr = $('#frameOrganigrama');
-      if (fr) requestAnimationFrame(() => sizeFrame(fr));
+      showUSSub(usSub);
     } else {
+      $('#orgUSWrap').hidden = true;
+      $('#orgSenateWrap').hidden = true;
       paintColMin();
     }
   }
   $('#orgTabUS').addEventListener('click', () => showOrgTab('us'));
   $('#orgTabCO').addEventListener('click', () => showOrgTab('co'));
+  $('#orgSubChart').addEventListener('click', () => showUSSub('chart'));
+  $('#orgSubSenate').addEventListener('click', () => showUSSub('senate'));
   $('#tileInformes').addEventListener('click', () => {
     const fr = $('#frameInformes');
     const view = document.getElementById(PANEL_VIEWS.informes);
