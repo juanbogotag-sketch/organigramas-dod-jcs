@@ -2394,7 +2394,7 @@
         '</div><div class="com-members">' +
         members.map(p => chip(p, p.key.replace(/^ex\|/, '') === chairId ? tx('Presidente', 'Chair')
           : p.key.replace(/^ex\|/, '') === rankId ? tx('Mayor rango', 'Ranking') : '')).join('') +
-        '</div></details>';
+        '</div>' + comStaffersHTML(name) + '</details>';
     });
     return h + '</div>';
   }
@@ -2414,8 +2414,197 @@
   }
   function comitesBtn(kind) {
     return '<div class="com-btnrow"><button type="button" class="sen-subtab com-btn" id="' + kind + 'ComBtn">' +
-      esc(tx('Comités', 'Committees')) + '</button></div>';
+      esc(tx('Comités', 'Committees')) + '</button>' +
+      '<button type="button" class="sen-subtab com-btn" id="' + kind + 'StfBtn">' +
+      esc(tx('Staffers', 'Staffers')) + '</button></div>';
   }
+
+  // Staffers del Congreso (15 dic 2026, orden de Juan Pablo): botón
+  // «Staffers» al lado de «Comités» en Senado y Cámara, con la lista
+  // completa de la unificación (100) de forma sencilla y pedagógica:
+  // qué es un staffer, los dos tipos (oficina personal y comité),
+  // buscador y filtros. En la nube de cada senador/representante van
+  // sus staffers conocidos y en cada comité, los que dependen de él.
+  // Solo datos que tenemos: sin correos ni fotos inventados.
+  const staffState = {
+    sen: { open: false, q: '', f: 'chamber' },
+    hou: { open: false, q: '', f: 'chamber' }
+  };
+  const stfNorm = t => (t || '').toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  const stfAll = () => (typeof STAFFERS !== 'undefined' ? STAFFERS : []);
+  function stfTipo(s) {
+    if (/comité \+ oficina/i.test(s.t)) return tx('Comité + oficina', 'Committee + office');
+    if (/staff de comité/i.test(s.t)) return tx('Staff de comité', 'Committee staff');
+    if (/oficina personal/i.test(s.t)) return tx('Oficina personal', 'Personal office');
+    if (/CHSA|CHCI/i.test(s.t)) return 'CHSA/CHCI';
+    return tx('Sin identificar', 'Not identified yet');
+  }
+  function stfCargo(s) {
+    return (uiLang === 'es' ? (s.cs || s.c) : (s.c || s.cs)) ||
+      tx('Cargo aún no registrado', 'Position not recorded yet');
+  }
+  function stfChip(s) {
+    const inner = '<span class="stf-ava">' + esc(initials(s.n)) + '</span>' +
+      '<span><b>' + esc(s.n) + '</b>' +
+      (s.c || s.cs ? ' <span class="stf-chip-c">' + esc(stfCargo(s)) + '</span>' : '') + '</span>';
+    return s.key
+      ? '<button type="button" class="stf-chip" data-stfkey="' + esc(s.key) + '">' + inner + '</button>'
+      : '<span class="stf-chip stf-chip-np">' + inner + '</span>';
+  }
+  function wireStfChips(root) {
+    root.querySelectorAll('[data-stfkey]').forEach(c =>
+      c.addEventListener('click', e => { e.stopPropagation(); openProfile(c.dataset.stfkey); }));
+  }
+  // Staffers que dependen de un comité (vigentes; los «former/ex» no).
+  function staffersForCommittee(name) {
+    return stfAll().filter(s => s.com && !/former|ex-fellow/i.test(s.com) &&
+      stfNorm(s.com).indexOf(stfNorm(name)) !== -1);
+  }
+  function comStaffersHTML(name) {
+    const list = staffersForCommittee(name);
+    if (!list.length) return '';
+    return '<div class="stf-com"><span class="com-role">' +
+      esc(tx('Staffers del comité', 'Committee staffers')) + ' (' + list.length + ')</span>' +
+      '<div class="com-members">' + list.map(stfChip).join('') + '</div></div>';
+  }
+  // Staffers conocidos de un senador/representante (por su oficina).
+  function staffersForMember(p) {
+    const toks = stfNorm(p.name.replace(/\s*\([RDI]-[A-Z]{2}\)/, ''))
+      .split(' ').filter(w => w.length > 1 && ['jr', 'sr', 'ii', 'iii', 'iv'].indexOf(w) === -1);
+    if (toks.length < 2) return [];
+    const last = toks[toks.length - 1], given = toks.slice(0, -1);
+    // Apodos/nombres completos tal como constan en la unificación.
+    const alias = { 'dan goldman': 'daniel goldman', 'rob wittman': 'robert wittman',
+      'jim clyburn': 'james clyburn', 'james risch': 'jim risch', 'hal rogers': 'harold rogers', 'lou correa': 'luis correa' };
+    return stfAll().filter(s => {
+      if (!s.of) return false;
+      let ofn = stfNorm(s.of);
+      Object.keys(alias).forEach(a => { ofn = ofn.replace(a, alias[a]); });
+      const ot = ofn.split(' ');
+      return ot.indexOf(last) !== -1 && given.some(g => ot.indexOf(g) !== -1);
+    });
+  }
+  function memberStaffersHTML(p) {
+    const list = staffersForMember(p);
+    if (!list.length) return '';
+    return '<b>' + esc(tx('Staffers conocidos', 'Known staffers')) + ' (' + list.length + ')</b>' +
+      '<div class="stf-cloud-list">' + list.map(stfChip).join('') + '</div>';
+  }
+  function stfCard(s) {
+    const line = (icon, label, val) => val
+      ? '<div class="stf-line"><span>' + icon + ' ' + esc(label) + '</span>' + esc(val) + '</div>' : '';
+    const name = s.key
+      ? '<button type="button" class="stf-name" data-stfkey="' + esc(s.key) + '">' + esc(s.n) + '</button>'
+      : '<span class="stf-name">' + esc(s.n) + '</span>';
+    return '<article class="stf-card"><div class="stf-head">' +
+      '<span class="stf-ava stf-ava-lg">' + esc(initials(s.n)) + '</span>' +
+      '<div>' + name + '<div class="stf-cargo">' + esc(stfCargo(s)) + '</div></div>' +
+      '<span class="stf-badge">' + esc(stfTipo(s)) + '</span></div>' +
+      line('🏛️', tx('Oficina', 'Office'), s.of) +
+      line('👥', tx('Comité', 'Committee'), s.com) +
+      line('📌', tx('Tema', 'Topic'), s.tema) +
+      line('🏢', tx('Organización', 'Organization'),
+        s.org && stfNorm(s.org) !== stfNorm(s.of || '') ? s.org : '') +
+      line('🗳️', tx('Partido', 'Party'), s.par) +
+      line('🎟️', tx('Eventos', 'Events'), s.ev) +
+      (s.nota ? '<div class="stf-nota">⚠️ ' + esc(s.nota) + '</div>' : '') +
+      (s.key ? '<button type="button" class="stf-perfil" data-stfkey="' + esc(s.key) + '">' +
+        esc(tx('Ver o descargar perfil', 'View or download profile')) + '</button>'
+        : '<div class="stf-sinperfil">' + esc(tx('Sin perfil todavía en el Repositorio.',
+            'No profile in the Repository yet.')) + '</div>') +
+      '</article>';
+  }
+  function stfFiltered(kind) {
+    const st = staffState[kind], q = stfNorm(st.q);
+    return stfAll().filter(s => {
+      if (st.f === 'chamber' && s.ch !== kind && s.ch !== 'both') return false;
+      if (st.f === 'oficina' && !/oficina/i.test(s.t)) return false;
+      if (st.f === 'comite' && !/comité/i.test(s.t)) return false;
+      if (st.f === 'sin' && !/sin identificar|CHSA|CHCI/i.test(s.t)) return false;
+      if (!q) return true;
+      const hay = stfNorm([s.n, s.c, s.cs, s.com, s.tema, s.of, s.org, s.par].join(' '));
+      return q.split(' ').every(w => hay.indexOf(w) !== -1);
+    });
+  }
+  function stfListHTML(kind) {
+    const list = stfFiltered(kind);
+    if (!list.length) return '<p class="stf-none">' +
+      esc(tx('Sin resultados con ese filtro.', 'No results with that filter.')) + '</p>';
+    const groups = [
+      [tx('👥 Staff de comité: trabaja para todo el comité', '👥 Committee staff: works for the whole committee'),
+        list.filter(s => /comité/i.test(s.t))],
+      [tx('🏛️ Oficinas personales: trabaja para un senador o representante',
+          '🏛️ Personal offices: works for one senator or representative'),
+        list.filter(s => /oficina personal/i.test(s.t))
+          .sort((a, b) => (a.of || '').localeCompare(b.of || '') || a.n.localeCompare(b.n))],
+      [tx('❓ Sin identificar todavía / CHSA-CHCI', '❓ Not identified yet / CHSA-CHCI'),
+        list.filter(s => /sin identificar|CHSA|CHCI/i.test(s.t))]
+    ];
+    return '<p class="stf-count">' + list.length + ' ' +
+      esc(tx('staffers', 'staffers')) + '</p>' + groups.filter(g => g[1].length)
+      .map(g => '<h4 class="stf-group">' + esc(g[0]) + ' (' + g[1].length + ')</h4>' +
+        '<div class="stf-grid">' + g[1].map(stfCard).join('') + '</div>').join('');
+  }
+  function staffersHTML(kind) {
+    const all = stfAll(), st = staffState[kind];
+    const nCh = all.filter(s => s.ch === kind || s.ch === 'both').length;
+    const chipF = (f, label) => '<button type="button" class="stf-fchip' +
+      (st.f === f ? ' on' : '') + '" data-stff="' + f + '">' + esc(label) + '</button>';
+    return '<div class="com-panel stf-panel" id="' + kind + 'StfPanel"' + (st.open ? '' : ' hidden') + '>' +
+      '<div class="stf-intro"><h3>' + esc(tx('¿Qué es un staffer?', 'What is a staffer?')) + '</h3>' +
+      '<p>' + esc(tx('Es la persona del equipo que asesora y apoya el trabajo legislativo. Hay dos tipos: el de oficina personal trabaja para un senador o representante, y el de comité trabaja para todo el comité. Aquí están los ' +
+        all.length + ' que conocemos, con los datos que tenemos de cada uno.',
+        'A staffer is a team member who advises and supports legislative work. There are two kinds: personal-office staff work for one senator or representative, and committee staff work for the whole committee. Here are the ' +
+        all.length + ' we know, with the information we have on each.')) + '</p></div>' +
+      '<div class="stf-tools"><input type="search" class="stf-search" id="' + kind + 'StfQ" ' +
+      'autocomplete="off" value="' + esc(st.q) + '" placeholder="' +
+      esc(tx('Buscar staffer, oficina o comité…', 'Search staffer, office or committee…')) + '">' +
+      '<div class="stf-fchips">' +
+      chipF('chamber', tx(kind === 'sen' ? 'Senado' : 'Cámara', kind === 'sen' ? 'Senate' : 'House') + ' (' + nCh + ')') +
+      chipF('todos', tx('Todos', 'All') + ' (' + all.length + ')') +
+      chipF('oficina', tx('Oficina personal', 'Personal office')) +
+      chipF('comite', tx('Staff de comité', 'Committee staff')) +
+      chipF('sin', tx('Sin identificar', 'Not identified')) +
+      '</div></div><div id="' + kind + 'StfList">' + stfListHTML(kind) + '</div></div>';
+  }
+  function wireStaffers(wrap, kind) {
+    const btn = wrap.querySelector('#' + kind + 'StfBtn');
+    const panel = wrap.querySelector('#' + kind + 'StfPanel');
+    const comPanel = wrap.querySelector('#' + kind + 'ComPanel');
+    const comBtn = wrap.querySelector('#' + kind + 'ComBtn');
+    if (!btn || !panel) return;
+    btn.classList.toggle('on', staffState[kind].open);
+    wireStfChips(panel);
+    if (comPanel) wireStfChips(comPanel);
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      staffState[kind].open = !staffState[kind].open;
+      panel.hidden = !staffState[kind].open;
+      btn.classList.toggle('on', staffState[kind].open);
+      if (staffState[kind].open) {
+        if (comPanel) comPanel.hidden = true;
+        if (comBtn) comBtn.classList.remove('on');
+        panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+    panel.addEventListener('click', e => e.stopPropagation());
+    const q = panel.querySelector('#' + kind + 'StfQ');
+    const list = panel.querySelector('#' + kind + 'StfList');
+    q.addEventListener('input', () => {
+      staffState[kind].q = q.value;
+      list.innerHTML = stfListHTML(kind);
+      wireStfChips(list);
+    });
+    panel.querySelectorAll('[data-stff]').forEach(b => b.addEventListener('click', () => {
+      staffState[kind].f = b.dataset.stff;
+      panel.querySelectorAll('[data-stff]').forEach(x =>
+        x.classList.toggle('on', x.dataset.stff === staffState[kind].f));
+      list.innerHTML = stfListHTML(kind);
+      wireStfChips(list);
+    }));
+  }
+
   function paintSenate() {
     const wrap = $('#senateHemi');
     if (!wrap) return;
@@ -2487,7 +2676,7 @@
     // Estrado mucho más ancho, como el de la Cámara (15 dic 2026,
     // orden de Juan): usa todo el ancho para que los cargos no se
     // pisen; en móvil el SVG escala completo, sin solapes.
-    svg += '<rect class="senh-desk" x="15" y="492" width="970" height="118" rx="18"/>' +
+    svg += '<rect class="senh-desk" x="15" y="488" width="970" height="140" rx="18"/>' +
       '<text class="senh-desk-t" x="500" y="518" text-anchor="middle">' +
       esc(tx('ESTRADO · MESA DIRECTIVA', 'DAIS · SENATE LEADERSHIP')) + '</text>';
     leaders.forEach((p, i) => {
@@ -2522,8 +2711,10 @@
       '<div class="senh-count senh-count-r"><b>' + nR + '</b><span>' + esc(tx('REPUBLICANOS', 'REPUBLICANS')) + '</span></div>' +
       '</div>' + svg + comitesBtn('sen') +
       comitesHTML('sen', sensHoy, SEN_COMITES, SEN_STANDING, SEN_COM_ES) +
+      staffersHTML('sen') +
       '<div class="senh-cloud" id="senCloud" hidden></div>';
     wireComites(wrap, 'sen');
+    wireStaffers(wrap, 'sen');
     const cloud = $('#senCloud');
     const byKey = {}; sens.forEach(p => { byKey[p.key] = p; });
     function showCloud(p, seatEl) {
@@ -2543,7 +2734,11 @@
         '<button type="button" class="senh-btn senh-btn-p" id="senBtnPerfil">' +
           esc(tx('Ver o descargar perfil', 'View or download profile')) + '</button>' +
         '<button type="button" class="senh-btn" id="senBtnComite">' +
-          esc(tx('Ver comité', 'View committee')) + '</button></div>' +
+          esc(tx('Ver comité', 'View committee')) + '</button>' +
+        (staffersForMember(p).length
+          ? '<button type="button" class="senh-btn" id="senBtnStaff">' +
+            esc(tx('Ver staffers', 'View staffers')) + ' (' + staffersForMember(p).length + ')</button>' : '') +
+        '</div>' +
         '<div class="senh-coms" id="senComs" hidden>' +
         (senMode === 'ene' && p.title === 'U.S. Senator-elect'
           ? esc(tx('Asignación de comités del 120.º Congreso aún no publicada.',
@@ -2555,7 +2750,7 @@
               'Current Congress assignments; 120th Congress assignments not yet published.')) + '</div>' : '')
           : esc(tx('Asignación de comités aún no publicada en el calendario oficial del Senado.',
                    'Committee assignment not yet published in the official Senate calendar.'))) +
-        '</div>';
+        '</div><div class="senh-coms" id="senStaff" hidden>' + memberStaffersHTML(p) + '</div>';
       clearTimeout(senFadeTimer); cloud.classList.remove('senh-fade');
       cloud.hidden = false;
       // Posición junto al puesto, sin salirse del contenedor.
@@ -2569,6 +2764,10 @@
       cloud.querySelector('.senh-x').addEventListener('click', hideCloud);
       $('#senBtnPerfil').addEventListener('click', () => openProfile(p.key));
       $('#senBtnComite').addEventListener('click', () => { $('#senComs').hidden = !$('#senComs').hidden; });
+      const senBtnStaff = $('#senBtnStaff');
+      if (senBtnStaff) senBtnStaff.addEventListener('click', () => {
+        const el = $('#senStaff'); el.hidden = !el.hidden; wireStfChips(el);
+      });
       wrap.querySelectorAll('.senh-seat').forEach(el =>
         el.classList.toggle('senh-on', el.dataset.key === p.key));
     }
@@ -2762,7 +2961,7 @@
     // Estrado mucho más ancho (15 dic 2026, orden de Juan): usa todo
     // el ancho en computador para que los cargos no se pisen; en
     // móvil el SVG escala completo, sin solapes.
-    svg += '<rect class="senh-desk" x="15" y="492" width="970" height="118" rx="18"/>' +
+    svg += '<rect class="senh-desk" x="15" y="488" width="970" height="140" rx="18"/>' +
       '<text class="senh-desk-t" x="500" y="518" text-anchor="middle">' +
       esc(tx('ESTRADO · MESA DIRECTIVA', 'DAIS · HOUSE LEADERSHIP')) + '</text>';
     leaders.forEach((p, i) => {
@@ -2797,8 +2996,10 @@
       '<div class="senh-count senh-count-r"><b>' + nR + '</b><span>' + esc(tx('REPUBLICANOS', 'REPUBLICANS')) + '</span></div>' +
       '</div>' + svg + comitesBtn('hou') +
       comitesHTML('hou', repsHoy, HOU_COMITES, HOU_STANDING, HOU_COM_ES) +
+      staffersHTML('hou') +
       '<div class="senh-cloud" id="houCloud" hidden></div>';
     wireComites(wrap, 'hou');
+    wireStaffers(wrap, 'hou');
     const cloud = $('#houCloud');
     const byKey = {}; reps.forEach(p => { byKey[p.key] = p; });
     function showCloud(p, seatEl) {
@@ -2817,7 +3018,11 @@
         '<button type="button" class="senh-btn senh-btn-p" id="houBtnPerfil">' +
           esc(tx('Ver o descargar perfil', 'View or download profile')) + '</button>' +
         '<button type="button" class="senh-btn" id="houBtnComite">' +
-          esc(tx('Ver comité', 'View committee')) + '</button></div>' +
+          esc(tx('Ver comité', 'View committee')) + '</button>' +
+        (staffersForMember(p).length
+          ? '<button type="button" class="senh-btn" id="houBtnStaff">' +
+            esc(tx('Ver staffers', 'View staffers')) + ' (' + staffersForMember(p).length + ')</button>' : '') +
+        '</div>' +
         '<div class="senh-coms" id="houComs" hidden>' +
         (coms.length
           ? '<b>' + esc(tx('Comités (Committee)', 'Committees')) + '</b><ul>' +
@@ -2830,7 +3035,7 @@
               ? tx('Asignación de comités del 120.º Congreso aún no publicada.', '120th Congress committee assignment not yet published.')
               : tx('Sin asignación de comités en la lista oficial del Clerk (liderazgo de la Cámara).',
                    'No committee assignment in the official Clerk list (House leadership).'))) +
-        '</div>';
+        '</div><div class="senh-coms" id="houStaff" hidden>' + memberStaffersHTML(p) + '</div>';
       clearTimeout(houFadeTimer); cloud.classList.remove('senh-fade');
       cloud.hidden = false;
       const wr = wrap.getBoundingClientRect(), sr = seatEl.getBoundingClientRect();
@@ -2843,6 +3048,10 @@
       cloud.querySelector('.senh-x').addEventListener('click', hideCloud);
       $('#houBtnPerfil').addEventListener('click', () => openProfile(p.key));
       $('#houBtnComite').addEventListener('click', () => { $('#houComs').hidden = !$('#houComs').hidden; });
+      const houBtnStaff = $('#houBtnStaff');
+      if (houBtnStaff) houBtnStaff.addEventListener('click', () => {
+        const el = $('#houStaff'); el.hidden = !el.hidden; wireStfChips(el);
+      });
       wrap.querySelectorAll('.senh-seat').forEach(el =>
         el.classList.toggle('senh-on', el.dataset.key === p.key));
     }
