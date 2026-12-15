@@ -1745,6 +1745,20 @@ window.__APP_FN = function () {
     }
   } catch (e) {}
 
+  // Incrustado en el Repositorio (o ?general=1): vista general desplegada
+  // y reducida, sin restaurar árbol/selección guardados (bug 15 dic 2026:
+  // se abría ampliado en Stephen Feinberg).
+  const EMBEDDED = (() => { try { return window.parent !== window; } catch (e) { return true; } })();
+  const GENERAL = EMBEDDED || new URLSearchParams(location.search).has('general');
+  if (GENERAL && !new URLSearchParams(location.search).get('tree')) {
+    S.view = 'all'; S.sel = null;
+    S.nodes.forEach(n => { n.c = 0; });
+  }
+  window.__fitGeneral = function () {
+    S.view = 'all'; S.sel = null;
+    S.nodes.forEach(n => { n.c = 0; });
+    draw(1); side(); panel();
+  };
   setDev(detectDev(), 0);
   if (IS_OWNER) setMode('view');
   else {
