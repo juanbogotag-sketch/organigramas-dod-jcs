@@ -147,13 +147,46 @@
     })).then(function (listas) { return [].concat.apply([], listas); });
   }
 
+
+  // Exportación RSVP: calca el formato de descarga del gestor de invitados
+  // (encabezados PROT_HEADERS + Sexo + Estado/Delegado/Acompañante, Arial 12,
+  // encabezado negro centrado, columnas de 26.14, Sexo oculta).
+  var RSVP_HEADS = ['Prefix\n(Mr., Mrs., Amb., Dr.)', 'Sexo', 'Name \n(Goes by, e.g. Juan Francisco + Special characters ñ, á, etc)', 'Last Name\n(Goes by, e.g. García Márquez or García + Special characters ñ, á, etc)', 'Job Title (Full description, e.g. Vice President and not VP)', 'Office ("Department or office at the organization")', 'Organization / Company ("Doing business as")', 'Organization Type (Private Sector, U.S. Government, Diplomatic Missions, Congress, Think Tank, NGO, Academia, Media)', 'E-mail address', 'Estado', 'Delegado / Reemplazo', 'Acompañante'];
+  function filasRSVP(personasSel, conCorreo) {
+    return personasSel.map(function (p) {
+      var partes = partirNombre(p.nombre, p.fn, p.ln);
+      return [p.pre || '', p.sex || '', partes.nom, partes.ape, p.cargo || '', p.ofi || p.dep || '', p.org || '', p.tipo || '', conCorreo ? (p.mail || '') : '', 'Pendiente', '', ''];
+    });
+  }
+  function generarXlsxRSVP(personasSel, conCorreo, nombreHoja) {
+    var xesc = function (x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var colL = function (i) { var t = ''; i++; while (i > 0) { var m = (i - 1) % 26; t = String.fromCharCode(65 + m) + t; i = Math.floor((i - 1) / 26); } return t; };
+    var cellXml = function (c, i, r, st) { return '<c r="' + colL(i) + r + '" t="inlineStr" s="' + st + '"><is><t xml:space="preserve">' + xesc(c) + '</t></is></c>'; };
+    var rowXml = function (cells, r, st) { return '<row r="' + r + '"' + (r === 1 ? ' ht="94.5" customHeight="1"' : '') + '>' + cells.map(function (c, i) { return cellXml(c, i, r, st); }).join('') + '</row>'; };
+    var colsXml = '<cols>' + RSVP_HEADS.map(function (h, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="26.14" customWidth="1"' + (i === 1 ? ' hidden="1"' : '') + '/>'; }).join('') + '</cols>';
+    var rows = filasRSVP(personasSel, conCorreo);
+    var sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><selection activeCell="A1" sqref="A1"/></sheetView></sheetViews>' + colsXml + '<sheetData>' + rowXml(RSVP_HEADS, 1, 2) + rows.map(function (r, i) { return rowXml(r, i + 2, 1); }).join('') + '</sheetData></worksheet>';
+    var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><name val="Arial"/><sz val="12"/><color rgb="FF000000"/></font><font><name val="Arial"/><sz val="12"/><b/><color rgb="FFFFFFFF"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF000000"/><bgColor rgb="FF000000"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1" applyBorder="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center" horizontal="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    var hoja = String(nombreHoja || 'RSVP').replace(/[\\/?*\[\]:]/g, ' ').slice(0, 31) || 'RSVP';
+    var z = new JSZip();
+    z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>');
+    z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+    z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + xesc(hoja) + '" sheetId="1" r:id="rId1"/></sheets></workbook>');
+    z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+    z.file('xl/styles.xml', styles);
+    z.file('xl/worksheets/sheet1.xml', sheetXml);
+    return z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  }
+
   function modoRepositorio(clave) {
     var ev = EVENTOS[clave];
     if (!ev) return;
     var css = document.createElement('style');
     css.textContent =
       '.impinv-fondo{position:fixed;inset:0;background:rgba(10,29,56,.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;box-sizing:border-box}' +
-      '.impinv-caja{background:#fff;color:#14213d;border-radius:14px;max-width:860px;width:100%;padding:18px;box-sizing:border-box;font-family:inherit}' +
+      '.impinv-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:#e8edf5;color:#14213d;font-size:17px;font-weight:700;cursor:pointer;line-height:1}' +
+      '.impinv-x:hover{background:#d7deea}' +
+      '.impinv-caja{position:relative;background:#fff;color:#14213d;border-radius:14px;max-width:860px;width:100%;padding:18px;box-sizing:border-box;font-family:inherit}' +
       '.impinv-caja h2{margin:0 0 4px;font-size:20px}.impinv-sub{margin:0 0 12px;color:#445;font-size:14px}' +
       '.impinv-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}' +
       '.impinv-tools input[type=search]{flex:1;min-width:200px;padding:9px;border:1px solid #b9c4d6;border-radius:8px}' +
@@ -174,6 +207,7 @@
     var fondo = document.createElement('div');
     fondo.className = 'impinv-fondo';
     fondo.innerHTML = '<div class="impinv-caja" role="dialog" aria-label="Importar invitados">' +
+      '<button class="impinv-x" id="impinvX" title="Volver al gestor de invitados" aria-label="Volver al gestor de invitados">✕</button>' +
       '<h2>📥 Importar invitados</h2>' +
       '<p class="impinv-sub">Selecciona personas del Repositorio de perfiles y de eventos anteriores para agregarlas a <b>' + esc(ev.nombre) + '</b>. Quien ya esté en el evento sale marcado y no se duplica.</p>' +
       '<div class="impinv-tools"><input type="search" id="impinvQ" placeholder="Buscar por nombre, cargo u organización…" autocomplete="off">' +
@@ -184,11 +218,14 @@
       '<label class="impinv-all"><input type="checkbox" id="impinvAll"> Seleccionar todos <span id="impinvAllInfo"></span></label>' +
       '<div class="impinv-lista" id="impinvLista"><p style="padding:14px">Cargando personas…</p></div>' +
       '<div class="impinv-pie"><button class="impinv-btn" id="impinvOk" disabled>Agregar 0 al evento</button>' +
+      '<button class="impinv-btn sec" id="impinvRsvp" disabled>Descargar RSVP</button>' +
       '<a class="impinv-btn sec" style="text-decoration:none" href="' + esc(ev.gestor) + '">← Volver al gestor</a>' +
       '<span id="impinvCount" style="font-size:14px"></span></div>' +
       '<p class="impinv-msg" id="impinvMsg"></p></div>';
     document.body.appendChild(fondo);
+    fondo.addEventListener('click', function (e) { if (e.target === fondo) location.href = 'repositorio.html'; });
     var $ = function (id) { return document.getElementById(id); };
+    $('impinvX').addEventListener('click', function () { location.href = ev.gestor; });
     var personas = [], seleccion = {}, yaEnEvento = {};
     var esPriv = priv();
 
@@ -296,6 +333,7 @@
       $('impinvAllInfo').textContent = elegibles.length ? '(' + selVis + ' de ' + elegibles.length + ' en ' + donde + ($('impinvQ').value ? ', según la búsqueda' : '') + ')' : '(sin personas seleccionables en este filtro)';
       var n = Object.keys(seleccion).length;
       $('impinvOk').disabled = !n;
+      $('impinvRsvp').disabled = !n;
       $('impinvOk').textContent = 'Agregar ' + n + ' al evento';
       $('impinvCount').textContent = n ? n + ' seleccionado(s)' : '';
     }
@@ -340,6 +378,21 @@
     $('impinvCat').addEventListener('change', function () { $('impinvOrg').value = ''; $('impinvDep').value = ''; poblarOrgs(); render(); });
     $('impinvOrg').addEventListener('change', function () { $('impinvDep').value = ''; poblarDeps(); render(); });
     $('impinvDep').addEventListener('change', render);
+    $('impinvRsvp').addEventListener('click', function () {
+      var elegidas = personas.filter(function (p) { return seleccion[norm(p.nombre)]; });
+      if (!elegidas.length) return;
+      var grupoSel = $('impinvGrupo');
+      var grupoNombre = grupoSel.selectedIndex >= 0 ? grupoSel.options[grupoSel.selectedIndex].textContent.replace(/^Agregar al grupo: /, '') : 'RSVP';
+      generarXlsxRSVP(elegidas, esPriv, grupoNombre).then(function (blob) {
+        var now = new Date(), p2 = function (n) { return String(n).padStart(2, '0'); };
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'RSVP_' + slug(ev.nombre) + '_V' + p2(now.getDate()) + '.' + p2(now.getMonth() + 1) + '.' + p2(now.getFullYear() % 100) + '.xlsx';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+        $('impinvMsg').textContent = 'RSVP descargado con ' + elegidas.length + ' seleccionado(s), en el formato del gestor' + (esPriv ? ' (con correo, sesión privada activa).' : ' (sin correo: inicia la sesión privada para incluirlo).');
+      }).catch(function () { $('impinvMsg').textContent = 'No se pudo generar el RSVP.'; });
+    });
     $('impinvOk').addEventListener('click', function () {
       var elegidas = personas.filter(function (p) { return seleccion[norm(p.nombre)]; });
       if (!elegidas.length) return;
@@ -389,7 +442,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { extraerArreglo: extraerArreglo, partirNombre: partirNombre, slug: slug, norm: norm, EVENTOS: EVENTOS };
+    module.exports = { extraerArreglo: extraerArreglo, partirNombre: partirNombre, slug: slug, norm: norm, EVENTOS: EVENTOS, RSVP_HEADS: RSVP_HEADS, filasRSVP: filasRSVP, generarXlsxRSVP: generarXlsxRSVP };
     return;
   }
   var script = document.currentScript;
