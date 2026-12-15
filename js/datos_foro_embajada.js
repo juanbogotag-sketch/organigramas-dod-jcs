@@ -686,6 +686,7 @@ PERFILES_EX.push({
 });
 FICHAS_EX.push({
  "id": "gamboa",
+ "piso": "piso4",
  "ord": 5.5,
  "cat": "embajada",
  "name": "Oscar Gamboa",
