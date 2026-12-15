@@ -921,6 +921,7 @@ button.stf-chip:hover { background: #dde7ef; }
 .vp-card{background:#fff;color:#123;border:2px solid var(--blue);border-radius:14px;padding:16px 18px;max-width:720px;width:100%;box-sizing:border-box}
 .vp-card h4{margin:0 0 4px;color:var(--blue);font-size:18px}
 .vp-role{font-weight:700;margin:0 0 6px}
+.vp-photo{float:left;width:150px;max-width:42%;height:auto;border-radius:10px;margin:2px 16px 10px 0}
 .vp-card p{margin:0 0 8px;line-height:1.45}
 .vp-line{width:2px;height:26px;background:var(--blue)}
 .vp-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
