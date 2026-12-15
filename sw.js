@@ -2,7 +2,7 @@
    Los archivos propios del organigrama (organigrama.html, app.js, styles.css) pasan directos.
    (20 nov 2026: el organigrama se mudó de index.html a organigrama.html; index.html
    ahora redirige a repositorio.html y también pasa directo.) */
-var CACHE = 'todo-v1';
+var CACHE = 'todo-v2';
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
