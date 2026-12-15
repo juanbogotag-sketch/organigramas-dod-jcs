@@ -2691,9 +2691,17 @@
     const wrap = $('#houseHemi');
     if (!wrap) return;
     const HOU_OUT_2027 = ["barry-moore", "david-schweikert", "andy-biggs", "juan-ciscomani", "james-gallagher", "kevin-kiley", "mike-thompson", "nancy-pelosi", "david-g-valadao", "julia-brownley", "young-kim", "darrell-issa", "diana-degette", "lauren-boebert", "jeff-crank", "gabe-evans", "john-b-larson", "neal-p-dunn", "cory-mills", "daniel-webster", "vern-buchanan", "byron-donalds", "frederica-s-wilson", "earl-l-buddy-carter", "mike-collins", "barry-loudermilk", "everton-blair", "mariannette-miller-meeks", "ashley-hinson", "zachary-nunn", "randy-feenstra", "robin-l-kelly", "danny-k-davis", "raja-krishnamoorthi", "janice-d-schakowsky", "victoria-spartz", "thomas-massie", "andy-barr", "julia-letlow", "cleo-fields", "seth-moulton", "steny-h-hoyer", "jared-f-golden", "bill-huizenga", "tom-barrett", "john-james", "haley-m-stevens", "shri-thanedar", "brad-finstad", "angie-craig", "ann-wagner", "sam-graves", "ryan-k-zinke", "gregory-f-murphy", "virginia-foxx", "addison-p-mcdowell", "richard-hudson", "chuck-edwards", "brad-knott", "tim-moore", "don-bacon", "chris-pappas", "jefferson-van-drew", "thomas-h-kean", "bonnie-watson-coleman", "mark-e-amodei", "nydia-m-velazquez", "daniel-s-goldman", "jerrold-nadler", "adriano-espaillat", "michael-lawler", "elise-m-stefanik", "max-l-miller", "michael-r-turner", "mike-carey", "brian-k-fitzpatrick", "dwight-evans", "ryan-mackenzie", "robert-p-bresnahan", "scott-perry", "nancy-mace", "ralph-norman", "dusty-johnson", "scott-desjarlais", "andrew-ogles", "john-w-rose", "steve-cohen", "morgan-luttrell", "al-green", "michael-t-mccaul", "monica-de-la-cruz", "jodey-c-arrington", "chip-roy", "jasmine-crockett", "julie-johnson", "marc-a-veasey", "lloyd-doggett", "wesley-hunt", "burgess-owens", "robert-j-wittman", "jennifer-a-kiggans", "dan-newhouse", "bryan-steil", "derrick-van-orden", "thomas-p-tiffany", "harriet-m-hageman"];
+    // Composición electa 120.º Congreso (3 ene 2027): 435 = 260D/175R.
+    // Los electos que ya son representantes (reelectos) no se duplican:
+    // se deduplica por nombre normalizado (p. ej. Gregory Meeks /
+    // Gregory W. Meeks) y Crenshaw sale (perdió TX-02 ante Toth).
+    const repsHoy = PEOPLE.filter(p => p.title === 'U.S. Representative');
+    const normName = n => n.replace(/\s*\([RDI]-[A-Z]{2}\)/, '').replace(/\b[A-Z]\.\s*/g, '').toLowerCase();
+    const hoyNames = {}; repsHoy.forEach(p => { hoyNames[normName(p.name)] = 1; });
     const reps = senMode === 'ene'
-      ? PEOPLE.filter(p => (p.title === 'U.S. Representative' && HOU_OUT_2027.indexOf(p.key.replace(/^ex\|/, '')) === -1) || p.title === 'U.S. Representative-elect')
-      : PEOPLE.filter(p => p.title === 'U.S. Representative');
+      ? repsHoy.filter(p => HOU_OUT_2027.indexOf(p.key.replace(/^ex\|/, '')) === -1 && p.key.replace(/^ex\|/, '') !== 'crenshaw')
+          .concat(PEOPLE.filter(p => p.title === 'U.S. Representative-elect' && !hoyNames[normName(p.name)]))
+      : repsHoy;
     const partyOf = p => { const m = /\(([RDI])-[A-Z]{2}\)/.exec(p.name); return m ? m[1] : 'I'; };
     const stOf = p => { const m = /\([RDI]-([A-Z]{2})\)/.exec(p.name); return m ? m[1] : ''; };
     const HOU_LEADERS = senMode === 'ene' ? [
@@ -2789,7 +2797,7 @@
       '<div class="senh-count senh-count-i"><b>' + nI + '</b><span>' + esc(tx('INDEPENDIENTES', 'INDEPENDENTS')) + '</span></div>' +
       '<div class="senh-count senh-count-r"><b>' + nR + '</b><span>' + esc(tx('REPUBLICANOS', 'REPUBLICANS')) + '</span></div>' +
       '</div>' + svg + comitesBtn('hou') +
-      comitesHTML('hou', reps, HOU_COMITES, HOU_STANDING, HOU_COM_ES) +
+      comitesHTML('hou', repsHoy, HOU_COMITES, HOU_STANDING, HOU_COM_ES) +
       '<div class="senh-cloud" id="houCloud" hidden></div>';
     wireComites(wrap, 'hou');
     wrap.querySelectorAll('[data-houmode]').forEach(b => b.addEventListener('click', () => {
