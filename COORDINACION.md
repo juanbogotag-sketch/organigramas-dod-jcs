@@ -486,3 +486,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 15 dic 2026 ~11:20 EST — Monaguillo EN CURSO: publicar perfiles bilingües de Juan Felipe Celia Maestre y Andrea Catalina Lasso Ruales en fichas Vicepresidencia (Colombia), textos preparados con fuentes oficiales, sin foto verificable. OK de Juan Pablo.
 
 - 15 dic 2026 ~11:23 EST — Monaguillo PUBLICADO: perfiles bilingües ES/EN de Juan Felipe Celia Maestre (218/220 palabras) y Andrea Catalina Lasso Ruales (211/213) en fichas Vicepresidencia, nombres completos, fuentes ampliadas, sin foto verificable. js/repositorio.js?v=106, node --check OK, re-lectura repo byte-idéntica, Pages en vivo sirviendo v106 con perfiles (?verificacion=1).
+
+- 15 dic 2026 ~11:34 EST — Monaguillo EN CURSO: publicar perfil bilingüe de José Manuel Restrepo Abondano en ficha Vicepresidencia (Colombia), texto preparado con fuentes oficiales, foto oficial verificable si existe. OK de Juan Pablo.
