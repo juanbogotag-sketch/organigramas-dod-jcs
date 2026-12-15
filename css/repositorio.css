@@ -850,3 +850,11 @@ a.tile { text-decoration: none; }
 
 .sen-subtabs[hidden], #orgUSWrap[hidden], #orgSenateWrap[hidden], #orgCOWrap[hidden], #orgSenadoWrap[hidden], #orgChoiceHint[hidden] { display: none; }
 .org-choice-hint { text-align: center; color: var(--mu); font-size: 15px; margin: 0 0 18px; }
+/* Interruptor Hoy / Desde el 3 de enero de 2027 en el hemiciclo (15 dic 2026) */
+#organigramaView[hidden] { display: none; }
+.senh-modes { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0 0 8px; }
+.senh-mode { background: #fff; color: var(--blue); border: 2px solid var(--blue); border-radius: 999px;
+  padding: 9px 18px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; }
+.senh-mode:hover { background: #eef1f3; }
+.senh-mode.on { background: var(--blue); color: #fff; }
+.senh-modenote { text-align: center; color: #5a6b7c; font-size: 14px; margin: 0 0 12px; }
