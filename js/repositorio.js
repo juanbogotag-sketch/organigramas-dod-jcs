@@ -2310,6 +2310,103 @@
     'jeanne-shaheen','tillis','graham','cornyn','cynthia-lummis'];
   let senCloudKey = null;
   let senFadeTimer = null, senPinned = false;
+
+  // Comités permanentes (15 dic 2026, orden de Juan): botón
+  // «Comités/Committees» dentro de Senado y Cámara con presidente,
+  // miembro de mayor rango (ranking) y miembros enlazando a perfiles.
+  // Coordinado con el interruptor de periodo: las asignaciones del
+  // 120.º Congreso (desde el 3 ene 2027) aún no están publicadas, así
+  // que en ese modo se avisa y se muestra la composición vigente
+  // (119.º Congreso). Presidentes/ranking verificados en senate.gov y
+  // lista oficial del Clerk (3 dic 2026).
+  const SEN_STANDING = [
+    ['Agriculture, Nutrition, and Forestry', 'boozman', 'amy-klobuchar'],
+    ['Appropriations', 'collins', 'patty-murray'],
+    ['Armed Services', 'wicker', 'reed'],
+    ['Banking, Housing, and Urban Affairs', 'tim-scott', 'elizabeth-warren'],
+    ['Budget', 'ron-johnson', 'merkley'],
+    ['Commerce, Science, and Transportation', 'ted-cruz', 'maria-cantwell'],
+    ['Energy and Natural Resources', 'john-barrasso', 'martin-heinrich'],
+    ['Environment and Public Works', 'shelley-moore-capito', 'whitehouse'],
+    ['Finance', 'crapo', 'wyden'],
+    ['Foreign Relations', 'risch', 'jeanne-shaheen'],
+    ['Health, Education, Labor, and Pensions', 'cassidy', 'bernie-sanders'],
+    ['Homeland Security and Governmental Affairs', 'paul', 'gary-peters'],
+    ['Judiciary', 'grassley', 'durbin'],
+    ['Rules and Administration', 'mcconnell', 'padilla'],
+    ['Small Business and Entrepreneurship', 'ernst', 'ed-markey'],
+    ["Veterans' Affairs", 'moran', 'blumenthal']
+  ];
+  const HOU_STANDING = [
+    ['Agriculture', 'glenn-thompson', 'angie-craig'],
+    ['Appropriations', 'tom-cole', 'rosa-l-delauro'],
+    ['Armed Services', 'rogers', 'adam-smith'],
+    ['Budget', 'jodey-c-arrington', 'brendan-f-boyle'],
+    ['Education and Workforce', 'tim-walberg', 'robert-c-bobby-scott'],
+    ['Energy and Commerce', 'brett-guthrie', 'frank-pallone'],
+    ['Ethics', 'michael-guest', 'mark-desaulnier'],
+    ['Financial Services', 'j-french-hill', 'maxine-waters'],
+    ['Foreign Affairs', 'mast', 'meeks'],
+    ['Homeland Security', 'andrew-r-garbarino', 'bennie-g-thompson'],
+    ['House Administration', 'bryan-steil', 'joseph-d-morelle'],
+    ['Judiciary', 'jim-jordan', 'jamie-raskin'],
+    ['Natural Resources', 'bruce-westerman', 'jared-huffman'],
+    ['Oversight and Government Reform', 'james-comer', 'robert-garcia'],
+    ['Rules', 'virginia-foxx', 'mcgovern'],
+    ['Science, Space, and Technology', 'brian-babin', 'zoe-lofgren'],
+    ['Small Business', 'roger-williams', 'nydia-m-velazquez'],
+    ['Transportation and Infrastructure', 'sam-graves', 'rick-larsen'],
+    ["Veterans' Affairs", 'mike-bost', 'mark-takano'],
+    ['Ways and Means', 'jason-smith', 'richard-e-neal']
+  ];
+  function comitesHTML(kind, people, comMap, standing, esMap) {
+    const byId = {}; people.forEach(p => { byId[p.key.replace(/^ex\|/, '')] = p; });
+    const partyOf = p => { const m = /\(([RDI])-[A-Z]{2}\)/.exec(p.name); return m ? m[1] : 'I'; };
+    const chip = (p, role) => p
+      ? '<button type="button" class="com-chip" data-key="' + esc(p.key) + '">' +
+        '<span class="senh-dot senh-dot-' + partyOf(p).toLowerCase() + '"></span>' +
+        esc(p.name) + (role ? ' <b>' + esc(role) + '</b>' : '') + '</button>'
+      : '';
+    let h = '<div class="com-panel" id="' + kind + 'ComPanel" hidden>';
+    if (senMode === 'ene') h += '<p class="com-note">' + esc(tx(
+      'Las asignaciones de comités del 120.º Congreso (desde el 3 de enero de 2027) aún no están publicadas; se muestra la composición vigente del 119.º Congreso.',
+      'Committee assignments for the 120th Congress (from January 3, 2027) are not yet published; showing the current 119th Congress composition.')) + '</p>';
+    standing.forEach(([name, chairId, rankId]) => {
+      const members = Object.keys(comMap)
+        .filter(id => (comMap[id] || []).some(c => c.replace(' — Chair', '') === name))
+        .map(id => byId[id]).filter(Boolean)
+        .sort((a, b) => a.name.localeCompare(b.name));
+      const label = uiLang === 'es' && esMap[name] ? esMap[name] + ' (' + name + ')' : name;
+      h += '<details class="com-item"><summary><span class="com-name">' + esc(label) + '</span>' +
+        '<span class="com-count">' + members.length + ' ' + esc(tx('miembros', 'members')) + '</span></summary>' +
+        '<div class="com-lead">' +
+        '<div><span class="com-role">' + esc(tx('Presidente', 'Chair')) + '</span>' + chip(byId[chairId]) + '</div>' +
+        '<div><span class="com-role">' + esc(tx('Miembro de mayor rango', 'Ranking Member')) + '</span>' + chip(byId[rankId]) + '</div>' +
+        '</div><div class="com-members">' +
+        members.map(p => chip(p, p.key.replace(/^ex\|/, '') === chairId ? tx('Presidente', 'Chair')
+          : p.key.replace(/^ex\|/, '') === rankId ? tx('Mayor rango', 'Ranking') : '')).join('') +
+        '</div></details>';
+    });
+    return h + '</div>';
+  }
+  function wireComites(wrap, kind) {
+    const btn = wrap.querySelector('#' + kind + 'ComBtn');
+    const panel = wrap.querySelector('#' + kind + 'ComPanel');
+    if (!btn || !panel) return;
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      panel.hidden = !panel.hidden;
+      btn.classList.toggle('on', !panel.hidden);
+      if (!panel.hidden) panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    panel.addEventListener('click', e => e.stopPropagation());
+    panel.querySelectorAll('.com-chip').forEach(c =>
+      c.addEventListener('click', () => openProfile(c.dataset.key)));
+  }
+  function comitesBtn(kind) {
+    return '<div class="com-btnrow"><button type="button" class="sen-subtab com-btn" id="' + kind + 'ComBtn">' +
+      esc(tx('Comités', 'Committees')) + '</button></div>';
+  }
   function paintSenate() {
     const wrap = $('#senateHemi');
     if (!wrap) return;
@@ -2416,12 +2513,14 @@
       '<div class="senh-count senh-count-d"><b>' + nD + '</b><span>' + esc(tx('DEMÓCRATAS', 'DEMOCRATS')) + '</span></div>' +
       '<div class="senh-count senh-count-i"><b>' + nI + '</b><span>' + esc(tx('INDEPENDIENTES', 'INDEPENDENTS')) + '</span></div>' +
       '<div class="senh-count senh-count-r"><b>' + nR + '</b><span>' + esc(tx('REPUBLICANOS', 'REPUBLICANS')) + '</span></div>' +
-      '</div>' + svg +
+      '</div>' + svg + comitesBtn('sen') +
+      comitesHTML('sen', sensHoy, SEN_COMITES, SEN_STANDING, SEN_COM_ES) +
       '<div class="senh-cloud" id="senCloud" hidden></div>';
     wrap.querySelectorAll('.senh-mode').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation();
       if (senMode !== b.dataset.senmode) { senMode = b.dataset.senmode; paintSenate(); }
     }));
+    wireComites(wrap, 'sen');
     const cloud = $('#senCloud');
     const byKey = {}; sens.forEach(p => { byKey[p.key] = p; });
     function showCloud(p, seatEl) {
@@ -2641,11 +2740,14 @@
         '" cx="' + s.x.toFixed(1) + '" cy="' + s.y.toFixed(1) + '" r="8.5" fill="' + color[partyOf(p)] +
         '" aria-label="' + esc(p.name) + '"><title>' + esc(p.name) + '</title></circle>';
     });
-    svg += '<rect class="senh-desk" x="190" y="492" width="620" height="118" rx="18"/>' +
+    // Estrado mucho más ancho (15 dic 2026, orden de Juan): usa todo
+    // el ancho en computador para que los cargos no se pisen; en
+    // móvil el SVG escala completo, sin solapes.
+    svg += '<rect class="senh-desk" x="15" y="492" width="970" height="118" rx="18"/>' +
       '<text class="senh-desk-t" x="500" y="518" text-anchor="middle">' +
       esc(tx('ESTRADO · MESA DIRECTIVA', 'DAIS · HOUSE LEADERSHIP')) + '</text>';
     leaders.forEach((p, i) => {
-      const x = 500 + (i - (leaders.length - 1) / 2) * 140, y = 552;
+      const x = 500 + (i - (leaders.length - 1) / 2) * 192, y = 552;
       const l = leaderIds[idOf(p)];
       svg += '<circle class="senh-seat senh-leader" tabindex="0" role="button" data-key="' + esc(p.key) +
         '" cx="' + x + '" cy="' + y + '" r="25" fill="' + color[partyOf(p)] +
@@ -2678,8 +2780,10 @@
       '<div class="senh-count senh-count-d"><b>' + nD + '</b><span>' + esc(tx('DEMÓCRATAS', 'DEMOCRATS')) + '</span></div>' +
       '<div class="senh-count senh-count-i"><b>' + nI + '</b><span>' + esc(tx('INDEPENDIENTES', 'INDEPENDENTS')) + '</span></div>' +
       '<div class="senh-count senh-count-r"><b>' + nR + '</b><span>' + esc(tx('REPUBLICANOS', 'REPUBLICANS')) + '</span></div>' +
-      '</div>' + svg +
+      '</div>' + svg + comitesBtn('hou') +
+      comitesHTML('hou', reps, HOU_COMITES, HOU_STANDING, HOU_COM_ES) +
       '<div class="senh-cloud" id="houCloud" hidden></div>';
+    wireComites(wrap, 'hou');
     const cloud = $('#houCloud');
     const byKey = {}; reps.forEach(p => { byKey[p.key] = p; });
     function showCloud(p, seatEl) {
