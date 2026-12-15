@@ -840,3 +840,10 @@ a.tile { text-decoration: none; }
 .senh-nores { padding: 10px; color: #5a6b7c; font-size: 14px; }
 .senh-seat.senh-dim { opacity: .18; }
 .senh-seat.senh-found { stroke: #10243e; stroke-width: 4; transform: scale(1.55); }
+
+.senh-desk { fill: #eef1f3; stroke: var(--blue); stroke-width: 2; }
+.senh-desk-t { fill: var(--blue); font-size: 16px; font-weight: 800; letter-spacing: 2px; font-family: inherit; }
+.senh-leader { stroke: #10243e; stroke-width: 3; }
+.senh-leader-i { fill: #fff; font-size: 17px; font-weight: 800; pointer-events: none; font-family: inherit; }
+.senh-leader-n { fill: #10243e; font-size: 15px; font-weight: 800; font-family: inherit; }
+.senh-leader-r { fill: #5a6b7c; font-size: 11.5px; font-weight: 700; font-family: inherit; }
