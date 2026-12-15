@@ -2333,6 +2333,11 @@
     const nR = rep.length, nD = sens.filter(p => partyOf(p) === 'D').length,
       nI = sens.filter(p => partyOf(p) === 'I').length;
     wrap.innerHTML =
+      '<div class="senh-search"><label class="senh-search-l" for="senSearch">' +
+      esc(tx('Buscar senador', 'Search senator')) + '</label>' +
+      '<input type="search" id="senSearch" class="senh-search-i" autocomplete="off" placeholder="' +
+      esc(tx('Nombre, estado o partido…', 'Name, state or party…')) + '">' +
+      '<div class="senh-results" id="senResults" hidden></div></div>' +
       '<div class="senh-counts">' +
       '<div class="senh-count senh-count-d"><b>' + nD + '</b><span>' + esc(tx('DEMÓCRATAS', 'DEMOCRATS')) + '</span></div>' +
       '<div class="senh-count senh-count-i"><b>' + nI + '</b><span>' + esc(tx('INDEPENDIENTES', 'INDEPENDENTS')) + '</span></div>' +
@@ -2396,6 +2401,53 @@
     });
     cloud.addEventListener('click', e => e.stopPropagation());
     wrap.addEventListener('click', hideCloud);
+    // Buscador de senador (15 dic 2026, orden de Juan): por nombre,
+    // estado (nombre o sigla) o partido; resalta el puesto en el
+    // hemiciclo y abre su nube.
+    const senInput = $('#senSearch'), senRes = $('#senResults');
+    const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const partyTerms = { R: 'r republicano republicanos republican republicans gop',
+      D: 'd democrata democratas democrat democrats',
+      I: 'i independiente independientes independent independents' };
+    function senMatches(q) {
+      q = norm(q).trim(); if (!q) return [];
+      return sens.filter(p => {
+        const hay = norm(p.name + ' ' + (SEN_STATES[stOf(p)] || '') + ' ' + stOf(p) +
+          ' ' + partyTerms[partyOf(p)]);
+        return q.split(/\s+/).every(w => hay.indexOf(w) !== -1);
+      });
+    }
+    function senPick(p) {
+      const el = wrap.querySelector('.senh-seat[data-key="' + p.key + '"]');
+      if (!el) return;
+      senRes.hidden = true;
+      wrap.querySelectorAll('.senh-seat').forEach(x => x.classList.remove('senh-dim', 'senh-found'));
+      el.classList.add('senh-found');
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      setTimeout(() => showCloud(p, el), 250);
+    }
+    senInput.addEventListener('click', e => e.stopPropagation());
+    senInput.addEventListener('input', () => {
+      const ms = senMatches(senInput.value);
+      const keys = {}; ms.forEach(p => { keys[p.key] = 1; });
+      wrap.querySelectorAll('.senh-seat').forEach(el => {
+        el.classList.toggle('senh-dim', !!senInput.value.trim() && !keys[el.dataset.key]);
+        el.classList.remove('senh-found');
+      });
+      if (!senInput.value.trim()) { senRes.hidden = true; senRes.innerHTML = ''; return; }
+      senRes.innerHTML = ms.length
+        ? ms.slice(0, 12).map(p => '<button type="button" class="senh-res" data-key="' + esc(p.key) + '">' +
+            '<span class="senh-dot senh-dot-' + partyOf(p).toLowerCase() + '"></span>' +
+            esc(p.name) + ' · ' + esc(SEN_STATES[stOf(p)] || stOf(p)) + '</button>').join('')
+        : '<div class="senh-nores">' + esc(tx('Sin resultados', 'No results')) + '</div>';
+      senRes.hidden = false;
+      senRes.querySelectorAll('.senh-res').forEach(b =>
+        b.addEventListener('click', e => { e.stopPropagation(); senPick(byKey[b.dataset.key]); }));
+    });
+    senInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { const ms = senMatches(senInput.value); if (ms.length) senPick(ms[0]); }
+      if (e.key === 'Escape') { senInput.value = ''; senInput.dispatchEvent(new Event('input')); hideCloud(); }
+    });
   }
   function showUSSub(which) {
     usSub = which;
