@@ -419,3 +419,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 15 dic 2026 ~09:35 EST — Monaguillo EN CURSO: recuadro «Seleccionar todos» en ventana de importación de invitados del Repositorio (selecciona/deselecciona según categoría y buscador activos, sin deshabilitados, estado indeterminado). Orden directa de Juan Pablo en chat.
 
 - 15 dic 2026 ~09:36 EST — Monaguillo EN CURSO (ampliación): filtro jerárquico en ventana de importación (categoría → organización → dependencia, orden del organigrama) integrado con «Seleccionar todos». Orden de Juan Pablo en chat.
+
+- 15 dic 2026 ~09:38 EST — Monaguillo EN CURSO (ampliación): botón «Descargar RSVP» junto a «Agregar N al evento» en ventana de importación, exporta seleccionados calcando formato de exportación del gestor. Orden de Juan Pablo en chat.
