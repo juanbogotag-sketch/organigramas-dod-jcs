@@ -2287,6 +2287,7 @@
     "Veterans' Affairs": 'Asuntos de Veteranos'
   };
   let senCloudKey = null;
+  let senFadeTimer = null, senPinned = false;
   function paintSenate() {
     const wrap = $('#senateHemi');
     if (!wrap) return;
@@ -2371,6 +2372,7 @@
           : esc(tx('Asignación de comités aún no publicada en el calendario oficial del Senado.',
                    'Committee assignment not yet published in the official Senate calendar.'))) +
         '</div>';
+      clearTimeout(senFadeTimer); cloud.classList.remove('senh-fade');
       cloud.hidden = false;
       // Posición junto al puesto, sin salirse del contenedor.
       const wr = wrap.getBoundingClientRect(), sr = seatEl.getBoundingClientRect();
@@ -2387,19 +2389,36 @@
         el.classList.toggle('senh-on', el.dataset.key === p.key));
     }
     function hideCloud() {
-      senCloudKey = null; cloud.hidden = true;
+      clearTimeout(senFadeTimer); senPinned = false;
+      senCloudKey = null; cloud.hidden = true; cloud.classList.remove('senh-fade');
       wrap.querySelectorAll('.senh-seat.senh-on').forEach(el => el.classList.remove('senh-on'));
     }
     wrap.querySelectorAll('.senh-seat').forEach(el => {
       const p = byKey[el.dataset.key];
-      el.addEventListener('mouseenter', () => showCloud(p, el));
+      el.addEventListener('mouseenter', () => { senPinned = false; showCloud(p, el); });
+      el.addEventListener('mouseleave', () => {
+        if (senPinned) return;
+        clearTimeout(senFadeTimer);
+        senFadeTimer = setTimeout(() => {
+          if (cloud.matches(':hover')) return;
+          cloud.classList.add('senh-fade');
+          senFadeTimer = setTimeout(hideCloud, 280);
+        }, 120);
+      });
       el.addEventListener('focus', () => showCloud(p, el));
       el.addEventListener('click', e => {
         e.stopPropagation();
-        if (senCloudKey === p.key && !cloud.hidden) hideCloud(); else showCloud(p, el);
+        if (senCloudKey === p.key && !cloud.hidden && senPinned) hideCloud();
+        else { senPinned = true; showCloud(p, el); }
       });
     });
     cloud.addEventListener('click', e => e.stopPropagation());
+    cloud.addEventListener('mouseenter', () => { clearTimeout(senFadeTimer); cloud.classList.remove('senh-fade'); });
+    cloud.addEventListener('mouseleave', () => {
+      if (senPinned) return;
+      cloud.classList.add('senh-fade');
+      senFadeTimer = setTimeout(hideCloud, 280);
+    });
     wrap.addEventListener('click', hideCloud);
     // Buscador de senador (15 dic 2026, orden de Juan): por nombre,
     // estado (nombre o sigla) o partido; resalta el puesto en el
@@ -2424,7 +2443,7 @@
       wrap.querySelectorAll('.senh-seat').forEach(x => x.classList.remove('senh-dim', 'senh-found'));
       el.classList.add('senh-found');
       el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      setTimeout(() => showCloud(p, el), 250);
+      setTimeout(() => { senPinned = true; showCloud(p, el); }, 250);
     }
     senInput.addEventListener('click', e => e.stopPropagation());
     senInput.addEventListener('input', () => {
@@ -2455,6 +2474,8 @@
     $('#orgSubSenate').classList.toggle('on', which === 'senate');
     $('#orgUSWrap').hidden = which !== 'chart';
     $('#orgSenateWrap').hidden = which !== 'senate';
+    $('#orgCOWrap').hidden = true;
+    $('#orgSenadoWrap').hidden = true;
     if (which === 'chart') {
       const fr = $('#frameOrganigrama');
       if (fr) requestAnimationFrame(() => sizeFrame(fr));
