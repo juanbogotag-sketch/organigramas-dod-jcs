@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Caucus Hispánico — Control de asistencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Montserrat', Arial, sans-serif; background: #f2f4f8; color: #16283f; }
+  .tricolor { height: 7px; background: linear-gradient(90deg, #FCD116 0 33.4%, #003893 33.4% 66.7%, #CE1126 66.7% 100%); }
+  header { background: #0a1d38; color: #fff; padding: 26px 18px 20px; position: relative; overflow: hidden; }
+  header .watermark { position: absolute; right: -30px; top: 50%; transform: translateY(-50%); height: 190%; opacity: .10; pointer-events: none; }
+  header h1 { font-size: clamp(22px, 4.5vw, 34px); font-weight: 800; letter-spacing: .2px; position: relative; }
+  header p { margin-top: 6px; font-size: 13.5px; color: #c8d5e6; font-weight: 600; position: relative; }
+  .volver { display: inline-block; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 14px; border: 1.5px solid rgba(255,255,255,.45); border-radius: 999px; margin-bottom: 14px; position: relative; background: rgba(255,255,255,.08); }
+  .conn { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; position: relative; }
+  .conn .dot { width: 9px; height: 9px; border-radius: 50%; background: #e0a800; }
+  .conn.on .dot { background: #2ecc71; }
+  .conn.off .dot { background: #e74c3c; }
+  .tablero { position: sticky; top: 0; z-index: 20; background: #f2f4f8; padding: 14px 14px 10px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 980px; margin: 0 auto; }
+  .stat { background: #fff; border-radius: 14px; padding: 12px 8px; text-align: center; box-shadow: 0 2px 10px rgba(10,29,56,.08); border-top: 4px solid #0a1d38; }
+  .stat.verde { border-top-color: #1e9e5a; }
+  .stat.ambar { border-top-color: #e0a800; }
+  .stat.azul { border-top-color: #003893; }
+  .stat.rojo { border-top-color: #CE1126; }
+  .stat b { display: block; font-size: clamp(22px, 5vw, 34px); font-weight: 800; color: #0a1d38; line-height: 1.05; }
+  .stat span { font-size: clamp(9.5px, 2.4vw, 12px); font-weight: 700; color: #5a6b82; text-transform: uppercase; letter-spacing: .4px; }
+  .barra { max-width: 980px; margin: 10px auto 0; background: #dde4ee; border-radius: 999px; height: 10px; overflow: hidden; }
+  .barra i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #1e9e5a, #27c46f); transition: width .4s ease; }
+  main { max-width: 980px; margin: 0 auto; padding: 6px 14px 40px; }
+  .controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0 14px; }
+  .controles input[type="search"] { flex: 1 1 230px; padding: 13px 16px; border: 2px solid #c9d4e4; border-radius: 12px; font: 600 15px 'Montserrat', sans-serif; background: #fff; }
+  .controles input[type="search"]:focus { outline: none; border-color: #0a1d38; }
+  .chips { display: flex; gap: 6px; }
+  .chip { border: 2px solid #0a1d38; background: #fff; color: #0a1d38; font: 700 13px 'Montserrat', sans-serif; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+  .chip.act { background: #0a1d38; color: #fff; }
+  .btn { border: none; cursor: pointer; font: 700 13.5px 'Montserrat', sans-serif; padding: 12px 16px; border-radius: 12px; }
+  .btn-oro { background: #e0a800; color: #0a1d38; }
+  .btn-borde { background: #fff; border: 2px solid #0a1d38; color: #0a1d38; }
+  .btn-rojo { background: #CE1126; color: #fff; }
+  /* Estado cerrado del evento */
+  #bannerCerrado { display: none; background: #fff; border: 2px solid #0a1d38; border-radius: 14px; padding: 26px 18px; text-align: center; margin: 18px 0 6px; }
+  #bannerCerrado b { display: block; font-size: 24px; color: #0a1d38; }
+  #bannerCerrado span { display: block; margin-top: 6px; color: #5a6b82; font-size: 14px; font-weight: 600; }
+  #bannerCerrado button { margin-top: 12px; background: none; border: none; color: #CE1126; font: 700 13px 'Montserrat', sans-serif; cursor: pointer; text-decoration: underline; }
+  #btnInforme { display: none; }
+  body.cerrado #btnInforme { display: inline-block; padding: 14px 22px; font-size: 15px; }
+  body.cerrado .tablero, body.cerrado #buscar, body.cerrado .chips,
+  body.cerrado #btnExtra, body.cerrado #btnCerrar, body.cerrado #formExtra,
+  body.cerrado h2.seccion, body.cerrado #lista, body.cerrado #extras { display: none; }
+  body.cerrado #bannerCerrado { display: block; }
+  .form-extra { display: none; background: #fff; border: 2px dashed #e0a800; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .form-extra.abierto { display: block; }
+  .form-extra h3 { font-size: 14px; color: #0a1d38; margin-bottom: 10px; }
+  .form-extra .fila { display: flex; flex-wrap: wrap; gap: 8px; }
+  .form-extra input { flex: 1 1 180px; padding: 11px 13px; border: 2px solid #c9d4e4; border-radius: 10px; font: 600 14px 'Montserrat', sans-serif; }
+  h2.seccion { font-size: 15px; font-weight: 800; color: #0a1d38; margin: 18px 2px 10px; text-transform: uppercase; letter-spacing: .5px; }
+  .invitado { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; box-shadow: 0 1px 5px rgba(10,29,56,.06); cursor: pointer; border-left: 5px solid transparent; -webkit-tap-highlight-color: transparent; }
+  .invitado .check { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid #b9c6d8; display: flex; align-items: center; justify-content: center; font-size: 19px; color: transparent; font-weight: 800; background: #fff; }
+  .invitado.llego { border-left-color: #1e9e5a; background: #f0faf3; }
+  .invitado.llego .check { background: #1e9e5a; border-color: #1e9e5a; color: #fff; }
+  .invitado .quien { flex: 1; min-width: 0; }
+  .invitado .nombre { font-weight: 700; font-size: 15.5px; color: #0a1d38; }
+  .invitado.llego .nombre { color: #146c3c; }
+  .invitado .org { font-size: 12.5px; color: #5a6b82; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .invitado .hora { font-size: 11.5px; font-weight: 800; color: #1e9e5a; white-space: nowrap; }
+  .extra { display: flex; align-items: center; gap: 10px; background: #fff8e1; border: 1.5px solid #f0d48a; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; }
+  .extra .quien { flex: 1; min-width: 0; }
+  .extra .nombre { font-weight: 700; font-size: 15px; color: #0a1d38; }
+  .extra .org { font-size: 12.5px; color: #5a6b82; font-weight: 600; }
+  .extra .hora { font-size: 11.5px; font-weight: 800; color: #9a7b00; white-space: nowrap; }
+  .extra button { border: none; background: #CE1126; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; cursor: pointer; flex: 0 0 auto; }
+  .vacio { text-align: center; color: #5a6b82; font-weight: 600; padding: 22px 0; font-size: 14px; }
+  footer { text-align: center; color: #7b8aa0; font-size: 12px; font-weight: 600; padding: 0 16px 30px; }
+  .aviso-config { display: none; background: #fdecea; border: 1.5px solid #CE1126; color: #7c1d12; border-radius: 12px; padding: 14px; font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="tricolor"></div>
+<header>
+  <img class="watermark" id="escudo" alt="">
+  <a class="volver" href="eventos.html">← Volver a Eventos</a>
+  <h1>Caucus Hispánico</h1>
+  <p>Control de asistencia · Miércoles 16 de diciembre de 2026 · 6:30 p. m. · Residencia de la Embajadora · Embajada de Colombia en Estados Unidos</p>
+  <div class="conn" id="conn"><span class="dot"></span><span id="connTxt">Conectando…</span></div>
+</header>
+
+<div class="tablero">
+  <div class="stats">
+    <div class="stat verde"><b id="stLista">0</b><span>Llegaron (de la lista)</span></div>
+    <div class="stat ambar"><b id="stFuera">0</b><span>No estaban en lista</span></div>
+    <div class="stat azul"><b id="stTotal">0</b><span>Total llegados</span></div>
+    <div class="stat rojo"><b id="stFaltan">16</b><span>Faltan por llegar</span></div>
+  </div>
+  <div class="barra"><i id="barraFill"></i></div>
+</div>
+
+<main>
+  <div id="bannerCerrado">
+    <b>Este evento está cerrado.</b>
+    <span>La lista de asistencia ya no se puede modificar.</span>
+    <button id="btnReabrir">Reabrir evento</button>
+  </div>
+  <div class="aviso-config" id="avisoConfig">La conexión en línea aún no está configurada: los cambios no se sincronizarán entre dispositivos.</div>
+
+  <div class="controles">
+    <input type="search" id="buscar" placeholder="Buscar invitado por nombre u organización…">
+    <div class="chips">
+      <button class="chip act" data-f="todos">Todos</button>
+      <button class="chip" data-f="faltan">Faltan</button>
+      <button class="chip" data-f="llegaron">Llegaron</button>
+    </div>
+    <button class="btn btn-borde" id="btnQrReg">▦ QR registro / Registration QR</button>
+    <button class="btn btn-oro" id="btnExtra">＋ Persona no invitada</button>
+    <button class="btn btn-borde" id="btnCsv">⬇ Reporte CSV</button>
+    <button class="btn btn-oro" id="btnInforme">📊 Generar informe</button>
+    <button class="btn btn-rojo" id="btnCerrar">🔒 Cerrar evento</button>
+  </div>
+
+  <div class="form-extra" id="formExtra">
+    <h3>Registrar a alguien que no está en la lista</h3>
+    <div class="fila">
+      <input type="text" id="exNombre" placeholder="Nombre completo *">
+      <input type="text" id="exOrg" placeholder="Organización (opcional)">
+      <button class="btn btn-oro" id="btnGuardarExtra">Registrar llegada</button>
+    </div>
+  </div>
+
+  <h2 class="seccion">Invitados · <span id="cuentaLista">16</span> en la lista</h2>
+  <div id="lista"></div>
+
+  <h2 class="seccion">No estaban en la lista · <span id="cuentaExtras">0</span></h2>
+  <div id="extras"><div class="vacio">Todavía no llega nadie fuera de la lista.</div></div>
+</main>
+
+
+<div class="qrpla-fondo" id="qrRegFondo" role="dialog" aria-modal="true" aria-label="QR de registro / Registration QR" style="display:none;position:fixed;inset:0;background:rgba(10,29,56,.72);z-index:60;align-items:center;justify-content:center;padding:18px">
+  <div style="background:#fff;border-radius:16px;padding:22px;text-align:center;max-width:380px;width:100%">
+    <b style="color:#0a1d38;font-size:17px">Registro en puerta / Door registration</b>
+    <p style="color:#5a6b82;font-weight:600;font-size:13px;margin:8px 0 14px">¿No está en la lista? Escanee y regístrese.<br>Not on the list? Scan and check in.</p>
+    <img src="data:image/png;base64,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" alt="QR de registro" style="width:260px;height:260px;max-width:100%">
+    <div style="font-size:11px;color:#5a6b82;font-weight:700;margin-top:10px;word-break:break-all">juanbogotag-sketch.github.io/organigramas-dod-jcs/registro-caucus-hispanico.html?evento=caucus-hispanico</div>
+    <button class="btn btn-borde" id="btnQrRegCerrar" style="margin-top:14px">Cerrar / Close</button>
+  </div>
+</div>
+<footer>Los cambios se sincronizan en vivo en todos los dispositivos que tengan abierta esta página. Toca un invitado para marcar su llegada; tócalo de nuevo para desmarcarla.</footer>
+
+<script src="js/logo.js"></script>
+<script src="js/informe-checklist.js?v=3"></script>
+<script src="js/datos_caucus_hispanico.js?v=1"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+let INVITADOS = (typeof CH_INVITADOS !== 'undefined' ? CH_INVITADOS : []).map(g => ({ id: g.id, n: ((g.nom || '') + ' ' + (g.ape || '')).trim(), o: g.org || '', c: g.cargo || '' })); // o = SOLO organización (como Protegiendo, para el informe); c = cargo
+const FB_CONFIG = {
+    apiKey: "AIzaSyD9fVRwR4VbNWxz_uRYFV00DsOt0K6m-Cc",
+    authDomain: "asistencia-eventos-cc286.firebaseapp.com",
+    databaseURL: "https://asistencia-eventos-cc286-default-rtdb.firebaseio.com",
+    projectId: "asistencia-eventos-cc286",
+    storageBucket: "asistencia-eventos-cc286.firebasestorage.app",
+    messagingSenderId: "1078332084015",
+    appId: "1:1078332084015:web:9297f883eb4ed7a767dbda"
+  };
+
+const $ = id => document.getElementById(id);
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const horaFmtH = t => { try { return new Date(t).toLocaleTimeString('es-US', {hour: 'numeric', minute: '2-digit'}); } catch (e) { return ''; } };
+
+if (window.LOGO_EMB) { $('escudo').src = LOGO_EMB; }
+
+let checks = {};   // id -> {t}
+let extras = {};   // pushId -> {n, o, t}
+let cerrado = false;
+let cerradoRef = null;
+
+function renderCerrado() {
+  document.body.classList.toggle('cerrado', !!cerrado);
+}
+// Extras visibles: los registros QR guardan agId; si esa persona ya está en
+// la lista (con su check), el extra es solo red de seguridad y no se duplica.
+function extrasVisibles() {
+  const enLista = new Set(INVITADOS.map(g => g.id));
+  const out = {};
+  for (const k of Object.keys(extras)) {
+    const e = extras[k] || {};
+    if (e.agId && enLista.has(e.agId)) continue;
+    out[k] = e;
+  }
+  return out;
+}
+let filtro = 'todos';
+let db = null, checksRef = null, extrasRef = null;
+
+function renderContadores() {
+  const llegaron = INVITADOS.filter(g => checks[g.id]).length;
+  const fuera = Object.keys(extrasVisibles()).length;
+  $('stLista').textContent = llegaron;
+  $('stFuera').textContent = fuera;
+  $('stTotal').textContent = llegaron + fuera;
+  $('stFaltan').textContent = INVITADOS.length - llegaron;
+  $('barraFill').style.width = (INVITADOS.length ? (llegaron / INVITADOS.length * 100) : 0) + '%';
+  $('cuentaExtras').textContent = fuera;
+}
+
+function renderLista() {
+  const q = norm($('buscar').value);
+  const frag = document.createDocumentFragment();
+  let visibles = 0;
+  for (const g of INVITADOS) {
+    const llego = !!checks[g.id];
+    if (filtro === 'faltan' && llego) continue;
+    if (filtro === 'llegaron' && !llego) continue;
+    if (q && !norm(g.n + ' ' + (g.c || '') + ' ' + g.o).includes(q)) continue;
+    visibles++;
+    const row = document.createElement('div');
+    row.className = 'invitado' + (llego ? ' llego' : '');
+    row.innerHTML = '<div class="check">✓</div><div class="quien"><div class="nombre">' + escH(g.n) + '</div><div class="org">' + escH([g.c, g.o].filter(Boolean).join(' · ')) + '</div></div>' + (llego ? '<div class="hora">' + horaFmtH(checks[g.id].t) + '</div>' : '');
+    row.addEventListener('click', () => toggle(g.id));
+    frag.appendChild(row);
+  }
+  const lista = $('lista');
+  lista.innerHTML = '';
+  if (!visibles) lista.innerHTML = '<div class="vacio">Nadie coincide con ese criterio.</div>';
+  else lista.appendChild(frag);
+  $('cuentaLista').textContent = INVITADOS.length;
+}
+
+function renderExtras() {
+  const cont = $('extras');
+  const vis = extrasVisibles();
+  const ids = Object.keys(vis).sort((a, b) => (vis[a].t || 0) - (vis[b].t || 0));
+  if (!ids.length) { cont.innerHTML = '<div class="vacio">Todavía no llega nadie fuera de la lista.</div>'; return; }
+  cont.innerHTML = '';
+  for (const id of ids) {
+    const e = vis[id];
+    const row = document.createElement('div');
+    row.className = 'extra';
+    row.innerHTML = '<div class="quien"><div class="nombre">' + escH(e.n) + '</div><div class="org">' + escH([e.cargo, e.o].filter(Boolean).join(' · ')) + '</div></div><div class="hora">' + horaFmtH(e.t) + '</div>';
+    const btn = document.createElement('button');
+    btn.textContent = '✕'; btn.title = 'Quitar de la lista';
+    btn.addEventListener('click', () => { if (extrasRef) extrasRef.child(id).remove(); });
+    row.appendChild(btn);
+    cont.appendChild(row);
+  }
+}
+
+function renderTodo() { renderContadores(); renderLista(); renderExtras(); renderCerrado(); }
+
+function toggle(id) {
+  if (!checksRef) return;
+  if (checks[id]) checksRef.child(id).remove();
+  else checksRef.child(id).set({ t: firebase.database.ServerValue.TIMESTAMP });
+}
+
+$('buscar').addEventListener('input', renderLista);
+document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('act'));
+  ch.classList.add('act'); filtro = ch.dataset.f; renderLista();
+}));
+$('btnQrReg').addEventListener('click', () => { $('qrRegFondo').style.display = 'flex'; });
+$('btnQrRegCerrar').addEventListener('click', () => { $('qrRegFondo').style.display = 'none'; });
+$('qrRegFondo').addEventListener('click', e => { if (e.target === $('qrRegFondo')) $('qrRegFondo').style.display = 'none'; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('qrRegFondo').style.display = 'none'; });
+$('btnExtra').addEventListener('click', () => { $('formExtra').classList.toggle('abierto'); $('exNombre').focus(); });
+$('btnGuardarExtra').addEventListener('click', () => {
+  const n = $('exNombre').value.trim();
+  if (!n) { $('exNombre').focus(); return; }
+  if (!extrasRef) return;
+  extrasRef.push({ n: n, o: $('exOrg').value.trim(), t: firebase.database.ServerValue.TIMESTAMP });
+  $('exNombre').value = ''; $('exOrg').value = '';
+  $('formExtra').classList.remove('abierto');
+});
+$('btnCsv').addEventListener('click', () => {
+  const filas = [['Tipo', 'Nombre', 'Organización', 'Hora de llegada']];
+  for (const g of INVITADOS) if (checks[g.id]) filas.push(['Invitado', g.n, [g.c, g.o].filter(Boolean).join(' · '), horaFmtH(checks[g.id].t)]);
+  const visCsv = extrasVisibles();
+  for (const id of Object.keys(visCsv)) filas.push(['No estaba en lista', visCsv[id].n, [visCsv[id].cargo, visCsv[id].o].filter(Boolean).join(' · '), horaFmtH(visCsv[id].t)]);
+  const csv = filas.map(f => f.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'asistencia_caucus_hispanico.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+});
+
+let armCerrar = null;
+$('btnCerrar').addEventListener('click', () => {
+  if (!cerradoRef) { alert('Sin conexión: no se puede cerrar el evento ahora.'); return; }
+  if (!armCerrar) {
+    armCerrar = setTimeout(() => { armCerrar = null; $('btnCerrar').textContent = '🔒 Cerrar evento'; }, 5000);
+    $('btnCerrar').textContent = '¿Seguro? Cerrar evento';
+    return;
+  }
+  clearTimeout(armCerrar); armCerrar = null;
+  $('btnCerrar').textContent = '🔒 Cerrar evento';
+  cerradoRef.set({ t: firebase.database.ServerValue.TIMESTAMP });
+});
+$('btnInforme').addEventListener('click', () => {
+  if (typeof generarInformeChecklist !== 'function') {
+    alert('El generador del informe no cargó. Recarga la página y vuelve a intentarlo.');
+    return;
+  }
+  generarInformeChecklist({
+    titulo: "Caucus Hispánico",
+    fecha: 'Miércoles 16 de diciembre de 2026',
+    hora: '6:30 p. m.',
+    lugar: 'Residencia de la Embajadora de Colombia en Washington',
+    invitados: INVITADOS, checks: checks, extras: extrasVisibles()
+  });
+});
+let armReabrir = null;
+$('btnReabrir').addEventListener('click', () => {
+  if (!cerradoRef) return;
+  if (!armReabrir) {
+    armReabrir = setTimeout(() => { armReabrir = null; $('btnReabrir').textContent = 'Reabrir evento'; }, 5000);
+    $('btnReabrir').textContent = '¿Seguro? Reabrir';
+    return;
+  }
+  clearTimeout(armReabrir); armReabrir = null;
+  $('btnReabrir').textContent = 'Reabrir evento';
+  cerradoRef.remove();
+});
+
+if (FB_CONFIG && window.firebase) {
+  firebase.initializeApp(FB_CONFIG);
+  db = firebase.database();
+  checksRef = db.ref('asistencia/hipopotamo/caucus-hispanico/checks');
+  extrasRef = db.ref('asistencia/hipopotamo/caucus-hispanico/extras');
+  db.ref('.info/connected').on('value', s => {
+    const on = !!s.val();
+    $('conn').className = 'conn ' + (on ? 'on' : 'off');
+    $('connTxt').textContent = on ? 'En línea · sincronizando en vivo' : 'Sin conexión · reintentando…';
+  });
+  checksRef.on('value', s => { checks = s.val() || {}; renderTodo(); });
+  extrasRef.on('value', s => { extras = s.val() || {}; renderTodo(); });
+  cerradoRef = db.ref('asistencia/hipopotamo/caucus-hispanico/cerrado');
+  cerradoRef.on('value', s => { cerrado = !!s.val(); renderTodo(); });
+  // La lista viene de Firebase (sembrada al publicar; el registro QR agrega
+  // personas nuevas a lista/). Si aún no hay lista en la nube, se usa la del JS.
+  db.ref('asistencia/hipopotamo/caucus-hispanico/lista').on('value', s => {
+    const v = s.val();
+    if (v && typeof v === 'object') {
+      const arr = Object.keys(v).map(k => ({ id: k, n: (v[k] && v[k].n) || '', o: (v[k] && v[k].o) || '', c: (v[k] && v[k].c) || '' })).filter(g => g.n);
+      if (arr.length) { INVITADOS = arr; renderTodo(); }
+    }
+  });
+} else {
+  $('avisoConfig').style.display = 'block';
+  $('connTxt').textContent = 'Sin configurar';
+}
+renderTodo();
+</script>
+</body>
+</html>
