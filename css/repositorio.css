@@ -858,3 +858,19 @@ a.tile { text-decoration: none; }
 .senh-mode:hover { background: #eef1f3; }
 .senh-mode.on { background: var(--blue); color: #fff; }
 .senh-modenote { text-align: center; color: #5a6b7c; font-size: 14px; margin: 0 0 12px; }
+
+/* Comités permanentes Senado/Cámara (15 dic 2026) */
+.com-btnrow { display: flex; justify-content: center; margin: 4px 0 14px; }
+.com-panel { text-align: left; margin: 0 auto 24px; max-width: 980px; }
+.com-panel[hidden] { display: none; }
+.com-note { background: #fff8e6; border: 1px solid #e3c878; color: #10243e; border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.com-item { background: #fff; border: 1px solid #d7dee6; border-radius: 12px; margin: 0 0 10px; padding: 10px 14px; }
+.com-item summary { cursor: pointer; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.com-name { font-weight: 800; color: var(--blue); }
+.com-count { color: #5a6b7c; font-size: 13px; font-weight: 700; }
+.com-lead { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 4px; }
+.com-role { display: block; font-size: 12px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #5a6b7c; margin-bottom: 4px; }
+.com-members { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.com-chip { display: inline-flex; align-items: center; gap: 6px; background: #eef1f3; color: #10243e; border: 1px solid #d7dee6; border-radius: 999px; padding: 4px 10px; font-family: inherit; font-size: 13px; cursor: pointer; }
+.com-chip:hover { background: #dde7ef; }
+@media (max-width: 640px) { .com-item { padding: 8px 10px; } .com-chip { font-size: 12px; } }
