@@ -2518,7 +2518,7 @@
       '<div class="senh-cloud" id="senCloud" hidden></div>';
     wrap.querySelectorAll('.senh-mode').forEach(b => b.addEventListener('click', e => {
       e.stopPropagation();
-      if (senMode !== b.dataset.senmode) { senMode = b.dataset.senmode; paintSenate(); }
+      if (senMode !== b.dataset.senmode) { senMode = b.dataset.senmode; syncCongModes(); paintSenate(); }
     }));
     wireComites(wrap, 'sen');
     const cloud = $('#senCloud');
@@ -2690,10 +2690,18 @@
   function paintHouse() {
     const wrap = $('#houseHemi');
     if (!wrap) return;
-    const reps = PEOPLE.filter(p => p.title === 'U.S. Representative');
+    const HOU_OUT_2027 = ["barry-moore", "david-schweikert", "andy-biggs", "juan-ciscomani", "james-gallagher", "kevin-kiley", "mike-thompson", "nancy-pelosi", "david-g-valadao", "julia-brownley", "young-kim", "darrell-issa", "diana-degette", "lauren-boebert", "jeff-crank", "gabe-evans", "john-b-larson", "neal-p-dunn", "cory-mills", "daniel-webster", "vern-buchanan", "byron-donalds", "frederica-s-wilson", "earl-l-buddy-carter", "mike-collins", "barry-loudermilk", "everton-blair", "mariannette-miller-meeks", "ashley-hinson", "zachary-nunn", "randy-feenstra", "robin-l-kelly", "danny-k-davis", "raja-krishnamoorthi", "janice-d-schakowsky", "victoria-spartz", "thomas-massie", "andy-barr", "julia-letlow", "cleo-fields", "seth-moulton", "steny-h-hoyer", "jared-f-golden", "bill-huizenga", "tom-barrett", "john-james", "haley-m-stevens", "shri-thanedar", "brad-finstad", "angie-craig", "ann-wagner", "sam-graves", "ryan-k-zinke", "gregory-f-murphy", "virginia-foxx", "addison-p-mcdowell", "richard-hudson", "chuck-edwards", "brad-knott", "tim-moore", "don-bacon", "chris-pappas", "jefferson-van-drew", "thomas-h-kean", "bonnie-watson-coleman", "mark-e-amodei", "nydia-m-velazquez", "daniel-s-goldman", "jerrold-nadler", "adriano-espaillat", "michael-lawler", "elise-m-stefanik", "max-l-miller", "michael-r-turner", "mike-carey", "brian-k-fitzpatrick", "dwight-evans", "ryan-mackenzie", "robert-p-bresnahan", "scott-perry", "nancy-mace", "ralph-norman", "dusty-johnson", "scott-desjarlais", "andrew-ogles", "john-w-rose", "steve-cohen", "morgan-luttrell", "al-green", "michael-t-mccaul", "monica-de-la-cruz", "jodey-c-arrington", "chip-roy", "jasmine-crockett", "julie-johnson", "marc-a-veasey", "lloyd-doggett", "wesley-hunt", "burgess-owens", "robert-j-wittman", "jennifer-a-kiggans", "dan-newhouse", "bryan-steil", "derrick-van-orden", "thomas-p-tiffany", "harriet-m-hageman"];
+    const reps = senMode === 'ene'
+      ? PEOPLE.filter(p => (p.title === 'U.S. Representative' && HOU_OUT_2027.indexOf(p.key.replace(/^ex\|/, '')) === -1) || p.title === 'U.S. Representative-elect')
+      : PEOPLE.filter(p => p.title === 'U.S. Representative');
     const partyOf = p => { const m = /\(([RDI])-[A-Z]{2}\)/.exec(p.name); return m ? m[1] : 'I'; };
     const stOf = p => { const m = /\([RDI]-([A-Z]{2})\)/.exec(p.name); return m ? m[1] : ''; };
-    const HOU_LEADERS = [
+    const HOU_LEADERS = senMode === 'ene' ? [
+      { id: 'pete-aguilar', es: 'Whip mayoría', en: 'Majority Whip' },
+      { id: 'katherine-m-clark', es: 'Líder mayoría', en: 'Majority Leader' },
+      { id: 'jim-jordan', es: 'Líder minoría', en: 'Minority Leader' },
+      { id: 'tom-emmer', es: 'Whip minoría', en: 'Minority Whip' }
+    ] : [
       { id: 'hakeem-s-jeffries', es: 'Líder minoría', en: 'Minority Leader' },
       { id: 'katherine-m-clark', es: 'Whip minoría', en: 'Minority Whip' },
       { id: 'mike-johnson', es: 'Presidente de la Cámara', en: 'Speaker of the House' },
@@ -2762,14 +2770,14 @@
     const nR = reps.filter(p => partyOf(p) === 'R').length, nD = reps.filter(p => partyOf(p) === 'D').length,
       nI = reps.filter(p => partyOf(p) === 'I').length;
     wrap.innerHTML =
-      '<div class="senh-modes" role="group" aria-label="' + esc(tx('Composición del Senado', 'Senate composition')) + '">' +
-      '<button type="button" class="senh-mode' + (senMode === 'hoy' ? ' on' : '') + '" data-senmode="hoy">' +
+      '<div class="senh-modes" role="group" aria-label="' + esc(tx('Composición de la Cámara', 'House composition')) + '">' +
+      '<button type="button" class="senh-mode' + (senMode === 'hoy' ? ' on' : '') + '" data-houmode="hoy">' +
         esc(tx('Hoy', 'Today')) + '</button>' +
-      '<button type="button" class="senh-mode' + (senMode === 'ene' ? ' on' : '') + '" data-senmode="ene">' +
+      '<button type="button" class="senh-mode' + (senMode === 'ene' ? ' on' : '') + '" data-houmode="ene">' +
         esc(tx('Desde el 3 de enero de 2027', 'From January 3, 2027')) + '</button></div>' +
       '<p class="senh-modenote">' + esc(senMode === 'ene'
-        ? tx('Electos el 3 de noviembre de 2026 · bloque demócrata 56 (54 demócratas + 2 independientes) · 44 republicanos',
-             'Elected November 3, 2026 · Democratic bloc 56 (54 Democrats + 2 independents) · 44 Republicans')
+        ? tx('Electos el 3 de noviembre de 2026 · 260 demócratas · 175 republicanos · Presidencia de la Cámara por definir',
+             'Elected November 3, 2026 · 260 Democrats · 175 Republicans · Speaker to be determined')
         : tx('Composición vigente al 15 de diciembre de 2026', 'Composition in office as of December 15, 2026')) + '</p>' +
       '<div class="senh-search"><label class="senh-search-l" for="houSearch">' +
       esc(tx('Buscar representante', 'Search representative')) + '</label>' +
@@ -2784,6 +2792,9 @@
       comitesHTML('hou', reps, HOU_COMITES, HOU_STANDING, HOU_COM_ES) +
       '<div class="senh-cloud" id="houCloud" hidden></div>';
     wireComites(wrap, 'hou');
+    wrap.querySelectorAll('[data-houmode]').forEach(b => b.addEventListener('click', () => {
+      if (senMode !== b.dataset.houmode) { senMode = b.dataset.houmode; syncCongModes(); paintHouse(); }
+    }));
     const cloud = $('#houCloud');
     const byKey = {}; reps.forEach(p => { byKey[p.key] = p; });
     function showCloud(p, seatEl) {
@@ -2811,7 +2822,9 @@
               const label = uiLang === 'es' && HOU_COM_ES[base] ? HOU_COM_ES[base] + ' (' + base + ')' : base;
               return '<li>' + esc(label + (c.indexOf('— Chair') !== -1 ? tx(' — presidente', ' — Chair') : '')) + '</li>';
             }).join('') + '</ul>'
-          : esc(tx('Sin asignación de comités en la lista oficial del Clerk (liderazgo de la Cámara).',
+          : esc(senMode === 'ene'
+              ? tx('Asignación de comités del 120.º Congreso aún no publicada.', '120th Congress committee assignment not yet published.')
+              : tx('Sin asignación de comités en la lista oficial del Clerk (liderazgo de la Cámara).',
                    'No committee assignment in the official Clerk list (House leadership).'))) +
         '</div>';
       clearTimeout(houFadeTimer); cloud.classList.remove('senh-fade');
@@ -2906,6 +2919,20 @@
       if (e.key === 'Escape') { houInput.value = ''; houInput.dispatchEvent(new Event('input')); hideCloud(); }
     });
   }
+  function syncCongModes() {
+    document.querySelectorAll('[data-congmode]').forEach(b => {
+      b.classList.toggle('on', b.dataset.congmode === senMode);
+      b.textContent = b.dataset.congmode === 'hoy' ? tx('Hoy', 'Today')
+        : tx('Desde el 3 de enero de 2027', 'From January 3, 2027');
+    });
+  }
+  document.querySelectorAll('[data-congmode]').forEach(b => b.addEventListener('click', () => {
+    if (senMode !== b.dataset.congmode) {
+      senMode = b.dataset.congmode; syncCongModes();
+      if (!$('#orgSenateWrap').hidden) paintSenate();
+      if (!$('#orgHouseWrap').hidden) paintHouse();
+    }
+  }));
   function showUSSub(which) {
     // United States: «Organigrama» y «Congreso» (15 dic 2026, orden de
     // Juan); de Congreso se desprenden Senado y Cámara de
@@ -2914,6 +2941,7 @@
     $('#orgSubChart').classList.toggle('on', which === 'chart');
     $('#orgSubCongress').classList.toggle('on', which === 'congress');
     $('#orgCongSub').hidden = which !== 'congress';
+    const cm = $('#orgCongModes'); if (cm) { cm.hidden = which !== 'congress'; syncCongModes(); }
     $('#orgUSWrap').hidden = which !== 'chart';
     $('#orgSenateWrap').hidden = true;
     $('#orgHouseWrap').hidden = true;
@@ -2942,7 +2970,7 @@
   function showCOSub(which) {
     coSub = which;
     // Al pasar a Colombia desaparece toda vista de EE.UU.
-    ['orgUSWrap','orgSenateWrap','orgHouseWrap','orgCongSub'].forEach(id => { document.getElementById(id).hidden = true; });
+    ['orgUSWrap','orgSenateWrap','orgHouseWrap','orgCongSub','orgCongModes'].forEach(id => { document.getElementById(id).hidden = true; });
     ['orgSubChart','orgSubCongress','orgSubSenate','orgSubHouse'].forEach(id => document.getElementById(id).classList.remove('on'));
     $('#orgSubCOChart').classList.toggle('on', which === 'chart');
     $('#orgSubCOSenado').classList.toggle('on', which === 'senado');
@@ -2954,7 +2982,7 @@
     senMode = 'hoy'; usSub = 'chart'; coSub = 'chart';
     ['orgTabUS', 'orgTabCO', 'orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse', 'orgSubCOChart', 'orgSubCOSenado']
       .forEach(id => document.getElementById(id).classList.remove('on'));
-    ['orgUSSub', 'orgCongSub', 'orgCOSub', 'orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap']
+    ['orgUSSub', 'orgCongSub', 'orgCongModes', 'orgCOSub', 'orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap']
       .forEach(id => { document.getElementById(id).hidden = true; });
     const hint = $('#orgChoiceHint'); if (hint) hint.hidden = false;
   }
@@ -2969,6 +2997,7 @@
     ['orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse', 'orgSubCOChart', 'orgSubCOSenado']
       .forEach(id => document.getElementById(id).classList.remove('on'));
     $('#orgCongSub').hidden = true;
+    const cm2 = $('#orgCongModes'); if (cm2) cm2.hidden = true;
     ['orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap']
       .forEach(id => { document.getElementById(id).hidden = true; });
     const hint = $('#orgChoiceHint'); if (hint) hint.hidden = true;
