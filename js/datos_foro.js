@@ -9,5 +9,7 @@
 // que hacen .push() sobre estos arreglos; el orden dentro de cada categoría
 // se conserva y los conteos no cambian. Los cargadores (repositorio.html y
 // la Agenda) deben cargar este archivo y luego los de categoría.
+// El 15 dic 2026 «Otros» se partió en dos (datos_foro_otros.js +
+// datos_foro_otros2.js, en ese orden) porque superó ~1 MB.
 const PERFILES_EX = [];
 const FICHAS_EX = [];
