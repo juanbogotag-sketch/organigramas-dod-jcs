@@ -763,3 +763,11 @@ a.tile { text-decoration: none; }
   .pisos-img { width: 100%; max-width: 420px; }
   .piso { font-size: 13px; padding: 9px 10px; }
 }
+
+/* Subbotones United States: Org Chart / Senate (15 dic 2026) */
+.sen-subtabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: -8px 0 18px; }
+.sen-subtab { background: #fff; color: var(--blue); border: 2px solid var(--blue); border-radius: 999px; padding: 8px 20px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.sen-subtab:hover { background: #eef1f3; }
+.sen-subtab.on { background: var(--blue); color: #fff; }
+.sen-sub { text-align: center; color: var(--mu); font-size: 14px; margin: 0 0 14px; }
+.sen-row { align-items: center; }
