@@ -22,12 +22,12 @@
     orgEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
     perfH: ['Perfiles', 'Profiles'],
     perfSub: ['Buscar y gestionar perfiles', 'Search and manage profiles'],
-    orgH: ['Organigramas', 'Org Charts'],
+    orgH: ['Estados Unidos y Colombia', 'United States and Colombia'],
     orgSub: ['Estados Unidos y Colombia', 'United States and Colombia'],
-    tOrgL: ['Organigramas', 'Org Charts'],
+    tOrgL: ['Estados Unidos y Colombia', 'United States and Colombia'],
     tOrgS: ['Estados Unidos y Colombia', 'United States and Colombia'],
     orgTabUS: ['United States', 'United States'],
-    orgTabCO: ['Colombia Org Chart', 'Colombia Org Chart'],
+    orgTabCO: ['Colombia', 'Colombia'],
     senSub: ['100 senadores vigentes · liderazgo primero y luego por estado', '100 sitting senators · leadership first, then by state'],
     orgCOSub: ['Ministerios y entidades del Gobierno de Colombia', 'Ministries and entities of the Government of Colombia'],
     btnEdif: ['Edificio Colombia, Washington D.C.', 'Colombia Building, Washington D.C.'],
@@ -2290,24 +2290,39 @@
       paintSenate();
     }
   }
+  // Colombia replica el modelo (15 dic 2026, orden de Juan): subbotones
+  // «Org Chart» (ministerios) y «Senado» (primer borrador).
+  let coSub = 'chart';
+  function showCOSub(which) {
+    coSub = which;
+    $('#orgSubCOChart').classList.toggle('on', which === 'chart');
+    $('#orgSubCOSenado').classList.toggle('on', which === 'senado');
+    $('#orgCOWrap').hidden = which !== 'chart';
+    $('#orgSenadoWrap').hidden = which !== 'senado';
+    if (which === 'chart') paintColMin();
+  }
   function showOrgTab(which) {
     const us = which === 'us';
     $('#orgTabUS').classList.toggle('on', us);
     $('#orgTabCO').classList.toggle('on', !us);
     $('#orgUSSub').hidden = !us;
-    $('#orgCOWrap').hidden = us;
+    $('#orgCOSub').hidden = us;
     if (us) {
+      $('#orgCOWrap').hidden = true;
+      $('#orgSenadoWrap').hidden = true;
       showUSSub(usSub);
     } else {
       $('#orgUSWrap').hidden = true;
       $('#orgSenateWrap').hidden = true;
-      paintColMin();
+      showCOSub(coSub);
     }
   }
   $('#orgTabUS').addEventListener('click', () => showOrgTab('us'));
   $('#orgTabCO').addEventListener('click', () => showOrgTab('co'));
   $('#orgSubChart').addEventListener('click', () => showUSSub('chart'));
   $('#orgSubSenate').addEventListener('click', () => showUSSub('senate'));
+  $('#orgSubCOChart').addEventListener('click', () => showCOSub('chart'));
+  $('#orgSubCOSenado').addEventListener('click', () => showCOSub('senado'));
   $('#tileInformes').addEventListener('click', () => {
     const fr = $('#frameInformes');
     const view = document.getElementById(PANEL_VIEWS.informes);
