@@ -26,7 +26,12 @@
     orgSub: ['Estados Unidos y Colombia', 'United States and Colombia'],
     tOrgL: ['Estados Unidos y Colombia', 'United States and Colombia'],
     tOrgS: ['Estados Unidos y Colombia', 'United States and Colombia'],
-    orgTabUS: ['United States', 'United States'],
+    orgTabUS: ['Estados Unidos', 'United States'],
+    orgSubChart: ['Organigrama', 'Org Chart'],
+    orgSubSenate: ['Senado', 'Senate'],
+    orgSubCOChart: ['Organigrama', 'Org Chart'],
+    orgSubCOSenado: ['Senado', 'Senate'],
+    orgChoiceHint: ['Escoge un país', 'Choose a country'],
     orgTabCO: ['Colombia', 'Colombia'],
     senSub: ['100 puestos · pasa el cursor o toca un puesto para ver al senador', '100 seats · hover or tap a seat to see the senator'],
     orgCOSub: ['Ministerios y entidades del Gobierno de Colombia', 'Ministries and entities of the Government of Colombia'],
@@ -2192,7 +2197,13 @@
   $('#tilePerfiles').addEventListener('click', () => showPanel('perfiles'));
   $('#tileEventos').addEventListener('click', () => showPanel('eventos'));
   $('#tilePublicaciones').addEventListener('click', () => showPanel('publicaciones'));
-  $('#tileOrg').addEventListener('click', () => showPanel('organigrama'));
+  $('#tileOrg').addEventListener('click', () => {
+    const opening = $('#organigramaView').hidden;
+    showPanel('organigrama');
+    // Al abrir, primero las opciones para escoger: no abrir directo
+    // Estados Unidos ni Senate/Org Chart recordando la selección.
+    if (opening && !$('#organigramaView').hidden) showOrgChoice();
+  });
   // Botón «Edificio Colombia, Washington D.C.» (2 dic 2026, orden de
   // Juan): abre directamente la categoría Embajada («Edificio Colombia»)
   // de Perfiles, con el personal de la Embajada en Washington D.C.
@@ -2524,21 +2535,26 @@
     $('#orgSenadoWrap').hidden = which !== 'senado';
     if (which === 'chart') paintColMin();
   }
+  function showOrgChoice() {
+    ['orgTabUS', 'orgTabCO', 'orgSubChart', 'orgSubSenate', 'orgSubCOChart', 'orgSubCOSenado']
+      .forEach(id => document.getElementById(id).classList.remove('on'));
+    ['orgUSSub', 'orgCOSub', 'orgUSWrap', 'orgSenateWrap', 'orgCOWrap', 'orgSenadoWrap']
+      .forEach(id => { document.getElementById(id).hidden = true; });
+    const hint = $('#orgChoiceHint'); if (hint) hint.hidden = false;
+  }
   function showOrgTab(which) {
+    // Escoger país solo muestra sus subopciones; el contenido se abre
+    // al escoger Organigrama/Senado, sin recordar la selección anterior.
     const us = which === 'us';
     $('#orgTabUS').classList.toggle('on', us);
     $('#orgTabCO').classList.toggle('on', !us);
     $('#orgUSSub').hidden = !us;
     $('#orgCOSub').hidden = us;
-    if (us) {
-      $('#orgCOWrap').hidden = true;
-      $('#orgSenadoWrap').hidden = true;
-      showUSSub(usSub);
-    } else {
-      $('#orgUSWrap').hidden = true;
-      $('#orgSenateWrap').hidden = true;
-      showCOSub(coSub);
-    }
+    ['orgSubChart', 'orgSubSenate', 'orgSubCOChart', 'orgSubCOSenado']
+      .forEach(id => document.getElementById(id).classList.remove('on'));
+    ['orgUSWrap', 'orgSenateWrap', 'orgCOWrap', 'orgSenadoWrap']
+      .forEach(id => { document.getElementById(id).hidden = true; });
+    const hint = $('#orgChoiceHint'); if (hint) hint.hidden = true;
   }
   $('#orgTabUS').addEventListener('click', () => showOrgTab('us'));
   $('#orgTabCO').addEventListener('click', () => showOrgTab('co'));
@@ -2796,6 +2812,7 @@
     applyMainLang();
     renderAlianzas();
     paintColMin();
+    if (!$('#orgSenateWrap').hidden) paintSenate();
     const pc2 = $('#perfilesCount');
     if (pc2) pc2.textContent = tx('Base de datos de perfiles · ', 'Profile database · ') + PEOPLE.filter(p => p.visible).length + tx(' personas', ' people');
     renderCats();
