@@ -34,6 +34,8 @@
     houSub: ['432 representantes · 3 vacantes · pasa el cursor o toca un puesto para ver al representante', '432 representatives · 3 vacancies · hover or tap a seat to see the representative'],
     orgSubCOChart: ['Organigrama', 'Org Chart'],
     orgSubCOSenado: ['Senado', 'Senate'],
+    orgSubCOCongreso: ['Congreso', 'Congress'],
+    orgSubCOCamara: ['Cámara de Representantes', 'House of Representatives'],
     orgChoiceHint: ['Escoge un país', 'Choose a country'],
     orgTabCO: ['Colombia', 'Colombia'],
     senSub: ['100 puestos · pasa el cursor o toca un puesto para ver al senador', '100 seats · hover or tap a seat to see the senator'],
@@ -3211,6 +3213,7 @@
     $('#orgHouseWrap').hidden = true;
     $('#orgCOWrap').hidden = true;
     $('#orgSenadoWrap').hidden = true;
+    $('#orgCamaraWrap').hidden = true; $('#orgCOCongSub').hidden = true;
     ['orgSubSenate', 'orgSubHouse'].forEach(id => document.getElementById(id).classList.remove('on'));
     if (which === 'chart') {
       const fr = $('#frameOrganigrama');
@@ -3233,14 +3236,38 @@
   let coSub = 'chart';
   function showCOSub(which) {
     coSub = which;
-    // Al pasar a Colombia desaparece toda vista de EE.UU.
+    // Colombia: Organigrama y Congreso de Colombia (Senado y Cámara de
+    // Representantes de Colombia); nunca Senado/Cámara de EE.UU.
     ['orgUSWrap','orgSenateWrap','orgHouseWrap','orgCongSub','orgCongModes'].forEach(id => { document.getElementById(id).hidden = true; });
     ['orgSubChart','orgSubCongress','orgSubSenate','orgSubHouse'].forEach(id => document.getElementById(id).classList.remove('on'));
     $('#orgSubCOChart').classList.toggle('on', which === 'chart');
-    $('#orgSubCOSenado').classList.toggle('on', which === 'senado');
+    $('#orgSubCOCongreso').classList.toggle('on', which === 'congreso');
+    $('#orgCOCongSub').hidden = which !== 'congreso';
     $('#orgCOWrap').hidden = which !== 'chart';
-    $('#orgSenadoWrap').hidden = which !== 'senado';
+    if (which !== 'congreso') { $('#orgSenadoWrap').hidden = true; $('#orgCamaraWrap').hidden = true;
+      ['orgSubCOSenado','orgSubCOCamara'].forEach(id => document.getElementById(id).classList.remove('on')); }
     if (which === 'chart') paintColMin();
+  }
+  function showCOCongSub(which) {
+    $('#orgSubCOSenado').classList.toggle('on', which === 'senado');
+    $('#orgSubCOCamara').classList.toggle('on', which === 'camara');
+    $('#orgSenadoWrap').hidden = which !== 'senado';
+    $('#orgCamaraWrap').hidden = which !== 'camara';
+    if (which === 'camara') paintCamaraCO();
+  }
+  function paintCamaraCO() {
+    const el = $('#camaraCO'); if (!el) return;
+    const card = (n, r, p) => '<div class="sen-co-card"><div class="sen-co-name">' + n + '</div><div class="sen-co-role">' + r + '</div>' + (p ? '<div class="sen-co-party">' + p + '</div>' : '') + '</div>';
+    const banc = [['Pacto Histórico',43],['Centro Democrático',30],['Partido Liberal',24],['Partido Conservador',20],['CITREP (curules de paz)',16],['Partido de la U',13],['Cambio Radical',12],['Alianza Verde',7],['Partido Demócrata Colombiano',3],['ASI',2],['Colombia Renaciente',2],['Creemos',2],['Nuevo Liberalismo',2],['Salvación Nacional',1],['MIRA',1],['La Fuerza',1],['El Naranjo',1],['MAIS',1],['Unidad en Minga',1],['No reglamentado (raizal)',1]];
+    el.innerHTML = '<p class="sub sen-sub">' + tx('Cámara de Representantes de Colombia · periodo 2026–2030 · 183 representantes · primer borrador','House of Representatives of Colombia · 2026–2030 term · 183 representatives · first draft') + '</p>' +
+      '<div class="gname"><span>' + tx('Mesa directiva 2026–2027','Board of Directors 2026–2027') + '</span></div><div class="sen-co-grid">' +
+      card('Nicolás Barguil', tx('Presidente de la Cámara','President of the House'), 'Partido Conservador · Córdoba') +
+      card('Simón Molina', tx('Primer vicepresidente','First Vice President'), 'Creemos · Antioquia') +
+      card('Erick Velasco', tx('Segundo vicepresidente','Second Vice President'), 'Pacto Histórico · Nariño') +
+      card('Miguel Ángel Sánchez', tx('Secretario general','Secretary General'), 'Partido Liberal') + '</div>' +
+      '<div class="gname"><span>' + tx('Composición por bancada (183)','Composition by caucus (183)') + '</span></div><div class="sen-co-grid">' +
+      banc.map(b => card(b[0], b[1] + ' ' + tx('curules','seats'), '')).join('') + '</div>' +
+      '<p class="sub sen-sub">' + tx('161 circunscripción territorial, 16 CITREP, 2 afrodescendientes, 1 indígena, 1 colombianos en el exterior, 1 raizal no electo y 1 Estatuto de la Oposición. Perfiles de los 183 representantes en construcción. Mesa: Cámara de Representantes, 21 de julio de 2026.','161 territorial, 16 CITREP peace seats, 2 Afro-Colombian, 1 Indigenous, 1 Colombians abroad, 1 Raizal seat not elected, and 1 Opposition Statute seat. Profiles of the 183 representatives under construction. Board: House of Representatives, July 21, 2026.') + '</p>';
   }
   // Acordeón por país (15 dic 2026, orden de Juan Pablo): clic en
   // Estados Unidos o Colombia pliega/despliega sus botones
@@ -3251,9 +3278,9 @@
     orgOpen.us = false; orgOpen.co = false;
     $('#orgTabUS').setAttribute('aria-expanded', 'false');
     $('#orgTabCO').setAttribute('aria-expanded', 'false');
-    ['orgTabUS', 'orgTabCO', 'orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse', 'orgSubCOChart', 'orgSubCOSenado']
+    ['orgTabUS', 'orgTabCO', 'orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse', 'orgSubCOChart', 'orgSubCOCongreso', 'orgSubCOSenado', 'orgSubCOCamara']
       .forEach(id => document.getElementById(id).classList.remove('on'));
-    ['orgUSSub', 'orgCongSub', 'orgCongModes', 'orgCOSub', 'orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap']
+    ['orgUSSub', 'orgCongSub', 'orgCongModes', 'orgCOSub', 'orgCOCongSub', 'orgUSWrap', 'orgSenateWrap', 'orgHouseWrap', 'orgCOWrap', 'orgSenadoWrap', 'orgCamaraWrap']
       .forEach(id => { document.getElementById(id).hidden = true; });
     const hint = $('#orgChoiceHint'); if (hint) hint.hidden = false;
   }
@@ -3274,9 +3301,9 @@
         ['orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse']
           .forEach(id => document.getElementById(id).classList.remove('on'));
       } else {
-        ['orgCOWrap', 'orgSenadoWrap']
+        ['orgCOWrap', 'orgSenadoWrap', 'orgCamaraWrap', 'orgCOCongSub']
           .forEach(id => { document.getElementById(id).hidden = true; });
-        ['orgSubCOChart', 'orgSubCOSenado']
+        ['orgSubCOChart', 'orgSubCOCongreso', 'orgSubCOSenado', 'orgSubCOCamara']
           .forEach(id => document.getElementById(id).classList.remove('on'));
       }
       const hint = $('#orgChoiceHint');
@@ -3299,7 +3326,9 @@
   $('#orgSubSenate').addEventListener('click', () => showCongSub('senate'));
   $('#orgSubHouse').addEventListener('click', () => showCongSub('house'));
   $('#orgSubCOChart').addEventListener('click', () => showCOSub('chart'));
-  $('#orgSubCOSenado').addEventListener('click', () => showCOSub('senado'));
+  $('#orgSubCOCongreso').addEventListener('click', () => showCOSub('congreso'));
+  $('#orgSubCOSenado').addEventListener('click', () => showCOCongSub('senado'));
+  $('#orgSubCOCamara').addEventListener('click', () => showCOCongSub('camara'));
   // Estado inicial: solo «Escoge un país», sin vista ni selección.
   showOrgChoice();
   $('#tileInformes').addEventListener('click', () => {
