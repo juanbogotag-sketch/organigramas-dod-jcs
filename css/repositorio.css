@@ -771,3 +771,11 @@ a.tile { text-decoration: none; }
 .sen-subtab.on { background: var(--blue); color: #fff; }
 .sen-sub { text-align: center; color: var(--mu); font-size: 14px; margin: 0 0 14px; }
 .sen-row { align-items: center; }
+
+/* Senado de Colombia, primer borrador (15 dic 2026) */
+.sen-co-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 860px; margin: 0 auto 18px; }
+.sen-co-card { background: #fff; border: 2px solid var(--blue); border-radius: 14px; padding: 16px 12px; text-align: center; }
+.sen-co-name { font-size: 16px; font-weight: 800; color: var(--blue); }
+.sen-co-role { font-size: 13.5px; color: var(--mu); margin-top: 4px; }
+.sen-co-party { font-size: 13px; font-weight: 700; margin-top: 2px; }
+@media (max-width: 640px) { .sen-co-grid { grid-template-columns: 1fr 1fr; } }
