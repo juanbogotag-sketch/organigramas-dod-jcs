@@ -178,6 +178,8 @@
       '<p class="impinv-sub">Selecciona personas del Repositorio de perfiles y de eventos anteriores para agregarlas a <b>' + esc(ev.nombre) + '</b>. Quien ya esté en el evento sale marcado y no se duplica.</p>' +
       '<div class="impinv-tools"><input type="search" id="impinvQ" placeholder="Buscar por nombre, cargo u organización…" autocomplete="off">' +
       '<select id="impinvCat"><option value="">Todas las categorías</option></select>' +
+      '<select id="impinvOrg" disabled><option value="">Organización (elige categoría)</option></select>' +
+      '<select id="impinvDep" disabled><option value="">Dependencia (elige organización)</option></select>' +
       '<select id="impinvGrupo" title="Grupo del evento destino"></select></div>' +
       '<label class="impinv-all"><input type="checkbox" id="impinvAll"> Seleccionar todos <span id="impinvAllInfo"></span></label>' +
       '<div class="impinv-lista" id="impinvLista"><p style="padding:14px">Cargando personas…</p></div>' +
@@ -198,14 +200,14 @@
         if (!k) return null;
         if (!porClave[k]) { porClave[k] = p; personas.push(p); }
         var ex = porClave[k];
-        ['cargo', 'org', 'mail', 'pre', 'sex', 'ofi', 'tipo', 'perfil', 'foto'].forEach(function (f) { if (!ex[f] && p[f]) ex[f] = p[f]; });
+        ['cargo', 'org', 'dep', 'mail', 'pre', 'sex', 'ofi', 'tipo', 'perfil', 'foto'].forEach(function (f) { if (!ex[f] && p[f]) ex[f] = p[f]; });
         ex.eventos = Object.assign({}, ex.eventos, p.eventos || {});
         return ex;
       };
       // 1) Perfiles del Repositorio (PEOPLE expuesto por repositorio.js)
       (window.__PEOPLE || []).forEach(function (p) {
         if (!p.visible || !p.name) return;
-        agregar({ nombre: p.name, fn: p.fn || '', ln: p.ln || '', cargo: p.title || '', org: p.org || '', cat: p.cat || 'otros', perfil: p.key, foto: p.photo || '', conTexto: !!(p.es || p.en), eventos: {} });
+        agregar({ nombre: p.name, fn: p.fn || '', ln: p.ln || '', cargo: p.title || '', org: p.org || '', dep: (String(p.key).indexOf('ej|') === 0 && p.dep && p.dep.indexOf(' — ') > 0) ? p.dep.split(' — ').slice(1).join(' — ') : (p.dep || ''), ord: (p.ord == null ? 999 : p.ord), cat: p.cat || 'otros', perfil: p.key, foto: p.photo || '', conTexto: !!(p.es || p.en), eventos: {} });
       });
       // 2) Invitados antiguos y nuevos de todos los eventos
       invitados.forEach(function (g) {
@@ -221,7 +223,8 @@
         if (!s.nombre) return;
         agregar({ nombre: s.nombre, cargo: s.cargo || '', org: s.org || '', cat: 'eventos', perfil: s.perfil || null, eventos: s.eventos || {} });
       });
-      personas.sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); });
+      personas.forEach(function (p, i) { p._idx = i; if (p.ord == null) p.ord = 999; });
+      personas.sort(function (a, b) { return (a.ord - b.ord) || (a._idx - b._idx); });
       // Categorías presentes
       var cats = {};
       personas.forEach(function (p) { cats[p.cat || 'otros'] = (cats[p.cat || 'otros'] || 0) + 1; });
@@ -235,11 +238,12 @@
         var sel = $('impinvGrupo');
         if (!sheets.length) sheets = [{ key: ev.grupoDef || 'general', name: 'Lista general' }];
         sheets.forEach(function (s) {
-          var o = document.createElement('option'); o.value = s.key; o.textContent = 'Grupo: ' + (s.name || s.key); sel.appendChild(o);
+          var o = document.createElement('option'); o.value = s.key; o.textContent = 'Agregar al grupo: ' + (s.name || s.key); sel.appendChild(o);
         });
         if (ev.grupoDef && sheets.some(function (s) { return s.key === ev.grupoDef; })) sel.value = ev.grupoDef;
       }).catch(function () {});
       // Sincronización: todo invitado de eventos queda en la base común.
+      poblarOrgs();
       sincronizar(personas.filter(function (p) { return p.eventos && Object.keys(p.eventos).length; }));
       render();
     }).catch(function () {
@@ -247,9 +251,11 @@
     });
 
     function filtradas() {
-      var q = norm($('impinvQ').value), cat = $('impinvCat').value;
+      var q = norm($('impinvQ').value), cat = $('impinvCat').value, org = $('impinvOrg').value, dep = $('impinvDep').value;
       return personas.filter(function (p) {
         if (cat && (p.cat || 'otros') !== cat) return false;
+        if (org && (p.org || '') !== org) return false;
+        if (dep && (p.dep || p.ofi || '') !== dep) return false;
         if (q && norm(p.nombre + ' ' + (p.cargo || '') + ' ' + (p.org || '')).indexOf(q) < 0) return false;
         return true;
       });
@@ -286,7 +292,7 @@
       all.indeterminate = selVis > 0 && selVis < elegibles.length;
       all.disabled = !elegibles.length;
       var catSel = $('impinvCat');
-      var donde = catSel.value ? catSel.options[catSel.selectedIndex].textContent.replace(/ \(\d+\)$/, '') : 'todas las categorías';
+      var donde = [catSel.value ? catSel.options[catSel.selectedIndex].textContent.replace(/ \(\d+\)$/, '') : 'todas las categorías', $('impinvOrg').value, $('impinvDep').value].filter(Boolean).join(' → ');
       $('impinvAllInfo').textContent = elegibles.length ? '(' + selVis + ' de ' + elegibles.length + ' en ' + donde + ($('impinvQ').value ? ', según la búsqueda' : '') + ')' : '(sin personas seleccionables en este filtro)';
       var n = Object.keys(seleccion).length;
       $('impinvOk').disabled = !n;
@@ -302,7 +308,38 @@
       render();
     });
     $('impinvQ').addEventListener('input', render);
-    $('impinvCat').addEventListener('change', render);
+    function poblar(sel, valores, placeholder) {
+      var actual = sel.value;
+      sel.innerHTML = '<option value="">' + placeholder + '</option>';
+      valores.forEach(function (v) {
+        var o = document.createElement('option'); o.value = v.nombre; o.textContent = v.nombre + ' (' + v.n + ')'; sel.appendChild(o);
+      });
+      sel.disabled = !valores.length;
+      if (valores.some(function (v) { return v.nombre === actual; })) sel.value = actual;
+    }
+    function niveles(campo, filtro) {
+      var orden = [], conteo = {};
+      personas.forEach(function (p) {
+        if (!filtro(p)) return;
+        var v = p[campo] || (campo === 'dep' ? p.ofi : '') || '';
+        if (!v) return;
+        if (!conteo[v]) { conteo[v] = 0; orden.push(v); }
+        conteo[v]++;
+      });
+      return orden.map(function (v) { return { nombre: v, n: conteo[v] }; });
+    }
+    function poblarOrgs() {
+      var cat = $('impinvCat').value;
+      poblar($('impinvOrg'), cat ? niveles('org', function (p) { return (p.cat || 'otros') === cat; }) : [], cat ? 'Todas las organizaciones' : 'Organización (elige categoría)');
+      poblarDeps();
+    }
+    function poblarDeps() {
+      var cat = $('impinvCat').value, org = $('impinvOrg').value;
+      poblar($('impinvDep'), org ? niveles('dep', function (p) { return (p.cat || 'otros') === cat && (p.org || '') === org; }) : [], org ? 'Todas las dependencias' : 'Dependencia (elige organización)');
+    }
+    $('impinvCat').addEventListener('change', function () { $('impinvOrg').value = ''; $('impinvDep').value = ''; poblarOrgs(); render(); });
+    $('impinvOrg').addEventListener('change', function () { $('impinvDep').value = ''; poblarDeps(); render(); });
+    $('impinvDep').addEventListener('change', render);
     $('impinvOk').addEventListener('click', function () {
       var elegidas = personas.filter(function (p) { return seleccion[norm(p.nombre)]; });
       if (!elegidas.length) return;
