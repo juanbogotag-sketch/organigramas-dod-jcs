@@ -847,3 +847,6 @@ a.tile { text-decoration: none; }
 .senh-leader-i { fill: #fff; font-size: 17px; font-weight: 800; pointer-events: none; font-family: inherit; }
 .senh-leader-n { fill: #10243e; font-size: 15px; font-weight: 800; font-family: inherit; }
 .senh-leader-r { fill: #5a6b7c; font-size: 11.5px; font-weight: 700; font-family: inherit; }
+
+.sen-subtabs[hidden], #orgUSWrap[hidden], #orgSenateWrap[hidden], #orgCOWrap[hidden], #orgSenadoWrap[hidden], #orgChoiceHint[hidden] { display: none; }
+.org-choice-hint { text-align: center; color: var(--mu); font-size: 15px; margin: 0 0 18px; }
