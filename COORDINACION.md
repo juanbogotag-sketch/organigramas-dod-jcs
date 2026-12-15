@@ -441,3 +441,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 15 dic 2026 ~09:57 EST — Monaguillo EN CURSO: buscador de senador en interfaz Senate (hemiciclo): buscar por nombre, estado o partido, resaltar puesto y abrir nube con foto/estado/rol y botones perfil/comité. Orden de Juan Pablo; en paralelo Edificio Colombia, releer fresco antes de publicar.
 
 - 15 dic 2026 ~09:58 EST — Monaguillo EN CURSO (ajuste Senate): nube del senador más grande, conservar animación del círculo al cursor y fade out de la nube al quitar el cursor (salvo táctil/botones dentro de la nube). Orden de Juan Pablo.
+
+- 15 dic 2026 ~10:00 EST — Monaguillo EN CURSO: botón Senate de United States pasa a Congreso/Congress con subbotones Senado/Senate y Cámara de Representantes/House of Representatives; construir la Cámara como el Senado (hemiciclo punticos R/A, representantes vigentes 15 dic 2026, buscador, nube grande con fade, liderazgo en posición especial, Ver o descargar perfil, Ver comité, perfiles bilingües en Poder Legislativo sin duplicar). Orden de Juan Pablo; en paralelo Edificio Colombia y ajustes Senate, releer fresco antes de publicar.
