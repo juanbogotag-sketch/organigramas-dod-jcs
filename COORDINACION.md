@@ -423,3 +423,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 15 dic 2026 ~09:38 EST — Monaguillo EN CURSO (ampliación): botón «Descargar RSVP» junto a «Agregar N al evento» en ventana de importación, exporta seleccionados calcando formato de exportación del gestor. Orden de Juan Pablo en chat.
 
 - 15 dic 2026 ~09:39 EST — Monaguillo EN CURSO (corrección): X arriba a la derecha en ventana de importación (vuelve al gestor) y clic fuera sale al menú principal. Orden de Juan Pablo en chat.
+
+- 15 dic 2026 ~09:39 EST — Monaguillo EN CURSO: construir el Senado de Estados Unidos en el Repositorio (100 senadores vigentes, partido-estado tras el nombre, foto oficial, perfil bilingüe ES/EN según guía, liderazgo primero y luego por estado, reutilizando los 8 perfiles existentes sin duplicar). Orden directa de Juan Pablo. Ojo: en paralelo corre la ventana de importación; releer fresco antes de publicar para no pisar archivos.
