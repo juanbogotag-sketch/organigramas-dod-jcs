@@ -517,6 +517,7 @@
     { id: 'piso7', piso: '7mo piso', piso_en: '7th floor', name: 'Misión Permanente ante la OEA', name_en: 'Permanent Mission to the OAS', cats: ['embajada'], org: 'Misión de Colombia ante la OEA' },
     { id: 'piso6', piso: '6to piso', piso_en: '6th floor', name: 'Agregados', name_en: 'Attachés', cats: ['embajada'], org: 'Embajada de Colombia', titleHas: 'agregad' },
     { id: 'piso5', piso: '5to piso', piso_en: '5th floor', name: 'ProColombia y MinCIT', name_en: 'ProColombia and MinCIT', cats: ['procolombia', 'mincomercio'] },
+    { id: 'piso4', piso: '4to piso', piso_en: '4th floor', name: 'Embajada', name_en: 'Embassy', cats: ['embajada'], org: 'Embajada de Colombia', explicit: true },
     { id: 'piso34', piso: '3er y 4to piso', piso_en: '3rd and 4th floor', name: 'Embajada', name_en: 'Embassy', cats: ['embajada'], org: 'Embajada de Colombia', titleNot: 'agregad' },
     { id: 'piso12', piso: '1er y 2do piso', piso_en: '1st and 2nd floor', name: 'Consulado', name_en: 'Consulate', cats: ['consulado'] }
   ];
@@ -3064,6 +3065,8 @@
   function pisoHas(p, pisoId) {
     const f = PISOS_EDIF.find(x => x.id === pisoId);
     if (!f || !f.cats.includes(p.cat)) return false;
+    if (p.piso) return p.piso === pisoId;
+    if (f.explicit) return false;
     if (f.org && p.org !== f.org) return false;
     const t = (p.title || '').toLowerCase();
     if (f.titleHas && !t.includes(f.titleHas)) return false;
