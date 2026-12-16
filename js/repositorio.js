@@ -3270,9 +3270,9 @@
       banc.map(b => card(b[0], b[1] + ' ' + tx('curules','seats'), '')).join('') + '</div>' +
       '<p class="sub sen-sub">' + tx('161 circunscripción territorial, 16 CITREP, 2 afrodescendientes, 1 indígena, 1 colombianos en el exterior, 1 raizal no electo y 1 Estatuto de la Oposición. Perfiles de los 183 representantes en construcción. Mesa: Cámara de Representantes, 21 de julio de 2026.','161 territorial, 16 CITREP peace seats, 2 Afro-Colombian, 1 Indigenous, 1 Colombians abroad, 1 Raizal seat not elected, and 1 Opposition Statute seat. Profiles of the 183 representatives under construction. Board: House of Representatives, July 21, 2026.') + '</p>';
   }
-  // Acordeón por país (15 dic 2026, orden de Juan Pablo): clic en
-  // Estados Unidos o Colombia pliega/despliega sus botones
-  // dependientes, independiente por país (abrir uno no pliega el otro).
+  // Pestañas por país: clic en Estados Unidos o Colombia pliega/
+  // despliega sus botones dependientes; excluyentes entre países
+  // (16 dic 2026, corrección de bug reportado por Juan).
   const orgOpen = { us: false, co: false };
   function showOrgChoice() {
     senMode = 'hoy'; usSub = 'chart'; coSub = 'chart';
@@ -3311,9 +3311,29 @@
       if (hint) hint.hidden = orgOpen.us || orgOpen.co;
       return;
     }
-    // Desplegar: solo aparecen los botones dependientes de este país;
-    // el contenido se abre al escoger una opción, sin recordar la
-    // selección anterior y sin plegar el otro país.
+    // Desplegar: pestañas excluyentes (16 dic 2026, bug reportado por
+    // Juan): abrir un país pliega el otro por completo, para que en
+    // Colombia nunca queden visibles Senado/Cámara/Hoy/3-ene-2027 de
+    // EE.UU. ni viceversa.
+    const other = us ? 'co' : 'us';
+    if (orgOpen[other]) {
+      orgOpen[other] = false;
+      $(us ? '#orgCOSub' : '#orgUSSub').hidden = true;
+      const otab = $(us ? '#orgTabCO' : '#orgTabUS');
+      otab.classList.remove('on');
+      otab.setAttribute('aria-expanded', 'false');
+      if (us) {
+        ['orgCOWrap', 'orgSenadoWrap', 'orgCamaraWrap', 'orgCOCongSub']
+          .forEach(id => { document.getElementById(id).hidden = true; });
+        ['orgSubCOChart', 'orgSubCOCongreso', 'orgSubCOSenado', 'orgSubCOCamara']
+          .forEach(id => document.getElementById(id).classList.remove('on'));
+      } else {
+        ['orgCongSub', 'orgCongModes', 'orgUSWrap', 'orgSenateWrap', 'orgHouseWrap']
+          .forEach(id => { document.getElementById(id).hidden = true; });
+        ['orgSubChart', 'orgSubCongress', 'orgSubSenate', 'orgSubHouse']
+          .forEach(id => document.getElementById(id).classList.remove('on'));
+      }
+    }
     orgOpen[which] = true;
     sub.hidden = false;
     tab.classList.add('on');
