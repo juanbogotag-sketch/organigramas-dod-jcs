@@ -16,7 +16,7 @@
   try { uiLang = localStorage.getItem('todo_lang') === 'en' ? 'en' : 'es'; } catch (e) {}
   const tx = (es, en) => uiLang === 'en' ? en : es;
   const T_MAIN = {
-    subtitle: ['Perfiles · Eventos · Publicaciones', 'Profiles · Events · Publications'],
+    subtitle: ['Perfiles · Eventos · Publicaciones · Proyectos', 'Profiles · Events · Publications · Projects'],
     pgEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
     pgEmb2: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
     orgEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
@@ -48,6 +48,8 @@
     tEvL: ['Eventos', 'Events'],
     tPubL: ['Publicaciones', 'Publications'],
     tPubS: ['Documentos e informes de la Embajada', 'Embassy documents and reports'],
+    tProyL: ['Proyectos', 'Projects'],
+    tProyS: ['Envíos de regalos · rutas y viajes', 'Gift deliveries · routes and trips'],
     tAlzL: ['Alianzas', 'Alliances'],
     tAlzS: ['Coaliciones, alianzas y estrategias de Colombia', 'Coalitions, alliances and strategies of Colombia'],
     alzH: ['Alianzas de Colombia', 'Alliances of Colombia'],
@@ -2121,8 +2123,8 @@
   // lo cierra. La fila de tiles queda siempre visible arriba.
   // El organigrama (15:15 EST, REVERSA la decisión de 14:59 EST de abrirlo
   // como página completa) también es panel: organigrama.html va en iframe.
-  const PANEL_VIEWS = { perfiles: 'perfilesView', eventos: 'eventosView', publicaciones: 'publicacionesView', organigrama: 'organigramaView', informes: 'informesView', alianzas: 'alianzasView' };
-  const PANEL_TILES = { perfiles: 'tilePerfiles', eventos: 'tileEventos', publicaciones: 'tilePublicaciones', organigrama: 'tileOrg', informes: 'tileInformes', alianzas: 'tileAlianzas' };
+  const PANEL_VIEWS = { perfiles: 'perfilesView', eventos: 'eventosView', publicaciones: 'publicacionesView', proyectos: 'proyectosView', organigrama: 'organigramaView', informes: 'informesView', alianzas: 'alianzasView' };
+  const PANEL_TILES = { perfiles: 'tilePerfiles', eventos: 'tileEventos', publicaciones: 'tilePublicaciones', proyectos: 'tileProyectos', organigrama: 'tileOrg', informes: 'tileInformes', alianzas: 'tileAlianzas' };
   // Botones «Crear carpeta» (carpeta y selección rápida): visibles en
   // TODO el panel de Perfiles (inicio, categorías y buscador global);
   // solo se ocultan al cerrar el panel. (24 nov 2026: antes desaparecían
@@ -2189,10 +2191,10 @@
     // Puerta privada (23 nov 2026, orden de Juan): Eventos y
     // Publicaciones solo se abren tras entrar con contraseña; si no,
     // se pide la contraseña en vez de abrir el panel.
-    if ((name === 'eventos' || name === 'publicaciones') && !privUnlocked()) { openPrivModal(); return; }
-    const cur = ['perfiles', 'eventos', 'publicaciones', 'organigrama', 'informes', 'alianzas'].find(k => !document.getElementById(PANEL_VIEWS[k]).hidden) || null;
+    if ((name === 'eventos' || name === 'publicaciones' || name === 'proyectos') && !privUnlocked()) { openPrivModal(); return; }
+    const cur = ['perfiles', 'eventos', 'publicaciones', 'proyectos', 'organigrama', 'informes', 'alianzas'].find(k => !document.getElementById(PANEL_VIEWS[k]).hidden) || null;
     const next = (cur === name) ? null : name;
-    ['perfiles', 'eventos', 'publicaciones', 'organigrama', 'informes', 'alianzas'].forEach(k => {
+    ['perfiles', 'eventos', 'publicaciones', 'proyectos', 'organigrama', 'informes', 'alianzas'].forEach(k => {
       document.getElementById(PANEL_VIEWS[k]).hidden = (k !== next);
       document.getElementById(PANEL_TILES[k]).classList.toggle('on', k === next);
     });
@@ -2212,6 +2214,7 @@
   $('#tilePerfiles').addEventListener('click', () => showPanel('perfiles'));
   $('#tileEventos').addEventListener('click', () => showPanel('eventos'));
   $('#tilePublicaciones').addEventListener('click', () => showPanel('publicaciones'));
+  $('#tileProyectos').addEventListener('click', () => showPanel('proyectos'));
   $('#tileOrg').addEventListener('click', () => {
     const opening = $('#organigramaView').hidden;
     showPanel('organigrama');
@@ -3633,7 +3636,7 @@
   // mismo botón cierra la sesión privada de este dispositivo.
   const PRIV_HASH = 'a918e749c5f5b8f8efab36730d90fc347ea1dd23f4ce4c8c7b5bca599b01589b';
   const PRIV_KEY = 'todo_privado_v1';
-  const PRIV_PANELS = ['eventos', 'publicaciones'];
+  const PRIV_PANELS = ['eventos', 'publicaciones', 'proyectos'];
   function privUnlocked() {
     try { return localStorage.getItem(PRIV_KEY) === '1'; } catch (e) { return false; }
   }
@@ -3725,12 +3728,12 @@
   })();
   // Armar los iframes al cargar (aunque el panel esté oculto) para que el
   // contenido esté listo al desplegar; la altura se mide al abrir.
-  ['frameEventos', 'framePublicaciones', 'frameOrganigrama', 'frameInformes'].forEach(id => {
+  ['frameEventos', 'framePublicaciones', 'frameProyectos', 'frameOrganigrama', 'frameInformes'].forEach(id => {
     const fr = document.getElementById(id);
     if (fr) setupPanelFrame(fr);
   });
   window.addEventListener('resize', () => {
-    const open = ['eventos', 'publicaciones', 'organigrama', 'informes'].find(k => !document.getElementById(PANEL_VIEWS[k]).hidden);
+    const open = ['eventos', 'publicaciones', 'proyectos', 'organigrama', 'informes'].find(k => !document.getElementById(PANEL_VIEWS[k]).hidden);
     if (open) {
       const fr = document.getElementById(PANEL_VIEWS[open]).querySelector('iframe');
       if (fr) sizeFrame(fr);
