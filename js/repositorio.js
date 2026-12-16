@@ -2231,7 +2231,8 @@
   // muestra «Próximamente» por ahora; el organigrama de datos de cada
   // ministerio queda para después (decisión de Juan 2 dic ~09:19 EST).
   const COL_MINISTERIOS = [
-    { id: 'vicepresidencia', es: 'Vicepresidencia', en: 'Vice Presidency' },
+    { id: 'presidencia', es: 'Presidencia', en: 'Presidency' },
+    { id: 'vicepresidencia', es: '↳ Vicepresidencia', en: '↳ Vice Presidency' },
     { id: 'minjusticia', es: 'MinJusticia', en: 'Ministry of Justice' },
     { id: 'mindefensa', es: 'MinDefensa', en: 'Ministry of Defense' },
     { id: 'mintrabajo', es: 'MinTrabajo', en: 'Ministry of Labor' },
@@ -2274,7 +2275,7 @@
       if (m) b.textContent = tx(m.es, m.en);
     });
     const msg = $('#colMinMsg'), vp = $('#colVP');
-    if (colMinSel === 'vicepresidencia') { if (msg) msg.hidden = true; paintVP(); }
+    if (colMinSel === 'vicepresidencia' || colMinSel === 'presidencia') { if (msg) msg.hidden = true; paintVP(); }
     else {
       if (vp) vp.hidden = true;
       if (colMinSel && msg) {
@@ -2293,7 +2294,7 @@
       (name ? '<p class="vp-role">' + name + ' · ' + tx(role, roleEn) + '</p>' : '') +
       tx(body, bodyEn).split('\n\n').map(x => '<p>' + x + '</p>').join('') + '</div>';
     vp.innerHTML =
-      '<h3 class="vp-title">' + tx('Vicepresidencia de la República', 'Vice Presidency of the Republic') + '</h3>' +
+      '<h3 class="vp-title">' + tx('Presidencia de la República → Vicepresidencia', 'Presidency of the Republic → Vice Presidency') + '</h3>' +
       '<p class="vp-sub">' + tx('No es una entidad con personería jurídica independiente: su estructura hace parte del Departamento Administrativo de la Presidencia de la República (DAPRE), según el Decreto 2647 de 2022, modificado por el Decreto 438 de 2024. Sin vacantes a la fecha de la respuesta (9 de diciembre de 2026).',
         'It is not an entity with independent legal personality: its structure is part of the Administrative Department of the Presidency of the Republic (DAPRE), under Decree 2647 of 2022, amended by Decree 438 of 2024. No vacancies as of the response date (December 9, 2026).') + '</p>' +
       '<div class="vp-tree">' +
