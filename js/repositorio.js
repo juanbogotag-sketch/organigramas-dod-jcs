@@ -32,9 +32,9 @@
     orgSubSenate: ['Senado', 'Senate'],
     orgSubHouse: ['Cámara de Representantes', 'House of Representatives'],
     houSub: ['432 representantes · 3 vacantes · pasa el cursor o toca un puesto para ver al representante', '432 representatives · 3 vacancies · hover or tap a seat to see the representative'],
-    orgSubCOChart: ['Organigrama', 'Org Chart'],
+    orgSubCOChart: ['Ejecutivo', 'Executive'],
     orgSubCOSenado: ['Senado', 'Senate'],
-    orgSubCOCongreso: ['Congreso', 'Congress'],
+    orgSubCOCongreso: ['Legislativo', 'Legislative'],
     orgSubCOCamara: ['Cámara de Representantes', 'House of Representatives'],
     orgChoiceHint: ['Escoge un país', 'Choose a country'],
     orgTabCO: ['Colombia', 'Colombia'],
@@ -3237,8 +3237,9 @@
   let coSub = 'chart';
   function showCOSub(which) {
     coSub = which;
-    // Colombia: Organigrama y Congreso de Colombia (Senado y Cámara de
-    // Representantes de Colombia); nunca Senado/Cámara de EE.UU.
+    // Colombia (16 dic 2026, estructura de Juan): Ejecutivo (ministerios)
+    // y Legislativo (Senado y Cámara de Representantes de Colombia);
+    // nunca Senado/Cámara/Hoy/3-ene-2027 de EE.UU.
     ['orgUSWrap','orgSenateWrap','orgHouseWrap','orgCongSub','orgCongModes'].forEach(id => { document.getElementById(id).hidden = true; });
     ['orgSubChart','orgSubCongress','orgSubSenate','orgSubHouse'].forEach(id => document.getElementById(id).classList.remove('on'));
     $('#orgSubCOChart').classList.toggle('on', which === 'chart');
