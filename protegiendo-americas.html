@@ -920,8 +920,7 @@ function abrirInformeGraficos() {
       { etiqueta: 'Delegaron', valor: r.deleg, color: '#5d6d7e' }])
     + '<section><h2>Top organizaciones con más confirmados</h2><div class="universo">Universo: confirmados · % sobre el total de confirmados (' + r.conf + ')</div>'
     + barras + '<table style="margin-top:16px"><tr><th>Organización</th><th>Confirmados</th><th>%</th></tr>' + filasTop + '</table></section>'
-    + '<button onclick="window.print()">Imprimir / guardar PDF</button><script src="js/importar-invitados.js?v=1" data-evento="protegiendo-americas"></script>
-</body></html>';
+    + '<button onclick="window.print()">Imprimir / guardar PDF</button></body></html>';
   const w = window.open('', '_blank');
   if (!w) { alert('El navegador bloqueó la ventana de gráficos. Permite ventanas emergentes e inténtalo de nuevo.'); return; }
   w.document.write(html);
