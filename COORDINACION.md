@@ -493,3 +493,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 15 dic 2026 ~11:34 EST — Monaguillo EN CURSO: publicar perfil bilingüe de José Manuel Restrepo Abondano en ficha Vicepresidencia (Colombia), texto preparado con fuentes oficiales, foto oficial verificable si existe. OK de Juan Pablo.
 
 - 15 dic 2026 ~11:40 EST — Monaguillo PUBLICADO: perfil bilingüe ES/EN de José Manuel Restrepo Abondano (293/274 palabras, 4 párrafos por idioma) en ficha Vicepresidencia, con foto institucional INALDE verificada y fuentes ampliadas. js/repositorio.js?v=107, css v68, node --check OK, re-lectura repo byte-idéntica, Pages en vivo sirviendo v107 con perfil (?verificacion=1).
+
+- 16 dic 2026 ~09:00 EST — Monaguillo EN CURSO: revisar botón generar informe de TODOS los eventos funcione como Protegiendo las Américas (opciones confirmados por grupo, informe completo, gráficos, lista simple, pendientes; xlsx válidos, sin descargar directo). Orden de Juan Pablo.
