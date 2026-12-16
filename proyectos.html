@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Proyectos de eventos — Matrices de invitados · Todo</title>
+<title>Proyectos · Todo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -53,20 +53,39 @@
   .mini.del { color: #b3261e; border-color: #b3261e; }
   .mini.yes { background: #b3261e; color: #fff; border-color: #b3261e; }
   [hidden] { display: none !important; }
+
+  .prj-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 22px}
+  .prj-card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 12px rgba(10,29,56,.08);border-top:6px solid #f2b705}
+  .prj-card h2{margin:0 0 7px}.prj-card p{color:#5a6b82;font-weight:600;line-height:1.55;font-size:14px}
+  .prj-card .btn{width:100%;margin-top:13px;min-height:50px}
+  @media(max-width:640px){.prj-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="tricolor"></div>
 <header>
   <img class="watermark" id="escudo" alt="">
-  <h1>📁 Proyectos de eventos</h1>
-  <p>Matrices de invitados · Embajada de Colombia en Estados Unidos</p>
+  <h1>📁 Proyectos</h1>
+  <p>Proyectos complejos no recurrentes · Embajada de Colombia en Estados Unidos</p>
 </header>
 <main>
-  <a class="volver" href="eventos.html">← Volver a Eventos</a>
+  <a class="volver" href="repositorio.html">← Volver a Todo</a>
+
+  <section class="prj-grid" aria-label="Proyectos disponibles">
+    <article class="prj-card">
+      <h2>🎁 Envíos de regalos</h2>
+      <p>Rutas y viajes para el conductor: Google Maps, dirección exacta de cada parada, contactos por parada y responsable a llamar 20 minutos antes. También vista por portafolio con la ficha completa de cada persona.</p>
+      <button class="btn" type="button" onclick="location.href='proyecto-regalos.html'">Abrir rutas y viajes</button>
+    </article>
+    <article class="prj-card">
+      <h2>📋 Matrices de invitados</h2>
+      <p>Proyectos de eventos para crear matrices, códigos QR y listas de registro.</p>
+      <button class="btn sec" type="button" onclick="document.getElementById('matrices').scrollIntoView({behavior:'smooth'})">Ver matrices de eventos</button>
+    </article>
+  </section>
 
   <!-- Lista de proyectos -->
-  <div id="listView">
+  <div id="listView"><span id="matrices"></span>
     <h2>Matrices de invitados</h2>
     <p class="hint">Aquí se crean las matrices que después se convierten en códigos QR para el registro de entrada. Cada proyecto guarda los datos principales de sus invitados: prefijo, nombre, apellido, cargo, oficina, organización, tipo, correo, otro contacto y el enlace del QR.</p>
     <div class="drop" id="drop" role="button" tabindex="0" aria-label="Arrastrar una matriz de Excel o CSV">
