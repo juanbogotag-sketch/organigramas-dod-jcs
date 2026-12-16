@@ -95,6 +95,66 @@
   .eliminados summary { cursor: pointer; font-weight: 800; color: #5a6b82; font-size: 14px; }
   .eliminados .invitado { opacity: .75; }
   .pie { text-align: center; color: #7b8aa0; font-size: 12.5px; font-weight: 600; margin-top: 22px; line-height: 1.6; }
+  .modalFondo { position: fixed; inset: 0; background: rgba(10,29,56,.45); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+  .modalFondo[hidden] { display: none; }
+  .modalCaja { background: #fff; border-radius: 14px; padding: 18px; width: 100%; max-width: 420px; box-shadow: 0 8px 30px rgba(10,29,56,.25); }
+  .modalCaja .xcerrar { float: right; border: none; background: none; font: 800 18px 'Montserrat', sans-serif; color: #5a6b82; cursor: pointer; padding: 0 2px; line-height: 1; }
+  .modalCaja h3 { font-size: 16px; font-weight: 800; color: #0a1d38; margin-bottom: 6px; }
+  .modalCaja p { font-size: 13px; font-weight: 600; color: #5a6b82; margin-bottom: 12px; line-height: 1.5; }
+  .modalCaja input { width: 100%; font: 600 14px 'Montserrat', sans-serif; padding: 10px 12px; border: 2px solid #c9d4e4; border-radius: 10px; outline: none; }
+  .modalCaja input:focus { border-color: #0a1d38; }
+  .modalCaja .err { color: #b3261e; font-size: 13px; font-weight: 700; margin-top: 8px; min-height: 18px; }
+  .modalCaja .frow { display: flex; gap: 10px; margin-top: 12px; }
+  .modalCaja .frow .btn { flex: 1; padding: 11px 14px; font-size: 14px; }
+  .modalCaja.ancha { max-width: 780px; max-height: 88vh; overflow-y: auto; }
+  .inf-fecha { font-size: 12.5px; font-weight: 700; color: #7b8aa0; margin-bottom: 4px; }
+  .inf-provisional { background: #fdf3d0; color: #8a6d00; font-size: 12.5px; font-weight: 700; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; line-height: 1.5; }
+  .inf-sec { margin-bottom: 18px; }
+  .inf-sec h4 { font-size: 15px; font-weight: 800; color: #0a1d38; margin-bottom: 8px; }
+  .inf-contadores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; }
+  .inf-cont { background: #f2f4f8; border-radius: 12px; padding: 10px 8px; text-align: center; }
+  .inf-cont .num { font-size: 24px; font-weight: 800; color: #0a1d38; line-height: 1.1; }
+  .inf-cont .lab { font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #5a6b82; margin-top: 2px; }
+  .inf-cont.conf .num { color: #1d7a35; }
+  .inf-cont.canc .num { color: #b3261e; }
+  .inf-peq { font-size: 12.5px; font-weight: 700; color: #5a6b82; text-align: center; margin-top: 6px; }
+  .inf-linea { font-size: 14px; font-weight: 600; color: #3d4f68; margin-bottom: 6px; }
+  .inf-linea b { color: #0a1d38; }
+  .inf-seg { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #eef1f3; margin-bottom: 4px; }
+  .inf-seg span { display: block; height: 100%; }
+  .inf-seg .s-conf { background: #1d7a35; }
+  .inf-seg .s-azul { background: #0a1d38; }
+  .inf-seg .s-amb { background: #e0a800; }
+  .inf-seg .s-gris { background: #7b8aa0; }
+  .inf-seg .s-cel { background: #5a6b82; }
+  .inf-seg .s-claro { background: #c9d4e4; }
+  .inf-sub { font-size: 12.5px; font-weight: 800; color: #5a6b82; margin: 10px 0 2px; }
+  .inf-top .fila { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: #3d4f68; padding: 5px 2px; border-bottom: 1px solid #eef1f3; }
+  .inf-top .fila:last-child { border-bottom: none; }
+  .inf-top .fila .nom { font-weight: 800; color: #0a1d38; }
+  .inf-detalle { margin-top: 4px; }
+  .inf-detalle summary { font-size: 14px; font-weight: 800; color: #0a1d38; cursor: pointer; padding: 4px 0; }
+  .inf-detalle .inf-lista { margin-top: 6px; }
+  .inf-grupo { font-weight: 800; font-size: 13px; color: #0a1d38; margin: 10px 0 2px; }
+  .inf-barra { margin-bottom: 8px; }
+  .inf-barra .etiq { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: #3d4f68; margin-bottom: 3px; }
+  .inf-barra .pista { background: #eef1f3; border-radius: 999px; height: 12px; overflow: hidden; }
+  .inf-barra .relleno { height: 100%; border-radius: 999px; background: #0a1d38; }
+  .inf-barra .relleno.conf { background: #1d7a35; }
+  .inf-barra .relleno.pend { background: #e0a800; }
+  .inf-buscar { margin-bottom: 8px; }
+  .inf-lista { max-height: 220px; overflow-y: auto; border: 1px solid #c9d4e4; border-radius: 10px; padding: 6px 10px; }
+  .inf-lista .fila { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 7px 2px; border-bottom: 1px solid #eef1f3; font-size: 13px; font-weight: 600; color: #3d4f68; }
+  .inf-lista .fila:last-child { border-bottom: none; }
+  .inf-lista .fila .nom { font-weight: 800; color: #0a1d38; }
+  .inf-opciones { margin-top: 12px; border: 2px solid #0a1d38; border-radius: 12px; padding: 12px; background: #f2f4f8; }
+  .inf-opciones[hidden] { display: none; }
+  .inf-opciones .inf-op-titulo { font-size: 13px; font-weight: 800; color: #0a1d38; margin-bottom: 8px; }
+  .inf-opciones .inf-op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 560px) { .inf-opciones .inf-op-grid { grid-template-columns: 1fr; } }
+  .inf-opciones .inf-op { text-align: left; font: 700 13px 'Montserrat', sans-serif; color: #0a1d38; background: #ffffff; border: 2px solid #c9d4e4; border-radius: 10px; padding: 10px 12px; cursor: pointer; line-height: 1.35; }
+  .inf-opciones .inf-op:hover, .inf-opciones .inf-op:focus { border-color: #0a1d38; background: #eef3fa; color: #0a1d38; }
+  .inf-opciones .inf-op .inf-op-desc { display: block; font-size: 11.5px; font-weight: 600; color: #5a6b82; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -125,6 +185,7 @@
     <button class="btn sec" id="btnChecklist" type="button">📋 Actualizar la checklist de asistencia</button>
     <a class="btn sec" href="musical-heritage.html" style="text-decoration:none">✅ Habilitar checklist</a>
     <button class="btn sec" id="btnXlsx" type="button">📊 Descargar base (.xlsx)</button>
+    <button class="btn sec" id="btnInforme" type="button">📋 Informe</button>
   </div>
   <p class="nota" id="msgLista"></p>
   <div class="formbox" id="formAdd" hidden>
@@ -155,6 +216,30 @@
     <div id="elimLista" style="margin-top:10px"></div>
   </details>
   <p class="pie">Gestión de invitados del evento · Los estados se sincronizan en vivo cuando hay conexión.<br>La checklist de asistencia se alimenta de las personas confirmadas aquí. La descarga trae las mismas columnas de la lista original, más el estado de cada persona.</p>
+  <div class="modalFondo" id="modalInforme" hidden>
+    <div class="modalCaja ancha" role="dialog" aria-label="Informe provisional">
+      <button class="xcerrar" id="infCerrar" type="button" aria-label="Cerrar">✕</button>
+      <h3>Informe provisional — Colombia's Pacific Musical Heritage</h3>
+      <div class="inf-fecha" id="infFecha"></div>
+      <div class="inf-provisional">Provisional: refleja el estado actual del gestor. No cierra el evento ni cambia ningún estado.</div>
+      <div id="infCuerpo"></div>
+      <div class="frow">
+        <button class="btn" id="infActualizar" type="button">Actualizar</button>
+        <button class="btn" id="infXlsx" type="button" aria-expanded="false">Descargar informe (.xlsx) ▾</button>
+        <button class="btn sec" id="infCerrarBtn" type="button">Cerrar</button>
+      </div>
+      <div class="inf-opciones" id="infOpciones" hidden>
+        <div class="inf-op-titulo">Elige el tipo de informe</div>
+        <div class="inf-op-grid">
+          <button class="inf-op" id="infOpGrupos" type="button">Confirmados por grupo (.xlsx)<span class="inf-op-desc">Una pestaña por cada grupo, con nombre, organización y cargo.</span></button>
+          <button class="inf-op" id="infOpCompleto" type="button">Informe completo (.xlsx)<span class="inf-op-desc">Resumen, por grupo, por organización, género, sector y confirmados.</span></button>
+          <button class="inf-op" id="infOpGenero" type="button">Gráficos / tortas<span class="inf-op-desc">Vista imprimible: género, sector, gobierno de EE. UU., grupos, estados y top organizaciones.</span></button>
+          <button class="inf-op" id="infOpLista" type="button">Lista simple de confirmados (.xlsx)<span class="inf-op-desc">Solo número, nombre y organización.</span></button>
+          <button class="inf-op" id="infOpPendientes" type="button">Pendientes por grupo (.xlsx)<span class="inf-op-desc">Una pestaña por grupo para seguimiento, con correo.</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 <script src="js/vendor/jszip.min.js"></script>
 <script src="js/logo.js"></script>
@@ -347,6 +432,416 @@ function buildChips() {
   }
   const sel = $('aGrupo');
   sel.innerHTML = MH_SHEETS.map(s => '<option value="' + esc(s.key) + '">' + esc(GRUPOS[s.key]) + '</option>').join('');
+}
+
+// Grupos del Informe: los de la base publicada, más cualquier grupo que
+// aparezca en la lista efectiva (agregados) y no esté en la base.
+function grupos() {
+  const base = MH_SHEETS.map(s => ({ key: s.key, name: GRUPOS[s.key] || s.name || s.key }));
+  const vistos = new Set(base.map(g => g.key));
+  for (const g of efectivos()) {
+    if (g.g && !vistos.has(g.g)) { vistos.add(g.g); base.push({ key: g.g, name: GRUPOS[g.g] || g.g }); }
+  }
+  return base;
+}
+function nombreGrupo(k) {
+  const g = grupos().find(x => x.key === k);
+  return g ? g.name : (GRUPOS[k] || k);
+}
+// Nombre de pestaña de Excel: máx. 31 caracteres, sin : \ / ? * [ ], sin espacios en los extremos; único (sin importar mayúsculas).
+function nombreHojaExcel(nombre, key, usados) {
+  const prohibidos = [58, 92, 47, 63, 42, 91, 93]; // : \ / ? * [ ]
+  let n = String(nombre == null ? '' : nombre).split('').filter(c => prohibidos.indexOf(c.charCodeAt(0)) < 0 && c.charCodeAt(0) >= 32).join('').trim();
+  if (n.length > 31) n = n.slice(0, 31).trim();
+  if (!n) n = key;
+  const base = n;
+  let i = 2;
+  while (usados.has(n.toLowerCase())) {
+    const suf = ' (' + i + ')';
+    n = (base.length + suf.length > 31 ? base.slice(0, 31 - suf.length).trim() : base) + suf;
+    i++;
+  }
+  usados.add(n.toLowerCase());
+  return n;
+}
+
+// ---------- Informe provisional (solo lectura) ----------
+// Solo lee efectivos() + estadoDe(). No escribe en Firebase, no cambia
+// estados/roster/agregados, no toca la checklist y no cierra nada.
+// Mapa de nombres -> sexo (M/F) para la casilla Sexo del gestor.
+// Generado 2026-11-25 desde los conjuntos curados de clasificar_sexo.py.
+// Solo nombres claros: los ambiguos o unisex NO estan y devuelven ''.
+const SEX_NOMBRES_M = new Set('aaron agustin alberto alejandro alexander alfonso alfredo alvaro amir andres andrew angelo anthony antonio armando arturo benjamin bernard bernardo bobby brayan brian caleb carlos cesar charles chase christian christophe christopher clement colin collin cristian cristobal cuauhtemoc dan daniel dario david dennis diego donald eduardo efren elias elijah emilio enrique eric erik ethan eugenio ezequiel fabian fabricio felipe felix fernando francisco franklin frederick gabriel gary george gerson gianfranco gilberto gonzalo gregory guido gustavo harold harry hector henry horacio hugo ian ignacio isaac isidoro ivan jack jacob jaime james jason javier jesus jim joel john jonatan jonathan jorge jose joshua juan julian julio julius justin kaleb keith kevin kyle leon liam logan louis luc luis manuel marco marcos marcus mark marshall martin matan mateo matt matteo matthew mauricio maxwell michael miguel miles nathan nathaniel neil nelson neyder nicolas noah octavio oscar osvaldo owen pablo patricio patrick paul pedro peter philip rafael ralph ramiro ramon randall raul raymond ricardo richard robert roberto rodrigo roger ronald ruben ryan samuel santiago scott sebastian sergio simon stephen steven thomas timothy todd tomas valentin varun victor vincent vladimir walter william wilmer zachary zack'.split(' '));
+const SEX_NOMBRES_F = new Set('abigail adela adriana agustina alba alejandra alice alicia alissa allison amanda amber amelia amy ana angela angeles anita anna anne aurelia aurora barbara beatriz betty bonnie brenda camila candelaria carla carmen carolina catherine cecilia celeste charlotte cheryl christine cindy clara claudia concepcion constance consuelo courtney cristina cynthia daniela dawn debbie deborah denise diana dolores donna dora dorothy edith elena elisa elizabeth ella ellen emilia emily emma erica esperanza estelle evelyn frances gabriela gloria grace hannah heather helen inmaculada irene isabella jacqueline janet janice jennifer jessica jill joan joanna judith julia julie karen kate katherine kathia kathleen kathryn katrina keleann kelli kimberly kristen laura lauren leah leidy leonor leslie lillian linda lisa lois lourdes lucia lucile lydia madalen magdalena margaret margarita maria mariana marilyn marisa martha martina mary matilde megan melissa mercedes michelle milagros monica natalia natalie nicole nita nora norma nuria ofelia olga olivia paloma pamela paola patricia paula penelope rachel raegan rebecca rosa rosemary ruth salome samantha sandra sara sarah sharon shawna socorro sofia sonia sophia stella susan susana suzanne sylvia tania teresa tonija valentina vanesa vanessa veronica victoria virginia vivian wanda wilma xiaohong ximena yolanda yuliana zoe'.split(' '));
+function sexPorNombre(nom) {
+  const t = String(nom || '').trim().split(/\s+/)[0] || '';
+  const k = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!k) return '';
+  if (SEX_NOMBRES_F.has(k)) return 'F';
+  if (SEX_NOMBRES_M.has(k)) return 'M';
+  return '';
+}
+function sexoMF(v) {
+  const s = String(v || '').trim().toLowerCase();
+  if (s === 'm' || s === 'masculino' || s === 'hombre' || s === 'male') return 'M';
+  if (s === 'f' || s === 'femenino' || s === 'mujer' || s === 'female') return 'F';
+  return '';
+}
+// Genero para el Informe: el campo sex (M/F) manda; si esta vacio,
+// se cae a la logica anterior por prefijo; si tampoco hay prefijo,
+// 'Sin determinar'. Las etiquetas no cambian.
+function generoDe(g) {
+  if (g.sex === 'F') return 'Mujeres';
+  if (g.sex === 'M') return 'Hombres';
+  const p = String(g.pre || '').trim().toLowerCase().replace(/\.$/, '');
+  if (p === 'ms' || p === 'mrs' || p === 'miss' || p === 'sra' || p === 'srta') return 'Mujeres';
+  if (p === 'mr' || p === 'sr') return 'Hombres';
+  const porNombre = sexPorNombre(g.nom);
+  if (porNombre === 'F') return 'Mujeres';
+  if (porNombre === 'M') return 'Hombres';
+  return 'Sin determinar';
+}
+function sectorDe(g) {
+  const t = String(g.tipo || '').toLowerCase();
+  if (t.indexOf('government') >= 0 || t.indexOf('diplomatic') >= 0 || t.indexOf('international organization') >= 0 || t.indexOf('military') >= 0) return 'Público';
+  if (t.indexOf('private') >= 0) return 'Privado';
+  if (t.indexOf('academia') >= 0 || t.indexOf('university') >= 0) return 'Academia';
+  if (t.indexOf('think tank') >= 0) return 'Think Tank';
+  if (t.indexOf('ngo') >= 0 || t.indexOf('non-profit') >= 0 || t.indexOf('nonprofit') >= 0) return 'ONG';
+  return 'Otro';
+}
+function calcularInforme() {
+  const list = efectivos();
+  const res = { total: list.length, conf: 0, pend: 0, canc: 0, deleg: 0, porGrupo: [], porOrgList: [], agreg: [], genero: { 'Mujeres': 0, 'Hombres': 0, 'Sin determinar': 0 }, sector: { 'Público': 0, 'Privado': 0, 'Academia': 0, 'Think Tank': 0, 'ONG': 0, 'Otro': 0 }, confirmados: [] };
+  const porGrupoMap = {};
+  const porOrgMap = {};
+  const agMap = {};
+  for (const g of list) {
+    const e = estadoDe(g.id);
+    if (e === 'confirmado') res.conf++;
+    else if (e === 'pendiente') res.pend++;
+    else if (e === 'cancelado') res.canc++;
+    else if (e === 'delego') res.deleg++;
+    let pg = porGrupoMap[g.g];
+    if (!pg) { pg = { key: g.g, name: nombreGrupo(g.g), total: 0, conf: 0, pend: 0, canc: 0, deleg: 0 }; porGrupoMap[g.g] = pg; }
+    pg.total++;
+    if (e === 'confirmado') pg.conf++;
+    else if (e === 'pendiente') pg.pend++;
+    else if (e === 'cancelado') pg.canc++;
+    else if (e === 'delego') pg.deleg++;
+    const org = (g.org || '').trim() || '(Sin organización)';
+    let o = porOrgMap[org];
+    if (!o) { o = { org: org, conf: 0, pend: 0, canc: 0, deleg: 0, total: 0 }; porOrgMap[org] = o; }
+    o.total++;
+    if (e === 'confirmado') o.conf++;
+    else if (e === 'pendiente') o.pend++;
+    else if (e === 'cancelado') o.canc++;
+    else if (e === 'delego') o.deleg++;
+    if (g.g === 'agreg') {
+      let a = agMap[org];
+      if (!a) { a = { org: org, conf: 0, pend: 0, canc: 0, deleg: 0, total: 0 }; agMap[org] = a; }
+      a.total++;
+      if (e === 'confirmado') a.conf++;
+      else if (e === 'pendiente') a.pend++;
+      else if (e === 'cancelado') a.canc++;
+      else if (e === 'delego') a.deleg++;
+    }
+    if (e === 'confirmado') {
+      res.genero[generoDe(g)]++;
+      res.sector[sectorDe(g)]++;
+      res.confirmados.push(g);
+    }
+  }
+  const orden = grupos().map(x => x.key);
+  res.porGrupo = Object.keys(porGrupoMap).map(k => porGrupoMap[k]).sort((a, b) => {
+    const ia = orden.indexOf(a.key), ib = orden.indexOf(b.key);
+    return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+  });
+  const porConf = (a, b) => (b.conf - a.conf) || (b.total - a.total) || (a.org < b.org ? -1 : a.org > b.org ? 1 : 0);
+  res.porOrgList = Object.keys(porOrgMap).map(k => porOrgMap[k]).sort(porConf);
+  res.agreg = Object.keys(agMap).map(k => agMap[k]).sort(porConf);
+  res.confirmados.sort((a, b) => { const na = nombreDe(a), nb = nombreDe(b); return na < nb ? -1 : na > nb ? 1 : 0; });
+  return res;
+}
+function barraInforme(etiqueta, valor, total, cls) {
+  const pct = total > 0 ? Math.round(valor / total * 100) : 0;
+  return '<div class="inf-barra"><div class="etiq"><span>' + esc(etiqueta) + '</span><span>' + valor + ' de ' + total + ' (' + pct + '%)</span></div><div class="pista"><div class="relleno ' + (cls || '') + '" style="width:' + pct + '%"></div></div></div>';
+}
+function barraSegInforme(partes, total) {
+  const seg = partes.filter(p => p.valor > 0);
+  if (!total || !seg.length) return '';
+  let h = '<div class="inf-seg">';
+  for (const p of seg) h += '<span class="' + (p.cls || '') + '" style="width:' + (p.valor / total * 100) + '%"></span>';
+  return h + '</div>';
+}
+function lineaInforme(partes) {
+  const vis = partes.filter(p => p.siempre || p.valor > 0);
+  return '<div class="inf-linea">' + vis.map(p => esc(p.etiqueta) + ' <b>' + p.valor + '</b>').join(' · ') + '</div>';
+}
+function topInforme(lista, n) {
+  const top = lista.filter(o => o.conf > 0).slice(0, n);
+  if (!top.length) return '<p class="nota">Aún no hay confirmados.</p>';
+  let h = '<div class="inf-top">';
+  for (const o of top) h += '<div class="fila"><span class="nom">' + esc(o.org) + '</span><span>' + o.conf + ' confirmado' + (o.conf === 1 ? '' : 's') + '</span></div>';
+  return h + '</div>';
+}
+function renderInforme() {
+  const r = calcularInforme();
+  const now = new Date();
+  const p2 = n => String(n).padStart(2, '0');
+  $('infFecha').textContent = 'Generado: ' + p2(now.getDate()) + '/' + p2(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
+  let h = '';
+  h += '<div class="inf-sec"><div class="inf-contadores">'
+    + '<div class="inf-cont conf"><div class="num">' + r.conf + '</div><div class="lab">Confirmados</div></div>'
+    + '<div class="inf-cont"><div class="num">' + r.pend + '</div><div class="lab">Pendientes</div></div>'
+    + '<div class="inf-cont"><div class="num">' + r.total + '</div><div class="lab">Total</div></div>'
+    + '</div><div class="inf-peq">Cancelados ' + r.canc + ' · Delegaron ' + r.deleg + '</div></div>';
+  h += '<div class="inf-sec"><h4>Género de los confirmados</h4>'
+    + lineaInforme([{ etiqueta: 'Mujeres', valor: r.genero['Mujeres'], siempre: true }, { etiqueta: 'Hombres', valor: r.genero['Hombres'], siempre: true }, { etiqueta: 'Sin determinar', valor: r.genero['Sin determinar'], siempre: true }])
+    + barraSegInforme([{ valor: r.genero['Mujeres'], cls: 's-conf' }, { valor: r.genero['Hombres'], cls: 's-azul' }, { valor: r.genero['Sin determinar'], cls: 's-amb' }], r.conf)
+    + '</div>';
+  h += '<div class="inf-sec"><h4>Sector de los confirmados</h4>'
+    + lineaInforme([{ etiqueta: 'Público', valor: r.sector['Público'], siempre: true }, { etiqueta: 'Privado', valor: r.sector['Privado'], siempre: true }, { etiqueta: 'Academia', valor: r.sector['Academia'] }, { etiqueta: 'Think Tank', valor: r.sector['Think Tank'] }, { etiqueta: 'ONG', valor: r.sector['ONG'] }, { etiqueta: 'Otro', valor: r.sector['Otro'] }])
+    + barraSegInforme([{ valor: r.sector['Público'], cls: 's-conf' }, { valor: r.sector['Privado'], cls: 's-azul' }, { valor: r.sector['Academia'], cls: 's-amb' }, { valor: r.sector['Think Tank'], cls: 's-gris' }, { valor: r.sector['ONG'], cls: 's-cel' }, { valor: r.sector['Otro'], cls: 's-claro' }], r.conf)
+    + '</div>';
+  h += '<div class="inf-sec"><h4>Por grupo</h4>';
+  for (const pg of r.porGrupo) {
+    h += '<div class="inf-grupo">' + esc(pg.name) + ' — ' + pg.conf + (pg.conf === 1 ? ' confirmado de ' : ' confirmados de ') + pg.total + '</div>';
+    h += barraInforme('Confirmados', pg.conf, pg.total, 'conf');
+  }
+  h += '</div>';
+  const ag = r.porGrupo.find(x => x.key === 'agreg');
+  if (ag) {
+    h += '<div class="inf-sec"><h4>Agregadurías</h4>';
+    h += '<div class="inf-linea">Confirmados <b>' + ag.conf + '</b> de ' + ag.total + '</div>';
+    h += barraInforme('Confirmados', ag.conf, ag.total, 'conf');
+    h += '<div class="inf-sub">Las que más confirmaron</div>' + topInforme(r.agreg, 5);
+    h += '</div>';
+  }
+  h += '<div class="inf-sec"><h4>Organizaciones que más confirmaron</h4>'
+    + topInforme(r.porOrgList, 5)
+    + '<input class="inf-buscar" id="infBuscarOrg" type="search" placeholder="Buscar una empresa u organización…" autocomplete="off">'
+    + '<div id="infResOrg"></div></div>';
+  h += '<details class="inf-detalle"><summary>Ver lista de confirmados (' + r.confirmados.length + ')</summary><div class="inf-lista">';
+  for (const g of r.confirmados) {
+    h += '<div class="fila"><span><span class="nom">' + esc(nombreDe(g)) + '</span> · ' + esc(g.org || '(Sin organización)') + ' · ' + esc(nombreGrupo(g.g)) + '</span></div>';
+  }
+  h += '</div></details>';
+  $('infCuerpo').innerHTML = h;
+}
+function filtrarOrgInforme(q) {
+  const nq = norm(q);
+  const res = $('infResOrg');
+  if (!res) return;
+  if (!nq) { res.innerHTML = ''; return; }
+  const list = efectivos().filter(g => norm(g.org || '').indexOf(nq) >= 0);
+  let h = '<div style="font-weight:800;font-size:13px;color:#0a1d38;margin:10px 0 4px">Invitados de las organizaciones que coinciden (' + list.length + ')</div>';
+  if (!list.length) { h += '<p class="nota">Ningún invitado de esa organización.</p>'; }
+  else {
+    h += '<div class="inf-lista">';
+    for (const g of list.slice(0, 60)) {
+      const e = estadoDe(g.id);
+      h += '<div class="fila"><span><span class="nom">' + esc(nombreDe(g)) + '</span> · ' + esc(g.org || '(Sin organización)') + ' · ' + esc(nombreGrupo(g.g)) + '</span><span class="estado ' + e + '">' + EST_LABEL[e] + '</span></div>';
+    }
+    h += '</div>';
+    if (list.length > 60) h += '<p class="nota">Mostrando 60 de ' + list.length + '. Afina la búsqueda para ver el resto.</p>';
+  }
+  res.innerHTML = h;
+}
+function abrirModalInforme() { renderInforme(); $('modalInforme').hidden = false; }
+function cerrarModalInforme() { $('modalInforme').hidden = true; $('infOpciones').hidden = true; $('infXlsx').setAttribute('aria-expanded', 'false'); }
+$('btnInforme').addEventListener('click', abrirModalInforme);
+$('infCerrar').addEventListener('click', cerrarModalInforme);
+$('infCerrarBtn').addEventListener('click', cerrarModalInforme);
+$('infActualizar').addEventListener('click', renderInforme);
+$('infXlsx').addEventListener('click', () => {
+  const panel = $('infOpciones');
+  panel.hidden = !panel.hidden;
+  $('infXlsx').setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+  if (!panel.hidden) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+function infDescargar(fn) { fn().catch(() => alert('No se pudo generar el informe. Inténtalo de nuevo.')); }
+$('infOpGrupos').addEventListener('click', () => infDescargar(descargarConfirmadosPorGrupo));
+$('infOpCompleto').addEventListener('click', () => infDescargar(descargarInformeXlsx));
+$('infOpLista').addEventListener('click', () => infDescargar(descargarListaConfirmados));
+$('infOpPendientes').addEventListener('click', () => infDescargar(descargarPendientesPorGrupo));
+$('infOpGenero').addEventListener('click', abrirInformeGraficos);
+$('modalInforme').addEventListener('click', e => { if (e.target === $('modalInforme')) cerrarModalInforme(); });
+$('infCuerpo').addEventListener('input', e => { if (e.target && e.target.id === 'infBuscarOrg') filtrarOrgInforme(e.target.value); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modalInforme').hidden) cerrarModalInforme(); });
+
+// ---------- Descarga de informes (.xlsx, mismo formato de la base) ----------
+function fechaArchivoInforme() {
+  const now = new Date(), p2 = n => String(n).padStart(2, '0');
+  return 'V' + p2(now.getDate()) + '.' + p2(now.getMonth() + 1) + '.' + p2(now.getFullYear() % 100);
+}
+async function descargarXlsxInforme(hojas, fname) {
+  const xesc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const colL = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const cellXml = (c, i, rr, s) => '<c r="' + colL(i) + rr + '" t="inlineStr"' + (s != null ? ' s="' + s + '"' : '') + '><is><t xml:space="preserve">' + xesc(c) + '</t></is></c>';
+  const rowXml = (cells, rr, s) => '<row r="' + rr + '">' + cells.map((c, i) => cellXml(c, i, rr, s)).join('') + '</row>';
+  const sheetsXml = [], sheetTags = [], rels = [];
+  const nombresHoja = new Set();
+  hojas.forEach((sh, si) => {
+    const nombreHoja = nombreHojaExcel(sh.name, 'inf' + si, nombresHoja);
+    const maxCols = Math.max.apply(null, sh.rows.map(x => x.length));
+    const colsXml = '<cols>' + Array.from({ length: maxCols }, (_, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="26.14" customWidth="1"/>').join('') + '</cols>';
+    sheetsXml.push('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><selection activeCell="A1" sqref="A1"/></sheetView></sheetViews>' + colsXml + '<sheetData>' + sh.rows.map((rw, i) => rowXml(rw, i + 1, i === 0 ? 2 : 1)).join('') + '</sheetData></worksheet>');
+    sheetTags.push('<sheet name="' + xesc(nombreHoja) + '" sheetId="' + (si + 1) + '" r:id="rId' + (si + 1) + '"/>');
+    rels.push('<Relationship Id="rId' + (si + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (si + 1) + '.xml"/>');
+  });
+  rels.push('<Relationship Id="rId' + (hojas.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
+  const z = new JSZip();
+  let ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
+  hojas.forEach((sh, si) => { ct += '<Override PartName="/xl/worksheets/sheet' + (si + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; });
+  ct += '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';
+  ct += '</Types>';
+  z.file('[Content_Types].xml', ct);
+  z.file('xl/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><name val="Arial"/><sz val="12"/><color rgb="FF000000"/></font><font><name val="Arial"/><sz val="12"/><b/><color rgb="FFFFFFFF"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF000000"/><bgColor rgb="FF000000"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1" applyBorder="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center" horizontal="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+  z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>' + sheetTags.join('') + '</sheets></workbook>');
+  z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + rels.join('') + '</Relationships>');
+  sheetsXml.forEach((xml, si) => z.file('xl/worksheets/sheet' + (si + 1) + '.xml', xml));
+  const blob = await z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+
+async function descargarInformeXlsx() {
+  const r = calcularInforme();
+  const hojas = [
+    { name: 'Resumen', rows: [['Concepto', 'Cantidad'], ['Total de registros', r.total], ['Confirmados', r.conf], ['Pendientes', r.pend], ['Cancelados', r.canc], ['Delegaron', r.deleg], ['Asistentes esperados', r.conf]] },
+    { name: 'Por grupo', rows: [['Grupo', 'Total', 'Confirmados', 'Pendientes', 'Cancelados', 'Delegaron']].concat(r.porGrupo.map(pg => [pg.name, pg.total, pg.conf, pg.pend, pg.canc, pg.deleg])) },
+    { name: 'Por organización', rows: [['Organización', 'Confirmados', 'Pendientes', 'Cancelados', 'Delegaron', 'Total']].concat(r.porOrgList.map(o => [o.org, o.conf, o.pend, o.canc, o.deleg, o.total])) },
+    { name: 'Género', rows: [['Género (confirmados)', 'Cantidad']].concat(['Mujeres', 'Hombres', 'Sin determinar'].map(k => [k, r.genero[k]])) },
+    { name: 'Sector', rows: [['Sector (confirmados)', 'Cantidad']].concat(['Público', 'Privado', 'Academia', 'Think Tank', 'ONG', 'Otro'].map(k => [k, r.sector[k]])) },
+    { name: 'Confirmados', rows: [['Nombre', 'Organización', 'Grupo', 'Cargo']].concat(r.confirmados.map(g => [nombreDe(g), g.org || '', nombreGrupo(g.g), g.cargo || ''])) }
+  ];
+  await descargarXlsxInforme(hojas, 'Informe_Musical_Heritage_' + fechaArchivoInforme() + '.xlsx');
+}
+function hojasPorGrupo(estado, columnas, filaDe) {
+  const list = efectivos().filter(g => estadoDe(g.id) === estado);
+  return grupos().map(gr => {
+    const del = list.filter(g => g.g === gr.key)
+      .sort((a, b) => { const na = nombreDe(a), nb = nombreDe(b); return na < nb ? -1 : na > nb ? 1 : 0; });
+    return { name: gr.name, rows: [columnas].concat(del.map(filaDe)) };
+  });
+}
+async function descargarConfirmadosPorGrupo() {
+  const hojas = hojasPorGrupo('confirmado', ['Nombre', 'Organización', 'Cargo'],
+    g => [nombreDe(g), g.org || '', g.cargo || '']);
+  await descargarXlsxInforme(hojas, 'Confirmados_por_grupo_Musical_Heritage_' + fechaArchivoInforme() + '.xlsx');
+}
+async function descargarPendientesPorGrupo() {
+  const hojas = hojasPorGrupo('pendiente', ['Nombre', 'Organización', 'Cargo', 'Correo'],
+    g => [nombreDe(g), g.org || '', g.cargo || '', g.mail || '']);
+  await descargarXlsxInforme(hojas, 'Pendientes_por_grupo_Musical_Heritage_' + fechaArchivoInforme() + '.xlsx');
+}
+async function descargarListaConfirmados() {
+  const r = calcularInforme();
+  const hojas = [{ name: 'Confirmados', rows: [['Número', 'Nombre', 'Organización']]
+    .concat(r.confirmados.map((g, i) => [i + 1, nombreDe(g), g.org || ''])) }];
+  await descargarXlsxInforme(hojas, 'Lista_Confirmados_Musical_Heritage_' + fechaArchivoInforme() + '.xlsx');
+}
+// Entidad del gobierno de EE. UU. según la organización (y el tipo
+// "U.S. Government" como respaldo). Devuelve '' si no es gobierno de EE. UU.
+function entidadUSGov(g) {
+  const o = String(g.org || '').toLowerCase().replace(/\s+/g, ' ');
+  const t = String(g.tipo || '').toLowerCase();
+  if (/ondcp|national drug control/.test(o)) return 'ONDCP';
+  if (/drug enforcement|\bdea\b/.test(o)) return 'DEA';
+  if (/federal bureau of investigation|\bfbi\b/.test(o)) return 'FBI';
+  if (/department of justice|\bdoj\b/.test(o)) return 'Departamento de Justicia';
+  if (/department of state|state department|\bdos\b/.test(o)) return 'Departamento de Estado';
+  if (/homeland security|\bdhs\b|customs and border|\bcbp\b|uscbp|coast guard/.test(o)) return 'Seguridad Nacional (DHS/CBP/Guardia Costera)';
+  if (/department of (war|defense)|\bdod\b|\bdow\b|u\.?s\.? navy|united states navy|u\.?s\.? army|\barmy\b|air force|marine corps|\busmc\b|defense intelligence|national defense university|naval academy/.test(o)) return 'Departamento de Guerra / Fuerzas Armadas';
+  if (/central intelligence|\bcia\b/.test(o)) return 'CIA';
+  if (/congress|senate|house of representatives|capitol/.test(o)) return 'Congreso';
+  if (/\bhhs\b|health and human services/.test(o)) return 'Salud (HHS)';
+  if (/interpol washington|u\.?s\.? national central bureau/.test(o)) return 'INTERPOL Washington (NCB EE. UU.)';
+  if (t.indexOf('u.s. government') >= 0 || t.indexOf('us government') >= 0) return 'Otros gobierno de EE. UU.';
+  return '';
+}
+const COLORES_GRAF = ['#0a1d38', '#1d7a35', '#e0a800', '#b03a2e', '#2471a3', '#7d3c98', '#148f77', '#ca6f1e', '#5d6d7e', '#a93268', '#2e86c1', '#229954'];
+function tortaInforme(partes, total) {
+  const cx = 130, cy = 130, rad = 115;
+  const vis = partes.filter(x => x.valor > 0);
+  if (!total || !vis.length) return '<p>Sin datos.</p>';
+  if (vis.length === 1) return '<svg width="260" height="260" viewBox="0 0 260 260" role="img"><circle cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="' + vis[0].color + '"></circle></svg>';
+  let ang = -Math.PI / 2, paths = '';
+  for (const x of vis) {
+    const frac = x.valor / total, a2 = ang + frac * Math.PI * 2;
+    const x1 = cx + rad * Math.cos(ang), y1 = cy + rad * Math.sin(ang);
+    const x2 = cx + rad * Math.cos(a2), y2 = cy + rad * Math.sin(a2);
+    paths += '<path d="M' + cx + ' ' + cy + ' L' + x1.toFixed(1) + ' ' + y1.toFixed(1)
+      + ' A' + rad + ' ' + rad + ' 0 ' + (frac > 0.5 ? 1 : 0) + ' 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1)
+      + ' Z" fill="' + x.color + '" stroke="#ffffff" stroke-width="2"></path>';
+    ang = a2;
+  }
+  return '<svg width="260" height="260" viewBox="0 0 260 260" role="img">' + paths + '</svg>';
+}
+function seccionGrafico(titulo, universo, partes) {
+  const total = partes.reduce((a, x) => a + x.valor, 0);
+  const conColor = partes.map((x, i) => ({ etiqueta: x.etiqueta, valor: x.valor, color: x.color || COLORES_GRAF[i % COLORES_GRAF.length] }));
+  const filas = conColor.map(x => {
+    const pct = total > 0 ? Math.round(x.valor / total * 100) : 0;
+    return '<tr><td><span style="display:inline-block;width:14px;height:14px;background:' + x.color + ';border-radius:3px;margin-right:8px"></span>' + esc(x.etiqueta) + '</td><td>' + x.valor + '</td><td>' + pct + '%</td></tr>';
+  }).join('');
+  return '<section><h2>' + esc(titulo) + '</h2><div class="universo">' + esc(universo) + ' · Total: ' + total + '</div>'
+    + '<div class="wrap">' + tortaInforme(conColor, total)
+    + '<table><tr><th>Categoría</th><th>Cantidad</th><th>%</th></tr>' + filas + '</table></div></section>';
+}
+function abrirInformeGraficos() {
+  const r = calcularInforme();
+  const usMap = {};
+  for (const g of r.confirmados) {
+    const e = entidadUSGov(g);
+    if (e) usMap[e] = (usMap[e] || 0) + 1;
+  }
+  const usPartes = Object.keys(usMap).map(k => ({ etiqueta: k, valor: usMap[k] })).sort((a, b) => b.valor - a.valor);
+  const topOrg = r.porOrgList.filter(o => o.conf > 0).slice(0, 10);
+  const maxTop = topOrg.length ? topOrg[0].conf : 0;
+  const barras = topOrg.map((o, i) => {
+    const pct = r.conf > 0 ? Math.round(o.conf / r.conf * 100) : 0;
+    const ancho = maxTop > 0 ? Math.round(o.conf / maxTop * 100) : 0;
+    return '<div class="barra"><div class="barra-etiq"><span>' + esc(o.org) + '</span><span>' + o.conf + ' (' + pct + '%)</span></div>'
+      + '<div class="pista"><div class="relleno" style="width:' + ancho + '%;background:' + COLORES_GRAF[i % COLORES_GRAF.length] + '"></div></div></div>';
+  }).join('');
+  const filasTop = topOrg.map(o => '<tr><td>' + esc(o.org) + '</td><td>' + o.conf + '</td><td>' + (r.conf > 0 ? Math.round(o.conf / r.conf * 100) : 0) + '%</td></tr>').join('');
+  const now = new Date(), p2 = n => String(n).padStart(2, '0');
+  const fecha = p2(now.getDate()) + '/' + p2(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
+  const html = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Gráficos — Colombia\'s Pacific Musical Heritage</title>'
+    + '<style>body{font-family:Arial,sans-serif;color:#0a1d38;margin:40px}h1{font-size:22px;margin-bottom:4px}h2{font-size:18px;margin:36px 0 2px}.fecha,.universo{color:#5a6b82;font-size:13px;margin-bottom:14px}.wrap{display:flex;gap:36px;align-items:center;flex-wrap:wrap}table{border-collapse:collapse;font-size:15px}th,td{border:1px solid #c9d4e4;padding:8px 14px;text-align:left}th{background:#0a1d38;color:#fff}button{font:700 14px Arial,sans-serif;background:#0a1d38;color:#fff;border:none;border-radius:999px;padding:12px 22px;cursor:pointer;margin-top:28px}.barra{margin:10px 0;max-width:640px}.barra-etiq{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;gap:16px}.pista{background:#e6ecf5;border-radius:6px;height:16px}.relleno{height:16px;border-radius:6px}section{page-break-inside:avoid}@media print{button{display:none}}</style></head><body>'
+    + '<h1>Gráficos de asistentes — Colombia\'s Pacific Musical Heritage</h1><div class="fecha">Generado: ' + fecha + ' · Base total: ' + r.total + ' · Confirmados: ' + r.conf + '</div>'
+    + seccionGrafico('Género', 'Universo: confirmados', [
+      { etiqueta: 'Mujeres', valor: r.genero['Mujeres'], color: '#1d7a35' },
+      { etiqueta: 'Hombres', valor: r.genero['Hombres'], color: '#0a1d38' },
+      { etiqueta: 'Sin determinar', valor: r.genero['Sin determinar'], color: '#e0a800' }])
+    + seccionGrafico('Sector', 'Universo: confirmados (según tipo de organización)', [
+      { etiqueta: 'Público', valor: r.sector['Público'] },
+      { etiqueta: 'Privado', valor: r.sector['Privado'] },
+      { etiqueta: 'Academia', valor: r.sector['Academia'] },
+      { etiqueta: 'Think Tank', valor: r.sector['Think Tank'] },
+      { etiqueta: 'ONG', valor: r.sector['ONG'] },
+      { etiqueta: 'Sin clasificar', valor: r.sector['Otro'] }])
+    + seccionGrafico('Organizaciones del gobierno de EE. UU. por entidad', 'Universo: confirmados de organizaciones del gobierno de EE. UU.', usPartes)
+    + seccionGrafico('Confirmados por grupo', 'Universo: confirmados', r.porGrupo.filter(x => x.conf > 0).map(x => ({ etiqueta: x.name, valor: x.conf })))
+    + seccionGrafico('Estado de confirmación', 'Universo: base total de invitados', [
+      { etiqueta: 'Confirmados', valor: r.conf, color: '#1d7a35' },
+      { etiqueta: 'Pendientes', valor: r.pend, color: '#e0a800' },
+      { etiqueta: 'Cancelados', valor: r.canc, color: '#b03a2e' },
+      { etiqueta: 'Delegaron', valor: r.deleg, color: '#5d6d7e' }])
+    + '<section><h2>Top organizaciones con más confirmados</h2><div class="universo">Universo: confirmados · % sobre el total de confirmados (' + r.conf + ')</div>'
+    + barras + '<table style="margin-top:16px"><tr><th>Organización</th><th>Confirmados</th><th>%</th></tr>' + filasTop + '</table></section>'
+    + '<button onclick="window.print()">Imprimir / guardar PDF</button></body></html>';
+  const w = window.open('', '_blank');
+  if (!w) { alert('El navegador bloqueó la ventana de gráficos. Permite ventanas emergentes e inténtalo de nuevo.'); return; }
+  w.document.write(html);
+  w.document.close();
 }
 
 // ---------- Acciones ----------
