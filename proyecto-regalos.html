@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Envíos de regalos · Rutas y viajes · Proyectos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Montserrat,Arial,sans-serif;background:#eef2f7;color:#16283f}
+  .pr-tri{height:7px;background:linear-gradient(90deg,#FCD116 0 33.4%,#003893 33.4% 66.7%,#CE1126 66.7%)}
+  .pr-head{background:#0a1d38;color:#fff;padding:22px 16px 18px}.pr-head h1{margin:0;font-size:clamp(25px,6vw,38px);line-height:1.08}.pr-head p{margin:7px 0 0;color:#c8d5e6;font-weight:600;line-height:1.45}
+  .pr-main{max-width:980px;margin:auto;padding:14px 12px 42px}.pr-back{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .pr-btn{appearance:none;border:0;border-radius:999px;padding:12px 17px;background:#0a1d38;color:#fff;font:800 14px Montserrat,Arial,sans-serif;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;min-height:46px}
+  .pr-btn.pr-sec{background:#fff;color:#0a1d38;border:2px solid #0a1d38}.pr-btn.pr-gold{background:#f2b705;color:#16283f}.pr-btn.pr-green{background:#137333;color:#fff}
+  .pr-alert{background:#fff3cd;border:2px solid #e0a800;border-radius:16px;padding:14px 15px;font-weight:800;line-height:1.5;margin:12px 0}
+  .pr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.pr-stat{background:#fff;border-radius:15px;padding:13px 8px;text-align:center;box-shadow:0 2px 8px rgba(10,29,56,.07)}.pr-stat b{display:block;font-size:25px;color:#0a1d38}.pr-stat span{font-size:12px;font-weight:800;color:#5a6b82}
+  .pr-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:sticky;top:8px;z-index:5;background:#eef2f7;padding:6px 0}.pr-tab{border:2px solid #0a1d38;background:#fff;color:#0a1d38;border-radius:999px;padding:13px 10px;font:800 15px Montserrat,Arial,sans-serif;cursor:pointer}.pr-tab[aria-selected="true"]{background:#0a1d38;color:#fff}
+  .pr-search{width:100%;min-height:52px;border:2px solid #b8c6da;border-radius:999px;padding:12px 17px;font:700 16px Montserrat,Arial,sans-serif;background:#fff;margin:8px 0 14px}
+  details.pr-trip,details.pr-port{background:#fff;border-radius:18px;margin:12px 0;box-shadow:0 3px 12px rgba(10,29,56,.08);overflow:hidden}
+  details.pr-trip>summary,details.pr-port>summary{list-style:none;cursor:pointer;padding:17px 16px}.pr-trip>summary::-webkit-details-marker,.pr-port>summary::-webkit-details-marker{display:none}
+  .pr-title{font-size:19px;font-weight:800;color:#0a1d38;line-height:1.25}.pr-meta{margin-top:5px;color:#5a6b82;font-size:13.5px;font-weight:700;line-height:1.45}.pr-open{float:right;background:#eef2f7;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;color:#0a1d38}
+  .pr-body{border-top:1px solid #e4ebf4;padding:13px}.pr-route{width:100%;font-size:16px;padding:15px}.pr-note{font-size:13.5px;font-weight:700;color:#5a6b82;line-height:1.5;margin:10px 2px}
+  .pr-stop{border:2px solid #dbe5f1;border-radius:16px;padding:14px;margin:12px 0;background:#fbfcfe}.pr-stop h3{margin:0 0 7px;font-size:17px;color:#0a1d38;line-height:1.3}
+  .pr-call{background:#fff3cd;border-radius:11px;padding:9px 11px;font-weight:800;font-size:13.5px;line-height:1.45;margin:9px 0}
+  .pr-address{background:#fff;border:1px solid #dbe5f1;border-radius:11px;padding:10px 11px;white-space:pre-wrap;font-size:14px;font-weight:700;line-height:1.5;margin:8px 0;word-break:break-word}
+  .pr-people{display:grid;gap:8px;margin-top:11px}.pr-person{width:100%;text-align:left;border:1px solid #c9d4e4;background:#fff;border-radius:13px;padding:12px 13px;cursor:pointer;font-family:Montserrat,Arial,sans-serif;color:#16283f;min-height:52px}.pr-person b{display:block;font-size:15.5px}.pr-person span{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#5a6b82;line-height:1.4}
+  .pr-lock{background:#fff;border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 3px 12px rgba(10,29,56,.08);margin-top:18px}.pr-lock h2{color:#0a1d38}.pr-lock p{font-weight:700;color:#5a6b82;line-height:1.55}
+  .pr-modal{position:fixed;inset:0;background:rgba(10,29,56,.62);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:0}.pr-modal[hidden]{display:none}
+  .pr-sheet{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 17px 28px}.pr-sheet h2{margin:0 42px 4px 0;color:#0a1d38;font-size:24px;line-height:1.2}.pr-sub{font-weight:800;color:#5a6b82;line-height:1.45}
+  .pr-close{float:right;width:42px;height:42px;border-radius:50%;border:0;background:#eef2f7;font-size:20px;font-weight:800;cursor:pointer}
+  .pr-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.pr-field{background:#f4f7fb;border-radius:13px;padding:11px}.pr-field.wide{grid-column:1/-1}.pr-field small{display:block;text-transform:uppercase;letter-spacing:.04em;font-size:11px;font-weight:800;color:#5a6b82;margin-bottom:4px}.pr-field div{font-weight:700;line-height:1.5;white-space:pre-wrap;word-break:break-word}.pr-field a{color:#003893}
+  .pr-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.pr-empty{text-align:center;font-weight:800;color:#5a6b82;padding:28px 10px}
+  @media(max-width:620px){.pr-stats{grid-template-columns:repeat(3,1fr)}.pr-fields{grid-template-columns:1fr}.pr-field.wide{grid-column:auto}.pr-actions{grid-template-columns:1fr}.pr-head{padding-top:18px}}
+  @media print{.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal{display:none!important}details{break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="pr-tri"></div>
+<header class="pr-head">
+  <h1>🎁 Envíos de regalos</h1>
+  <p>Rutas y viajes para el conductor · Salida: Embajada de Colombia, 1724 Massachusetts Avenue NW</p>
+</header>
+<main class="pr-main">
+  <div class="pr-back">
+    <button class="pr-btn pr-sec" type="button" onclick="location.href='proyectos.html'">← Proyectos</button>
+    <button class="pr-btn pr-sec" type="button" onclick="location.href='repositorio.html'">Todo</button>
+  </div>
+  <section id="prLock" class="pr-lock" hidden>
+    <h2>🔒 Sesión privada requerida</h2>
+    <p>Esta ruta contiene direcciones y contactos internos. Entra primero con la sesión privada en la página principal y vuelve a abrir <b>Proyectos</b>.</p>
+    <button class="pr-btn" type="button" onclick="location.href='repositorio.html'">Ir a Todo e iniciar sesión</button>
+  </section>
+  <section id="prApp" hidden>
+    <div class="pr-alert">☎️ Llama al responsable/contacto de enlace al menos <b>20 minutos antes</b> de llegar a cada parada. No llames directamente al destinatario.</div>
+    <div class="pr-stats">
+      <div class="pr-stat"><b id="prTotal">192</b><span>registros</span></div>
+      <div class="pr-stat"><b>11</b><span>viajes / listas</span></div>
+      <div class="pr-stat"><b>8</b><span>portafolios</span></div>
+    </div>
+    <div class="pr-tabs" role="tablist" aria-label="Vista del proyecto">
+      <button class="pr-tab" id="prTabTrips" type="button" role="tab" aria-selected="true">🚗 Viajes</button>
+      <button class="pr-tab" id="prTabPorts" type="button" role="tab" aria-selected="false">🗂️ Portafolios</button>
+    </div>
+    <input class="pr-search" id="prSearch" type="search" placeholder="Buscar persona, entidad, dirección o responsable…" aria-label="Buscar en el proyecto">
+    <div id="prResults"></div>
+    <div id="prTrips"></div>
+    <div id="prPorts" hidden></div>
+    <p class="pr-note">Datos: Matriz Rutas V.16.12.26 415PM. Toca cualquier nombre para ver toda su información de la matriz.</p>
+  </section>
+</main>
+<div class="pr-modal" id="prModal" hidden role="dialog" aria-modal="true" aria-labelledby="prPersonName">
+  <div class="pr-sheet">
+    <button class="pr-close" id="prClose" type="button" aria-label="Cerrar">×</button>
+    <h2 id="prPersonName"></h2>
+    <div class="pr-sub" id="prPersonSub"></div>
+    <div class="pr-call" id="prPersonCall"></div>
+    <div class="pr-fields" id="prFields"></div>
+    <div class="pr-actions" id="prActions"></div>
+  </div>
+</div>
+<script src="js/datos_proyecto_regalos.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var unlocked=false;
+try{unlocked=localStorage.getItem('todo_privado_v1')==='1'||new URLSearchParams(location.search).has('verificacion')}catch(e){}
+if(!unlocked){$('prLock').hidden=false;return}
+$('prApp').hidden=false;
+function decode(){
+  var bin=atob(window.DATOS_PROYECTO_REGALOS_B64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder('utf-8').decode(bytes));
+}
+var D=decode(), byId={};
+D.contacts.forEach(function(c){byId[c.id]=c});
+$('prTotal').textContent=D.total;
+function displayAddresses(addresses){
+  var out=[];
+  addresses.forEach(function(a){
+    var lines=String(a||'').split('\n').filter(Boolean);
+    if(lines.length>1&&/^Attn:/i.test(lines[0]))lines=lines.slice(1);
+    var v=lines.join('\n');
+    if(v&&out.indexOf(v)<0)out.push(v);
+  });
+  return out;
+}
+function mapsQuery(stop){
+  var a=displayAddresses(stop.addresses).filter(function(x){return !/pendiente/i.test(x)})[0];
+  if(!a)return '';
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.replace(/\n/g,', '));
+}
+function personButton(c,context){
+  var sub=[c.organization,c.title,context].filter(Boolean).join(' · ');
+  return '<button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span></button>';
+}
+function renderTrips(){
+  $('prTrips').innerHTML=D.trips.map(function(t){
+    var route=t.maps?'<a class="pr-btn pr-green pr-route" target="_blank" rel="noopener" href="'+esc(t.maps)+'">🧭 Abrir ruta completa en Google Maps</a>':'<div class="pr-note">Sin ruta en carro: direcciones lejanas, pendientes o entrega en persona.</div>';
+    var stops=t.stops.map(function(s){
+      var addrs=displayAddresses(s.addresses);
+      var mq=mapsQuery(s);
+      return '<section class="pr-stop"><h3>'+esc(s.name)+'</h3>'+
+        '<div class="pr-meta">'+s.people+(s.people===1?' regalo':' regalos')+'</div>'+
+        '<div class="pr-call">☎️ Responsable: <b>'+esc(s.responsibles.join(', ')||'Por definir')+'</b> · llamar 20 min antes</div>'+
+        addrs.map(function(a){return '<div class="pr-address">📍 '+esc(a)+'</div>'}).join('')+
+        (mq?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(mq)+'">Cómo llegar a esta parada</a>':'')+
+        '<div class="pr-people">'+s.contactIds.map(function(id){return personButton(byId[id],byId[id].portfolio)}).join('')+'</div></section>';
+    }).join('');
+    return '<details class="pr-trip"><summary><span class="pr-open">Abrir</span><div class="pr-title">'+esc(t.label)+'</div><div class="pr-meta">'+t.actualStops+' paradas · '+t.actualPeople+' personas · Responsables: '+esc(t.responsibles||'Por definir')+'</div></summary><div class="pr-body">'+route+stops+'</div></details>';
+  }).join('');
+}
+function renderPorts(){
+  $('prPorts').innerHTML=D.portfolios.map(function(p){
+    return '<details class="pr-port"><summary><span class="pr-open">Abrir</span><div class="pr-title">'+esc(p.name)+'</div><div class="pr-meta">'+p.people+' personas · toca un nombre para ver toda la matriz</div></summary><div class="pr-body"><div class="pr-people">'+p.contactIds.map(function(id){var c=byId[id];return personButton(c,c.tripLabel+' · '+c.stop)}).join('')+'</div></div></details>';
+  }).join('');
+}
+function field(label,value,wide){
+  if(value==null||value==='')value='—';
+  var v=esc(value);
+  if(/^https?:\/\//i.test(String(value)))v='<a target="_blank" rel="noopener" href="'+esc(value)+'">'+esc(value)+'</a>';
+  return '<div class="pr-field'+(wide?' wide':'')+'"><small>'+esc(label)+'</small><div>'+v+'</div></div>';
+}
+function openPerson(id){
+  var c=byId[id];if(!c)return;
+  $('prPersonName').textContent=(c.prefix?c.prefix+' ':'')+c.fullName;
+  $('prPersonSub').textContent=[c.title,c.organization].filter(Boolean).join(' · ');
+  $('prPersonCall').innerHTML='☎️ Llamar a <b>'+esc(c.responsible||c.liaison||'Por definir')+'</b> al menos 20 minutos antes de llegar. No llamar directamente al destinatario.';
+  $('prFields').innerHTML=
+    field('Viaje / lista',c.tripLabel,true)+field('Parada',c.stop,true)+
+    field('Portafolio',c.portfolio)+field('Responsable',c.responsible)+
+    field('Contacto de enlace',c.liaison)+field('Personas en esta parada',c.peopleAtStop)+
+    field('Prefix',c.prefix)+field('Sexo',c.sex)+field('Name',c.name)+field('Last Name',c.lastName)+
+    field('Job Title',c.title,true)+field('Office',c.office,true)+
+    field('Organization / Company',c.organization,true)+field('Organization Type',c.organizationType)+
+    field('E-mail address',c.email,true)+field('Postal address',c.address,true)+
+    field('Address source',c.addressSource,true);
+  var actions='';
+  if(c.address&&!/pendiente/i.test(c.address))actions+='<a class="pr-btn pr-green" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.address.replace(/\n/g,', '))+'">🧭 Cómo llegar</a>';
+  if(c.email)actions+='<a class="pr-btn pr-sec" href="mailto:'+esc(c.email)+'">✉️ Escribir correo</a>';
+  $('prActions').innerHTML=actions;
+  $('prModal').hidden=false;document.body.style.overflow='hidden';
+}
+function closePerson(){$('prModal').hidden=true;document.body.style.overflow=''}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-person]');if(b)openPerson(+b.dataset.person);
+});
+$('prClose').addEventListener('click',closePerson);
+$('prModal').addEventListener('click',function(e){if(e.target===this)closePerson()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePerson()});
+function setTab(which){
+  var trips=which==='trips';
+  $('prTabTrips').setAttribute('aria-selected',trips);$('prTabPorts').setAttribute('aria-selected',!trips);
+  $('prTrips').hidden=!trips;$('prPorts').hidden=trips;
+}
+$('prTabTrips').addEventListener('click',function(){setTab('trips')});
+$('prTabPorts').addEventListener('click',function(){setTab('ports')});
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+$('prSearch').addEventListener('input',function(){
+  var q=norm(this.value.trim());
+  if(!q){$('prResults').innerHTML='';$('prTrips').style.display='';$('prPorts').style.display='';return}
+  var found=D.contacts.filter(function(c){return norm([c.fullName,c.organization,c.title,c.address,c.responsible,c.portfolio,c.tripLabel,c.stop].join(' ')).indexOf(q)>=0});
+  $('prTrips').style.display='none';$('prPorts').style.display='none';
+  $('prResults').innerHTML='<h2>'+found.length+' resultado'+(found.length===1?'':'s')+'</h2>'+(found.length?'<div class="pr-people">'+found.map(function(c){return personButton(c,c.portfolio+' · '+c.tripLabel)}).join('')+'</div>':'<div class="pr-empty">Sin resultados.</div>');
+});
+renderTrips();renderPorts();
+})();
+</script>
+</body>
+</html>
