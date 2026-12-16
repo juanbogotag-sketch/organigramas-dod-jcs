@@ -736,3 +736,33 @@ PERFILES_EX.push(
  "en": "Kyle Schaffner appears in the event record as a guest linked to the United States Coast Guard. The Surface Navy Association identifies him as a Coast Guard commander and events chair of its Anacostia Douglas Munro chapter in Washington. No public official biography with his education, assignments, or current Coast Guard post was located, so this entry is limited to his verifiable rank and institutional affiliation."
 }
 );
+// Parche preparado 16 dic 2026 — base regalos Navidad: faltantes en organigrama/Repositorio.
+// Agregar al final de js/datos_foro_ejecutivo.js. NO publicado: token GitHub 401 Bad credentials.
+PERFILES_EX.push(
+{
+"id": "chuku",
+"cat": "ejecutivo",
+"name": "Ikechi N. Chuku",
+"fn": "Ikechi N.",
+"ln": "Chuku",
+"title": "Executive Assistant, Office of Foreign Operations",
+"title_es": "Asistente ejecutivo, Oficina de Operaciones Extranjeras",
+"orgId": "dea",
+"org": "Drug Enforcement Administration (DEA)",
+"dep": "Office of Foreign Operations",
+"es": "Ikechi N. Chuku, conocido como Ikey Chuku, se desempeña como asistente ejecutivo en la Oficina de Operaciones Extranjeras de la Administración para el Control de Drogas de los Estados Unidos. Inició su carrera en la aplicación de la ley en 2006 como oficial de libertad condicional y libertad vigilada de adultos en Filadelfia, donde trabajó con la policía local, la fiscalía distrital y jueces del Tribunal de Causas Comunes. En 2010 ingresó como agente especial a la agencia federal y, tras graduarse de su academia de formación básica, sirvió brevemente en la División de Filadelfia antes de ser asignado a la frontera suroeste, en la División de El Paso, Texas.\n\nEn El Paso trabajó en operaciones encubiertas, investigaciones financieras y de conspiración de drogas, interceptaciones autorizadas judicialmente, casos de respuesta en puestos de control e interdicción, manejo de fuentes confidenciales e investigaciones conjuntas nacionales y extranjeras contra organizaciones de narcotráfico y lavado de dinero vinculadas a carteles mexicanos en el corredor El Paso-Ciudad Juárez. En 2017 fue reasignado a la oficina de la agencia en Ciudad de Panamá, en la Embajada de los Estados Unidos, y en 2021 ascendió a supervisor, coordinando agentes que enlazaban y apoyaban operaciones antinarcóticos con autoridades panameñas.",
+"en": "Ikechi N. Chuku, known as Ikey Chuku, serves as Executive Assistant in the Office of Foreign Operations of the United States Drug Enforcement Administration (DEA). He began his law-enforcement career in 2006 as an adult probation and parole officer in Philadelphia, where he worked with local police, the district attorney's office and judges of the Court of Common Pleas. In 2010 he joined the federal agency as a special agent and, after graduating from its basic agent training academy, served briefly in the Philadelphia Division before being assigned to the southwest border, in the El Paso Division in Texas.\n\nIn El Paso he worked undercover operations, complex financial and drug-conspiracy investigations, court-authorized wiretap investigations, checkpoint-response and interdiction cases, confidential-source handling, and joint domestic and foreign investigations against drug-trafficking and money-laundering organizations tied to Mexican cartels in the El Paso-Ciudad Juarez corridor. In 2017 he was reassigned to the agency's Panama City Country Office, at the United States Embassy, and in 2021 he was promoted to supervisor, coordinating agents who liaised with and supported counternarcotics operations alongside Panamanian authorities."
+},
+{
+"id": "walker-benjamin",
+"cat": "ejecutivo",
+"name": "Benjamin Walker",
+"fn": "Benjamin",
+"ln": "Walker",
+"title": "Section Chief, International Operations Division",
+"title_es": "Jefe de Sección, División de Operaciones Internacionales",
+"orgId": "fbi",
+"org": "Federal Bureau of Investigation (FBI)",
+"dep": "International Operations Division"
+}
+);
