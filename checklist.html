@@ -68,6 +68,12 @@
   .invitado.llego .nombre { color: #146c3c; }
   .invitado .org { font-size: 12.5px; color: #5a6b82; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .invitado .hora { font-size: 11.5px; font-weight: 800; color: #1e9e5a; white-space: nowrap; }
+  /* Caucus Hispánico: fotos mucho más grandes para reconocer en puerta */
+  body.caucus .invitado { gap: 16px; padding: 14px; }
+  body.caucus .invitado .foto { width: clamp(104px, 30vw, 144px); height: clamp(104px, 30vw, 144px); border-radius: 18px; }
+  body.caucus .invitado .nombre { font-size: clamp(18px, 5vw, 22px); line-height: 1.2; }
+  body.caucus .invitado .org { font-size: 14px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; margin-top: 4px; }
+  body.caucus .invitado .check { width: 42px; height: 42px; font-size: 23px; }
   .extra { display: flex; align-items: center; gap: 10px; background: #fff8e1; border: 1.5px solid #f0d48a; border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; }
   .extra .quien { flex: 1; min-width: 0; }
   .extra .nombre { font-weight: 700; font-size: 15px; color: #0a1d38; }
@@ -175,6 +181,7 @@ const EVENTOS_CHECKLIST = {
 };
 const EVENTO = EVENTOS_CHECKLIST[new URLSearchParams(location.search).get('evento')] || EVENTOS_CHECKLIST['clases-salsa'];
 const EVENTO_KEY = new URLSearchParams(location.search).get('evento') in EVENTOS_CHECKLIST ? new URLSearchParams(location.search).get('evento') : 'clases-salsa';
+if (EVENTO_KEY === 'caucus-hispanico') document.body.classList.add('caucus');
 document.title = EVENTO.nombre + ' — Control de asistencia';
 document.getElementById('evTitulo').textContent = EVENTO.nombre;
 let INVITADOS = [];
