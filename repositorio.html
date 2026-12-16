@@ -44,7 +44,7 @@
     <button type="button" id="btnLangMain" class="langswitch-main" role="switch" aria-checked="false" aria-label="Idioma / Language: Español / English"><span class="msw-lab msw-es">ES</span><span class="msw-track"><span class="msw-knob"></span></span><span class="msw-lab msw-en">EN</span></button>
     <h1>Todo</h1>
     <p class="emb" id="pgEmb">Embajada de Colombia en Estados Unidos</p>
-    <p id="subtitle">Perfiles · Eventos · Publicaciones</p>
+    <p id="subtitle">Perfiles · Eventos · Publicaciones · Proyectos</p>
     <!-- Botón de inicio de sesión (23 nov 2026, orden de Juan): abre la
          puerta privada de Eventos y Publicaciones. Símbolo de persona
          (identificación), sin emoji. -->
@@ -101,6 +101,11 @@
           <span class="tlab" id="tPubL">Publicaciones</span>
           <span class="tsub" id="tPubS">Documentos e informes de la Embajada</span>
         </button>
+        <button id="tileProyectos" type="button" class="tile tile-main">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18h20l5 6h23v28H8z"/><path d="M8 24h48"/></svg>
+          <span class="tlab" id="tProyL">Proyectos</span>
+          <span class="tsub" id="tProyS">Envíos de regalos · rutas y viajes</span>
+        </button>
       </div>
       <!-- Botón «Alianzas» (30 nov 2026, orden de Juan; rediseño 30 nov 2026
            ~11:47 EST): barra ancha y baja DEBAJO de los botones principales,
@@ -142,6 +147,9 @@
       </div>
       <div id="publicacionesView" class="panelView" hidden>
         <iframe id="framePublicaciones" title="Publicaciones" src="publicaciones.html"></iframe>
+      </div>
+      <div id="proyectosView" class="panelView" hidden>
+        <iframe id="frameProyectos" title="Proyectos" src="proyectos.html?v=1"></iframe>
       </div>
       <div id="informesView" class="panelView" hidden>
         <iframe id="frameInformes" title="Fact Sheets" src="informes.html?v=15"></iframe>
@@ -503,7 +511,7 @@
   <script src="js/datos_foro_otros.js?v=16"></script>
   <script src="js/datos_foro_otros2.js?v=1"></script>
   <script src="js/logo.js"></script>
-  <script src="js/repositorio.js?v=110"></script>
+  <script src="js/repositorio.js?v=111"></script>
   <script src="js/importar-invitados.js?v=4"></script>
 
 <script>
