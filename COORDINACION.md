@@ -543,3 +543,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 17 dic 2026 ~09:42 EST — Monaguillo EN CURSO: actualizar proyecto Envíos de regalos, portafolio Cooperación Educación y Cultura con matriz recortada de Paulo (20), sincronizar matrices/paquete; publicar datos limpios sin correos ni dirección de casa. Orden de Juan Pablo.
 
 - 17 dic 2026 ~09:47 EST — Monaguillo PUBLICADO: proyecto Envíos de regalos actualizado con recorte Paulo Cooperación Educación y Cultura 33->20 (14 fuera, Cordell Carter nuevo en Viaje 2), total 192->179; matrices/paquete V.17.12.26 945AM sincronizados. Datos web limpios sin correos/fuente ni dirección de casa de Nancy (solo Manassas), datos v2, node --check OK, repo byte-idéntico, Pages built y JS en vivo verificado 179.
+
+- 17 dic 2026 ~14:12 EST — Monaguillo EN CURSO: subir a proyecto Envíos de regalos las rutas por Grupo A (Viajes 1-2-3) y Grupo B (Viajes 4-5-6) con labels PDF por grupo; sin correos ni dirección de casa (no subir labels completos/Ruta Víctor con casa de Nancy). Orden de Juan Pablo.
