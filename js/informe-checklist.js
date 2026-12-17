@@ -248,9 +248,9 @@ function generarInformeChecklist(opts) {
     + '.t b{display:block;font-size:30px;color:' + NAVY + '}.t span{font-size:12px;color:#6b675f}.t.oro b{color:' + GOLD + '}'
     + 'h2{color:' + NAVY + ';font-size:18px;margin:28px 0 6px}.nota{color:#6b675f;font-size:13px;margin:0 0 10px}'
     + '.card{background:#fff;border:1px solid #ddd6c9;border-radius:14px;padding:18px;margin:10px 0}'
-    + '.fila{display:flex;align-items:center;gap:10px;margin:9px 0}.et{width:250px;font-size:13px;text-align:right}'
-    + '.barra{flex:1;background:#eee9df;border-radius:6px;height:22px;overflow:hidden}.relleno{height:100%;border-radius:6px}'
-    + '.num{width:64px;font-weight:600;font-size:14px}.svg{width:100%;height:auto}.svg .v{font-size:12px;font-weight:600;fill:' + NAVY + '}'
+    + '.fila{display:flex;align-items:center;gap:10px;margin:9px 0;width:100%}.et{width:250px;flex:0 1 250px;min-width:0;font-size:13px;text-align:right;overflow-wrap:anywhere}'
+    + '.barra{flex:1 1 auto;min-width:0;width:100%;background:#eee9df;border-radius:6px;height:22px;overflow:hidden}.relleno{height:100%;border-radius:6px}'
+    + '.num{width:64px;flex:none;font-weight:600;font-size:14px}.svg{display:block;width:100%;max-width:100%;height:auto}.svg .v{font-size:12px;font-weight:600;fill:' + NAVY + '}'
     + '.svg .e{font-size:11px;fill:#6b675f}ul{margin:6px 0;padding-left:20px;font-size:14px}li{margin:4px 0}'
     + 'footer{color:#6b675f;font-size:12px;border-top:1px solid #ddd6c9;margin-top:30px;padding-top:12px;line-height:1.6}'
     + '.destacado{font-size:15px;line-height:1.6}.destacado b{color:' + NAVY + '}'
@@ -262,6 +262,7 @@ function generarInformeChecklist(opts) {
     + '.leg .sw{width:16px;height:16px;border-radius:4px;flex:none}'
     + '.leg .lt{flex:1}.leg b{color:' + NAVY + '}'
     + '.btnPdf{position:fixed;right:16px;bottom:16px;z-index:50;background:' + NAVY + ';color:#fff;border:0;border-radius:999px;padding:13px 20px;font:700 14px Montserrat,Arial,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.3)}'
+    + '@media(max-width:640px){.wrap{padding:16px 12px 36px}.card{padding:14px}.fila{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"et num" "barra barra";gap:6px 10px;margin:14px 0}.et{grid-area:et;width:auto;flex:none;text-align:left;font-weight:600}.barra{grid-area:barra;width:100%;height:24px}.num{grid-area:num;width:auto;text-align:right}.torta{flex-direction:column;gap:14px}.svgTorta{width:min(220px,80vw);height:auto}.leyenda{width:100%;min-width:0}}'
     + '@media print{.no-print{display:none!important}body{background:#fff}}</style>';
 
   let html = '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
