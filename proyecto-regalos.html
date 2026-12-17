@@ -34,6 +34,18 @@
   .pr-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.pr-field{background:#f4f7fb;border-radius:13px;padding:11px}.pr-field.wide{grid-column:1/-1}.pr-field small{display:block;text-transform:uppercase;letter-spacing:.04em;font-size:11px;font-weight:800;color:#5a6b82;margin-bottom:4px}.pr-field div{font-weight:700;line-height:1.5;white-space:pre-wrap;word-break:break-word}.pr-field a{color:#003893}
   .pr-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.pr-empty{text-align:center;font-weight:800;color:#5a6b82;padding:28px 10px}
 
+  .pr-delivery-panel{background:#fff;border:2px solid #137333;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 3px 12px rgba(10,29,56,.08)}
+  .pr-delivery-panel h2{margin:0 0 5px;color:#0a1d38;font-size:20px}.pr-delivery-count{font-size:17px;font-weight:800;color:#137333;line-height:1.45}
+  .pr-delivery-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.pr-delivery-actions .pr-btn{width:100%}
+  .pr-delivery-status{margin-top:9px;font-size:13px;font-weight:800;color:#137333;min-height:18px;line-height:1.45}
+  .pr-person-wrap{display:grid;gap:0}.pr-delivered-btn{width:100%;border:2px solid #137333;background:#e8f5e9;color:#0b4d24;border-radius:13px 13px 0 0;padding:11px 12px;font:800 14.5px Montserrat,Arial,sans-serif;cursor:pointer;min-height:48px}
+  .pr-delivered-btn.is-delivered{background:#ffff00;border-color:#b8860b;color:#16283f;box-shadow:inset 0 0 0 2px rgba(184,134,11,.25)}
+  .pr-person-wrap .pr-person{border-radius:0 0 13px 13px;border-top:0}
+  .pr-person.is-delivered{background:#ffff00!important;border-color:#b8860b!important;color:#16283f}
+  .pr-stop-delivered-btn{width:100%;margin:10px 0 2px;border:2px solid #137333;background:#137333;color:#fff;border-radius:13px;padding:13px 12px;font:800 15px Montserrat,Arial,sans-serif;cursor:pointer;min-height:52px}
+  .pr-stop-delivered-btn.is-delivered{background:#ffff00;border-color:#b8860b;color:#16283f}
+  .pr-stop.is-delivered{background:#ffffcc;border-color:#d4a017;box-shadow:0 0 0 3px rgba(255,255,0,.45)}
+  .pr-stop.is-partial{border-color:#e0a800}
   .pr-note-btn{width:100%;margin-top:11px;border:2px solid #b8c6da;background:#fff;color:#0a1d38;border-radius:13px;padding:12px;font:800 15px Montserrat,Arial,sans-serif;cursor:pointer;min-height:50px}
   .pr-note-btn.pr-has-note{background:#f2b705;border-color:#b8860b;color:#16283f;box-shadow:0 0 0 3px rgba(242,183,5,.35)}
   .pr-note-preview{margin-top:9px;background:#fff8db;border:1.5px solid #e0a800;border-radius:11px;padding:10px 11px;font-weight:700;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
@@ -43,8 +55,8 @@
   .pr-chip{border:2px solid #0a1d38;background:#eef2f7;color:#0a1d38;border-radius:999px;padding:9px 13px;font:800 13.5px Montserrat,Arial,sans-serif;cursor:pointer;min-height:42px}
   .pr-note-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .pr-note-status{margin-top:8px;font-size:13px;font-weight:800;color:#137333;min-height:18px}
-  @media(max-width:620px){.pr-groups{grid-template-columns:1fr}.pr-stats{grid-template-columns:repeat(3,1fr)}.pr-fields{grid-template-columns:1fr}.pr-field.wide{grid-column:auto}.pr-actions{grid-template-columns:1fr}.pr-head{padding-top:18px}}
-  @media print{.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions{display:none!important}details{break-inside:avoid}body{background:#fff}}
+  @media(max-width:620px){.pr-delivery-actions{grid-template-columns:1fr}.pr-groups{grid-template-columns:1fr}.pr-stats{grid-template-columns:repeat(3,1fr)}.pr-fields{grid-template-columns:1fr}.pr-field.wide{grid-column:auto}.pr-actions{grid-template-columns:1fr}.pr-head{padding-top:18px}}
+  @media print{.pr-delivered-btn,.pr-stop-delivered-btn,.pr-delivery-panel,.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions{display:none!important}details{break-inside:avoid}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -70,6 +82,16 @@
       <div class="pr-stat"><b>11</b><span>viajes / listas</span></div>
       <div class="pr-stat"><b>8</b><span>portafolios</span></div>
     </div>
+    <section class="pr-delivery-panel" aria-label="Control de entregas">
+      <h2>✅ Control de entregas</h2>
+      <div class="pr-delivery-count" id="prDeliveryCount">Cargando entregados…</div>
+      <div class="pr-note">Marca cada contacto con el botón que va encima de su nombre, o marca toda una parada con el botón de la parada. Lo entregado se sincroniza entre celulares y, al descargar las matrices, toda su fila queda en <b>amarillo brillante</b>.</div>
+      <div class="pr-delivery-actions">
+        <button class="pr-btn pr-green" type="button" data-download-matrix="portafolios">⬇️ Matriz Portafolios actualizada</button>
+        <button class="pr-btn pr-green" type="button" data-download-matrix="rutas">⬇️ Matriz Rutas actualizada</button>
+      </div>
+      <div class="pr-delivery-status" id="prDeliveryStatus" role="status" aria-live="polite"></div>
+    </section>
     <section class="pr-groups" id="prGroups" aria-label="Grupos para repartir">
       <article class="pr-group">
         <h2>🅰️ Grupo A · Viajes 1–2–3</h2>
@@ -106,7 +128,7 @@
     <div id="prResults"></div>
     <div id="prTrips"></div>
     <div id="prPorts" hidden></div>
-    <p class="pr-note">Datos: Matriz Rutas V.17.12.26 945AM · Grupos A/B y labels V.17.12.26 205PM. Toca cualquier nombre para ver toda su información de la matriz.</p>
+    <p class="pr-note">Datos: Matriz Rutas V.17.12.26 945AM · Grupos A/B y labels V.17.12.26 205PM · Entregados sincronizados; matrices descargables con fila amarillo brillante. Toca cualquier nombre para ver toda su información de la matriz.</p>
   </section>
 </main>
 <div class="pr-modal" id="prModal" hidden role="dialog" aria-modal="true" aria-labelledby="prPersonName">
@@ -114,11 +136,13 @@
     <button class="pr-close" id="prClose" type="button" aria-label="Cerrar">×</button>
     <h2 id="prPersonName"></h2>
     <div class="pr-sub" id="prPersonSub"></div>
+    <div id="prPersonDelivered" style="margin-top:14px"></div>
     <div class="pr-call" id="prPersonCall"></div>
     <div class="pr-fields" id="prFields"></div>
     <div class="pr-actions" id="prActions"></div>
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script src="js/datos_proyecto_regalos.js?v=2"></script>
 <script>
 (function(){
@@ -154,7 +178,7 @@ function mapsQuery(stop){
 }
 function personButton(c,context){
   var sub=[c.organization,c.title,context].filter(Boolean).join(' · ');
-  return '<button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span></button>';
+  return '<div class="pr-person-wrap"><button type="button" class="pr-delivered-btn" data-delivered-contact="'+c.id+'" aria-pressed="false">⬜ Marcar entregado</button><button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span></button></div>';
 }
 function renderTrips(){
   $('prTrips').innerHTML=D.trips.map(function(t,ti){
@@ -163,8 +187,9 @@ function renderTrips(){
     var stops=t.stops.map(function(s,si){var nk='v'+ti+'-p'+si;
       var addrs=displayAddresses(s.addresses);
       var mq=mapsQuery(s);
-      return '<section class="pr-stop"><h3>'+esc(s.name)+'</h3>'+
+      return '<section class="pr-stop" data-stop-section="'+nk+'"><h3>'+esc(s.name)+'</h3>'+
         '<div class="pr-meta">'+s.people+(s.people===1?' regalo':' regalos')+'</div>'+
+        '<button type="button" class="pr-stop-delivered-btn" data-delivered-stop="'+nk+'" data-contact-ids="'+s.contactIds.join(',')+'" aria-pressed="false">⬜ Marcar parada como entregada ('+s.contactIds.length+')</button>'+
         '<div class="pr-call">☎️ Responsable: <b>'+esc(s.responsibles.join(', ')||'Por definir')+'</b> · llamar 20 min antes</div>'+
         addrs.map(function(a){return '<div class="pr-address">📍 '+esc(a)+'</div>'}).join('')+
         (mq?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(mq)+'">Cómo llegar a esta parada</a>':'')+
@@ -196,6 +221,7 @@ function openPerson(id){
   var c=byId[id];if(!c)return;
   $('prPersonName').textContent=(c.prefix?c.prefix+' ':'')+c.fullName;
   $('prPersonSub').textContent=[c.title,c.organization].filter(Boolean).join(' · ');
+  $('prPersonDelivered').innerHTML='<button type="button" class="pr-delivered-btn" data-delivered-contact="'+c.id+'" aria-pressed="false" style="border-radius:13px">⬜ Marcar entregado</button>';
   $('prPersonCall').innerHTML='☎️ Llamar a <b>'+esc(c.responsible||c.liaison||'Por definir')+'</b> al menos 20 minutos antes de llegar. No llamar directamente al destinatario.';
   $('prFields').innerHTML=
     field('Viaje / lista',c.tripLabel,true)+field('Parada',c.stop,true)+
@@ -210,7 +236,7 @@ function openPerson(id){
   if(c.address&&!/pendiente/i.test(c.address))actions+='<a class="pr-btn pr-green" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.address.replace(/\n/g,', '))+'">🧭 Cómo llegar</a>';
   if(c.email)actions+='<a class="pr-btn pr-sec" href="mailto:'+esc(c.email)+'">✉️ Escribir correo</a>';
   $('prActions').innerHTML=actions;
-  $('prModal').hidden=false;document.body.style.overflow='hidden';
+  $('prModal').hidden=false;document.body.style.overflow='hidden';paintDelivered();
 }
 function closePerson(){$('prModal').hidden=true;document.body.style.overflow=''}
 document.addEventListener('click',function(e){
@@ -238,8 +264,167 @@ $('prSearch').addEventListener('input',function(){
   if(!q){$('prResults').innerHTML='';$('prTrips').style.display='';$('prPorts').style.display='';$('prGroups').style.display='';return}
   var found=D.contacts.filter(function(c){return norm([c.fullName,c.organization,c.title,c.address,c.responsible,c.portfolio,c.tripLabel,c.stop].join(' ')).indexOf(q)>=0});
   $('prTrips').style.display='none';$('prPorts').style.display='none';$('prGroups').style.display='none';
-  $('prResults').innerHTML='<h2>'+found.length+' resultado'+(found.length===1?'':'s')+'</h2>'+(found.length?'<div class="pr-people">'+found.map(function(c){return personButton(c,c.portfolio+' · '+c.tripLabel)}).join('')+'</div>':'<div class="pr-empty">Sin resultados.</div>');
+  $('prResults').innerHTML='<h2>'+found.length+' resultado'+(found.length===1?'':'s')+'</h2>'+(found.length?'<div class="pr-people">'+found.map(function(c){return personButton(c,c.portfolio+' · '+c.tripLabel)}).join('')+'</div>':'<div class="pr-empty">Sin resultados.</div>');paintDelivered();
 });
+
+
+var DELIVERED={}, DELIVERED_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-entregados/entregados';
+var DEFAULT_DELIVERED_IDS=(D.trips[10]&&D.trips[10].stops[0])?D.trips[10].stops[0].contactIds.slice():[];
+DEFAULT_DELIVERED_IDS.forEach(function(id){DELIVERED[id]={entregado:true,ts:Date.UTC(2026,11,17,0,30),origen:'Cena Caucus Hispánico 16 dic 2026'}});
+try{var cachedDelivered=JSON.parse(localStorage.getItem('regalos_entregados_v1')||'{}');Object.keys(cachedDelivered).forEach(function(k){DELIVERED[k]=cachedDelivered[k]})}catch(e){}
+function isDelivered(id){return !!(DELIVERED[id]&&DELIVERED[id].entregado)}
+function deliveredCount(){return D.contacts.filter(function(c){return isDelivered(c.id)}).length}
+function cacheDelivered(){try{localStorage.setItem('regalos_entregados_v1',JSON.stringify(DELIVERED))}catch(e){}}
+function setDeliveryStatus(msg){var el=$('prDeliveryStatus');if(el)el.textContent=msg||''}
+function paintDelivered(){
+  document.querySelectorAll('[data-delivered-contact]').forEach(function(b){
+    var id=b.dataset.deliveredContact,yes=isDelivered(id);
+    b.classList.toggle('is-delivered',yes);b.setAttribute('aria-pressed',yes?'true':'false');
+    b.textContent=yes?'✅ Entregado · tocar para desmarcar':'⬜ Marcar entregado';
+  });
+  document.querySelectorAll('[data-person]').forEach(function(b){b.classList.toggle('is-delivered',isDelivered(b.dataset.person))});
+  document.querySelectorAll('[data-delivered-stop]').forEach(function(b){
+    var ids=b.dataset.contactIds.split(',').filter(Boolean),done=ids.filter(isDelivered).length,all=ids.length>0&&done===ids.length;
+    b.classList.toggle('is-delivered',all);b.setAttribute('aria-pressed',all?'true':'false');
+    b.textContent=all?('✅ Parada entregada ('+done+'/'+ids.length+') · tocar para desmarcar todos'):('⬜ Marcar parada como entregada ('+done+'/'+ids.length+')');
+    var sec=document.querySelector('[data-stop-section="'+b.dataset.deliveredStop+'"]');
+    if(sec){sec.classList.toggle('is-delivered',all);sec.classList.toggle('is-partial',done>0&&!all)}
+  });
+  var n=deliveredCount(),el=$('prDeliveryCount');
+  if(el)el.textContent='✅ '+n+' entregados · ⬜ '+(D.total-n)+' pendientes · '+D.total+' en total';
+}
+function saveDelivered(ids,value){
+  var now=Date.now();
+  ids.forEach(function(id){DELIVERED[id]={entregado:!!value,ts:now}});
+  cacheDelivered();paintDelivered();
+  setDeliveryStatus(value?'Guardando entregado y sincronizando…':'Desmarcando y sincronizando…');
+  var reqs=ids.map(function(id){
+    return fetch(DELIVERED_URL+'/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(DELIVERED[id])}).then(function(r){if(!r.ok)throw new Error('sync')});
+  });
+  return Promise.all(reqs).then(function(){
+    setDeliveryStatus(value?'✅ Entregado guardado y sincronizado. Al descargar cualquiera de las matrices, la fila saldrá en amarillo brillante.':'✅ Marca retirada y sincronizada.');
+    return true;
+  }).catch(function(){
+    setDeliveryStatus('⚠️ Guardado en este celular; sin conexión para sincronizar todavía.');
+    return false;
+  });
+}
+function loadDelivered(){
+  return fetch(DELIVERED_URL+'.json').then(function(r){return r.json()}).then(function(data){
+    if(data&&typeof data==='object'){
+      Object.keys(data).forEach(function(k){DELIVERED[k]=data[k]});
+      cacheDelivered();paintDelivered();
+    }
+  }).catch(function(){});
+}
+document.addEventListener('click',function(e){
+  var cb=e.target.closest('[data-delivered-contact]');
+  if(cb){var id=cb.dataset.deliveredContact;saveDelivered([id],!isDelivered(id));return}
+  var sb=e.target.closest('[data-delivered-stop]');
+  if(sb){
+    var ids=sb.dataset.contactIds.split(',').filter(Boolean),all=ids.length>0&&ids.every(isDelivered);
+    saveDelivered(ids,!all);return;
+  }
+  var db=e.target.closest('[data-download-matrix]');
+  if(db){downloadMatrix(db.dataset.downloadMatrix,db);return}
+});
+function matrixVersion(){
+  var d=new Date(),months=['01','02','03','04','05','06','07','08','09','10','11','12'];
+  var h=d.getHours(),ampm=h>=12?'PM':'AM',h12=h%12||12;
+  return 'V.'+String(d.getDate()).padStart(2,'0')+'.'+months[d.getMonth()]+'.'+String(d.getFullYear()).slice(-2)+'_'+h12+String(d.getMinutes()).padStart(2,'0')+ampm;
+}
+function deliveredDateText(c){
+  var x=DELIVERED[c.id];if(!x||!x.entregado)return '';
+  if(x.origen)return x.origen;
+  if(!x.ts)return 'Entregado';
+  return new Date(x.ts).toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+}
+function styleHeader(row){
+  row.height=34;
+  row.eachCell(function(cell){
+    cell.font={name:'Arial',size:12,bold:true,color:{argb:'FFFFFFFF'}};
+    cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF000000'}};
+    cell.alignment={horizontal:'center',vertical:'middle',wrapText:true};
+    cell.border={top:{style:'thin'},left:{style:'thin'},bottom:{style:'thin'},right:{style:'thin'}};
+  });
+}
+function styleDataRow(row,delivered,alt){
+  row.height=42;
+  row.eachCell({includeEmpty:true},function(cell){
+    cell.font={name:'Arial',size:12,color:{argb:'FF000000'}};
+    cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:delivered?'FFFFFF00':(alt?'FFDDEBF7':'FFFFF2CC')}};
+    cell.alignment={vertical:'center',wrapText:true};
+    cell.border={top:{style:'thin',color:{argb:'FFB8C6DA'}},left:{style:'thin',color:{argb:'FFB8C6DA'}},bottom:{style:'thin',color:{argb:'FFB8C6DA'}},right:{style:'thin',color:{argb:'FFB8C6DA'}}};
+  });
+}
+function setWidths(ws,widths){widths.forEach(function(w,i){ws.getColumn(i+1).width=w})}
+function addSummary(wb,title,items){
+  var ws=wb.addWorksheet('Resumen');
+  ws.addRow([title,'Contactos','Entregados','Pendientes']);
+  styleHeader(ws.getRow(1));setWidths(ws,[48,14,14,14]);ws.freezePane='A2';
+  var total=0,done=0;
+  items.forEach(function(it,i){
+    var d=it.ids.filter(isDelivered).length;total+=it.ids.length;done+=d;
+    var r=ws.addRow([it.name,it.ids.length,d,it.ids.length-d]);styleDataRow(r,false,i%2===1);r.height=24;
+  });
+  var tr=ws.addRow(['TOTAL',total,done,total-done]);styleDataRow(tr,done===total,false);tr.height=26;
+  tr.eachCell(function(c){c.font={name:'Arial',size:12,bold:true}});
+  ws.addRow([]);ws.addRow(['Fila en amarillo brillante = regalo entregado, según el gestor de entregas.']);
+}
+function buildPortfolioWorkbook(){
+  var wb=new ExcelJS.Workbook();wb.creator='Embajada de Colombia';wb.created=new Date();
+  addSummary(wb,'Portafolio',D.portfolios.map(function(p){return {name:p.name,ids:p.contactIds}}));
+  var headers=['Prefix','Sexo','Name','Last Name','Job Title','Office','Organization / Company','Organization Type','E-mail address','Postal address','Address source','Contacto de enlace','Personas en esta dirección','Sub-sector','Notas','Responsable','Estado de entrega','Fecha / nota de entrega'];
+  D.portfolios.forEach(function(p){
+    var sheetName=p.name==='Cooperación, Educación y Cultura'?'Coop. Educación y Cultura':p.name.slice(0,31);
+    var ws=wb.addWorksheet(sheetName);ws.addRow(headers);styleHeader(ws.getRow(1));
+    setWidths(ws,[14,8,20,22,34,34,32,18,32,46,38,24,17,24,38,18,18,28]);ws.freezePane='A2';ws.autoFilter={from:'A1',to:'R1'};
+    p.contactIds.forEach(function(id,i){
+      var c=byId[id],yes=isDelivered(id);
+      var r=ws.addRow([c.prefix||'',c.sex||'',c.name||'',c.lastName||'',c.title||'',c.office||'',c.organization||'',c.organizationType||'',c.email||'',c.address||'',c.addressSource||'',c.liaison||'',c.peopleAtStop||'',c.portfolio,'Parada: '+c.stop+' · '+c.trip,c.responsible||'',yes?'ENTREGADO':'Pendiente',deliveredDateText(c)]);
+      styleDataRow(r,yes,i%2===1);
+    });
+  });
+  return wb;
+}
+function buildRouteWorkbook(){
+  var wb=new ExcelJS.Workbook();wb.creator='Embajada de Colombia';wb.created=new Date();
+  addSummary(wb,'Viaje / lista',D.trips.map(function(t){return {name:t.label,ids:t.stops.reduce(function(a,s){return a.concat(s.contactIds)},[])}}));
+  var headers=['Parada','Portafolio','Prefix','Sexo','Name','Last Name','Job Title','Office','Organization / Company','Organization Type','E-mail address','Postal address','Address source','Contacto de enlace','Personas en esta parada','Responsable','Estado de entrega','Fecha / nota de entrega'];
+  var names=['Viaje 1','Viaje 2','Viaje 3','Viaje 4','Viaje 5','Viaje 6','Viaje 7','Viaje 8','Envío postal','Ruta Víctor','Entrega en persona'];
+  D.trips.forEach(function(t,ti){
+    var ws=wb.addWorksheet(names[ti]||('Viaje '+(ti+1)));
+    ws.mergeCells('A1:R1');var title=ws.getCell('A1');title.value=t.label+' · Fila en amarillo brillante = entregado';
+    title.font={name:'Arial',size:13,bold:true,color:{argb:'FFFFFFFF'}};title.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0A1D38'}};title.alignment={vertical:'center',wrapText:true};ws.getRow(1).height=32;
+    ws.mergeCells('A2:R2');var sub=ws.getCell('A2');sub.value=t.maps?('Abrir ruta completa en Google Maps: '+t.maps):'Sin ruta en carro: direcciones lejanas, pendientes o entrega en persona.';
+    sub.font={name:'Arial',size:11,color:{argb:'FF003893'}};sub.alignment={vertical:'center',wrapText:true};ws.getRow(2).height=28;
+    ws.addRow(headers);styleHeader(ws.getRow(3));
+    setWidths(ws,[34,26,14,8,20,22,34,34,32,18,32,46,38,24,17,18,18,28]);ws.freezePane='A4';ws.autoFilter={from:'A3',to:'R3'};
+    var rowIndex=0;
+    t.stops.forEach(function(s,si){
+      s.contactIds.forEach(function(id){
+        var c=byId[id],yes=isDelivered(id);
+        var r=ws.addRow([s.name,c.portfolio,c.prefix||'',c.sex||'',c.name||'',c.lastName||'',c.title||'',c.office||'',c.organization||'',c.organizationType||'',c.email||'',c.address||'',c.addressSource||'',c.liaison||'',s.people,c.responsible||'',yes?'ENTREGADO':'Pendiente',deliveredDateText(c)]);
+        styleDataRow(r,yes,si%2===1);rowIndex++;
+      });
+    });
+  });
+  return wb;
+}
+function downloadMatrix(kind,btn){
+  if(!window.ExcelJS){setDeliveryStatus('⚠️ No se pudo cargar el generador de Excel. Revisa la conexión y vuelve a intentar.');return}
+  btn.disabled=true;setDeliveryStatus('Generando matriz actualizada con las filas entregadas en amarillo brillante…');
+  loadDelivered().then(function(){
+    var wb=kind==='rutas'?buildRouteWorkbook():buildPortfolioWorkbook();
+    return wb.xlsx.writeBuffer();
+  }).then(function(buffer){
+    var blob=new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=(kind==='rutas'?'Matriz_Rutas_':'Matriz_Portafolios_')+matrixVersion()+'.xlsx';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    setDeliveryStatus('✅ Matriz descargada: '+deliveredCount()+' filas entregadas en amarillo brillante.');
+  }).catch(function(){setDeliveryStatus('⚠️ No se pudo generar la matriz. Vuelve a intentarlo.')}).then(function(){btn.disabled=false});
+}
 
 var NOTES={}, NOTES_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-notas/notas';
 try{NOTES=JSON.parse(localStorage.getItem('regalos_notas_v1')||'{}')}catch(e){}
@@ -280,7 +465,7 @@ document.addEventListener('click',function(e){
     req.then(function(r){done(r.ok)}).catch(function(){done(false)});
   }
 });
-renderTrips();renderPorts();paintNotes();loadNotes();
+renderTrips();renderPorts();paintDelivered();loadDelivered();paintNotes();loadNotes();setInterval(loadDelivered,30000);
 })();
 </script>
 </body>
