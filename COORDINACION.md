@@ -515,3 +515,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 16 dic 2026 ~17:40 EST — Monaguillo EN CURSO: botón principal Proyectos + proyecto Envíos de regalos/rutas/viajes para conductor (matriz vigente 192), orden de Juan Pablo.
 
 - 16 dic 2026 ~17:42 EST — Monaguillo PUBLICADO: botón principal Proyectos en Todo como ventana/panel interno; primer proyecto Envíos de regalos/rutas/viajes para conductor y vista por portafolio -> nombres -> ficha completa, 192 registros de Matriz Rutas 415PM, Google Maps/direcciones/contactos/responsable 20 min; verificado repo byte-idéntico y Pages en vivo con ?verificacion=1.
+
+- 17 dic 2026 ~08:27 EST — Monaguillo EN CURSO: deducir género de todas las personas del checklist Caucus Hispánico (lista + extras/asistentes), actualizar sex/pre en datos/Firebase e informe para contar también extras, sin inventar ambiguos. Orden de Juan Pablo.
