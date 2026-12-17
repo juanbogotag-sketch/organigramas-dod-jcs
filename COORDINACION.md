@@ -519,3 +519,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 17 dic 2026 ~08:27 EST — Monaguillo EN CURSO: deducir género de todas las personas del checklist Caucus Hispánico (lista + extras/asistentes), actualizar sex/pre en datos/Firebase e informe para contar también extras, sin inventar ambiguos. Orden de Juan Pablo.
 
 - 17 dic 2026 ~08:29 EST — Monaguillo EN CURSO: checklists, «＋ Persona no invitada» con dos opciones: agregar manual (actual) o buscar en Repositorio con buscador pequeño enlazado al buscador general (resultados tocables que registran la llegada como extra). Orden de Juan Pablo; en paralelo género Caucus, releer fresco antes de publicar.
+
+- 17 dic 2026 ~08:31 EST — Monaguillo PUBLICADO: género checklist Caucus Hispánico deducido/actualizado en datos (pre Mr./Ms. 8/8), Firebase lista (8F/8M) y extras (10F/11M/2 sin determinar: «Staffer Maria Elvira Salazar» sin nombre propio y Roomy Gonzales ambiguo); total checklist 39 = 18 mujeres, 19 hombres, 2 sin determinar. Informe v4 cuenta género de asistentes lista+extras usando sex/pre. node --check OK, repo re-leído byte-idéntico 4/4, Pages en vivo sirviendo datos v2 e informe v4.
