@@ -17,8 +17,8 @@ function normTxt(s) {
 
 // Suplemento de nombres comunes ES/EN que el diccionario grande no trae.
 const GENERO_EXTRA = {};
-('abigail adriana alicia ana antonella antonia aria aubrey ava avery beatriz camila carmen carolina catalina claudia concepcion courtney cristina daniela dawn debbie dolores eleanor elena elizabeth ella emily emma encarnacion evelyn fernanda francisca gabriela gianna hannah harper isabel isabella jill josefa kele kristen laura layla lily lucia luciana lucile luisa luna manuela maria mariana marta martina mercedes mia mila monica natalia nora nuria olivia patricia paula penelope pilar rachel raegan raquel riley rosa rosario sandra sara scarlett silvia sofia sophia teresa valentina victoria zoey').split(' ').forEach(n => { GENERO_EXTRA[n] = 'F'; });
-('osvaldo fabricio nelson guido thiago aaron adam adrian alan alberto alejandro alexander alfonso alvaro andres andrew angel anthony antonio ariel austin benjamin billy bobby brandon brian bruce bryan carl carlos charles chris christian christophe christopher clarence craig cuauhtemoc curtis dale daniel danny david dennis diego donald douglas dylan earl eduardo edward edy efren enrique eric erik ernest ethan felipe fernando francisco frank franklin gabriel gary george gerald gerson gianfranco gregory harold henry ignacio ivan jack jacob james jason javier jeffrey jeremy jerry jesse jimmy joaquin joel john johnny jonathan jordan jorge jose joseph joshua juan julian justin keith kenneth kevin kyle larry leonard luc luis manuel mario mark martin matthew michael miguel mike nathan neyder nicholas nielsen noah oscar pablo patrick paul pedro philip phillip rafael ralph ramon randall raul ricardo richard robert roberto rodney roger ronald ruben russell ryan salvador samuel santiago scott sean sergio shawn stanley stephen steven terry thomas timothy tobias todd tony tyler varun vicente victor walter william zachary').split(' ').forEach(n => { GENERO_EXTRA[n] = 'M'; });
+('adelita norma ruby karen sydney abigail adriana alicia ana antonella antonia aria aubrey ava avery beatriz camila carmen carolina catalina claudia concepcion courtney cristina daniela dawn debbie dolores eleanor elena elizabeth ella emily emma encarnacion evelyn fernanda francisca gabriela gianna hannah harper isabel isabella jill josefa kele kristen laura layla lily lucia luciana lucile luisa luna manuela maria mariana marta martina mercedes mia mila monica natalia nora nuria olivia patricia paula penelope pilar rachel raegan raquel riley rosa rosario sandra sara scarlett silvia sofia sophia teresa valentina victoria zoey').split(' ').forEach(n => { GENERO_EXTRA[n] = 'F'; });
+('adriano darren maxwell bill paulo mauricio osvaldo fabricio nelson guido thiago aaron adam adrian alan alberto alejandro alexander alfonso alvaro andres andrew angel anthony antonio ariel austin benjamin billy bobby brandon brian bruce bryan carl carlos charles chris christian christophe christopher clarence craig cuauhtemoc curtis dale daniel danny david dennis diego donald douglas dylan earl eduardo edward edy efren enrique eric erik ernest ethan felipe fernando francisco frank franklin gabriel gary george gerald gerson gianfranco gregory harold henry ignacio ivan jack jacob james jason javier jeffrey jeremy jerry jesse jimmy joaquin joel john johnny jonathan jordan jorge jose joseph joshua juan julian justin keith kenneth kevin kyle larry leonard luc luis manuel mario mark martin matthew michael miguel mike nathan neyder nicholas nielsen noah oscar pablo patrick paul pedro philip phillip rafael ralph ramon randall raul ricardo richard robert roberto rodney roger ronald ruben russell ryan salvador samuel santiago scott sean sergio shawn stanley stephen steven terry thomas timothy tobias todd tony tyler varun vicente victor walter william zachary').split(' ').forEach(n => { GENERO_EXTRA[n] = 'M'; });
 
 // El nombre en la checklist puede venir con prefijo o rango delante
 // («Mr. Keith Madigan», «Captain ...», «Amb. ...»): el prefijo manda
@@ -33,7 +33,18 @@ const TITULOS_NOMBRE = new Set(('dr doctor amb ambassador embajador embajadora c
   'soldado specialist especialista officer oficial chief jefe inspector detective agent agente ' +
   'reverend reverendo hon judge juez prof professor profesor profesora father padre sister hermana').split(' '));
 function generoDe(nombre) {
+  if (nombre && typeof nombre === 'object') {
+    const sex = String(nombre.sex || nombre.sexo || '').trim().toUpperCase();
+    if (sex === 'F') return 'mujeres';
+    if (sex === 'M') return 'hombres';
+    const pre = normTxt(nombre.pre || nombre.prefix || '').replace(/[^a-z ]/g, ' ').trim();
+    if (PREFIJO_GENERO[pre]) return PREFIJO_GENERO[pre];
+    nombre = nombre.n || nombre.nombre || '';
+  }
   const toks = normTxt(nombre).replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+  if (['staffer', 'staff', 'asistente', 'ayudante', 'acompanante'].includes(toks[0])) return 'sin_determinar';
+  if (toks.includes('embajadora') || toks.includes('ministra')) return 'mujeres';
+  if (toks.includes('embajador') || toks.includes('ministro')) return 'hombres';
   if (!toks.length) return 'sin_determinar';
   if (PREFIJO_GENERO[toks[0]]) return PREFIJO_GENERO[toks[0]];
   let i = 0;
@@ -188,9 +199,10 @@ function generarInformeChecklist(opts) {
 
   // Género de los que llegaron (por primer nombre; lo que no se puede determinar se dice).
   const gen = { mujeres: 0, hombres: 0, sin_determinar: 0 };
-  idsLlegaron.forEach(id => { gen[generoDe(porId[id].n)]++; });
+  idsLlegaron.forEach(id => { gen[generoDe(porId[id])]++; });
+  extrasNombre.forEach(e => { gen[generoDe(e)]++; });
   const genLista = { mujeres: 0, hombres: 0, sin_determinar: 0 };
-  invitados.forEach(g => { genLista[generoDe(g.n)]++; });
+  invitados.forEach(g => { genLista[generoDe(g)]++; });
 
   // Línea de tiempo: llegadas por cada 10 minutos + acumulado.
   const tiempos = idsLlegaron.map(id => checks[id].t).sort((a, b) => a - b);
@@ -298,11 +310,11 @@ function generarInformeChecklist(opts) {
   }
 
   html += '<h2>¿Cuántos hombres y cuántas mujeres vinieron?</h2>'
-    + '<p class="destacado">Entre los ' + llegaron + ' que llegaron: <b>' + gen.mujeres + ' mujeres (' + (llegaron ? Math.round(gen.mujeres / llegaron * 100) : 0) + '%)</b> y <b>' + gen.hombres + ' hombres (' + (llegaron ? Math.round(gen.hombres / llegaron * 100) : 0) + '%)</b>. En ' + gen.sin_determinar + ' casos (' + (llegaron ? Math.round(gen.sin_determinar / llegaron * 100) : 0) + '%) el nombre no permitió determinarlo.</p>'
+    + '<p class="destacado">Entre las ' + identificados + ' personas identificadas que vinieron (lista + extras con nombre): <b>' + gen.mujeres + ' mujeres (' + (identificados ? Math.round(gen.mujeres / identificados * 100) : 0) + '%)</b> y <b>' + gen.hombres + ' hombres (' + (identificados ? Math.round(gen.hombres / identificados * 100) : 0) + '%)</b>. En ' + gen.sin_determinar + ' casos (' + (identificados ? Math.round(gen.sin_determinar / identificados * 100) : 0) + '%) el nombre no permitió determinarlo.</p>'
     + '<div class="card">'
-    + (llegaron ? svgPie([['Mujeres', gen.mujeres, TEAL], ['Hombres', gen.hombres, NAVY], ['Sin determinar', gen.sin_determinar, GREY]])
+    + (identificados ? svgPie([['Mujeres', gen.mujeres, TEAL], ['Hombres', gen.hombres, NAVY], ['Sin determinar', gen.sin_determinar, GREY]])
       : '<p class="destacado">Todavía no hay llegadas para clasificar por género.</p>') + '</div>'
-    + '<p class="nota">En la lista completa de ' + total + ' confirmados la proporción era parecida: ' + genLista.mujeres + ' mujeres, ' + genLista.hombres + ' hombres y ' + genLista.sin_determinar + ' sin determinar. El género se infirió del primer nombre con un diccionario de nombres; los sin determinar son nombres ambiguos o poco comunes.</p>'
+    + '<p class="nota">En la lista completa de ' + total + ' confirmados la proporción era parecida: ' + genLista.mujeres + ' mujeres, ' + genLista.hombres + ' hombres y ' + genLista.sin_determinar + ' sin determinar. El género se tomó del campo sex/pre cuando consta y, si no, se infirió del primer nombre; los sin determinar son registros sin nombre propio o nombres ambiguos.</p>'
 
     + '<h2>¿De qué organizaciones vino más gente?</h2>';
   if (orgsTop.length) {
@@ -315,7 +327,7 @@ function generarInformeChecklist(opts) {
     html += '<p class="destacado">Todavía no hay llegadas para clasificar por organización.</p>';
   }
 
-  html += '<footer><b>Cómo se hizo este informe.</b> Fuente: la base en vivo del evento (Firebase): lista de confirmados publicada por el gestor (' + total + ' personas), marcas de llegada de la checklist (' + llegaron + ') y personas agregadas fuera de la lista (' + extrasArr.length + '). El género se infirió del primer nombre con un diccionario de nombres; los sin determinar son nombres ambiguos o poco comunes. Las organizaciones se agruparon por nombre equivalente y los valores N/A, «none» y vacíos se cuentan como «Sin organización». Las entradas de extras anotadas solo como «1» no se cuentan como personas identificadas. Informe generado el ' + esc(fechaGen) + '.</footer>'
+  html += '<footer><b>Cómo se hizo este informe.</b> Fuente: la base en vivo del evento (Firebase): lista de confirmados publicada por el gestor (' + total + ' personas), marcas de llegada de la checklist (' + llegaron + ') y personas agregadas fuera de la lista (' + extrasArr.length + '). El género se tomó del campo sex/pre cuando consta y, si no, se infirió del primer nombre; los sin determinar son registros sin nombre propio o nombres ambiguos. Las organizaciones se agruparon por nombre equivalente y los valores N/A, «none» y vacíos se cuentan como «Sin organización». Las entradas de extras anotadas solo como «1» no se cuentan como personas identificadas. Informe generado el ' + esc(fechaGen) + '.</footer>'
     + '</div></body></html>';
 
   const blob = new Blob([html], { type: 'text/html' });
