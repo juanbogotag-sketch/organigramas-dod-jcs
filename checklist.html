@@ -452,45 +452,78 @@ $('btnCsv').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 });
 
-// Matriz Excel (.xlsx) tras cerrar el evento: asistencia completa
-// (invitados llegaron/faltaron + no invitados) y resumen, mismo formato
-// de la base (Arial 12, encabezado negro, bordes).
+// Matriz Excel (.xlsx) tras cerrar el evento, mismo formato de las listas
+// de Protegiendo las Américas: Resumen con fórmulas + hoja de asistencia
+// con las columnas de la matriz PLA (Prefix, Sexo oculto, Name, Last Name,
+// Job Title, Office, Organization / Company, Organization Type,
+// E-mail address, Estado, Delegado / Reemplazo, Acompañante) y hora de
+// llegada; Arial 12, encabezado negro, bordes, anchos 26.14.
 async function descargarMatrizXlsx() {
   if (typeof JSZip === 'undefined') { alert('El generador de Excel no cargó. Recarga la página y vuelve a intentarlo.'); return; }
   const vis = extrasVisibles();
-  const llegaron = INVITADOS.filter(g => checks[g.id]).length;
-  const filas = [['Tipo', 'Prefijo', 'Sexo', 'Nombre', 'Cargo', 'Organización', 'Llegó', 'Hora de llegada']];
-  for (const g of INVITADOS) filas.push(['Invitado', g.pre || '', g.sex || '', g.n, g.c || '', g.o || '', checks[g.id] ? 'Sí' : 'No', checks[g.id] ? horaFmtH(checks[g.id].t) : '']);
+  const heads = ['Prefix\n(Mr., Mrs., Amb., Dr.)', 'Sexo',
+    'Name \n(Goes by, e.g. Juan Francisco + Special characters ñ, á, etc)',
+    'Last Name\n(Goes by, e.g. García Márquez or García + Special characters ñ, á, etc)',
+    'Job Title (Full description, e.g. Vice President and not VP)',
+    'Office ("Department or office at the organization")',
+    'Organization / Company ("Doing business as")',
+    'Organization Type (Private Sector, U.S. Government, Diplomatic Missions, Congress, Think Tank, NGO, Academia, Media)',
+    'E-mail address', 'Estado', 'Delegado / Reemplazo', 'Acompañante', 'Hora de llegada'];
+  const partirNombre = n => {
+    const t = String(n || '').trim().split(/\s+/).filter(Boolean);
+    if (t.length < 2) return [String(n || ''), ''];
+    return [t.slice(0, -1).join(' '), t[t.length - 1]];
+  };
+  const filas = [];
+  for (const g of INVITADOS) {
+    const [nom, ape] = partirNombre(g.n);
+    filas.push([g.pre || '', (g.sex === 'M' || g.sex === 'F') ? g.sex : '', nom, ape, g.c || '', '', g.o || '', '', '',
+      checks[g.id] ? 'Llegó' : 'No llegó', '', '', checks[g.id] ? horaFmtH(checks[g.id].t) : '']);
+  }
   for (const id of Object.keys(vis).sort((a, b) => (vis[a].t || 0) - (vis[b].t || 0))) {
     const e = vis[id];
-    filas.push(['No estaba en lista', e.pre || '', e.sex || '', e.n, e.cargo || '', e.o || '', 'Sí', horaFmtH(e.t)]);
+    const [nom, ape] = partirNombre(e.n);
+    filas.push([e.pre || '', (e.sex === 'M' || e.sex === 'F') ? e.sex : '', nom, ape, e.cargo || '', '', e.o || '', '', '',
+      'Llegó', '', 'No estaba en lista', horaFmtH(e.t)]);
   }
-  const hojas = [
-    { name: 'Asistencia', rows: filas },
-    { name: 'Resumen', rows: [['Concepto', 'Cantidad'], ['Evento', EVENTO.nombre], ['Fecha', EVENTO.fecha], ['Invitados en la lista', INVITADOS.length], ['Llegaron (de la lista)', llegaron], ['Faltaron', INVITADOS.length - llegaron], ['No estaban en lista', Object.keys(vis).length], ['Total llegados', llegaron + Object.keys(vis).length]] }
-  ];
   const xesc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const colL = i => { let t = ''; i++; while (i > 0) { const m = (i - 1) % 26; t = String.fromCharCode(65 + m) + t; i = Math.floor((i - 1) / 26); } return t; };
-  const cellXml = (c, i, rr, st) => '<c r="' + colL(i) + rr + '" t="inlineStr" s="' + st + '"><is><t xml:space="preserve">' + xesc(c) + '</t></is></c>';
-  const anchos = [20, 12, 10, 34, 34, 34, 10, 16];
-  const sheetsXml = [], sheetTags = [], rels = [];
-  hojas.forEach((sh, si) => {
-    const maxCols = Math.max.apply(null, sh.rows.map(x => x.length));
-    const colsXml = '<cols>' + Array.from({ length: maxCols }, (_, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (anchos[i] || 26.14) + '" customWidth="1"/>').join('') + '</cols>';
-    const rowsXml = sh.rows.map((rw, ri) => '<row r="' + (ri + 1) + '">' + rw.map((c, ci) => cellXml(c, ci, ri + 1, ri === 0 ? 2 : 1)).join('') + '</row>').join('');
-    sheetsXml.push('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' + colsXml + '<sheetData>' + rowsXml + '</sheetData><autoFilter ref="A1:' + colL(maxCols - 1) + sh.rows.length + '"/></worksheet>');
-    sheetTags.push('<sheet name="' + xesc(sh.name) + '" sheetId="' + (si + 1) + '" r:id="rId' + (si + 1) + '"/>');
-    rels.push('<Relationship Id="rId' + (si + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (si + 1) + '.xml"/>');
-  });
-  rels.push('<Relationship Id="rId' + (hojas.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
+  const cellXml = (c, i, r, st) => '<c r="' + colL(i) + r + '" t="inlineStr"' + (st != null ? ' s="' + st + '"' : '') + '><is><t xml:space="preserve">' + xesc(c) + '</t></is></c>';
+  const cellF = (f, i, r, st) => '<c r="' + colL(i) + r + '"' + (st != null ? ' s="' + st + '"' : '') + '><f>' + xesc(f) + '</f></c>';
+  const rowXml = (cells, r, st) => '<row r="' + r + '"' + (r === 1 ? ' ht="94.5" customHeight="1"' : '') + '>' + cells.map((c, i) => cellXml(c, i, r, st)).join('') + '</row>';
+  const rowR = (cells, r, st) => '<row r="' + r + '">' + cells.map((c, i) => cellXml(c, i, r, st)).join('') + '</row>';
+  const rowF = (cells, r, st) => '<row r="' + r + '">' + cells.map((c, i) => (c && c.f ? cellF(c.f, i, r, st) : cellXml(c, i, r, st))).join('') + '</row>';
+  const now = new Date(), p2 = n => String(n).padStart(2, '0');
+  const generado = p2(now.getDate()) + '/' + p2(now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
+  // Hoja 1: Resumen (mismo formato PLA, fórmulas vivas sobre Asistencia)
+  const resumenRows = [];
+  resumenRows.push(rowR([EVENTO.nombre, '', '', '', '', ''], 1, 2));
+  resumenRows.push(rowR([EVENTO.fecha + (EVENTO.lugar ? ' · ' + EVENTO.lugar : ''), '', '', '', '', ''], 2, 0));
+  resumenRows.push(rowR(['Resumen de asistencia · Generado: ' + generado, '', '', '', '', ''], 3, 0));
+  resumenRows.push(rowR(['', '', '', '', '', ''], 4, 0));
+  resumenRows.push(rowR(['Total en la matriz', 'Llegaron', 'No llegaron', 'No estaban en lista', 'Invitados en la lista', ''], 5, 2));
+  resumenRows.push(rowF([{ f: 'COUNTA(Asistencia!J2:J1000)' }, { f: 'COUNTIF(Asistencia!J2:J1000,"Llegó")' },
+    { f: 'COUNTIF(Asistencia!J2:J1000,"No llegó")' }, { f: 'COUNTIF(Asistencia!L2:L1000,"No estaba en lista")' },
+    { f: 'COUNTA(Asistencia!J2:J1000)-COUNTIF(Asistencia!L2:L1000,"No estaba en lista")' }, ''], 6, 1));
+  const resumenCols = '<cols><col min="1" max="1" width="42" customWidth="1"/><col min="2" max="2" width="16" customWidth="1"/><col min="3" max="3" width="16" customWidth="1"/><col min="4" max="4" width="16" customWidth="1"/><col min="5" max="5" width="16" customWidth="1"/><col min="6" max="6" width="16" customWidth="1"/></cols>';
+  const merges = '<mergeCells count="3"><mergeCell ref="A1:F1"/><mergeCell ref="A2:F2"/><mergeCell ref="A3:F3"/></mergeCells>';
+  const resumenXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><selection activeCell="A1" sqref="A1"/></sheetView></sheetViews>' + resumenCols + '<sheetData>' + resumenRows.join('') + '</sheetData>' + merges + '</worksheet>';
+  // Hoja 2: Asistencia (columnas PLA; Sexo oculto como en la matriz PLA)
+  const colsXml = '<cols>' + heads.map((h, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="26.14" customWidth="1"' + (i === 1 ? ' hidden="1"' : '') + '/>').join('') + '</cols>';
+  const asistenciaXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><selection activeCell="A1" sqref="A1"/></sheetView></sheetViews>' + colsXml + '<sheetData>' + rowXml(heads, 1, 2) + filas.map((r, i) => rowXml(r, i + 2, 1)).join('') + '</sheetData></worksheet>';
+  const sheetsXml = [resumenXml, asistenciaXml];
+  const sheetTags = ['<sheet name="Resumen" sheetId="1" r:id="rId1"/>', '<sheet name="Asistencia" sheetId="2" r:id="rId2"/>'];
+  const rels = ['<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>',
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>',
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'];
   const z = new JSZip();
   let ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
-  hojas.forEach((sh, si) => { ct += '<Override PartName="/xl/worksheets/sheet' + (si + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; });
+  sheetsXml.forEach((xml, si) => { ct += '<Override PartName="/xl/worksheets/sheet' + (si + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; });
   ct += '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
   z.file('[Content_Types].xml', ct);
   z.file('xl/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><name val="Arial"/><sz val="12"/><color rgb="FF000000"/></font><font><name val="Arial"/><sz val="12"/><b/><color rgb="FFFFFFFF"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF000000"/><bgColor rgb="FF000000"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1" applyBorder="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center" horizontal="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
   z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
-  z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>' + sheetTags.join('') + '</sheets></workbook>');
+  z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>' + sheetTags.join('') + '</sheets><calcPr fullCalcOnLoad="1"/></workbook>');
   z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + rels.join('') + '</Relationships>');
   sheetsXml.forEach((xml, si) => z.file('xl/worksheets/sheet' + (si + 1) + '.xml', xml));
   const blob = await z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
