@@ -33,8 +33,18 @@
   .pr-close{float:right;width:42px;height:42px;border-radius:50%;border:0;background:#eef2f7;font-size:20px;font-weight:800;cursor:pointer}
   .pr-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.pr-field{background:#f4f7fb;border-radius:13px;padding:11px}.pr-field.wide{grid-column:1/-1}.pr-field small{display:block;text-transform:uppercase;letter-spacing:.04em;font-size:11px;font-weight:800;color:#5a6b82;margin-bottom:4px}.pr-field div{font-weight:700;line-height:1.5;white-space:pre-wrap;word-break:break-word}.pr-field a{color:#003893}
   .pr-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.pr-empty{text-align:center;font-weight:800;color:#5a6b82;padding:28px 10px}
+
+  .pr-note-btn{width:100%;margin-top:11px;border:2px solid #b8c6da;background:#fff;color:#0a1d38;border-radius:13px;padding:12px;font:800 15px Montserrat,Arial,sans-serif;cursor:pointer;min-height:50px}
+  .pr-note-btn.pr-has-note{background:#f2b705;border-color:#b8860b;color:#16283f;box-shadow:0 0 0 3px rgba(242,183,5,.35)}
+  .pr-note-preview{margin-top:9px;background:#fff8db;border:1.5px solid #e0a800;border-radius:11px;padding:10px 11px;font-weight:700;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  .pr-note-editor{margin-top:10px;background:#fff;border:2px solid #0a1d38;border-radius:14px;padding:12px}
+  .pr-note-editor textarea{width:100%;min-height:96px;border:2px solid #b8c6da;border-radius:11px;padding:11px;font:700 16px Montserrat,Arial,sans-serif;resize:vertical}
+  .pr-note-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .pr-chip{border:2px solid #0a1d38;background:#eef2f7;color:#0a1d38;border-radius:999px;padding:9px 13px;font:800 13.5px Montserrat,Arial,sans-serif;cursor:pointer;min-height:42px}
+  .pr-note-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .pr-note-status{margin-top:8px;font-size:13px;font-weight:800;color:#137333;min-height:18px}
   @media(max-width:620px){.pr-groups{grid-template-columns:1fr}.pr-stats{grid-template-columns:repeat(3,1fr)}.pr-fields{grid-template-columns:1fr}.pr-field.wide{grid-column:auto}.pr-actions{grid-template-columns:1fr}.pr-head{padding-top:18px}}
-  @media print{.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions{display:none!important}details{break-inside:avoid}body{background:#fff}}
+  @media print{.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions{display:none!important}details{break-inside:avoid}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -150,7 +160,7 @@ function renderTrips(){
   $('prTrips').innerHTML=D.trips.map(function(t,ti){
     var route=t.maps?'<a class="pr-btn pr-green pr-route" target="_blank" rel="noopener" href="'+esc(t.maps)+'">🧭 Abrir ruta completa en Google Maps</a>':'<div class="pr-note">Sin ruta en carro: direcciones lejanas, pendientes o entrega en persona.</div>';
     if(ti<6){var grp=ti<3?'A':'B';route+='<a class="pr-btn pr-gold pr-route" target="_blank" rel="noopener" href="publicaciones/Routing_Labels_Group_'+grp+'_Trips_'+(grp==='A'?'1-3':'4-6')+'_V.17.12.26_205PM.pdf">🏷️ Labels Grupo '+grp+' (PDF)</a>';}
-    var stops=t.stops.map(function(s){
+    var stops=t.stops.map(function(s,si){var nk='v'+ti+'-p'+si;
       var addrs=displayAddresses(s.addresses);
       var mq=mapsQuery(s);
       return '<section class="pr-stop"><h3>'+esc(s.name)+'</h3>'+
@@ -158,7 +168,15 @@ function renderTrips(){
         '<div class="pr-call">☎️ Responsable: <b>'+esc(s.responsibles.join(', ')||'Por definir')+'</b> · llamar 20 min antes</div>'+
         addrs.map(function(a){return '<div class="pr-address">📍 '+esc(a)+'</div>'}).join('')+
         (mq?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(mq)+'">Cómo llegar a esta parada</a>':'')+
-        '<div class="pr-people">'+s.contactIds.map(function(id){return personButton(byId[id],byId[id].portfolio)}).join('')+'</div></section>';
+        '<div class="pr-people">'+s.contactIds.map(function(id){return personButton(byId[id],byId[id].portfolio)}).join('')+'</div>'+
+        '<button type="button" class="pr-note-btn" data-note-btn="'+nk+'">📝 Agregar nota</button>'+
+        '<div class="pr-note-preview" data-note-preview="'+nk+'" hidden></div>'+
+        '<div class="pr-note-editor" data-note-editor="'+nk+'" hidden>'+
+          '<div class="pr-note-chips"><button type="button" class="pr-chip" data-note-chip="✅ Entregado. ">✅ Entregado</button><button type="button" class="pr-chip" data-note-chip="⚠️ No se entregó: ">⚠️ No se entregó</button><button type="button" class="pr-chip" data-note-chip="📦 Quedó en recepción. ">📦 En recepción</button></div>'+
+          '<textarea data-note-text="'+nk+'" placeholder="Escribe la nota de esta parada: entregado, no entregado, quién recibió, qué pasó…" aria-label="Nota de la parada"></textarea>'+
+          '<div class="pr-note-actions"><button type="button" class="pr-btn pr-green" data-note-save="'+nk+'">💾 Guardar nota</button><button type="button" class="pr-btn pr-sec" data-note-cancel="'+nk+'">Cerrar</button></div>'+
+          '<div class="pr-note-status" data-note-status="'+nk+'"></div>'+
+        '</div></section>';
     }).join('');
     return '<details class="pr-trip" id="prTrip'+ti+'"><summary><span class="pr-open">Abrir</span><div class="pr-title">'+esc(t.label)+'</div><div class="pr-meta">'+t.actualStops+' paradas · '+t.actualPeople+' personas · Responsables: '+esc(t.responsibles||'Por definir')+'</div></summary><div class="pr-body">'+route+stops+'</div></details>';
   }).join('');
@@ -222,7 +240,47 @@ $('prSearch').addEventListener('input',function(){
   $('prTrips').style.display='none';$('prPorts').style.display='none';$('prGroups').style.display='none';
   $('prResults').innerHTML='<h2>'+found.length+' resultado'+(found.length===1?'':'s')+'</h2>'+(found.length?'<div class="pr-people">'+found.map(function(c){return personButton(c,c.portfolio+' · '+c.tripLabel)}).join('')+'</div>':'<div class="pr-empty">Sin resultados.</div>');
 });
-renderTrips();renderPorts();
+
+var NOTES={}, NOTES_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-notas/notas';
+try{NOTES=JSON.parse(localStorage.getItem('regalos_notas_v1')||'{}')}catch(e){}
+function paintNotes(){
+  document.querySelectorAll('[data-note-btn]').forEach(function(b){
+    var k=b.dataset.noteBtn,n=NOTES[k],has=!!(n&&n.texto);
+    b.classList.toggle('pr-has-note',has);
+    b.textContent=has?'📝 Nota guardada · ver / editar':'📝 Agregar nota';
+    var pv=document.querySelector('[data-note-preview="'+k+'"]');
+    if(pv){pv.hidden=!has;pv.textContent=has?('📝 '+n.texto):''}
+  });
+}
+function cacheNotes(){try{localStorage.setItem('regalos_notas_v1',JSON.stringify(NOTES))}catch(e){}}
+function loadNotes(){
+  fetch(NOTES_URL+'.json').then(function(r){return r.json()}).then(function(data){
+    if(data&&typeof data==='object'){NOTES=data;cacheNotes();paintNotes()}
+  }).catch(function(){});
+}
+document.addEventListener('click',function(e){
+  var chip=e.target.closest('[data-note-chip]');
+  if(chip){var ed=chip.closest('[data-note-editor]'),ta=ed.querySelector('textarea');ta.value=chip.dataset.noteChip+ta.value.replace(/^(✅ Entregado\. |⚠️ No se entregó: |📦 Quedó en recepción\. )/,'');ta.focus();return}
+  var nb=e.target.closest('[data-note-btn]');
+  if(nb){var k=nb.dataset.noteBtn,ed2=document.querySelector('[data-note-editor="'+k+'"]');ed2.hidden=!ed2.hidden;if(!ed2.hidden){var ta2=ed2.querySelector('textarea');ta2.value=(NOTES[k]&&NOTES[k].texto)||'';ta2.focus()}return}
+  var nc=e.target.closest('[data-note-cancel]');
+  if(nc){document.querySelector('[data-note-editor="'+nc.dataset.noteCancel+'"]').hidden=true;return}
+  var ns=e.target.closest('[data-note-save]');
+  if(ns){
+    var key=ns.dataset.noteSave,editor=document.querySelector('[data-note-editor="'+key+'"]'),text=editor.querySelector('textarea').value.trim(),st=editor.querySelector('[data-note-status]');
+    ns.disabled=true;st.textContent='Guardando…';
+    var done=function(ok){
+      ns.disabled=false;
+      if(text)NOTES[key]={texto:text,ts:Date.now()};else delete NOTES[key];
+      cacheNotes();paintNotes();
+      st.textContent=ok?(text?'✅ Nota guardada y sincronizada.':'✅ Nota borrada.'):'⚠️ Guardada en este celular; sin conexión para sincronizar.';
+      if(ok)setTimeout(function(){editor.hidden=true},700);
+    };
+    var req=text?fetch(NOTES_URL+'/'+key+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({texto:text,ts:Date.now()})}):fetch(NOTES_URL+'/'+key+'.json',{method:'DELETE'});
+    req.then(function(r){done(r.ok)}).catch(function(){done(false)});
+  }
+});
+renderTrips();renderPorts();paintNotes();loadNotes();
 })();
 </script>
 </body>
