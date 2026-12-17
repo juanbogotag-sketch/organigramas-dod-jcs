@@ -170,7 +170,7 @@
 <footer>Los cambios se sincronizan en vivo en todos los dispositivos que tengan abierta esta página. Toca un invitado para marcar su llegada; tócalo de nuevo para desmarcarla.</footer>
 
 <script src="js/logo.js"></script>
-<script src="js/informe-checklist.js?v=3"></script>
+<script src="js/informe-checklist.js?v=4"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
@@ -388,7 +388,7 @@ if (FB_CONFIG && window.firebase) {
   db.ref('asistencia/hipopotamo/' + EVENTO_KEY + '/lista').on('value', s => {
     const v = s.val();
     if (v && typeof v === 'object') {
-      const arr = Object.keys(v).map(k => ({ id: k, n: (v[k] && v[k].n) || '', o: (v[k] && v[k].o) || '', c: (v[k] && v[k].c) || '', foto: (v[k] && v[k].foto) || '' })).filter(g => g.n);
+      const arr = Object.keys(v).map(k => ({ id: k, n: (v[k] && v[k].n) || '', o: (v[k] && v[k].o) || '', c: (v[k] && v[k].c) || '', foto: (v[k] && v[k].foto) || '', sex: (v[k] && v[k].sex) || '', pre: (v[k] && v[k].pre) || '' })).filter(g => g.n);
       INVITADOS = arr; renderTodo();
     }
   });
