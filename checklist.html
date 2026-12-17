@@ -48,8 +48,8 @@
   #bannerCerrado b { display: block; font-size: 24px; color: #0a1d38; }
   #bannerCerrado span { display: block; margin-top: 6px; color: #5a6b82; font-size: 14px; font-weight: 600; }
   #bannerCerrado button { margin-top: 12px; background: none; border: none; color: #CE1126; font: 700 13px 'Montserrat', sans-serif; cursor: pointer; text-decoration: underline; }
-  #btnInforme { display: none; }
-  body.cerrado #btnInforme { display: inline-block; padding: 14px 22px; font-size: 15px; }
+  #btnInforme, #btnMatriz { display: none; }
+  body.cerrado #btnInforme, body.cerrado #btnMatriz, body.cerrado #btnCsv { display: inline-block; padding: 14px 22px; font-size: 15px; }
   body.cerrado .tablero, body.cerrado #buscar, body.cerrado .chips,
   body.cerrado #btnExtra, body.cerrado #btnQrPla, body.cerrado #btnCerrar, body.cerrado #formExtra,
   body.cerrado h2.seccion, body.cerrado #lista, body.cerrado #extras { display: none; }
@@ -150,6 +150,7 @@
     <button class="btn btn-borde" id="btnQrPla">▦ QR registro / Registration QR</button>
     <button class="btn btn-oro" id="btnExtra">＋ Persona no invitada</button>
     <button class="btn btn-borde" id="btnCsv">⬇ Reporte CSV</button>
+    <button class="btn btn-borde" id="btnMatriz">⬇ Matriz Excel</button>
     <button class="btn btn-oro" id="btnInforme">📊 Generar informe</button>
     <button class="btn btn-rojo" id="btnCerrar">🔒 Cerrar evento</button>
   </div>
@@ -196,6 +197,7 @@
 
 <footer>Los cambios se sincronizan en vivo en todos los dispositivos que tengan abierta esta página. Toca un invitado para marcar su llegada; tócalo de nuevo para desmarcarla.</footer>
 
+<script src="js/vendor/jszip.min.js"></script>
 <script src="js/logo.js"></script>
 <script src="js/informe-checklist.js?v=5"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -449,6 +451,57 @@ $('btnCsv').addEventListener('click', () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 });
+
+// Matriz Excel (.xlsx) tras cerrar el evento: asistencia completa
+// (invitados llegaron/faltaron + no invitados) y resumen, mismo formato
+// de la base (Arial 12, encabezado negro, bordes).
+async function descargarMatrizXlsx() {
+  if (typeof JSZip === 'undefined') { alert('El generador de Excel no cargó. Recarga la página y vuelve a intentarlo.'); return; }
+  const vis = extrasVisibles();
+  const llegaron = INVITADOS.filter(g => checks[g.id]).length;
+  const filas = [['Tipo', 'Prefijo', 'Sexo', 'Nombre', 'Cargo', 'Organización', 'Llegó', 'Hora de llegada']];
+  for (const g of INVITADOS) filas.push(['Invitado', g.pre || '', g.sex || '', g.n, g.c || '', g.o || '', checks[g.id] ? 'Sí' : 'No', checks[g.id] ? horaFmtH(checks[g.id].t) : '']);
+  for (const id of Object.keys(vis).sort((a, b) => (vis[a].t || 0) - (vis[b].t || 0))) {
+    const e = vis[id];
+    filas.push(['No estaba en lista', e.pre || '', e.sex || '', e.n, e.cargo || '', e.o || '', 'Sí', horaFmtH(e.t)]);
+  }
+  const hojas = [
+    { name: 'Asistencia', rows: filas },
+    { name: 'Resumen', rows: [['Concepto', 'Cantidad'], ['Evento', EVENTO.nombre], ['Fecha', EVENTO.fecha], ['Invitados en la lista', INVITADOS.length], ['Llegaron (de la lista)', llegaron], ['Faltaron', INVITADOS.length - llegaron], ['No estaban en lista', Object.keys(vis).length], ['Total llegados', llegaron + Object.keys(vis).length]] }
+  ];
+  const xesc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const colL = i => { let t = ''; i++; while (i > 0) { const m = (i - 1) % 26; t = String.fromCharCode(65 + m) + t; i = Math.floor((i - 1) / 26); } return t; };
+  const cellXml = (c, i, rr, st) => '<c r="' + colL(i) + rr + '" t="inlineStr" s="' + st + '"><is><t xml:space="preserve">' + xesc(c) + '</t></is></c>';
+  const anchos = [20, 12, 10, 34, 34, 34, 10, 16];
+  const sheetsXml = [], sheetTags = [], rels = [];
+  hojas.forEach((sh, si) => {
+    const maxCols = Math.max.apply(null, sh.rows.map(x => x.length));
+    const colsXml = '<cols>' + Array.from({ length: maxCols }, (_, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (anchos[i] || 26.14) + '" customWidth="1"/>').join('') + '</cols>';
+    const rowsXml = sh.rows.map((rw, ri) => '<row r="' + (ri + 1) + '">' + rw.map((c, ci) => cellXml(c, ci, ri + 1, ri === 0 ? 2 : 1)).join('') + '</row>').join('');
+    sheetsXml.push('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' + colsXml + '<sheetData>' + rowsXml + '</sheetData><autoFilter ref="A1:' + colL(maxCols - 1) + sh.rows.length + '"/></worksheet>');
+    sheetTags.push('<sheet name="' + xesc(sh.name) + '" sheetId="' + (si + 1) + '" r:id="rId' + (si + 1) + '"/>');
+    rels.push('<Relationship Id="rId' + (si + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (si + 1) + '.xml"/>');
+  });
+  rels.push('<Relationship Id="rId' + (hojas.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
+  const z = new JSZip();
+  let ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
+  hojas.forEach((sh, si) => { ct += '<Override PartName="/xl/worksheets/sheet' + (si + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; });
+  ct += '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  z.file('[Content_Types].xml', ct);
+  z.file('xl/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><name val="Arial"/><sz val="12"/><color rgb="FF000000"/></font><font><name val="Arial"/><sz val="12"/><b/><color rgb="FFFFFFFF"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF000000"/><bgColor rgb="FF000000"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1" applyBorder="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center" horizontal="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+  z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>' + sheetTags.join('') + '</sheets></workbook>');
+  z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + rels.join('') + '</Relationships>');
+  sheetsXml.forEach((xml, si) => z.file('xl/worksheets/sheet' + (si + 1) + '.xml', xml));
+  const blob = await z.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'matriz_asistencia_' + EVENTO_KEY + '.xlsx';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+$('btnMatriz').addEventListener('click', () => { descargarMatrizXlsx().catch(() => alert('No se pudo generar la matriz Excel. Inténtalo de nuevo.')); });
 
 let armCerrar = null;
 $('btnCerrar').addEventListener('click', () => {
