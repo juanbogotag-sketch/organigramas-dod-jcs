@@ -527,3 +527,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 17 dic 2026 ~08:39 EST — Monaguillo EN CURSO: informe checklist en celular, barras de gráficas corticas (llegaron/faltaron y demás); corregir ancho completo responsive de todas las gráficas del informe. Orden de Juan Pablo con captura.
 
 - 17 dic 2026 ~08:43 EST — Monaguillo PUBLICADO: informe checklist en celular, barras de todas las gráficas a ancho completo responsive (≤640px: etiqueta y número arriba, barra 100% debajo en su propia fila; torta/leyenda y SVG también ajustados). Causa: etiqueta fija 250px + número 64px dejaban el riel en ~70px. js/informe-checklist.js v5 (checklist.html), node --check OK, harness generando informe real 16/8/8/23 con 9 filas de barras y CSS nuevo, repo re-leído byte-idéntico 2/2, Pages build built en commit 10b5984bf105.
+
+- 17 dic 2026 ~08:47 EST — Monaguillo EN CURSO: checklists, tras cerrar evento descargar reporte CSV y también matriz Excel (.xlsx con asistencia completa y resumen). Orden de Juan Pablo.
