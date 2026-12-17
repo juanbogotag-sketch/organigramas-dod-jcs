@@ -547,3 +547,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 17 dic 2026 ~14:12 EST — Monaguillo EN CURSO: subir a proyecto Envíos de regalos las rutas por Grupo A (Viajes 1-2-3) y Grupo B (Viajes 4-5-6) con labels PDF por grupo; sin correos ni dirección de casa (no subir labels completos/Ruta Víctor con casa de Nancy). Orden de Juan Pablo.
 
 - 17 dic 2026 ~14:15 EST — Monaguillo PUBLICADO: proyecto Envíos de regalos con Grupos A (Viajes 1-2-3, 20 paradas, 50 regalos) y B (Viajes 4-5-6, 20 paradas, 43 regalos): tarjetas con salto a cada viaje/ruta Google Maps y labels PDF por grupo en publicaciones/; botón labels también dentro de Viajes 1-6. Sin correos ni dirección de casa de Nancy (labels completos/Ruta Víctor no subidos). node --check OK, repo re-leído byte-idéntico 3/3, Pages en vivo verificado con ?verificacion=1 (179, Grupo A/B) y PDFs A/B abriendo.
+
+- 17 dic 2026 ~15:47 EST — Monaguillo EN CURSO: botón de notas por parada en proyecto Envíos de regalos (agregar/guardar nota, botón iluminado cuando hay nota, sincronizado). Orden de Juan Pablo.
