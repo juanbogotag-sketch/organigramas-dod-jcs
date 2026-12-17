@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<!-- checklist v2026-12-16-caucus-fotos-grandes-2 -->
+<!-- checklist v2026-12-17-agregar-manual-o-repositorio -->
 <title>Checklist de asistencia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -59,6 +59,18 @@
   .form-extra h3 { font-size: 14px; color: #0a1d38; margin-bottom: 10px; }
   .form-extra .fila { display: flex; flex-wrap: wrap; gap: 8px; }
   .form-extra input { flex: 1 1 180px; padding: 11px 13px; border: 2px solid #c9d4e4; border-radius: 10px; font: 600 14px 'Montserrat', sans-serif; }
+  .chk-add-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chk-add-opts button { flex: 1 1 200px; background: #fff; color: #0a1d38; border: 2px solid #0a1d38; }
+  .chk-add-opts button.chk-act { background: #0a1d38; color: #fff; }
+  .chk-repo-estado { font-size: 12.5px; font-weight: 700; color: #5a6b82; margin: 8px 2px; }
+  .chk-repo-estado a { color: #003893; }
+  .chk-repo-res { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow-y: auto; }
+  .chk-repo-item { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: #fff; color: #16283f; border: 1.5px solid #c9d4e4; border-radius: 12px; padding: 10px 12px; cursor: pointer; font-family: 'Montserrat', Arial, sans-serif; }
+  .chk-repo-item:hover { border-color: #0a1d38; }
+  .chk-repo-item img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #e8eef6; flex: 0 0 auto; }
+  .chk-repo-item .chk-nom { display: block; font-weight: 800; font-size: 14.5px; color: #0a1d38; }
+  .chk-repo-item .chk-org { display: block; font-size: 12px; font-weight: 600; color: #5a6b82; margin-top: 2px; }
+  .chk-repo-item .chk-mas { margin-left: auto; font-weight: 800; color: #146c3c; white-space: nowrap; font-size: 12.5px; }
   h2.seccion { font-size: 15px; font-weight: 800; color: #0a1d38; margin: 18px 2px 10px; text-transform: uppercase; letter-spacing: .5px; }
   .invitado { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; box-shadow: 0 1px 5px rgba(10,29,56,.06); cursor: pointer; border-left: 5px solid transparent; -webkit-tap-highlight-color: transparent; }
   .invitado .foto { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #e8eef6; }
@@ -81,6 +93,8 @@
   .extra .nombre { font-weight: 700; font-size: 15px; color: #0a1d38; }
   .extra .org { font-size: 12.5px; color: #5a6b82; font-weight: 600; }
   .extra .hora { font-size: 11.5px; font-weight: 800; color: #9a7b00; white-space: nowrap; }
+  .extra .foto { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #e8eef6; }
+  body.caucus .extra .foto { width: clamp(120px, 34vw, 160px); height: clamp(120px, 34vw, 160px); border-radius: 18px; }
   .extra button { border: none; background: #CE1126; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; cursor: pointer; flex: 0 0 auto; }
   .vacio { text-align: center; color: #5a6b82; font-weight: 600; padding: 22px 0; font-size: 14px; }
   footer { text-align: center; color: #7b8aa0; font-size: 12px; font-weight: 600; padding: 0 16px 30px; }
@@ -142,10 +156,23 @@
 
   <div class="form-extra" id="formExtra">
     <h3>Registrar a alguien que no está en la lista</h3>
-    <div class="fila">
-      <input type="text" id="exNombre" placeholder="Nombre completo *">
-      <input type="text" id="exOrg" placeholder="Organización (opcional)">
-      <button class="btn btn-oro" id="btnGuardarExtra">Registrar llegada</button>
+    <div class="chk-add-opts">
+      <button class="btn" id="btnExtraManual" type="button">✍️ Agregar manual</button>
+      <button class="btn" id="btnExtraRepo" type="button">🔎 Buscar en Repositorio</button>
+    </div>
+    <div id="extraManual" hidden>
+      <div class="fila">
+        <input type="text" id="exNombre" placeholder="Nombre completo *">
+        <input type="text" id="exOrg" placeholder="Organización (opcional)">
+        <button class="btn btn-oro" id="btnGuardarExtra">Registrar llegada</button>
+      </div>
+    </div>
+    <div id="extraRepo" hidden>
+      <div class="fila">
+        <input type="search" id="exRepoQ" placeholder="Buscar en todos los perfiles: nombre, cargo u organización…" autocomplete="off" aria-label="Buscar en el Repositorio de perfiles">
+      </div>
+      <p class="chk-repo-estado" id="exRepoEstado">Escribe al menos 2 letras. Toca un resultado para registrar su llegada.</p>
+      <div class="chk-repo-res" id="exRepoResultados"></div>
     </div>
   </div>
 
@@ -274,7 +301,7 @@ function renderExtras() {
     const e = vis[id];
     const row = document.createElement('div');
     row.className = 'extra';
-    row.innerHTML = '<div class="quien"><div class="nombre">' + escH(e.n) + '</div><div class="org">' + escH([e.cargo, e.o].filter(Boolean).join(' · ')) + '</div></div><div class="hora">' + horaFmtH(e.t) + '</div>';
+    row.innerHTML = (e.foto ? '<img class="foto" src="' + escH(e.foto) + '" alt="" loading="lazy">' : '') + '<div class="quien"><div class="nombre">' + escH(e.n) + '</div><div class="org">' + escH([e.cargo, e.o].filter(Boolean).join(' · ')) + '</div></div><div class="hora">' + horaFmtH(e.t) + '</div>';
     const btn = document.createElement('button');
     btn.textContent = '✕'; btn.title = 'Quitar de la lista';
     btn.addEventListener('click', () => { if (extrasRef) extrasRef.child(id).remove(); });
@@ -312,15 +339,104 @@ if (EVENTO_KEY === 'protegiendo-americas' || EVENTO_KEY === 'musical-heritage' |
   $('qrPlaFondo').addEventListener('click', e => { if (e.target === $('qrPlaFondo')) $('qrPlaFondo').classList.remove('abierto'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') $('qrPlaFondo').classList.remove('abierto'); });
 }
-$('btnExtra').addEventListener('click', () => { $('formExtra').classList.toggle('abierto'); $('exNombre').focus(); });
-$('btnGuardarExtra').addEventListener('click', () => {
+// ＋ Persona no invitada: dos opciones, agregar manual (como antes) o
+// buscar en el Repositorio. El buscador pequeño está enlazado al buscador
+// general del Repositorio: carga repositorio.html en un iframe oculto del
+// mismo origen (solo al pedirlo) y busca sobre su misma base __PEOPLE con
+// los mismos campos (nombre, cargo ES/EN, organización, dependencia).
+let repoPeople = null, repoCargando = false;
+function mostrarExtra(modo) {
+  $('extraManual').hidden = modo !== 'manual';
+  $('extraRepo').hidden = modo !== 'repo';
+  $('btnExtraManual').classList.toggle('chk-act', modo === 'manual');
+  $('btnExtraRepo').classList.toggle('chk-act', modo === 'repo');
+  if (modo === 'manual') $('exNombre').focus();
+  if (modo === 'repo') { $('exRepoQ').focus(); cargarRepo(); }
+}
+$('btnExtra').addEventListener('click', () => {
+  const abrir = !$('formExtra').classList.contains('abierto');
+  $('formExtra').classList.toggle('abierto', abrir);
+  if (abrir) mostrarExtra($('extraRepo').hidden ? 'manual' : 'repo');
+});
+$('btnExtraManual').addEventListener('click', () => mostrarExtra('manual'));
+$('btnExtraRepo').addEventListener('click', () => mostrarExtra('repo'));
+function guardarExtra() {
   const n = $('exNombre').value.trim();
   if (!n) { $('exNombre').focus(); return; }
   if (!extrasRef) return;
   extrasRef.push({ n: n, o: $('exOrg').value.trim(), t: firebase.database.ServerValue.TIMESTAMP });
   $('exNombre').value = ''; $('exOrg').value = '';
   $('formExtra').classList.remove('abierto');
-});
+}
+$('btnGuardarExtra').addEventListener('click', guardarExtra);
+['exNombre', 'exOrg'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') guardarExtra(); }));
+function cargarRepo() {
+  if (repoPeople || repoCargando) return;
+  repoCargando = true;
+  $('exRepoEstado').textContent = 'Cargando el buscador general del Repositorio…';
+  const fr = document.createElement('iframe');
+  fr.style.display = 'none'; fr.title = 'Buscador general del Repositorio';
+  fr.src = 'repositorio.html?verificacion=1';
+  fr.addEventListener('load', () => {
+    try {
+      const gente = fr.contentWindow && fr.contentWindow.__PEOPLE;
+      if (Array.isArray(gente) && gente.length) {
+        repoPeople = gente;
+        $('exRepoEstado').textContent = 'Buscador general listo (' + gente.filter(p => p.visible).length + ' perfiles). Escribe al menos 2 letras y toca un resultado para registrar su llegada.';
+        buscarRepo();
+      } else {
+        $('exRepoEstado').innerHTML = 'No se pudo cargar el buscador general. <a href="repositorio.html" target="_blank" rel="noopener">Abrir el Repositorio</a> o usa Agregar manual.';
+      }
+    } catch (e) {
+      $('exRepoEstado').innerHTML = 'No se pudo cargar el buscador general. <a href="repositorio.html" target="_blank" rel="noopener">Abrir el Repositorio</a> o usa Agregar manual.';
+    }
+    repoCargando = false;
+  });
+  document.body.appendChild(fr);
+}
+function registrarDesdeRepo(p) {
+  if (!extrasRef) { alert('Sin conexión: no se puede registrar ahora.'); return; }
+  const enLista = INVITADOS.find(g => norm(g.n) === norm(p.name));
+  if (enLista) {
+    if (!checks[enLista.id] && checksRef) checksRef.child(enLista.id).set({ t: firebase.database.ServerValue.TIMESTAMP });
+    alert(p.name + ' ya está en la lista de invitados; quedó marcado como llegado.');
+    $('formExtra').classList.remove('abierto');
+    return;
+  }
+  const yaExtra = Object.values(extrasVisibles()).some(e => norm(e.n) === norm(p.name));
+  if (yaExtra) { alert(p.name + ' ya está registrado como persona no invitada.'); return; }
+  const rec = { n: p.name, o: p.org || '', cargo: p.title || '', perfil: p.key || '', t: firebase.database.ServerValue.TIMESTAMP };
+  if (p.photo) rec.foto = p.photo;
+  extrasRef.push(rec);
+  $('exRepoQ').value = ''; $('exRepoResultados').innerHTML = '';
+  $('exRepoEstado').textContent = '✓ ' + p.name + ' registrado como llegado (no estaba en la lista).';
+  $('formExtra').classList.remove('abierto');
+}
+function buscarRepo() {
+  const q = norm($('exRepoQ').value.trim());
+  const cont = $('exRepoResultados');
+  cont.innerHTML = '';
+  if (q.length < 2) {
+    if (repoPeople) $('exRepoEstado').textContent = 'Escribe al menos 2 letras. Toca un resultado para registrar su llegada.';
+    return;
+  }
+  if (!repoPeople) { cargarRepo(); return; }
+  const hits = repoPeople.filter(p => p.visible && norm(p.name + ' ' + (p.title || '') + ' ' + (p.title_en || '') + ' ' + (p.org || '') + ' ' + (p.dep || '')).includes(q));
+  $('exRepoEstado').textContent = hits.length
+    ? hits.length + (hits.length === 1 ? ' perfil' : ' perfiles') + ' en el Repositorio' + (hits.length > 30 ? ' · mostrando 30, afina la búsqueda' : '') + '. Toca uno para registrar su llegada.'
+    : 'Ningún perfil coincide. Prueba con otro nombre o usa Agregar manual.';
+  hits.slice(0, 30).forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chk-repo-item';
+    b.innerHTML = (p.photo ? '<img src="' + escH(p.photo) + '" alt="" loading="lazy">' : '') +
+      '<span><span class="chk-nom">' + escH(p.name) + '</span>' +
+      '<span class="chk-org">' + escH([p.title, p.org, p.dep].filter(Boolean).join(' · ')) + '</span></span>' +
+      '<span class="chk-mas">＋ Registrar</span>';
+    b.addEventListener('click', () => registrarDesdeRepo(p));
+    cont.appendChild(b);
+  });
+}
+$('exRepoQ').addEventListener('input', buscarRepo);
 $('btnCsv').addEventListener('click', () => {
   const filas = [['Tipo', 'Nombre', 'Organización', 'Hora de llegada']];
   for (const g of INVITADOS) if (checks[g.id]) filas.push(['Invitado', g.n, [g.c, g.o].filter(Boolean).join(' · '), horaFmtH(checks[g.id].t)]);
