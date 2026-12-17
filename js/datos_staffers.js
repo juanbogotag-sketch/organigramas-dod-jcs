@@ -1,4 +1,4 @@
-// js/datos_staffers.js — 100 staffers del Congreso (unificación 15 dic 2026,
+// js/datos_staffers.js — 108 staffers del Congreso (unificación 15 dic 2026,
 // Unificacion_Staffers_Congreso_V.15.12.26_10AM.xlsx). Solo datos que tenemos:
 // sin correos ni fotos inventados (1 correo conocido no se publica aquí:
 // el correo solo se ve con sesión privada). key = perfil en el Repositorio.
@@ -1069,5 +1069,104 @@ const STAFFERS = [
   "org": "U.S. House of Representatives",
   "ev": "Salsa 10 dic",
   "key": "ex|rockley-yvana"
- }
+ },
+{
+ "n": "Amy",
+ "t": "Oficina personal",
+ "ch": "hou",
+ "c": "Staffer, Office of Representative Luz Rivas",
+ "cs": "Personal de la oficina de la representante Luz Rivas",
+ "of": "Office of Representative Luz Rivas (D-CA)",
+ "org": "U.S. House of Representatives",
+ "par": "Demócrata",
+ "ev": "Caucus Hispánico 16 dic",
+ "nota": "Apellido pendiente: registrada solo como «Amy» en el checklist; identificación probable Amy Araceli Arceo, sin confirmar.",
+ "key": "ex|amy-luz-rivas"
+},
+{
+ "n": "Ruby",
+ "t": "Sin identificar",
+ "ch": "hou",
+ "c": "Congressional staffer",
+ "cs": "Personal del Congreso",
+ "org": "U.S. House of Representatives",
+ "ev": "Caucus Hispánico 16 dic",
+ "nota": "Apellido y oficina pendientes: registrada solo como «Ruby», staffer, en el checklist.",
+ "key": "ex|ruby-caucus"
+},
+{
+ "n": "Rafael Bernal",
+ "t": "CHSA/CHCI u otra",
+ "ch": "hou",
+ "c": "Director of Communications, Congressional Hispanic Caucus",
+ "cs": "Director de Comunicaciones del Caucus Hispano del Congreso",
+ "of": "Congressional Hispanic Caucus",
+ "org": "Congressional Hispanic Caucus",
+ "par": "Demócrata",
+ "ev": "Caucus Hispánico 16 dic",
+ "key": "ex|bernal-rafael"
+},
+{
+ "n": "Max Roman",
+ "t": "CHSA/CHCI u otra",
+ "ch": "hou",
+ "c": "Staff and Press Assistant, Congressional Hispanic Caucus",
+ "cs": "Asistente de personal y prensa del Caucus Hispano del Congreso",
+ "of": "Congressional Hispanic Caucus",
+ "org": "Congressional Hispanic Caucus",
+ "par": "Demócrata",
+ "ev": "Caucus Hispánico 16 dic",
+ "key": "ex|roman-max"
+},
+{
+ "n": "Karen",
+ "t": "Oficina personal",
+ "ch": "hou",
+ "c": "Staffer, Office of Representative Sylvia Garcia",
+ "cs": "Personal de la oficina de la representante Sylvia Garcia",
+ "of": "Office of Representative Sylvia Garcia (D-TX)",
+ "org": "U.S. House of Representatives",
+ "par": "Demócrata",
+ "ev": "Caucus Hispánico 16 dic",
+ "nota": "Apellido pendiente: registrada solo como «Karen» en el checklist; identificación probable Karen Caspa, sin confirmar. No confundir con Karen Perez.",
+ "key": "ex|karen-sylvia-garcia"
+},
+{
+ "n": "Antonio Salas",
+ "t": "Oficina personal",
+ "ch": "sen",
+ "c": "Staffer, Office of Senator Ruben Gallego",
+ "cs": "Personal de la oficina del senador Ruben Gallego",
+ "of": "Office of Senator Ruben Gallego (D-AZ)",
+ "org": "U.S. Senate",
+ "par": "Demócrata",
+ "ev": "Caucus Hispánico 16 dic",
+ "nota": "Cargo exacto sin confirmación pública.",
+ "key": "ex|salas-antonio"
+},
+{
+ "n": "Monica Garay",
+ "t": "CHSA/CHCI u otra",
+ "ch": "hou",
+ "c": "Executive Director, Congressional Hispanic Caucus",
+ "cs": "Directora ejecutiva del Caucus Hispano del Congreso",
+ "of": "Congressional Hispanic Caucus",
+ "org": "Congressional Hispanic Caucus",
+ "par": "Demócrata",
+ "ev": "Caucus Hispánico 16 dic",
+ "key": "ex|garay-monica"
+},
+{
+ "n": "Staffer Maria Elvira Salazar",
+ "t": "Oficina personal",
+ "ch": "hou",
+ "c": "Staffer, Office of Representative María Elvira Salazar",
+ "cs": "Personal de la oficina de la representante María Elvira Salazar",
+ "of": "Office of Representative María Elvira Salazar (R-FL)",
+ "org": "U.S. House of Representatives",
+ "par": "Republicano",
+ "ev": "Caucus Hispánico 16 dic",
+ "nota": "Nombre propio pendiente: registrada sin nombre en el checklist.",
+ "key": "ex|staffer-salazar"
+}
 ];
