@@ -551,3 +551,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 17 dic 2026 ~15:47 EST — Monaguillo EN CURSO: botón de notas por parada en proyecto Envíos de regalos (agregar/guardar nota, botón iluminado cuando hay nota, sincronizado). Orden de Juan Pablo.
 
 - 17 dic 2026 ~15:52 EST — Monaguillo PUBLICADO: botón de notas en cada parada del proyecto Envíos de regalos: «📝 Agregar nota» abre editor con atajos ✅ Entregado / ⚠️ No se entregó / 📦 En recepción, textarea y «💾 Guardar nota»; con nota el botón se ilumina en dorado («Nota guardada · ver/editar») y la nota se ve en la parada. Sincronizado en Firebase asistencia/hipopotamo/regalos-notas/notas (probado PUT/GET/DELETE) + caché local sin conexión. node --check OK, repo byte-idéntico, Pages en vivo byte-idéntico.
+
+- 17 dic 2026 ~16:36 EST — Monaguillo EN CURSO: gestor Envíos de regalos, botón Marcar entregado encima de cada contacto y botón por parada que marca todos sus contactos; estado sincronizado y reflejado en matrices Portafolios/Rutas con fila amarillo brillante. Orden de Juan Pablo.
