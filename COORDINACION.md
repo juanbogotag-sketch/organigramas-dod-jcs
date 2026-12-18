@@ -559,3 +559,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 18 dic 2026 ~08:52 EST — Monaguillo EN CURSO: gestor Envíos de regalos, marca visible de responsable/contacto de enlace a llamar en cada contacto (Viajes, Portafolios y buscador), sin abrir la ficha. Orden de Juan Pablo. Archivo: proyecto-regalos.html.
 
 - 18 dic 2026 ~08:55 EST — Monaguillo PUBLICADO: gestor Envíos de regalos, cada contacto muestra marca visible «☎️ Llamar a: <nombre> (responsable/enlace)» en Viajes, Portafolios y buscador (sin abrir ficha); «Por definir» en rojo con ⚠️. Cobertura 179/179: Oscar 40, Claudia 23, Víctor 22, Álvaro 21, Paulo 20, Por definir 53. node --check OK, harness badges 179/179, repo re-leído byte-idéntico, Pages en vivo verificado con ?verificacion=1&v=responsable4.
+
+- 18 dic 2026 ~08:58 EST — Monaguillo EN CURSO: gestor Envíos de regalos, botón «Marcar como no entregado» en cada contacto y en cada parada (además del de entregado); no entregado = ya no se va a entregar, no queda pendiente y libera cupo para otra persona; reflejado en matrices Portafolios/Rutas descargables y conteo de cupos liberados. Orden de Juan Pablo. Archivo: proyecto-regalos.html.
