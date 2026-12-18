@@ -16,7 +16,7 @@
   .pr-btn.pr-sec{background:#fff;color:#0a1d38;border:2px solid #0a1d38}.pr-btn.pr-gold{background:#f2b705;color:#16283f}.pr-btn.pr-green{background:#137333;color:#fff}
   .pr-alert{background:#fff3cd;border:2px solid #e0a800;border-radius:16px;padding:14px 15px;font-weight:800;line-height:1.5;margin:12px 0}
   .pr-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.pr-stat{background:#fff;border-radius:15px;padding:13px 8px;text-align:center;box-shadow:0 2px 8px rgba(10,29,56,.07)}.pr-stat b{display:block;font-size:25px;color:#0a1d38}.pr-stat span{font-size:12px;font-weight:800;color:#5a6b82}
-  .pr-groups{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pr-group{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 12px rgba(10,29,56,.08);border-top:7px solid #003893}.pr-group.pr-group-b{border-top-color:#CE1126}.pr-group h2{margin:0;color:#0a1d38;font-size:21px;line-height:1.2}.pr-group .pr-meta{margin:6px 0 12px}.pr-group-trips{display:grid;gap:8px;margin:10px 0}.pr-group-trip{width:100%;text-align:left;border:2px solid #dbe5f1;background:#fbfcfe;border-radius:13px;padding:11px 12px;cursor:pointer;font-family:Montserrat,Arial,sans-serif;color:#16283f;min-height:50px}.pr-group-trip b{display:block;font-size:15px;color:#0a1d38}.pr-group-trip span{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#5a6b82}.pr-group-actions{display:grid;gap:8px;margin-top:12px}.pr-group-actions .pr-btn{width:100%}
+  .pr-group-paulo{grid-column:1/-1;border-top-color:#b58900!important;background:#fffdf2!important;color:#16283f}.pr-group-paulo h2{color:#0a1d38}.pr-groups{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.pr-group{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 12px rgba(10,29,56,.08);border-top:7px solid #003893}.pr-group.pr-group-b{border-top-color:#CE1126}.pr-group h2{margin:0;color:#0a1d38;font-size:21px;line-height:1.2}.pr-group .pr-meta{margin:6px 0 12px}.pr-group-trips{display:grid;gap:8px;margin:10px 0}.pr-group-trip{width:100%;text-align:left;border:2px solid #dbe5f1;background:#fbfcfe;border-radius:13px;padding:11px 12px;cursor:pointer;font-family:Montserrat,Arial,sans-serif;color:#16283f;min-height:50px}.pr-group-trip b{display:block;font-size:15px;color:#0a1d38}.pr-group-trip span{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#5a6b82}.pr-group-actions{display:grid;gap:8px;margin-top:12px}.pr-group-actions .pr-btn{width:100%}
   .pr-tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:sticky;top:8px;z-index:5;background:#eef2f7;padding:6px 0}.pr-tab{border:2px solid #0a1d38;background:#fff;color:#0a1d38;border-radius:999px;padding:13px 10px;font:800 15px Montserrat,Arial,sans-serif;cursor:pointer}.pr-tab[aria-selected="true"]{background:#0a1d38;color:#fff}
   .pr-search{width:100%;min-height:52px;border:2px solid #b8c6da;border-radius:999px;padding:12px 17px;font:700 16px Montserrat,Arial,sans-serif;background:#fff;margin:8px 0 14px}
   details.pr-trip,details.pr-port{background:#fff;border-radius:18px;margin:12px 0;box-shadow:0 3px 12px rgba(10,29,56,.08);overflow:hidden}
@@ -111,8 +111,8 @@
   <section id="prApp" hidden>
     <div class="pr-alert">☎️ Llama al responsable/contacto de enlace al menos <b>20 minutos antes</b> de llegar a cada parada. No llames directamente al destinatario.</div>
     <div class="pr-stats">
-      <div class="pr-stat"><b id="prTotal">181</b><span>registros</span></div>
-      <div class="pr-stat"><b>11</b><span>viajes / listas</span></div>
+      <div class="pr-stat"><b id="prTotal">194</b><span>registros</span></div>
+      <div class="pr-stat"><b>12</b><span>viajes / listas</span></div>
       <div class="pr-stat"><b>8</b><span>portafolios</span></div>
     </div>
     <section class="pr-stock-panel" aria-label="Stock físico">
@@ -164,6 +164,17 @@
           <a class="pr-btn pr-gold" href="publicaciones/Routing_Labels_Group_B_Trips_4-6_V.18.12.26_1118AM.pdf" target="_blank" rel="noopener">🏷️ Labels Grupo B (PDF)</a>
         </div>
       </article>
+      <article class="pr-group pr-group-paulo">
+        <h2>🧑 Paulo</h2>
+        <div class="pr-meta">11 paradas · 20 contactos · solo los de Paulo, agrupados por su viaje y parada originales</div>
+        <div class="pr-group-trips">
+          <button class="pr-group-trip" type="button" data-goto-trip="11"><b>Paulo</b><span>20 contactos · abrir paradas, notas y entregados</span></button>
+        </div>
+        <div class="pr-note">Es la misma lista del imprimible de Paulo. Marcar entregado / no entregado aquí se refleja en los viajes originales y en las matrices; no duplica contactos en la base de 194. ☎️ Llamar a Paulo 20 minutos antes de cada parada.</div>
+        <div class="pr-group-actions">
+          <a class="pr-btn pr-gold" href="publicaciones/Imprimible_Contactos_Paulo_V.18.12.26_226PM.pdf" target="_blank" rel="noopener">🖨️ Imprimible Paulo (PDF)</a>
+        </div>
+      </article>
     </section>
     <div class="pr-tabs" role="tablist" aria-label="Vista del proyecto">
       <button class="pr-tab" id="prTabTrips" type="button" role="tab" aria-selected="true">🚗 Viajes</button>
@@ -173,7 +184,7 @@
     <div id="prResults"></div>
     <div id="prTrips"></div>
     <div id="prPorts" hidden></div>
-    <p class="pr-note">Datos: Matriz Rutas V.17.12.26 945AM · Grupos A/B y labels V.17.12.26 205PM · Entregados y no entregados (cupos liberados) sincronizados; matrices descargables con fila amarillo brillante = entregado y rojo claro = no entregado. Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar y su dirección exacta 📍; las paradas con varias direcciones agrupan los contactos bajo la dirección que les corresponde. Toca cualquier nombre para ver toda su información de la matriz.</p>
+    <p class="pr-note">Datos: Matriz Rutas V.18.12.26 1118AM · Grupos A/B y labels V.18.12.26 1118AM · Viaje Paulo (20 contactos, imprimible V.18.12.26 226PM) · Entregados y no entregados (cupos liberados) sincronizados; matrices descargables con fila amarillo brillante = entregado y rojo claro = no entregado. Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar y su dirección exacta 📍; las paradas con varias direcciones agrupan los contactos bajo la dirección que les corresponde. Toca cualquier nombre para ver toda su información de la matriz.</p>
   </section>
 </main>
 <div class="pr-modal" id="prModal" hidden role="dialog" aria-modal="true" aria-labelledby="prPersonName">
@@ -188,7 +199,7 @@
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-<script src="js/datos_proyecto_regalos.js?v=5"></script>
+<script src="js/datos_proyecto_regalos.js?v=6"></script>
 <script>
 (function(){
 'use strict';
@@ -249,6 +260,8 @@ function renderTrips(){
   $('prTrips').innerHTML=D.trips.map(function(t,ti){
     var route=t.maps?'<a class="pr-btn pr-green pr-route" target="_blank" rel="noopener" href="'+esc(t.maps)+'">🧭 Abrir ruta completa en Google Maps</a>':'<div class="pr-note">Sin ruta en carro: direcciones lejanas, pendientes o entrega en persona.</div>';
     if(ti<6){var grp=ti<3?'A':'B';route+='<a class="pr-btn pr-gold pr-route" target="_blank" rel="noopener" href="publicaciones/Routing_Labels_Group_'+grp+'_Trips_'+(grp==='A'?'1-3':'4-6')+'_V.18.12.26_1118AM.pdf">🏷️ Labels Grupo '+grp+' (PDF)</a>';}
+    if(t.pdf){route+='<a class="pr-btn pr-gold pr-route" target="_blank" rel="noopener" href="'+esc(t.pdf)+'">🖨️ Imprimible Paulo (PDF)</a>';}
+    if(t.note){route+='<div class="pr-note">'+esc(t.note)+'</div>';}
     var stops=t.stops.map(function(s,si){var nk='v'+ti+'-p'+si;
       var addrs=displayAddresses(s.addresses);
       var mq=mapsQuery(s);
@@ -532,10 +545,11 @@ function buildPortfolioWorkbook(){
 }
 function buildRouteWorkbook(){
   var wb=new ExcelJS.Workbook();wb.creator='Embajada de Colombia';wb.created=new Date();
-  addSummary(wb,'Viaje / lista',D.trips.map(function(t){return {name:t.label,ids:t.stops.reduce(function(a,s){return a.concat(s.contactIds)},[])}}));
+  var routeTrips=D.trips.filter(function(t){return t.id!=='Paulo'});
+  addSummary(wb,'Viaje / lista',routeTrips.map(function(t){return {name:t.label,ids:t.stops.reduce(function(a,s){return a.concat(s.contactIds)},[])}}));
   var headers=['Parada','Portafolio','Prefix','Sexo','Name','Last Name','Job Title','Office','Organization / Company','Organization Type','E-mail address','Postal address','Address source','Contacto de enlace','Personas en esta parada','Responsable','Estado de entrega','Fecha / nota de entrega'];
   var names=['Viaje 1','Viaje 2','Viaje 3','Viaje 4','Viaje 5','Viaje 6','Viaje 7','Viaje 8','Envío postal','Ruta Víctor','Entrega en persona'];
-  D.trips.forEach(function(t,ti){
+  routeTrips.forEach(function(t,ti){
     var ws=wb.addWorksheet(names[ti]||('Viaje '+(ti+1)));
     ws.mergeCells('A1:R1');var title=ws.getCell('A1');title.value=t.label+' · Amarillo brillante = entregado · Rojo claro = no entregado (cupo liberado)';
     title.font={name:'Arial',size:13,bold:true,color:{argb:'FFFFFFFF'}};title.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0A1D38'}};title.alignment={vertical:'center',wrapText:true};ws.getRow(1).height=32;
