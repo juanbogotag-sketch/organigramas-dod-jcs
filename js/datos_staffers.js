@@ -1,4 +1,4 @@
-// js/datos_staffers.js — 108 staffers del Congreso (unificación 15 dic 2026,
+// js/datos_staffers.js — 109 staffers del Congreso (unificación 15 dic 2026,
 // Unificacion_Staffers_Congreso_V.15.12.26_10AM.xlsx). Solo datos que tenemos:
 // sin correos ni fotos inventados (1 correo conocido no se publica aquí:
 // el correo solo se ve con sesión privada). key = perfil en el Repositorio.
@@ -1168,5 +1168,16 @@ const STAFFERS = [
  "ev": "Caucus Hispánico 16 dic",
  "nota": "Nombre propio pendiente: registrada sin nombre en el checklist.",
  "key": "ex|staffer-salazar"
+},
+{
+ "n": "Tim Rieser",
+ "t": "Oficina personal",
+ "ch": "sen",
+ "c": "Senior Adviser, Office of Senator Peter Welch",
+ "cs": "Asesor principal, oficina del senador Peter Welch",
+ "of": "Office of Senator Peter Welch (D-VT)",
+ "org": "U.S. Senate",
+ "par": "Demócrata",
+ "key": "ex|rieser-tim"
 }
 ];
