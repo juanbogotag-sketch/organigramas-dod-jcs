@@ -27,6 +27,9 @@
   .pr-call{background:#fff3cd;border-radius:11px;padding:9px 11px;font-weight:800;font-size:13.5px;line-height:1.45;margin:9px 0}
   .pr-address{background:#fff;border:1px solid #dbe5f1;border-radius:11px;padding:10px 11px;white-space:pre-wrap;font-size:14px;font-weight:700;line-height:1.5;margin:8px 0;word-break:break-word}
   .pr-people{display:grid;gap:8px;margin-top:11px}.pr-person{width:100%;text-align:left;border:1px solid #c9d4e4;background:#fff;border-radius:13px;padding:12px 13px;cursor:pointer;font-family:Montserrat,Arial,sans-serif;color:#16283f;min-height:52px}.pr-person b{display:block;font-size:15.5px}.pr-person span{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#5a6b82;line-height:1.4}
+.pr-person .pr-call-badge{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#fff3cd;border:1.5px solid #e0a800;color:#6b4e00;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:800;line-height:1.3}
+  .pr-person .pr-call-badge.pr-call-pending{background:#fdecec;border-color:#d9534f;color:#8b1a1a}
+  .pr-person .pr-call-badge b{display:inline;font-size:13px}
   .pr-lock{background:#fff;border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 3px 12px rgba(10,29,56,.08);margin-top:18px}.pr-lock h2{color:#0a1d38}.pr-lock p{font-weight:700;color:#5a6b82;line-height:1.55}
   .pr-modal{position:fixed;inset:0;background:rgba(10,29,56,.62);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:0}.pr-modal[hidden]{display:none}
   .pr-sheet{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 17px 28px}.pr-sheet h2{margin:0 42px 4px 0;color:#0a1d38;font-size:24px;line-height:1.2}.pr-sub{font-weight:800;color:#5a6b82;line-height:1.45}
@@ -176,9 +179,19 @@ function mapsQuery(stop){
   if(!a)return '';
   return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.replace(/\n/g,', '));
 }
+function callBadge(c){
+  var resp=(c.responsible||'').trim(),lia=(c.liaison||'').trim();
+  var who=resp||lia||'Por definir';
+  var pending=/^por definir$/i.test(who);
+  var label;
+  if(resp&&lia&&resp.toLowerCase()!==lia.toLowerCase())label='☎️ Llamar a: <b>'+esc(resp)+'</b> (responsable) · enlace: <b>'+esc(lia)+'</b>';
+  else if(pending)label='⚠️ Responsable/enlace: <b>Por definir</b>';
+  else label='☎️ Llamar a: <b>'+esc(who)+'</b> (responsable/enlace)';
+  return '<span class="pr-call-badge'+(pending?' pr-call-pending':'')+'">'+label+'</span>';
+}
 function personButton(c,context){
   var sub=[c.organization,c.title,context].filter(Boolean).join(' · ');
-  return '<div class="pr-person-wrap"><button type="button" class="pr-delivered-btn" data-delivered-contact="'+c.id+'" aria-pressed="false">⬜ Marcar entregado</button><button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span></button></div>';
+  return '<div class="pr-person-wrap"><button type="button" class="pr-delivered-btn" data-delivered-contact="'+c.id+'" aria-pressed="false">⬜ Marcar entregado</button><button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span>'+callBadge(c)+'</button></div>';
 }
 function renderTrips(){
   $('prTrips').innerHTML=D.trips.map(function(t,ti){
@@ -262,7 +275,7 @@ function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/
 $('prSearch').addEventListener('input',function(){
   var q=norm(this.value.trim());
   if(!q){$('prResults').innerHTML='';$('prTrips').style.display='';$('prPorts').style.display='';$('prGroups').style.display='';return}
-  var found=D.contacts.filter(function(c){return norm([c.fullName,c.organization,c.title,c.address,c.responsible,c.portfolio,c.tripLabel,c.stop].join(' ')).indexOf(q)>=0});
+  var found=D.contacts.filter(function(c){return norm([c.fullName,c.organization,c.title,c.address,c.responsible,c.liaison,c.portfolio,c.tripLabel,c.stop].join(' ')).indexOf(q)>=0});
   $('prTrips').style.display='none';$('prPorts').style.display='none';$('prGroups').style.display='none';
   $('prResults').innerHTML='<h2>'+found.length+' resultado'+(found.length===1?'':'s')+'</h2>'+(found.length?'<div class="pr-people">'+found.map(function(c){return personButton(c,c.portfolio+' · '+c.tripLabel)}).join('')+'</div>':'<div class="pr-empty">Sin resultados.</div>');paintDelivered();
 });
