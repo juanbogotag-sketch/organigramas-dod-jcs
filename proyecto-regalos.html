@@ -45,7 +45,7 @@
 
   .pr-delivery-panel{background:#fff;border:2px solid #137333;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 3px 12px rgba(10,29,56,.08)}
   .pr-delivery-panel h2{margin:0 0 5px;color:#0a1d38;font-size:20px}.pr-delivery-count{font-size:17px;font-weight:800;color:#137333;line-height:1.45}
-  .pr-delivery-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.pr-delivery-actions .pr-btn{width:100%}
+  .pr-delivery-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:9px;margin-top:12px}.pr-delivery-actions .pr-btn{width:100%}.pr-delivery-actions .pr-download-main{background:#137333;color:#fff;font-size:16.5px;padding:16px 14px;min-height:58px;box-shadow:0 3px 10px rgba(19,115,51,.35)}
   .pr-delivery-status{margin-top:9px;font-size:13px;font-weight:800;color:#137333;min-height:18px;line-height:1.45}
   .pr-person-wrap{display:grid;gap:0}.pr-state-btns{display:grid;grid-template-columns:1fr 1fr;gap:0}
   .pr-delivered-btn,.pr-not-delivered-btn{width:100%;padding:11px 8px;font:800 13.5px Montserrat,Arial,sans-serif;cursor:pointer;min-height:50px;line-height:1.3}
@@ -105,11 +105,11 @@
     <section class="pr-delivery-panel" aria-label="Control de entregas">
       <h2>✅ Control de entregas</h2>
       <div class="pr-delivery-count" id="prDeliveryCount">Cargando entregados…</div>
-      <div class="pr-note">Encima de cada contacto y de cada parada hay dos botones: <b>Marcar entregado</b> y <b>Marcar como no entregado</b>. «No entregado» significa que ya no se va a entregar: no queda pendiente y <b>libera un cupo</b> para añadir a otra persona. Todo se sincroniza entre celulares; en las matrices descargables, entregado = fila en <b>amarillo brillante</b> y no entregado = fila en <b>rojo claro</b> con «NO ENTREGADO — CUPO LIBERADO».</div>
       <div class="pr-delivery-actions">
-        <button class="pr-btn pr-green" type="button" data-download-matrix="portafolios">⬇️ Matriz Portafolios actualizada</button>
-        <button class="pr-btn pr-green" type="button" data-download-matrix="rutas">⬇️ Matriz Rutas actualizada</button>
+        <button class="pr-btn pr-green pr-download-main" type="button" data-download-matrix="portafolios">⬇️ Descargar matriz portafolios</button>
+        <button class="pr-btn pr-green" type="button" data-download-matrix="rutas">⬇️ Descargar matriz rutas</button>
       </div>
+      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con los entregados y no entregados sincronizados: entregado = fila en <b>amarillo brillante</b> y no entregado = fila en <b>rojo claro</b> con «NO ENTREGADO — CUPO LIBERADO» (ya no queda pendiente y <b>libera un cupo</b> para añadir a otra persona). Encima de cada contacto y de cada parada están los botones <b>Marcar entregado</b> y <b>Marcar como no entregado</b>.</div>
       <div class="pr-delivery-status" id="prDeliveryStatus" role="status" aria-live="polite"></div>
     </section>
     <section class="pr-groups" id="prGroups" aria-label="Grupos para repartir">
