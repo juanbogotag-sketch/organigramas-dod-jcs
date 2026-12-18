@@ -75,8 +75,21 @@
   .pr-chip{border:2px solid #0a1d38;background:#eef2f7;color:#0a1d38;border-radius:999px;padding:9px 13px;font:800 13.5px Montserrat,Arial,sans-serif;cursor:pointer;min-height:42px}
   .pr-note-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
   .pr-note-status{margin-top:8px;font-size:13px;font-weight:800;color:#137333;min-height:18px}
+
+  .pr-stock-panel{background:#fff;border:2px solid #0a1d38;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 3px 12px rgba(10,29,56,.08)}
+  .pr-stock-panel h2{margin:0 0 5px;color:#0a1d38;font-size:20px}
+  .pr-stock-total{font-size:19px;font-weight:800;color:#0a1d38;line-height:1.4}
+  .pr-stock-total b{font-size:30px;color:#137333}
+  .pr-stock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}
+  .pr-stock-box{background:#f4f7fb;border:2px solid #b8c6da;border-radius:14px;padding:11px 8px;text-align:center}
+  .pr-stock-box label{display:block;font-size:12.5px;font-weight:800;color:#5a6b82;margin-bottom:6px;line-height:1.3}
+  .pr-stock-box input{width:100%;min-height:52px;border:2px solid #0a1d38;border-radius:11px;background:#fff;color:#16283f;text-align:center;font:800 24px Montserrat,Arial,sans-serif;padding:6px 2px}
+  .pr-stock-box.pr-stock-ready{border-color:#137333;background:#e8f5e9}
+  .pr-stock-box.pr-stock-ready input{border-color:#137333;color:#0b4d24}
+  .pr-stock-save{width:100%;margin-top:10px}
+  .pr-stock-status{margin-top:8px;font-size:13px;font-weight:800;color:#137333;min-height:18px;line-height:1.45}
   @media(max-width:620px){.pr-delivery-actions{grid-template-columns:1fr}.pr-stop-state-btns{grid-template-columns:1fr}.pr-groups{grid-template-columns:1fr}.pr-stats{grid-template-columns:repeat(3,1fr)}.pr-fields{grid-template-columns:1fr}.pr-field.wide{grid-column:auto}.pr-actions{grid-template-columns:1fr}.pr-head{padding-top:18px}}
-  @media print{.pr-state-btns,.pr-stop-state-btns,.pr-delivered-btn,.pr-not-delivered-btn,.pr-stop-delivered-btn,.pr-stop-not-delivered-btn,.pr-delivery-panel,.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions{display:none!important}details{break-inside:avoid}body{background:#fff}}
+  @media print{.pr-state-btns,.pr-stop-state-btns,.pr-delivered-btn,.pr-not-delivered-btn,.pr-stop-delivered-btn,.pr-stop-not-delivered-btn,.pr-delivery-panel,.pr-stock-panel,.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions{display:none!important}details{break-inside:avoid}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -102,6 +115,18 @@
       <div class="pr-stat"><b>11</b><span>viajes / listas</span></div>
       <div class="pr-stat"><b>8</b><span>portafolios</span></div>
     </div>
+    <section class="pr-stock-panel" aria-label="Stock físico">
+      <h2>📦 Stock físico</h2>
+      <div class="pr-stock-total">Total en físico: <b id="prStockTotal">178</b> regalos</div>
+      <div class="pr-stock-grid">
+        <div class="pr-stock-box"><label for="prStockPorEmpacar">Por empacar</label><input id="prStockPorEmpacar" type="number" inputmode="numeric" min="0" step="1" value="44"></div>
+        <div class="pr-stock-box"><label for="prStockPorMarcar">Por marcar</label><input id="prStockPorMarcar" type="number" inputmode="numeric" min="0" step="1" value="46"></div>
+        <div class="pr-stock-box pr-stock-ready"><label for="prStockListos">Listos</label><input id="prStockListos" type="number" inputmode="numeric" step="1" value="88"></div>
+      </div>
+      <button class="pr-btn pr-stock-save" type="button" id="prStockSave">💾 Guardar stock</button>
+      <div class="pr-note">44 por empacar + 46 por marcar + 88 listos = <b>178</b> (conteo del 18 dic). Cada vez que marques un regalo como <b>entregado</b>, «Listos» y el total bajan automáticamente en 1 por cada entrega; si desmarcas una entrega, vuelven a subir. Cuando empaques o marques más, ajusta las casillas y toca «Guardar stock»: queda sincronizado entre celulares.</div>
+      <div class="pr-stock-status" id="prStockStatus" role="status" aria-live="polite"></div>
+    </section>
     <section class="pr-delivery-panel" aria-label="Control de entregas">
       <h2>✅ Control de entregas</h2>
       <div class="pr-delivery-count" id="prDeliveryCount">Cargando entregados…</div>
@@ -332,6 +357,45 @@ function stateButtons(id,rounded){
 }
 function cacheDelivered(){try{localStorage.setItem('regalos_entregados_v1',JSON.stringify(DELIVERED))}catch(e){}}
 function setDeliveryStatus(msg){var el=$('prDeliveryStatus');if(el)el.textContent=msg||''}
+
+var STOCK={porEmpacar:44,porMarcar:46,listos:88},STOCK_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-stock/stock',stockDirty=false;
+try{var cachedStock=JSON.parse(localStorage.getItem('regalos_stock_v1')||'null');if(cachedStock&&isFinite(cachedStock.listos))STOCK=cachedStock}catch(e){}
+function stockTotal(){return (+STOCK.porEmpacar||0)+(+STOCK.porMarcar||0)+(+STOCK.listos||0)}
+function paintStock(){
+  var a=$('prStockPorEmpacar'),b=$('prStockPorMarcar'),c=$('prStockListos'),t=$('prStockTotal');
+  if(a&&document.activeElement!==a)a.value=STOCK.porEmpacar;
+  if(b&&document.activeElement!==b)b.value=STOCK.porMarcar;
+  if(c&&document.activeElement!==c)c.value=STOCK.listos;
+  if(t)t.textContent=stockTotal();
+}
+function cacheStock(){try{localStorage.setItem('regalos_stock_v1',JSON.stringify(STOCK))}catch(e){}}
+function setStockStatus(msg){var el=$('prStockStatus');if(el)el.textContent=msg||''}
+function saveStock(msg){
+  stockDirty=true;STOCK.ts=Date.now();cacheStock();paintStock();
+  return fetch(STOCK_URL+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(STOCK)}).then(function(r){
+    if(!r.ok)throw new Error('sync');
+    if(msg)setStockStatus(msg);
+    return true;
+  }).catch(function(){setStockStatus('⚠️ Stock guardado en este celular; sin conexión para sincronizar todavía.');return false});
+}
+function loadStock(){
+  return fetch(STOCK_URL+'.json').then(function(r){return r.json()}).then(function(data){
+    if(data&&typeof data==='object'&&isFinite(data.listos)&&!stockDirty){STOCK={porEmpacar:+data.porEmpacar||0,porMarcar:+data.porMarcar||0,listos:+data.listos||0,ts:data.ts||0};cacheStock();paintStock()}
+  }).catch(function(){});
+}
+function applyStockDelta(delta){
+  if(!delta)return;
+  STOCK.listos=(+STOCK.listos||0)-delta;
+  saveStock(delta>0?('📦 Stock actualizado: salieron '+delta+(delta===1?' regalo':' regalos')+' de «Listos». Quedan '+STOCK.listos+' listos · '+stockTotal()+' en físico.'):('📦 Stock actualizado: volvieron '+(-delta)+(-delta===1?' regalo':' regalos')+' a «Listos». Quedan '+STOCK.listos+' listos · '+stockTotal()+' en físico.'));
+}
+var stockSaveBtn=$('prStockSave');
+if(stockSaveBtn)stockSaveBtn.addEventListener('click',function(){
+  var a=parseInt($('prStockPorEmpacar').value,10),b=parseInt($('prStockPorMarcar').value,10),c=parseInt($('prStockListos').value,10);
+  if(!isFinite(a)||!isFinite(b)||!isFinite(c)||a<0||b<0){setStockStatus('⚠️ Revisa las casillas: deben ser números (por empacar y por marcar no pueden ser negativos).');return}
+  STOCK={porEmpacar:a,porMarcar:b,listos:c};
+  saveStock('✅ Stock guardado y sincronizado: '+a+' por empacar + '+b+' por marcar + '+c+' listos = '+stockTotal()+' en físico.');
+});
+['prStockPorEmpacar','prStockPorMarcar','prStockListos'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',function(){var t=$('prStockTotal');var sum=['prStockPorEmpacar','prStockPorMarcar','prStockListos'].reduce(function(acc,i){return acc+(parseInt($(i).value,10)||0)},0);if(t)t.textContent=sum})});
 function paintDelivered(){
   document.querySelectorAll('[data-delivered-contact]').forEach(function(b){
     var id=b.dataset.deliveredContact,yes=isDelivered(id);
@@ -362,9 +426,10 @@ function paintDelivered(){
   if(el)el.textContent='✅ '+n+' entregados · 🚫 '+m+' no entregados ('+m+(m===1?' cupo liberado':' cupos liberados')+') · ⬜ '+(D.total-n-m)+' pendientes · '+D.total+' en total';
 }
 function saveState(ids,estado){
+  var stockDelta=ids.reduce(function(acc,id){var was=isDelivered(id);return acc+((estado==='entregado'&&!was)?1:((estado!=='entregado'&&was)?-1:0))},0);
   var now=Date.now();
   ids.forEach(function(id){DELIVERED[id]={estado:estado,entregado:estado==='entregado',noEntregado:estado==='no_entregado',ts:now}});
-  cacheDelivered();paintDelivered();
+  cacheDelivered();paintDelivered();applyStockDelta(stockDelta);
   setDeliveryStatus(estado==='entregado'?'Guardando entregado y sincronizando…':(estado==='no_entregado'?'Guardando no entregado (cupo liberado) y sincronizando…':'Desmarcando y sincronizando…'));
   var reqs=ids.map(function(id){
     return fetch(DELIVERED_URL+'/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(DELIVERED[id])}).then(function(r){if(!r.ok)throw new Error('sync')});
@@ -543,7 +608,7 @@ document.addEventListener('click',function(e){
     req.then(function(r){done(r.ok)}).catch(function(){done(false)});
   }
 });
-renderTrips();renderPorts();paintDelivered();loadDelivered();paintNotes();loadNotes();setInterval(loadDelivered,30000);
+renderTrips();renderPorts();paintDelivered();loadDelivered();paintStock();loadStock();paintNotes();loadNotes();setInterval(function(){loadDelivered();if(!stockDirty)loadStock()},30000);
 })();
 </script>
 </body>
