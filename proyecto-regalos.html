@@ -98,7 +98,7 @@
   <section id="prApp" hidden>
     <div class="pr-alert">☎️ Llama al responsable/contacto de enlace al menos <b>20 minutos antes</b> de llegar a cada parada. No llames directamente al destinatario.</div>
     <div class="pr-stats">
-      <div class="pr-stat"><b id="prTotal">179</b><span>registros</span></div>
+      <div class="pr-stat"><b id="prTotal">181</b><span>registros</span></div>
       <div class="pr-stat"><b>11</b><span>viajes / listas</span></div>
       <div class="pr-stat"><b>8</b><span>portafolios</span></div>
     </div>
@@ -163,7 +163,7 @@
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-<script src="js/datos_proyecto_regalos.js?v=2"></script>
+<script src="js/datos_proyecto_regalos.js?v=3"></script>
 <script>
 (function(){
 'use strict';
@@ -318,7 +318,7 @@ $('prSearch').addEventListener('input',function(){
 
 
 var DELIVERED={}, DELIVERED_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-entregados/entregados';
-var DEFAULT_DELIVERED_IDS=(D.trips[10]&&D.trips[10].stops[0])?D.trips[10].stops[0].contactIds.slice():[];
+var DEFAULT_DELIVERED_IDS=(D.trips[10])?D.trips[10].stops.reduce(function(a,s){return a.concat(s.contactIds)},[]):[];
 DEFAULT_DELIVERED_IDS.forEach(function(id){DELIVERED[id]={entregado:true,ts:Date.UTC(2026,11,17,0,30),origen:'Cena Caucus Hispánico 16 dic 2026'}});
 try{var cachedDelivered=JSON.parse(localStorage.getItem('regalos_entregados_v1')||'{}');Object.keys(cachedDelivered).forEach(function(k){DELIVERED[k]=cachedDelivered[k]})}catch(e){}
 function contactState(id){var x=DELIVERED[id];if(!x)return 'pendiente';if(x.estado==='no_entregado'||x.noEntregado)return 'no_entregado';if(x.estado==='entregado'||x.entregado)return 'entregado';return 'pendiente'}
