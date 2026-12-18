@@ -29,6 +29,12 @@
   .pr-people{display:grid;gap:8px;margin-top:11px}.pr-person{width:100%;text-align:left;border:1px solid #c9d4e4;background:#fff;border-radius:13px;padding:12px 13px;cursor:pointer;font-family:Montserrat,Arial,sans-serif;color:#16283f;min-height:52px}.pr-person b{display:block;font-size:15.5px}.pr-person span{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#5a6b82;line-height:1.4}
 .pr-person .pr-call-badge{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:#fff3cd;border:1.5px solid #e0a800;color:#6b4e00;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:800;line-height:1.3}
   .pr-person .pr-call-badge.pr-call-pending{background:#fdecec;border-color:#d9534f;color:#8b1a1a}
+  .pr-person .pr-addr-badge{display:block;margin-top:8px;background:#eef4fb;border:1.5px solid #9db8d6;color:#0a1d38;border-radius:11px;padding:7px 10px;font-size:13px;font-weight:800;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+  .pr-addr-group{border:2px solid #9db8d6;background:#fff;border-radius:14px;padding:11px;margin:11px 0}
+  .pr-addr-group-head{background:#0a1d38;color:#fff;border-radius:10px;padding:10px 11px;font-size:14px;font-weight:800;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+  .pr-addr-group-head .pr-addr-count{display:inline-block;background:#f2b705;color:#16283f;border-radius:999px;padding:2px 9px;margin-bottom:6px;font-size:12.5px}
+  .pr-addr-group .pr-btn{margin-top:9px}
+  .pr-addr-warn{background:#fff3cd;border:2px solid #e0a800;color:#6b4e00;border-radius:11px;padding:9px 11px;font-weight:800;font-size:13.5px;line-height:1.45;margin:9px 0}
   .pr-person .pr-call-badge b{display:inline;font-size:13px}
   .pr-lock{background:#fff;border-radius:18px;padding:24px 18px;text-align:center;box-shadow:0 3px 12px rgba(10,29,56,.08);margin-top:18px}.pr-lock h2{color:#0a1d38}.pr-lock p{font-weight:700;color:#5a6b82;line-height:1.55}
   .pr-modal{position:fixed;inset:0;background:rgba(10,29,56,.62);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:0}.pr-modal[hidden]{display:none}
@@ -142,7 +148,7 @@
     <div id="prResults"></div>
     <div id="prTrips"></div>
     <div id="prPorts" hidden></div>
-    <p class="pr-note">Datos: Matriz Rutas V.17.12.26 945AM · Grupos A/B y labels V.17.12.26 205PM · Entregados y no entregados (cupos liberados) sincronizados; matrices descargables con fila amarillo brillante = entregado y rojo claro = no entregado. Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar. Toca cualquier nombre para ver toda su información de la matriz.</p>
+    <p class="pr-note">Datos: Matriz Rutas V.17.12.26 945AM · Grupos A/B y labels V.17.12.26 205PM · Entregados y no entregados (cupos liberados) sincronizados; matrices descargables con fila amarillo brillante = entregado y rojo claro = no entregado. Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar y su dirección exacta 📍; las paradas con varias direcciones agrupan los contactos bajo la dirección que les corresponde. Toca cualquier nombre para ver toda su información de la matriz.</p>
   </section>
 </main>
 <div class="pr-modal" id="prModal" hidden role="dialog" aria-modal="true" aria-labelledby="prPersonName">
@@ -190,6 +196,16 @@ function mapsQuery(stop){
   if(!a)return '';
   return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.replace(/\n/g,', '));
 }
+function exactAddress(c){return displayAddresses([c.address])[0]||''}
+function addressBadge(c){
+  var a=exactAddress(c);
+  if(!a)return '<span class="pr-addr-badge">📍 Dirección: pendiente</span>';
+  return '<span class="pr-addr-badge">📍 '+esc(a)+'</span>';
+}
+function mapsForAddress(a){
+  if(!a||/pendiente/i.test(a))return '';
+  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.replace(/\n/g,', '));
+}
 function callBadge(c){
   var resp=(c.responsible||'').trim(),lia=(c.liaison||'').trim();
   var who=resp||lia||'Por definir';
@@ -200,9 +216,9 @@ function callBadge(c){
   else label='☎️ Llamar a: <b>'+esc(who)+'</b> (responsable/enlace)';
   return '<span class="pr-call-badge'+(pending?' pr-call-pending':'')+'">'+label+'</span>';
 }
-function personButton(c,context){
+function personButton(c,context,hideAddress){
   var sub=[c.organization,c.title,context].filter(Boolean).join(' · ');
-  return '<div class="pr-person-wrap">'+stateButtons(c.id)+'<button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span>'+callBadge(c)+'</button></div>';
+  return '<div class="pr-person-wrap">'+stateButtons(c.id)+'<button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span>'+(hideAddress?'':addressBadge(c))+callBadge(c)+'</button></div>';
 }
 function renderTrips(){
   $('prTrips').innerHTML=D.trips.map(function(t,ti){
@@ -215,9 +231,18 @@ function renderTrips(){
         '<div class="pr-meta">'+s.people+(s.people===1?' regalo':' regalos')+'</div>'+
         '<div class="pr-stop-state-btns"><button type="button" class="pr-stop-delivered-btn" data-delivered-stop="'+nk+'" data-contact-ids="'+s.contactIds.join(',')+'" aria-pressed="false">⬜ Marcar parada como entregada ('+s.contactIds.length+')</button><button type="button" class="pr-stop-not-delivered-btn" data-not-delivered-stop="'+nk+'" data-contact-ids="'+s.contactIds.join(',')+'" aria-pressed="false">🚫 Marcar parada como no entregada ('+s.contactIds.length+')</button></div>'+
         '<div class="pr-call">☎️ Responsable: <b>'+esc(s.responsibles.join(', ')||'Por definir')+'</b> · llamar 20 min antes</div>'+
-        addrs.map(function(a){return '<div class="pr-address">📍 '+esc(a)+'</div>'}).join('')+
-        (mq?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(mq)+'">Cómo llegar a esta parada</a>':'')+
-        '<div class="pr-people">'+s.contactIds.map(function(id){return personButton(byId[id],byId[id].portfolio)}).join('')+'</div>'+
+        (addrs.length>1
+          ? '<div class="pr-addr-warn">⚠️ Esta parada tiene '+addrs.length+' direcciones distintas. Cada grupo de abajo va a la dirección de su encabezado azul.</div>'+
+            addrs.map(function(a){
+              var ids=s.contactIds.filter(function(id){return exactAddress(byId[id])===a});
+              var gm=mapsForAddress(a);
+              return '<div class="pr-addr-group"><div class="pr-addr-group-head"><span class="pr-addr-count">'+ids.length+(ids.length===1?' regalo':' regalos')+' en esta dirección</span><br>📍 '+esc(a)+'</div>'+
+                (gm?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(gm)+'">Cómo llegar a esta dirección</a>':'')+
+                '<div class="pr-people">'+ids.map(function(id){return personButton(byId[id],byId[id].portfolio,true)}).join('')+'</div></div>';
+            }).join('')
+          : addrs.map(function(a){return '<div class="pr-address">📍 '+esc(a)+'</div>'}).join('')+
+            (mq?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(mq)+'">Cómo llegar a esta parada</a>':'')+
+            '<div class="pr-people">'+s.contactIds.map(function(id){return personButton(byId[id],byId[id].portfolio,true)}).join('')+'</div>')+
         '<button type="button" class="pr-note-btn" data-note-btn="'+nk+'">📝 Agregar nota</button>'+
         '<div class="pr-note-preview" data-note-preview="'+nk+'" hidden></div>'+
         '<div class="pr-note-editor" data-note-editor="'+nk+'" hidden>'+
