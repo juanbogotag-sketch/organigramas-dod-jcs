@@ -57,6 +57,18 @@
   .pr-person.is-delivered{background:#ffff00!important;border-color:#b8860b!important;color:#16283f}
   .pr-person.is-not-delivered{background:#fdecec!important;border-color:#b3261e!important;color:#5f1410}
   .pr-person.is-not-delivered>b{text-decoration:line-through}
+  .pr-fold-btn,.pr-fold-stop-btn{display:none;width:100%;border:2px solid #b8860b;border-top:0;background:#fff8db;color:#6b4e00;padding:9px 10px;font:800 13px Montserrat,Arial,sans-serif;cursor:pointer;min-height:42px;border-radius:0 0 13px 13px}
+  .pr-fold-stop-btn{border-radius:13px;margin-top:9px}
+  .pr-person-wrap.is-delivered-wrap .pr-fold-btn{display:block}
+  .pr-stop.is-delivered .pr-fold-stop-btn{display:block}
+  .pr-person-wrap.is-folded .pr-state-btns{grid-template-columns:1fr}
+  .pr-person-wrap.is-folded .pr-not-delivered-btn{display:none}
+  .pr-person-wrap.is-folded .pr-delivered-btn{border-radius:13px 13px 0 0;min-height:42px;padding:8px}
+  .pr-person-wrap.is-folded .pr-person{padding:8px 13px;min-height:0;border-radius:0}
+  .pr-person-wrap.is-folded .pr-person span,.pr-person-wrap.is-folded .pr-person .pr-call-badge,.pr-person-wrap.is-folded .pr-person .pr-addr-badge{display:none}
+  .pr-person-wrap.is-folded .pr-person b{font-size:14px}
+  .pr-stop.is-folded{padding:11px 14px}
+  .pr-stop.is-folded .pr-call,.pr-stop.is-folded .pr-address,.pr-stop.is-folded .pr-addr-warn,.pr-stop.is-folded .pr-addr-group,.pr-stop.is-folded .pr-people,.pr-stop.is-folded .pr-note-btn,.pr-stop.is-folded .pr-note-preview,.pr-stop.is-folded .pr-note-editor,.pr-stop.is-folded>a.pr-btn{display:none}
   .pr-stop-state-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 2px}
   .pr-stop-delivered-btn,.pr-stop-not-delivered-btn{width:100%;border-radius:13px;padding:13px 8px;font:800 14px Montserrat,Arial,sans-serif;cursor:pointer;min-height:54px;line-height:1.3}
   .pr-stop-delivered-btn{border:2px solid #137333;background:#137333;color:#fff}
@@ -134,7 +146,7 @@
         <button class="pr-btn pr-green pr-download-main" type="button" data-download-matrix="portafolios">⬇️ Descargar matriz portafolios</button>
         <button class="pr-btn pr-green" type="button" data-download-matrix="rutas">⬇️ Descargar matriz rutas</button>
       </div>
-      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con los entregados y no entregados sincronizados: entregado = fila en <b>amarillo brillante</b> y no entregado = fila en <b>rojo claro</b> con «NO ENTREGADO — CUPO LIBERADO» (ya no queda pendiente y <b>libera un cupo</b> para añadir a otra persona). Encima de cada contacto y de cada parada están los botones <b>Marcar entregado</b> y <b>Marcar como no entregado</b>.</div>
+      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con los entregados y no entregados sincronizados: entregado = fila en <b>amarillo brillante</b> y no entregado = fila en <b>rojo claro</b> con «NO ENTREGADO — CUPO LIBERADO» (ya no queda pendiente y <b>libera un cupo</b> para añadir a otra persona). Encima de cada contacto y de cada parada están los botones <b>Marcar entregado</b> y <b>Marcar como no entregado</b>. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
       <div class="pr-delivery-status" id="prDeliveryStatus" role="status" aria-live="polite"></div>
     </section>
     <section class="pr-groups" id="prGroups" aria-label="Grupos para repartir">
@@ -254,7 +266,7 @@ function callBadge(c){
 }
 function personButton(c,context,hideAddress){
   var sub=[c.organization,c.title,context].filter(Boolean).join(' · ');
-  return '<div class="pr-person-wrap">'+stateButtons(c.id)+'<button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span>'+(hideAddress?'':addressBadge(c))+callBadge(c)+'</button></div>';
+  return '<div class="pr-person-wrap" data-person-wrap="'+c.id+'">'+stateButtons(c.id)+'<button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span>'+(hideAddress?'':addressBadge(c))+callBadge(c)+'</button><button type="button" class="pr-fold-btn" data-fold-contact="'+c.id+'" aria-expanded="false">▸ Ver contacto entregado</button></div>';
 }
 function renderTrips(){
   $('prTrips').innerHTML=D.trips.map(function(t,ti){
@@ -267,6 +279,7 @@ function renderTrips(){
       var mq=mapsQuery(s);
       return '<section class="pr-stop" data-stop-section="'+nk+'"><h3>'+esc(s.name)+'</h3>'+
         '<div class="pr-meta">'+s.people+(s.people===1?' regalo':' regalos')+'</div>'+
+        '<button type="button" class="pr-fold-stop-btn" data-fold-stop="'+nk+'" aria-expanded="false">▸ Ver parada entregada</button>'+
         '<div class="pr-stop-state-btns"><button type="button" class="pr-stop-delivered-btn" data-delivered-stop="'+nk+'" data-contact-ids="'+s.contactIds.join(',')+'" aria-pressed="false">⬜ Marcar parada como entregada ('+s.contactIds.length+')</button><button type="button" class="pr-stop-not-delivered-btn" data-not-delivered-stop="'+nk+'" data-contact-ids="'+s.contactIds.join(',')+'" aria-pressed="false">🚫 Marcar parada como no entregada ('+s.contactIds.length+')</button></div>'+
         '<div class="pr-call">☎️ Responsable: <b>'+esc(s.responsibles.join(', ')||'Por definir')+'</b> · llamar 20 min antes</div>'+
         (addrs.length>1
@@ -355,6 +368,7 @@ $('prSearch').addEventListener('input',function(){
 });
 
 
+var EXPANDED_CONTACTS={}, EXPANDED_STOPS={};
 var DELIVERED={}, DELIVERED_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-entregados/entregados';
 var DEFAULT_DELIVERED_IDS=(D.trips[10])?D.trips[10].stops.reduce(function(a,s){return a.concat(s.contactIds)},[]):[];
 DEFAULT_DELIVERED_IDS.forEach(function(id){DELIVERED[id]={entregado:true,ts:Date.UTC(2026,11,17,0,30),origen:'Cena Caucus Hispánico 16 dic 2026'}});
@@ -435,6 +449,19 @@ function paintDelivered(){
     var sec=document.querySelector('[data-stop-section="'+b.dataset.notDeliveredStop+'"]');
     if(sec){sec.classList.toggle('is-not-delivered',all);if(all)sec.classList.remove('is-partial')}
   });
+  document.querySelectorAll('[data-person-wrap]').forEach(function(w){
+    var id=w.dataset.personWrap,yes=isDelivered(id),folded=yes&&!EXPANDED_CONTACTS[id];
+    w.classList.toggle('is-delivered-wrap',yes);
+    w.classList.toggle('is-folded',folded);
+    var fb=w.querySelector('[data-fold-contact]');
+    if(fb){fb.textContent=folded?'▸ Ver contacto entregado':'▾ Plegar contacto entregado';fb.setAttribute('aria-expanded',folded?'false':'true')}
+  });
+  document.querySelectorAll('[data-stop-section]').forEach(function(sec){
+    var nk=sec.dataset.stopSection,all=sec.classList.contains('is-delivered'),folded=all&&!EXPANDED_STOPS[nk];
+    sec.classList.toggle('is-folded',folded);
+    var fb2=sec.querySelector('[data-fold-stop]');
+    if(fb2){fb2.textContent=folded?'▸ Ver parada entregada':'▾ Plegar parada entregada';fb2.setAttribute('aria-expanded',folded?'false':'true')}
+  });
   var n=deliveredCount(),m=notDeliveredCount(),el=$('prDeliveryCount');
   if(el)el.textContent='✅ '+n+' entregados · 🚫 '+m+' no entregados ('+m+(m===1?' cupo liberado':' cupos liberados')+') · ⬜ '+(D.total-n-m)+' pendientes · '+D.total+' en total';
 }
@@ -442,6 +469,7 @@ function saveState(ids,estado){
   var stockDelta=ids.reduce(function(acc,id){var was=isDelivered(id);return acc+((estado==='entregado'&&!was)?1:((estado!=='entregado'&&was)?-1:0))},0);
   var now=Date.now();
   ids.forEach(function(id){DELIVERED[id]={estado:estado,entregado:estado==='entregado',noEntregado:estado==='no_entregado',ts:now}});
+  if(estado==='entregado')ids.forEach(function(id){delete EXPANDED_CONTACTS[id]});
   cacheDelivered();paintDelivered();applyStockDelta(stockDelta);
   setDeliveryStatus(estado==='entregado'?'Guardando entregado y sincronizando…':(estado==='no_entregado'?'Guardando no entregado (cupo liberado) y sincronizando…':'Desmarcando y sincronizando…'));
   var reqs=ids.map(function(id){
@@ -464,6 +492,10 @@ function loadDelivered(){
   }).catch(function(){});
 }
 document.addEventListener('click',function(e){
+  var fc=e.target.closest('[data-fold-contact]');
+  if(fc){var fid=fc.dataset.foldContact;if(EXPANDED_CONTACTS[fid])delete EXPANDED_CONTACTS[fid];else EXPANDED_CONTACTS[fid]=true;paintDelivered();return}
+  var fs=e.target.closest('[data-fold-stop]');
+  if(fs){var fk=fs.dataset.foldStop;if(EXPANDED_STOPS[fk])delete EXPANDED_STOPS[fk];else EXPANDED_STOPS[fk]=true;paintDelivered();return}
   var cb=e.target.closest('[data-delivered-contact]');
   if(cb){var id=cb.dataset.deliveredContact;saveState([id],isDelivered(id)?'pendiente':'entregado');return}
   var nb2=e.target.closest('[data-not-delivered-contact]');
