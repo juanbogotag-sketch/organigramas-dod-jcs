@@ -571,3 +571,5 @@ No subirlos como parte de otra tarea sin orden de Juan.
 - 18 dic 2026 ~09:42 EST — Monaguillo EN CURSO: gestor Envíos de regalos, agregar a Kirsten Madison y Dan Restrepo como entregados (orden de Juan Pablo 09:41 EST); total 179 → 181, en proyecto-regalos.html, js/datos_proyecto_regalos.js y matrices locales.
 
 - 18 dic 2026 ~09:47 EST — Monaguillo PUBLICADO: Kirsten Madison (Seguridad y Defensa, responsable Claudia) y Dan Restrepo (Político-Económico, responsable Por definir) agregados como entregados al gestor de regalos (ids 180-181, parada Entrega en persona agregados 18 dic, sin dirección postal inventada) y a matrices locales V.18.12.26 942AM fila amarillo brillante. Total 181: 33 entregados, 0 no entregados, 148 pendientes. Firebase sincronizado, node --check OK, repo re-leído byte-idéntico y Pages en vivo verificado (datos v3, total 181).
+
+- 18 dic 2026 ~09:45 EST — Monaguillo EN CURSO: gestor Envíos de regalos, botón visible «Descargar matriz portafolios» que genere la matriz al momento con entregados/no entregados sincronizados (2 no entregados marcados hoy no salían en la base de las 09:42). Orden de Juan Pablo. Archivo: proyecto-regalos.html.
