@@ -100,6 +100,23 @@
   .pr-stock-box.pr-stock-ready input{border-color:#137333;color:#0b4d24}
   .pr-stock-save{width:100%;margin-top:10px}
   .pr-stock-status{margin-top:8px;font-size:13px;font-weight:800;color:#137333;min-height:18px;line-height:1.45}
+
+  .pr-paulo-fold{background:#fffdf2;border:2px solid #b58900;border-radius:16px;margin:12px 0;box-shadow:0 3px 12px rgba(10,29,56,.08);overflow:hidden}
+  .pr-paulo-fold>summary{list-style:none;cursor:pointer;padding:14px 16px;color:#0a1d38;font-size:17px;font-weight:800}
+  .pr-paulo-fold>summary::-webkit-details-marker{display:none}
+  .pr-paulo-fold .pr-body{border-top:1px solid #ead9a0}
+  .pr-org{border:2px solid #b8c6da;border-radius:16px;margin:12px 0;background:#fbfcfe;overflow:hidden}
+  .pr-org>summary{list-style:none;cursor:pointer;padding:14px 15px;background:#eef4fb;color:#16283f}
+  .pr-org>summary::-webkit-details-marker{display:none}
+  .pr-org-title{font-size:17px;font-weight:800;color:#0a1d38;line-height:1.3}
+  .pr-count{display:inline-block;margin-top:7px;background:#0a1d38;color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:800;line-height:1.35}
+  .pr-count.pr-count-done{background:#137333;color:#fff}
+  .pr-org-body{padding:4px 12px 12px}
+  .pr-subgroup{margin:14px 0 4px}
+  .pr-subgroup-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;color:#0a1d38;font-size:15.5px;line-height:1.35}
+  .pr-subgroup-head .pr-count{margin-top:0;background:#fff;color:#0a1d38;border:1.5px solid #9db8d6;font-size:12.5px;padding:3px 9px}
+  .pr-subgroup-head .pr-count.pr-count-done{background:#137333;color:#fff;border-color:#137333}
+  .pr-port-resp{display:inline-block;background:#f2b705;color:#16283f;border-radius:999px;padding:3px 10px;margin-right:7px;font-size:14px;vertical-align:2px}
   @media(max-width:620px){.pr-delivery-actions{grid-template-columns:1fr}.pr-stop-state-btns{grid-template-columns:1fr}.pr-groups{grid-template-columns:1fr}.pr-stats{grid-template-columns:repeat(3,1fr)}.pr-fields{grid-template-columns:1fr}.pr-field.wide{grid-column:auto}.pr-actions{grid-template-columns:1fr}.pr-head{padding-top:18px}}
   @media print{.pr-state-btns,.pr-stop-state-btns,.pr-delivered-btn,.pr-not-delivered-btn,.pr-stop-delivered-btn,.pr-stop-not-delivered-btn,.pr-delivery-panel,.pr-stock-panel,.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions{display:none!important}details{break-inside:avoid}body{background:#fff}}
 </style>
@@ -149,45 +166,18 @@
       <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con los entregados y no entregados sincronizados: entregado = fila en <b>amarillo brillante</b> y no entregado = fila en <b>rojo claro</b> con «NO ENTREGADO — CUPO LIBERADO» (ya no queda pendiente y <b>libera un cupo</b> para añadir a otra persona). Encima de cada contacto y de cada parada están los botones <b>Marcar entregado</b> y <b>Marcar como no entregado</b>. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
       <div class="pr-delivery-status" id="prDeliveryStatus" role="status" aria-live="polite"></div>
     </section>
-    <section class="pr-groups" id="prGroups" aria-label="Grupos para repartir">
-      <article class="pr-group">
-        <h2>🅰️ Grupo A · Viajes 1–2–3</h2>
-        <div class="pr-meta">20 paradas · 53 regalos · orden: 1 → 2 → 3</div>
-        <div class="pr-group-trips">
-          <button class="pr-group-trip" type="button" data-goto-trip="0"><b>Viaje 1 · Georgetown–centro</b><span>6 paradas · 26 regalos · abrir ruta y paradas</span></button>
-          <button class="pr-group-trip" type="button" data-goto-trip="1"><b>Viaje 2 · Dupont–Embajada</b><span>7 paradas · 13 regalos · abrir ruta y paradas</span></button>
-          <button class="pr-group-trip" type="button" data-goto-trip="2"><b>Viaje 3 · Downtown NW</b><span>7 paradas · 13 regalos · abrir ruta y paradas</span></button>
-        </div>
-        <div class="pr-note">Ojo: el Viaje 1 incluye el Departamento de Estado; coordinarlo con la Ruta Víctor para no duplicar parada.</div>
-        <div class="pr-group-actions">
-          <a class="pr-btn pr-gold" href="publicaciones/Routing_Labels_Group_A_Trips_1-3_V.18.12.26_1118AM.pdf" target="_blank" rel="noopener">🏷️ Labels Grupo A (PDF)</a>
-        </div>
-      </article>
-      <article class="pr-group pr-group-b">
-        <h2>🅱️ Grupo B · Viajes 4–5–6</h2>
-        <div class="pr-meta">21 paradas · 22 paquetes · 54 regalos · orden: 4 → 5 → 6</div>
-        <div class="pr-group-trips">
-          <button class="pr-group-trip" type="button" data-goto-trip="3"><b>Viaje 4 · Pennsylvania–New York Ave</b><span>7 paradas · 14 regalos · abrir ruta y paradas</span></button>
-          <button class="pr-group-trip" type="button" data-goto-trip="4"><b>Viaje 5 · Federal Triangle–SW</b><span>7 paradas · 22 regalos · abrir ruta y paradas</span></button>
-          <button class="pr-group-trip" type="button" data-goto-trip="5"><b>Viaje 6 · Norte–Senado</b><span>7 paradas · 18 regalos · abrir ruta y paradas</span></button>
-        </div>
-        <div class="pr-note">El Viaje 5 es el que mejor cuadra por cercanía con la Ruta Víctor (Departamento de Estado / 600 19th Street).</div>
-        <div class="pr-group-actions">
-          <a class="pr-btn pr-gold" href="publicaciones/Routing_Labels_Group_B_Trips_4-6_V.18.12.26_1118AM.pdf" target="_blank" rel="noopener">🏷️ Labels Grupo B (PDF)</a>
-        </div>
-      </article>
-      <article class="pr-group pr-group-paulo">
-        <h2>🧑 Paulo</h2>
-        <div class="pr-meta">11 paradas · 20 contactos · solo los de Paulo, agrupados por su viaje y parada originales</div>
+    <details class="pr-paulo-fold" id="prPauloFold">
+      <summary><span class="pr-open">▸ Abrir</span>🧑 Paulo <span style="font-size:13.5px;color:#5a6b82">· 11 paradas · 20 contactos</span></summary>
+      <div class="pr-body">
         <div class="pr-group-trips">
           <button class="pr-group-trip" type="button" data-goto-trip="11"><b>Paulo</b><span>20 contactos · abrir paradas, notas y entregados</span></button>
         </div>
-        <div class="pr-note">Es la misma lista del imprimible de Paulo. Marcar entregado / no entregado aquí se refleja en los viajes originales y en las matrices; no duplica contactos en la base de 195. ☎️ Llamar a Paulo 20 minutos antes de cada parada.</div>
+        <div class="pr-note">Solo los contactos de Paulo, agrupados por su viaje y parada originales. Marcar entregado / no entregado aquí se refleja en los viajes originales y en las matrices; no duplica contactos en la base de 195. ☎️ Llamar a Paulo 20 minutos antes de cada parada.</div>
         <div class="pr-group-actions">
           <a class="pr-btn pr-gold" href="publicaciones/Imprimible_Contactos_Paulo_V.18.12.26_226PM.pdf" target="_blank" rel="noopener">🖨️ Imprimible Paulo (PDF)</a>
         </div>
-      </article>
-    </section>
+      </div>
+    </details>
     <div class="pr-tabs" role="tablist" aria-label="Vista del proyecto">
       <button class="pr-tab" id="prTabTrips" type="button" role="tab" aria-selected="true">🚗 Viajes</button>
       <button class="pr-tab" id="prTabPorts" type="button" role="tab" aria-selected="false">🗂️ Portafolios</button>
@@ -196,7 +186,7 @@
     <div id="prResults"></div>
     <div id="prTrips"></div>
     <div id="prPorts" hidden></div>
-    <p class="pr-note">Datos: Matriz Rutas V.18.12.26 515PM (agregada Ana Quintana-Lovett, Viaje 1) · Grupos A/B y labels V.18.12.26 1118AM · Viaje Paulo (20 contactos, imprimible V.18.12.26 226PM) · Entregados y no entregados (cupos liberados) sincronizados; matrices descargables con fila amarillo brillante = entregado y rojo claro = no entregado. Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar y su dirección exacta 📍; las paradas con varias direcciones agrupan los contactos bajo la dirección que les corresponde. Toca cualquier nombre para ver toda su información de la matriz.</p>
+    <p class="pr-note">Datos: Matriz Rutas V.18.12.26 515PM (agregada Ana Quintana-Lovett, Viaje 1) · Viaje Paulo plegado (20 contactos, imprimible V.18.12.26 226PM) · Entregados y no entregados (cupos liberados) sincronizados; matrices descargables con fila amarillo brillante = entregado y rojo claro = no entregado. Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar y su dirección exacta 📍; las paradas con varias direcciones agrupan los contactos bajo la dirección que les corresponde. En <b>Portafolios</b>, cada portafolio lleva al frente el nombre de su responsable y los contactos van agrupados por <b>organización</b> y subgrupo (p. ej. Departamento de Estado → INL / WHA; Departamento de Justicia → FBI), con contador de entregados por organización. Toca cualquier nombre para ver toda su información de la matriz.</p>
   </section>
 </main>
 <div class="pr-modal" id="prModal" hidden role="dialog" aria-modal="true" aria-labelledby="prPersonName">
@@ -271,7 +261,6 @@ function personButton(c,context,hideAddress){
 function renderTrips(){
   $('prTrips').innerHTML=D.trips.map(function(t,ti){
     var route=t.maps?'<a class="pr-btn pr-green pr-route" target="_blank" rel="noopener" href="'+esc(t.maps)+'">🧭 Abrir ruta completa en Google Maps</a>':'<div class="pr-note">Sin ruta en carro: direcciones lejanas, pendientes o entrega en persona.</div>';
-    if(ti<6){var grp=ti<3?'A':'B';route+='<a class="pr-btn pr-gold pr-route" target="_blank" rel="noopener" href="publicaciones/Routing_Labels_Group_'+grp+'_Trips_'+(grp==='A'?'1-3':'4-6')+'_V.18.12.26_1118AM.pdf">🏷️ Labels Grupo '+grp+' (PDF)</a>';}
     if(t.pdf){route+='<a class="pr-btn pr-gold pr-route" target="_blank" rel="noopener" href="'+esc(t.pdf)+'">🖨️ Imprimible Paulo (PDF)</a>';}
     if(t.note){route+='<div class="pr-note">'+esc(t.note)+'</div>';}
     var stops=t.stops.map(function(s,si){var nk='v'+ti+'-p'+si;
@@ -306,9 +295,86 @@ function renderTrips(){
     return '<details class="pr-trip" id="prTrip'+ti+'"><summary><span class="pr-open">Abrir</span><div class="pr-title">'+esc(t.label)+'</div><div class="pr-meta">'+t.actualStops+' paradas · '+t.actualPeople+' personas · Responsables: '+esc(t.responsibles||'Por definir')+'</div></summary><div class="pr-body">'+route+stops+'</div></details>';
   }).join('');
 }
+function orgGroup(c){
+  var org=String(c.organization||'').trim(),office=String(c.office||'').trim(),lo=org.toLowerCase(),lf=office.toLowerCase(),title=String(c.title||'');
+  function sub(v){return v||'Sin oficina registrada'}
+  if(/federal bureau of investigation|\(fbi\)/.test(lo))return{org:'Departamento de Justicia',sub:'FBI'};
+  if(/department of justice|\(doj\)/.test(lo))return{org:'Departamento de Justicia',sub:/dea/i.test(lo+' '+office)?'DEA':sub(office)};
+  if(/department of war/.test(lo))return{org:'Departamento de Guerra',sub:sub(office)};
+  if(/department of state/.test(lo)){
+    var former=/\(former\)/.test(lo);
+    var sg=office;
+    if(/educational and cultural affairs|\(eca\)/.test(lo+' '+lf))sg='ECA · Bureau of Educational and Cultural Affairs';
+    else if(/^inl$/i.test(office)||/international narcotics and law enforcement/.test(lf))sg='INL · Bureau of International Narcotics and Law Enforcement Affairs'+(/former/.test(lf)?' (former)':'');
+    else if(/western hemisphere affairs|\(wha\)/.test(lf))sg='WHA · Bureau of Western Hemisphere Affairs';
+    else if(/arms control and international security/.test(lf))sg='T · Office of the Under Secretary for Arms Control and International Security';
+    else if(/shield of the americas/.test(lf))sg='Shield of the Americas · Office of the Deputy Secretary of State';
+    else if(/institute of peace/.test(lf))sg='Institute of Peace';
+    else if(/foreign missions/.test(lf))sg=office.replace(/^Office of Foreign Missions/,'OFM · Office of Foreign Missions');
+    return{org:'Departamento de Estado'+(former?' (exfuncionarios)':''),sub:sub(sg)};
+  }
+  if(/u\.s\. senate|house of representatives|congreso de ee/.test(lo)){
+    var chamber=/senate/.test(lo)||/senador/i.test(title)?'Senado':(/house|representante|comisionado residente/i.test(lo+' '+title)?'Cámara de Representantes':'Acompañante');
+    return{org:'Congreso de EE. UU.',sub:chamber};
+  }
+  if(!org&&/esposa del sen/i.test(title))return{org:'Congreso de EE. UU.',sub:'Acompañante'};
+  if(/customs and border protection|\(cbp\)/.test(lo))return{org:'Departamento de Seguridad Nacional (DHS)',sub:'CBP'+(office?' · '+office:'')};
+  if(/department of homeland security|\(dhs\)/.test(lo))return{org:'Departamento de Seguridad Nacional (DHS)',sub:sub(office)};
+  if(/health and human services|\(hhs\)/.test(lo))return{org:'Departamento de Salud y Servicios Humanos (HHS)',sub:sub(office)};
+  if(/department of labor/.test(lo))return{org:'Departamento de Trabajo',sub:sub(office)};
+  if(/department of energy|\(doe\)/.test(lo))return{org:'Departamento de Energía (DOE)',sub:sub(office)};
+  if(/department of commerce|\(doc\)/.test(lo))return{org:'Departamento de Comercio',sub:sub(office)};
+  if(/department of agriculture|\(usda\)/.test(lo))return{org:'Departamento de Agricultura (USDA)',sub:sub(office)};
+  if(/national drug control policy|ondcp/.test(lo))return{org:'Oficina Nacional de Política de Control de Drogas (ONDCP)',sub:/office of national drug control policy \(ondcp\)/i.test(office)?'ONDCP':sub(office)};
+  if(/office of the vice president/.test(lo))return{org:'Casa Blanca',sub:'Oficina del Vicepresidente'};
+  if(/white house/.test(lo))return{org:'Casa Blanca'+(/former/.test(lo)?' (exfuncionarios)':''),sub:sub(office)};
+  if(/trade representative|\(ustr\)/.test(lo))return{org:'Oficina del Representante Comercial (USTR)',sub:sub(office)};
+  if(/development finance corporation|\(dfc\)/.test(lo))return{org:'Corporación Financiera de Desarrollo (DFC)',sub:sub(office)};
+  if(/export-import bank|\(exim\)/.test(lo))return{org:'Banco de Exportación e Importación (EXIM)',sub:sub(office)};
+  if(/world bank/.test(lo))return{org:'Banco Mundial',sub:sub(office)};
+  if(/inter-american development bank|\(idb\)/.test(lo))return{org:'Banco Interamericano de Desarrollo (BID)',sub:sub(office)};
+  if(/americas society|council of the americas/.test(lo))return{org:'Americas Society / Council of the Americas (AS/COA)',sub:sub(office)};
+  if(/meridian/.test(lo))return{org:'Meridian International Center',sub:sub(office)};
+  if(/stimson/.test(lo))return{org:'Stimson Center',sub:sub(office)};
+  if(/atlantic council/.test(lo))return{org:'Atlantic Council',sub:sub(office)};
+  if(/heritage/.test(lo))return{org:'Heritage Foundation',sub:sub(office)};
+  if(/executive council on diplomacy/.test(lo))return{org:'Executive Council on Diplomacy (ECD)',sub:sub(office)};
+  if(/government of colombia/.test(lo))return{org:'Gobierno de Colombia (exfuncionarios)',sub:sub(office)};
+  return{org:org||'Sin organización registrada',sub:sub(office)};
+}
+function countBadge(ids,attr){
+  return '<span class="pr-count" '+attr+'="'+ids.join(',')+'">✅ 0/'+ids.length+' entregados</span>';
+}
 function renderPorts(){
   $('prPorts').innerHTML=D.portfolios.map(function(p){
-    return '<details class="pr-port"><summary><span class="pr-open">Abrir</span><div class="pr-title">'+esc(p.name)+'</div><div class="pr-meta">'+p.people+' personas · toca un nombre para ver toda la matriz</div></summary><div class="pr-body"><div class="pr-people">'+p.contactIds.map(function(id){var c=byId[id];return personButton(c,c.tripLabel+' · '+c.stop)}).join('')+'</div></div></details>';
+    var contacts=p.contactIds.map(function(id){return byId[id]});
+    var respCounts={},respOrder=[];
+    contacts.forEach(function(c){var r=(c.responsible||'Por definir').trim()||'Por definir';if(!respCounts[r]){respCounts[r]=0;respOrder.push(r)}respCounts[r]++});
+    respOrder.sort(function(a,b){return respCounts[b]-respCounts[a]});
+    var respFront=respOrder.join(' / ');
+    var respMeta=respOrder.map(function(r){return r+' ('+respCounts[r]+')'}).join(' · ');
+    var orgs={},orgOrder=[];
+    contacts.forEach(function(c){
+      var g=orgGroup(c);
+      if(!orgs[g.org]){orgs[g.org]={name:g.org,ids:[],subs:{},subOrder:[]};orgOrder.push(g.org)}
+      var o=orgs[g.org];o.ids.push(c.id);
+      if(!o.subs[g.sub]){o.subs[g.sub]=[];o.subOrder.push(g.sub)}
+      o.subs[g.sub].push(c);
+    });
+    orgOrder.sort(function(a,b){return orgs[b].ids.length-orgs[a].ids.length||a.localeCompare(b,'es')});
+    var body=orgOrder.map(function(orgName){
+      var o=orgs[orgName];
+      var subOrder=o.subOrder.slice().sort(function(a,b){return o.subs[b].length-o.subs[a].length||a.localeCompare(b,'es')});
+      var onlyNoOffice=subOrder.length===1&&subOrder[0]==='Sin oficina registrada';
+      var inner=subOrder.map(function(subName){
+        var people='<div class="pr-people">'+o.subs[subName].map(function(c){return personButton(c,c.tripLabel+' · '+c.stop)}).join('')+'</div>';
+        if(onlyNoOffice)return people;
+        var subIds=o.subs[subName].map(function(c){return c.id});
+        return '<div class="pr-subgroup"><h4 class="pr-subgroup-head">'+esc(subName)+' '+countBadge(subIds,'data-sub-count')+'</h4>'+people+'</div>';
+      }).join('');
+      return '<details class="pr-org"><summary><span class="pr-open">Abrir</span><div class="pr-org-title">🏢 '+esc(o.name)+'</div>'+countBadge(o.ids,'data-org-count')+'</summary><div class="pr-org-body">'+inner+'</div></details>';
+    }).join('');
+    return '<details class="pr-port"><summary><span class="pr-open">Abrir</span><div class="pr-title"><span class="pr-port-resp">☎️ '+esc(respFront)+'</span>'+esc(p.name)+'</div><div class="pr-meta">Responsable: '+esc(respMeta)+' · '+p.people+' personas · '+orgOrder.length+' organizaciones · toca un nombre para ver toda la matriz</div>'+countBadge(p.contactIds,'data-port-count')+'</summary><div class="pr-body">'+body+'</div></details>';
   }).join('');
 }
 function field(label,value,wide){
@@ -361,9 +427,9 @@ $('prTabPorts').addEventListener('click',function(){setTab('ports')});
 function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 $('prSearch').addEventListener('input',function(){
   var q=norm(this.value.trim());
-  if(!q){$('prResults').innerHTML='';$('prTrips').style.display='';$('prPorts').style.display='';$('prGroups').style.display='';return}
+  if(!q){$('prResults').innerHTML='';$('prTrips').style.display='';$('prPorts').style.display='';$('prPauloFold').style.display='';return}
   var found=D.contacts.filter(function(c){return norm([c.fullName,c.organization,c.title,c.address,c.responsible,c.liaison,c.portfolio,c.tripLabel,c.stop].join(' ')).indexOf(q)>=0});
-  $('prTrips').style.display='none';$('prPorts').style.display='none';$('prGroups').style.display='none';
+  $('prTrips').style.display='none';$('prPorts').style.display='none';$('prPauloFold').style.display='none';
   $('prResults').innerHTML='<h2>'+found.length+' resultado'+(found.length===1?'':'s')+'</h2>'+(found.length?'<div class="pr-people">'+found.map(function(c){return personButton(c,c.portfolio+' · '+c.tripLabel)}).join('')+'</div>':'<div class="pr-empty">Sin resultados.</div>');paintDelivered();
 });
 
@@ -461,6 +527,13 @@ function paintDelivered(){
     sec.classList.toggle('is-folded',folded);
     var fb2=sec.querySelector('[data-fold-stop]');
     if(fb2){fb2.textContent=folded?'▸ Ver parada entregada':'▾ Plegar parada entregada';fb2.setAttribute('aria-expanded',folded?'false':'true')}
+  });
+  document.querySelectorAll('[data-org-count],[data-sub-count],[data-port-count]').forEach(function(el2){
+    var ids=el2.getAttribute('data-org-count')||el2.getAttribute('data-sub-count')||el2.getAttribute('data-port-count');
+    ids=ids.split(',').filter(Boolean);
+    var done=ids.filter(isDelivered).length,no=ids.filter(isNotDelivered).length,pend=ids.length-done-no;
+    el2.textContent='✅ '+done+'/'+ids.length+' entregados'+(no?' · 🚫 '+no+' no entregados':'')+' · ⬜ '+pend+' pendientes';
+    el2.classList.toggle('pr-count-done',ids.length>0&&pend===0&&done>0);
   });
   var n=deliveredCount(),m=notDeliveredCount(),el=$('prDeliveryCount');
   if(el)el.textContent='✅ '+n+' entregados · 🚫 '+m+' no entregados ('+m+(m===1?' cupo liberado':' cupos liberados')+') · ⬜ '+(D.total-n-m)+' pendientes · '+D.total+' en total';
