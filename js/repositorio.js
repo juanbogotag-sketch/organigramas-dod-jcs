@@ -54,7 +54,7 @@
     tAlzS: ['Coaliciones, alianzas y estrategias de Colombia', 'Coalitions, alliances and strategies of Colombia'],
     alzH: ['Alianzas de Colombia', 'Alliances of Colombia'],
     alzEmb: ['Embajada de Colombia en Estados Unidos', 'Embassy of Colombia in the United States'],
-    alzSub: ['Coaliciones y alianzas en las que participa Colombia', 'Coalitions and alliances Colombia takes part in'],
+    alzSub: ['Tayrona, la estrategia paraguas, y las alianzas que la refuerzan', 'Tayrona, the umbrella strategy, and the alliances that reinforce it'],
     back: ['← Volver a las categorías', '← Back to categories'],
     catExtra: ['Ver Congreso →', 'View Congress →'],
     sub2lab: ['Subgrupo:', 'Subgroup:'],
@@ -3437,35 +3437,62 @@
   // al darle clic a la barra de Alianzas es Informes: solo se habilita la
   // pestaña de Alianzas. La corrección del 11:47 que lo dejaba sin destino
   // fue una mala lectura mía de su orden.)
+  // Rediseño 21 dic 2026 (orden de Juan Pablo, cotejo con la transcripción
+  // de Protegiendo las Américas, 9 dic 2026): Tayrona es la estrategia
+  // paraguas (diapositivas del Ministro de Defensa) y de ella se desprenden
+  // cuatro estrategias, una por dominio y por fuerza: Paya (tierra,
+  // Ejército), ORION (mar, Armada), Zeus (aire, Fuerza Aeroespacial) y
+  // Esmeralda Plus (Policía). GCO, USCAP y Shield of the Americas no son
+  // dominios de Tayrona: son alianzas que la refuerzan (inteligencia,
+  // cooperación triangular y marco regional A3C).
   const ALIANZAS = [
-    { id: 'shield', nombre: 'Shield of the Americas', sub: ['Escudo de las Américas · Coalición contra los cárteles (A3C)', 'Shield of the Americas · Anti-cartel coalition (A3C)'], accion: 'informes', pronto: false, img: 'img/shield-americas.png' },
-    { id: 'zeus', nombre: 'Zeus', sub: ['Interdicción aérea hemisférica contra el narcotráfico · Fuerza Aeroespacial Colombiana', 'Hemispheric air interdiction against drug trafficking · Colombian Aerospace Force'], accion: 'zeus', pronto: false, img: 'img/escudo-fac.png' },
-    { id: 'gco', nombre: 'GCO', sub: ['Alianza internacional de inteligencia contra el crimen organizado · Policía Nacional de Colombia', 'International intelligence alliance against organized crime · National Police of Colombia'], accion: 'gco', pronto: false, img: 'img/escudo-policia.png' },
-    { id: 'uscap', nombre: 'USCAP', sub: ['Cooperación triangular · Policía y Fuerzas Militares desde 2012', 'Triangular cooperation · Police and Military Forces since 2012'], accion: 'uscap', pronto: false, img: 'img/uscap.png' },
-    { id: 'paya', nombre: 'Estrategia Paya', sub: ['Tierra · Ejército Nacional', 'Land · National Army'], accion: 'paya', pronto: false, img: 'img/escudo-ejercito.png' },
-    { id: 'esmeralda', nombre: 'Esmeralda Plus', sub: ['Inteligencia e investigación / Tierra · Policía, Dirección de Antinarcóticos', 'Intelligence and investigation / Land · Police, Counter-Narcotics Directorate'], accion: 'esmeralda', pronto: false, img: 'img/escudo-policia.png' },
-    { id: 'orion', nombre: 'ORION', sub: ['Estrategia multinacional contra el narcotráfico y el crimen transnacional · Armada de Colombia', 'Multinational strategy against drug trafficking and transnational crime · Colombian Navy'], accion: 'orion', pronto: false, img: 'img/orion.png' },
+    { id: 'paya', nombre: 'Estrategia Paya', dominio: ['TIERRA', 'LAND'], sub: ['Ejército Nacional · Ataca el narcotráfico en su origen: precursores, laboratorios y rutas terrestres', 'National Army · Attacks drug trafficking at its origin: precursors, laboratories and land routes'], img: 'img/escudo-ejercito.png' },
+    { id: 'orion', nombre: 'ORION', dominio: ['MAR', 'SEA'], sub: ['Armada de Colombia · 67 países, 132 instituciones y 10 organizaciones multilaterales', 'Colombian Navy · 67 countries, 132 institutions and 10 multilateral organizations'], img: 'img/orion.png' },
+    { id: 'zeus', nombre: 'Zeus', dominio: ['AIRE', 'AIR'], sub: ['Fuerza Aeroespacial Colombiana · 42 países y 23 agencias niegan el espacio aéreo al narcotráfico', 'Colombian Aerospace Force · 42 countries and 23 agencies deny airspace to drug trafficking'], img: 'img/escudo-fac.png' },
+    { id: 'esmeralda', nombre: 'Esmeralda Plus', dominio: ['POLICÍA', 'POLICE'], sub: ['Policía Nacional · Desarticula organizaciones: finanzas, infraestructura y control territorial, en cerca de 20 países', 'National Police · Dismantles organizations: finances, infrastructure and territorial control, in nearly 20 countries'], img: 'img/escudo-policia.png' },
   ];
+  const ALIANZAS_REFUERZO = [
+    { id: 'gco', nombre: 'GCO', sub: ['Inteligencia · Grupo Conjunto contra el Crimen Organizado: de 6 a 11 países desde 2023, información en tiempo real', 'Intelligence · Joint Group against Organized Crime: from 6 to 11 countries since 2023, real-time information'], img: 'img/escudo-policia.png' },
+    { id: 'uscap', nombre: 'USCAP', sub: ['Cooperación triangular · Más de 64.000 funcionarios capacitados de 16 países, con apoyo de EE. UU.', 'Triangular cooperation · More than 64,000 officials trained from 16 countries, with U.S. support'], img: 'img/uscap.png' },
+    { id: 'shield', nombre: 'Shield of the Americas', sub: ['Marco regional · Coalición contra los Cárteles de las Américas (A3C): Colombia como proveedor de capacidades', 'Regional framework · Americas Counter Cartel Coalition (A3C): Colombia as a provider of capabilities'], img: 'img/shield-americas.png' },
+  ];
+  function alzBtn(a, cls) {
+    const i = uiLang === 'en' ? 1 : 0;
+    return '<button type="button" class="alz-btn ' + cls + '" data-alz="' + a.id + '">' +
+      (a.dominio ? '<span class="alz-dom">' + esc(a.dominio[i]) + '</span>' : '') +
+      (a.img ? '<img class="alz-ico" src="' + esc(a.img) + '" alt="">' : '') +
+      '<span class="alz-n">' + esc(a.nombre) + '</span>' +
+      '<span class="alz-s">' + esc(a.sub[i]) + '</span></button>';
+  }
   function renderAlianzas() {
     const host = $('#alzList');
     if (!host) return;
-    host.innerHTML = ALIANZAS.map(a =>
-      '<button type="button" class="alz-btn' + (a.pronto ? ' off' : '') + '" data-alz="' + a.id + '">' +
-      (a.img ? '<img class="alz-ico" src="' + esc(a.img) + '" alt="">' : '') +
-      '<span class="alz-n">' + esc(a.nombre) + '</span>' +
-      '<span class="alz-s">' + esc(a.sub[uiLang === 'en' ? 1 : 0]) + '</span>' +
-      (a.pronto ? '<span class="alz-tag">' + esc(tx('Próximamente', 'Coming soon')) + '</span>' : '') +
-      '</button>').join('');
-    host.querySelectorAll('.alz-btn[data-alz]').forEach(b => {
+    const en = uiLang === 'en';
+    host.innerHTML =
+      '<button type="button" class="alz-tayrona" data-alz="tayrona">' +
+        '<span class="alz-tay-tag">' + (en ? 'UMBRELLA STRATEGY' : 'ESTRATEGIA PARAGUAS') + '</span>' +
+        '<span class="alz-tay-n">Tayrona</span>' +
+        '<span class="alz-tay-s">' + (en
+          ? 'One single operation of the Military Forces and the National Police against transnational criminal and drug-trafficking organizations, with no gaps between land, sea, air and police. Four strategies branch out from Tayrona, one per domain and per force:'
+          : 'Una sola operación de las Fuerzas Militares y la Policía Nacional contra las organizaciones criminales transnacionales y de narcotráfico, sin huecos entre tierra, mar, aire y Policía. De Tayrona se desprenden cuatro estrategias, una por dominio y por fuerza:') + '</span>' +
+        '<span class="alz-tay-ver">' + (en ? 'See the Tayrona architecture →' : 'Ver la arquitectura Tayrona →') + '</span>' +
+      '</button>' +
+      '<div class="alz-ramas" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
+      '<div class="alz-dominios">' + ALIANZAS.map(a => alzBtn(a, 'alz-dom-btn')).join('') + '</div>' +
+      '<h3 class="alz-ref-h">' + (en ? 'Alliances that reinforce Tayrona' : 'Alianzas que refuerzan a Tayrona') + '</h3>' +
+      '<p class="alz-ref-s">' + (en
+        ? 'They are not Tayrona domains: they add intelligence, triangular cooperation and the regional framework.'
+        : 'No son dominios de Tayrona: aportan inteligencia, cooperación triangular y el marco regional.') + '</p>' +
+      '<div class="alz-refuerzos">' + ALIANZAS_REFUERZO.map(a => alzBtn(a, 'alz-ref-btn')).join('') + '</div>';
+    host.querySelectorAll('[data-alz]').forEach(b => {
       b.addEventListener('click', () => {
-        const a = ALIANZAS.find(x => x.id === b.getAttribute('data-alz'));
-        if (!a) return;
-        if (a.id === 'shield') { openShieldMap(); return; }
-        if (a.id === 'zeus') { openZeus(); return; }
-        if (a.id === 'gco') { openGco(); return; }
-        if (a.id === 'orion') { openOrion(); return; }
-        if (a.id === 'uscap' || a.id === 'paya' || a.id === 'esmeralda') { openAlianzaPage(a.id + '.html?v=1'); return; }
-        if (a.accion) showPanel(a.accion);
+        const id = b.getAttribute('data-alz');
+        if (id === 'tayrona') { openAlianzaPage('tayrona.html?v=1'); return; }
+        if (id === 'shield') { openShieldMap(); return; }
+        if (id === 'zeus') { openZeus(); return; }
+        if (id === 'gco') { openGco(); return; }
+        if (id === 'orion') { openOrion(); return; }
+        if (id === 'uscap' || id === 'paya' || id === 'esmeralda') { openAlianzaPage(id + '.html?v=2'); return; }
       });
     });
   }
