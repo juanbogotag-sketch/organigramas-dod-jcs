@@ -128,7 +128,39 @@
   #prTrips .pr-trip .pr-meta{font-size:12px;line-height:1.4}
   #prTrips .pr-trip .pr-open{float:none;display:inline-block;margin-bottom:7px;padding:4px 9px}
   @media(max-width:620px){.pr-delivery-actions{grid-template-columns:1fr}.pr-stop-state-btns{grid-template-columns:1fr}.pr-groups{grid-template-columns:1fr}.pr-stats{grid-template-columns:repeat(3,1fr)}.pr-fields{grid-template-columns:1fr}.pr-field.wide{grid-column:auto}.pr-actions{grid-template-columns:1fr}.pr-head{padding-top:18px}}
-  @media print{.pr-state-btns,.pr-stop-state-btns,.pr-delivered-btn,.pr-not-delivered-btn,.pr-stop-delivered-btn,.pr-stop-not-delivered-btn,.pr-delivery-panel,.pr-stock-panel,.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions{display:none!important}details{break-inside:avoid}body{background:#fff}}
+
+  .pr-tabs{grid-template-columns:1fr 1fr 1.25fr}
+  .pr-cal-panel{background:#fff;border:2px solid #003893;border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 3px 12px rgba(10,29,56,.08)}
+  .pr-cal-panel h2{margin:0 0 5px;color:#0a1d38;font-size:21px}
+  .pr-cal-status{margin-top:8px;font-size:13.5px;font-weight:800;color:#137333;min-height:18px;line-height:1.45}
+  .pr-cal-month{margin:18px 0 6px}
+  .pr-cal-month h3{margin:0 0 9px;color:#0a1d38;font-size:19px;text-transform:capitalize}
+  .pr-cal-scroll{overflow-x:auto;padding-bottom:6px}
+  .pr-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:7px;min-width:760px}
+  .pr-cal-dow{background:#0a1d38;color:#fff;border-radius:9px;padding:7px 4px;text-align:center;font-size:12.5px;font-weight:800}
+  .pr-cal-day{border:2px solid #dbe5f1;background:#fbfcfe;border-radius:13px;padding:8px;min-height:128px;display:flex;flex-direction:column;gap:6px}
+  .pr-cal-day.pr-cal-empty{border-color:transparent;background:transparent;min-height:0}
+  .pr-cal-day.pr-cal-today{border-color:#f2b705;background:#fffdf2;box-shadow:0 0 0 3px rgba(242,183,5,.35)}
+  .pr-cal-day.pr-cal-past{opacity:.72}
+  .pr-cal-date{font-size:17px;font-weight:800;color:#0a1d38;line-height:1.1}
+  .pr-cal-date small{display:block;font-size:10.5px;color:#5a6b82;font-weight:800;margin-top:2px}
+  .pr-cal-blocks{display:grid;gap:5px}
+  .pr-cal-block{width:100%;text-align:left;border:1.5px solid #003893;background:#eef4fb;color:#0a1d38;border-radius:9px;padding:6px 7px;cursor:pointer;font-family:Montserrat,Arial,sans-serif;line-height:1.3}
+  .pr-cal-block b{display:block;font-size:11.5px}
+  .pr-cal-block span{display:block;font-size:10px;font-weight:700;color:#5a6b82;margin-top:1px}
+  .pr-cal-block.is-delivered{background:#ffff00;border-color:#b8860b}
+  .pr-cal-assign{margin-top:auto;width:100%;border:2px solid #137333;background:#e8f5e9;color:#0b4d24;border-radius:10px;padding:8px 5px;font:800 12px Montserrat,Arial,sans-serif;cursor:pointer;min-height:40px;line-height:1.25}
+  .pr-cal-none{font-size:11px;font-weight:700;color:#8a99ae}
+  .pr-assign-list{display:grid;gap:7px;max-height:42vh;overflow:auto;margin:10px 0;padding-right:2px}
+  .pr-assign-item{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #c9d4e4;background:#fff;border-radius:12px;padding:10px 11px;cursor:pointer}
+  .pr-assign-item input{width:22px;height:22px;margin-top:1px;flex:0 0 auto}
+  .pr-assign-item b{display:block;font-size:14.5px;color:#0a1d38}
+  .pr-assign-item span{display:block;font-size:12px;font-weight:700;color:#5a6b82;line-height:1.4;margin-top:2px}
+  .pr-form-label{display:block;font-size:13px;font-weight:800;color:#0a1d38;margin:13px 0 6px}
+  .pr-form-input{width:100%;border:2px solid #b8c6da;border-radius:11px;padding:11px;font:700 16px Montserrat,Arial,sans-serif;background:#fff}
+  textarea.pr-form-input{min-height:74px;resize:vertical}
+  @media(max-width:620px){.pr-tab{font-size:13px;padding:12px 5px}}
+  @media print{.pr-state-btns,.pr-stop-state-btns,.pr-delivered-btn,.pr-not-delivered-btn,.pr-stop-delivered-btn,.pr-stop-not-delivered-btn,.pr-delivery-panel,.pr-stock-panel,.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions,.pr-cal-assign{display:none!important}details{break-inside:avoid}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -191,12 +223,14 @@
     <div class="pr-tabs" role="tablist" aria-label="Vista del proyecto">
       <button class="pr-tab" id="prTabTrips" type="button" role="tab" aria-selected="true">🚗 Viajes</button>
       <button class="pr-tab" id="prTabPorts" type="button" role="tab" aria-selected="false">🗂️ Portafolios</button>
+      <button class="pr-tab" id="prTabCal" type="button" role="tab" aria-selected="false">📅 Calendario de entregas</button>
     </div>
     <input class="pr-search" id="prSearch" type="search" placeholder="Buscar persona, entidad, dirección o responsable…" aria-label="Buscar en el proyecto">
     <div id="prResults"></div>
     <div id="prTrips"></div>
     <div id="prPorts" hidden></div>
-    <p class="pr-note">Datos: Matriz Portafolios V.22.12.26 1155AM (201 registros; 6 nuevos de la reunión/cena 22 dic como entregados, Nancy Campos entregada y Juan Pablo Segura ya existente/entregado) (responsable Comercio: Oficina Comercial (Jorge/Jacobo); Centros de Pensamiento: Ana Pinilla) · Viaje Paulo plegado (20 contactos, imprimible V.18.12.26 226PM) · Entregados y no entregados (cupos liberados) sincronizados; matrices descargables con fila amarillo brillante = entregado y rojo claro = no entregado. Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar y su dirección exacta 📍; las paradas con varias direcciones agrupan los contactos bajo la dirección que les corresponde. En <b>Portafolios</b>, cada portafolio lleva al frente el nombre de su responsable y los contactos van agrupados por <b>organización</b> y subgrupo (p. ej. Departamento de Estado → INL / WHA; Departamento de Justicia → FBI), con contador de entregados por organización. Toca cualquier nombre para ver toda su información de la matriz.</p>
+    <div id="prCal" hidden></div>
+    <p class="pr-note">Datos: Matriz Portafolios V.22.12.26 1155AM (201 registros; 6 nuevos de la reunión/cena 22 dic como entregados, Nancy Campos entregada y Juan Pablo Segura ya existente/entregado) (responsable Comercio: Oficina Comercial (Jorge/Jacobo); Centros de Pensamiento: Ana Pinilla) · Viaje Paulo plegado (20 contactos, imprimible V.18.12.26 226PM) · Entregados y no entregados (cupos liberados) sincronizados; matrices descargables con fila amarillo brillante = entregado y rojo claro = no entregado. Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar y su dirección exacta 📍; las paradas con varias direcciones agrupan los contactos bajo la dirección que les corresponde. En <b>Portafolios</b>, cada portafolio lleva al frente el nombre de su responsable y los contactos van agrupados por <b>organización</b> y subgrupo (p. ej. Departamento de Estado → INL / WHA; Departamento de Justicia → FBI), con contador de entregados por organización. Toca cualquier nombre para ver toda su información de la matriz. En <b>📅 Calendario de entregas</b> (diciembre 2026 y enero 2027) cada día tiene botón «Asignar entregas»: escoges contactos pendientes, registras dirección y evento/justificación, quedan como bloque en ese día y salen de los pendientes por portafolio.</p>
   </section>
 </main>
 <div class="pr-modal" id="prModal" hidden role="dialog" aria-modal="true" aria-labelledby="prPersonName">
@@ -208,6 +242,27 @@
     <div class="pr-call" id="prPersonCall"></div>
     <div class="pr-fields" id="prFields"></div>
     <div class="pr-actions" id="prActions"></div>
+  </div>
+</div>
+<div class="pr-modal" id="prAssignModal" hidden role="dialog" aria-modal="true" aria-labelledby="prAssignTitle">
+  <div class="pr-sheet">
+    <button class="pr-close" id="prAssignClose" type="button" aria-label="Cerrar">×</button>
+    <h2 id="prAssignTitle">📅 Asignar entregas</h2>
+    <div class="pr-sub" id="prAssignSub"></div>
+    <label class="pr-form-label" for="prAssignSearch">Buscar contacto pendiente</label>
+    <input class="pr-form-input" id="prAssignSearch" type="search" placeholder="Nombre, entidad, portafolio o responsable…">
+    <div class="pr-note" id="prAssignCount"></div>
+    <div class="pr-assign-list" id="prAssignList"></div>
+    <label class="pr-form-label" for="prAssignAddress">📍 Dirección de entrega *</label>
+    <textarea class="pr-form-input" id="prAssignAddress" placeholder="Dirección exacta donde se entregará ese día"></textarea>
+    <label class="pr-form-label" for="prAssignEvent">🎉 Evento o justificación *</label>
+    <textarea class="pr-form-input" id="prAssignEvent" placeholder="Evento, reunión o motivo por el que se entrega ese día"></textarea>
+    <div class="pr-note">Al guardar, cada contacto seleccionado queda como bloque/carpeta en ese día del calendario y <b>sale de los pendientes por portafolio</b>. Queda sincronizado entre celulares.</div>
+    <div class="pr-actions">
+      <button class="pr-btn pr-green" type="button" id="prAssignSave">💾 Guardar asignación</button>
+      <button class="pr-btn pr-sec" type="button" id="prAssignCancel">Cancelar</button>
+    </div>
+    <div class="pr-cal-status" id="prAssignStatus" role="status" aria-live="polite"></div>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -266,7 +321,7 @@ function callBadge(c){
 }
 function personButton(c,context,hideAddress){
   var sub=[c.organization,c.title,context].filter(Boolean).join(' · ');
-  return '<div class="pr-person-wrap" data-person-wrap="'+c.id+'">'+stateButtons(c.id)+'<button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span>'+(hideAddress?'':addressBadge(c))+callBadge(c)+'</button><button type="button" class="pr-fold-btn" data-fold-contact="'+c.id+'" aria-expanded="false">▸ Ver contacto entregado</button></div>';
+  return '<div class="pr-person-wrap" data-person-wrap="'+c.id+'">'+stateButtons(c.id)+'<button type="button" class="pr-person" data-person="'+c.id+'"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(sub)+'</span>'+(hideAddress?'':addressBadge(c))+callBadge(c)+calBadge(c)+'</button><button type="button" class="pr-fold-btn" data-fold-contact="'+c.id+'" aria-expanded="false">▸ Ver contacto entregado</button></div>';
 }
 function renderTrips(){
   $('prTrips').innerHTML=D.trips.map(function(t,ti){
@@ -357,7 +412,7 @@ function countBadge(ids,attr){
 }
 function renderPorts(){
   $('prPorts').innerHTML=D.portfolios.map(function(p){
-    var contacts=p.contactIds.map(function(id){return byId[id]});
+    var contacts=p.contactIds.map(function(id){return byId[id]}).filter(function(c){return !(typeof isAssigned==='function'&&isAssigned(c.id)&&contactState(c.id)==='pendiente')});
     var respCounts={},respOrder=[];
     contacts.forEach(function(c){var r=(c.responsible||'Por definir').trim()||'Por definir';if(!respCounts[r]){respCounts[r]=0;respOrder.push(r)}respCounts[r]++});
     respOrder.sort(function(a,b){return respCounts[b]-respCounts[a]});
@@ -407,10 +462,11 @@ function openPerson(id){
     field('Job Title',c.title,true)+field('Office',c.office,true)+
     field('Organization / Company',c.organization,true)+field('Organization Type',c.organizationType)+
     field('E-mail address',c.email,true)+field('Postal address',c.address,true)+
-    field('Address source',c.addressSource,true);
+    field('Address source',c.addressSource,true)+calFields(c);
   var actions='';
   if(c.address&&!/pendiente/i.test(c.address))actions+='<a class="pr-btn pr-green" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.address.replace(/\n/g,', '))+'">🧭 Cómo llegar</a>';
   if(c.email)actions+='<a class="pr-btn pr-sec" href="mailto:'+esc(c.email)+'">✉️ Escribir correo</a>';
+  if(typeof isAssigned==='function'&&isAssigned(c.id))actions+='<button class="pr-btn pr-sec" type="button" data-unassign="'+c.id+'">📅 Quitar asignación del calendario</button>';
   $('prActions').innerHTML=actions;
   $('prModal').hidden=false;document.body.style.overflow='hidden';paintDelivered();
 }
@@ -428,18 +484,21 @@ $('prClose').addEventListener('click',closePerson);
 $('prModal').addEventListener('click',function(e){if(e.target===this)closePerson()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePerson()});
 function setTab(which){
-  var trips=which==='trips';
-  $('prTabTrips').setAttribute('aria-selected',trips);$('prTabPorts').setAttribute('aria-selected',!trips);
-  $('prTrips').hidden=!trips;$('prPorts').hidden=trips;
+  $('prTabTrips').setAttribute('aria-selected',which==='trips');
+  $('prTabPorts').setAttribute('aria-selected',which==='ports');
+  $('prTabCal').setAttribute('aria-selected',which==='cal');
+  $('prTrips').hidden=which!=='trips';$('prPorts').hidden=which!=='ports';$('prCal').hidden=which!=='cal';
+  if(which==='cal'&&typeof renderCalendar==='function')renderCalendar();
 }
 $('prTabTrips').addEventListener('click',function(){setTab('trips')});
 $('prTabPorts').addEventListener('click',function(){setTab('ports')});
+$('prTabCal').addEventListener('click',function(){setTab('cal')});
 function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
 $('prSearch').addEventListener('input',function(){
   var q=norm(this.value.trim());
-  if(!q){$('prResults').innerHTML='';$('prTrips').style.display='';$('prPorts').style.display='';$('prPauloFold').style.display='';return}
+  if(!q){$('prResults').innerHTML='';$('prTrips').style.display='';$('prPorts').style.display='';$('prCal').style.display='';$('prPauloFold').style.display='';return}
   var found=D.contacts.filter(function(c){return norm([c.fullName,c.organization,c.title,c.address,c.responsible,c.liaison,c.portfolio,c.tripLabel,c.stop].join(' ')).indexOf(q)>=0});
-  $('prTrips').style.display='none';$('prPorts').style.display='none';$('prPauloFold').style.display='none';
+  $('prTrips').style.display='none';$('prPorts').style.display='none';$('prCal').style.display='none';$('prPauloFold').style.display='none';
   $('prResults').innerHTML='<h2>'+found.length+' resultado'+(found.length===1?'':'s')+'</h2>'+(found.length?'<div class="pr-people">'+found.map(function(c){return personButton(c,c.portfolio+' · '+c.tripLabel)}).join('')+'</div>':'<div class="pr-empty">Sin resultados.</div>');paintDelivered();
 });
 
@@ -541,19 +600,19 @@ function paintDelivered(){
   document.querySelectorAll('[data-org-count],[data-sub-count],[data-port-count]').forEach(function(el2){
     var ids=el2.getAttribute('data-org-count')||el2.getAttribute('data-sub-count')||el2.getAttribute('data-port-count');
     ids=ids.split(',').filter(Boolean);
-    var done=ids.filter(isDelivered).length,no=ids.filter(isNotDelivered).length,pend=ids.length-done-no;
-    el2.textContent='✅ '+done+'/'+ids.length+' entregados'+(no?' · 🚫 '+no+' no entregados':'')+' · ⬜ '+pend+' pendientes';
+    var done=ids.filter(isDelivered).length,no=ids.filter(isNotDelivered).length,asig=ids.filter(function(id){return contactState(id)==='pendiente'&&isAssigned(id)}).length,pend=ids.length-done-no-asig;
+    el2.textContent='✅ '+done+'/'+ids.length+' entregados'+(no?' · 🚫 '+no+' no entregados':'')+(asig?' · 📅 '+asig+' asignados en calendario':'')+' · ⬜ '+pend+' pendientes';
     el2.classList.toggle('pr-count-done',ids.length>0&&pend===0&&done>0);
   });
-  var n=deliveredCount(),m=notDeliveredCount(),el=$('prDeliveryCount');
-  if(el)el.textContent='✅ '+n+' entregados · 🚫 '+m+' no entregados ('+m+(m===1?' cupo liberado':' cupos liberados')+') · ⬜ '+(D.total-n-m)+' pendientes · '+D.total+' en total';
+  var n=deliveredCount(),m=notDeliveredCount(),asigT=assignedPendingCount(),el=$('prDeliveryCount');
+  if(el)el.textContent='✅ '+n+' entregados · 🚫 '+m+' no entregados ('+m+(m===1?' cupo liberado':' cupos liberados')+') · 📅 '+asigT+' asignados en calendario · ⬜ '+(D.total-n-m-asigT)+' pendientes · '+D.total+' en total';
 }
 function saveState(ids,estado){
   var stockDelta=ids.reduce(function(acc,id){var was=isDelivered(id);return acc+((estado==='entregado'&&!was)?1:((estado!=='entregado'&&was)?-1:0))},0);
   var now=Date.now();
   ids.forEach(function(id){DELIVERED[id]={estado:estado,entregado:estado==='entregado',noEntregado:estado==='no_entregado',ts:now}});
   if(estado==='entregado')ids.forEach(function(id){delete EXPANDED_CONTACTS[id]});
-  cacheDelivered();paintDelivered();applyStockDelta(stockDelta);
+  cacheDelivered();paintDelivered();refreshCalViews();applyStockDelta(stockDelta);
   setDeliveryStatus(estado==='entregado'?'Guardando entregado y sincronizando…':(estado==='no_entregado'?'Guardando no entregado (cupo liberado) y sincronizando…':'Desmarcando y sincronizando…'));
   var reqs=ids.map(function(id){
     return fetch(DELIVERED_URL+'/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(DELIVERED[id])}).then(function(r){if(!r.ok)throw new Error('sync')});
@@ -570,7 +629,7 @@ function loadDelivered(){
   return fetch(DELIVERED_URL+'.json').then(function(r){return r.json()}).then(function(data){
     if(data&&typeof data==='object'){
       Object.keys(data).forEach(function(k){DELIVERED[k]=data[k]});
-      cacheDelivered();paintDelivered();
+      cacheDelivered();paintDelivered();refreshCalViews();
     }
   }).catch(function(){});
 }
@@ -737,7 +796,163 @@ document.addEventListener('click',function(e){
     req.then(function(r){done(r.ok)}).catch(function(){done(false)});
   }
 });
-renderTrips();renderPorts();paintDelivered();loadDelivered();paintStock();loadStock();paintNotes();loadNotes();setInterval(function(){loadDelivered();if(!stockDirty)loadStock()},30000);
+
+/* ===== Calendario de entregas (diciembre 2026 y enero 2027) ===== */
+var CAL={}, CAL_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-calendario/asignaciones';
+try{CAL=JSON.parse(localStorage.getItem('regalos_calendario_v1')||'{}')}catch(e){CAL={}}
+function isAssigned(id){return !!(CAL[id]&&CAL[id].fecha)}
+function assignedPendingCount(){return D.contacts.filter(function(c){return contactState(c.id)==='pendiente'&&isAssigned(c.id)}).length}
+function cacheCal(){try{localStorage.setItem('regalos_calendario_v1',JSON.stringify(CAL))}catch(e){}}
+var CAL_MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var CAL_DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function calFechaTexto(fecha){
+  var p=String(fecha||'').split('-');if(p.length!==3)return fecha||'';
+  var d=new Date(+p[0],+p[1]-1,+p[2]);
+  return CAL_DIAS[d.getDay()]+' '+d.getDate()+' de '+CAL_MESES[d.getMonth()]+' de '+d.getFullYear();
+}
+function calBadge(c){
+  if(!isAssigned(c.id))return '';
+  var a=CAL[c.id];
+  return '<span class="pr-call-badge">📅 Asignado: <b>'+esc(calFechaTexto(a.fecha))+'</b>'+(a.evento?' · '+esc(a.evento):'')+'</span>';
+}
+function calFields(c){
+  if(!isAssigned(c.id))return '';
+  var a=CAL[c.id];
+  return field('📅 Fecha asignada en calendario',calFechaTexto(a.fecha),true)+
+    field('📍 Dirección de entrega asignada',a.direccion||'',true)+
+    field('🎉 Evento / justificación',a.evento||'',true);
+}
+function refreshCalViews(){
+  renderPorts();paintDelivered();
+  if(!$('prCal').hidden)renderCalendar();
+}
+function renderCalendar(){
+  var months=[{y:2026,m:11},{y:2027,m:0}];
+  var today=new Date();today.setHours(0,0,0,0);
+  var byDate={};
+  Object.keys(CAL).forEach(function(id){
+    var a=CAL[id];if(!a||!a.fecha||!byId[id])return;
+    if(contactState(id)==='no_entregado')return;
+    (byDate[a.fecha]=byDate[a.fecha]||[]).push(id);
+  });
+  var totalAsig=assignedPendingCount();
+  var html='<section class="pr-cal-panel" aria-label="Calendario de entregas"><h2>📅 Calendario de entregas</h2>'+
+    '<div class="pr-note">Diciembre de 2026 y enero de 2027. En cada día toca <b>«Asignar entregas»</b>, escoge los contactos pendientes y registra la <b>dirección</b> y el <b>evento o justificación</b>. Cada contacto queda como bloque/carpeta en ese día y <b>sale de los pendientes por portafolio</b>. Toca un bloque para ver su ficha, marcarlo entregado o quitar la asignación. Quedan <b>'+(D.total-deliveredCount()-notDeliveredCount()-totalAsig)+' pendientes</b> por asignar y <b>'+totalAsig+' asignados</b> en el calendario.</div>'+
+    '<div class="pr-cal-status" id="prCalStatus" role="status" aria-live="polite"></div>';
+  months.forEach(function(mo){
+    var first=new Date(mo.y,mo.m,1), days=new Date(mo.y,mo.m+1,0).getDate();
+    var lead=(first.getDay()+6)%7; /* lunes primero */
+    html+='<div class="pr-cal-month"><h3>'+CAL_MESES[mo.m]+' de '+mo.y+'</h3><div class="pr-cal-scroll"><div class="pr-cal-grid">';
+    ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'].forEach(function(d){html+='<div class="pr-cal-dow">'+d+'</div>'});
+    for(var i=0;i<lead;i++)html+='<div class="pr-cal-day pr-cal-empty"></div>';
+    for(var day=1;day<=days;day++){
+      var fecha=mo.y+'-'+String(mo.m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+      var d=new Date(mo.y,mo.m,day);
+      var ids=(byDate[fecha]||[]).slice().sort(function(a,b){return byId[a].fullName.localeCompare(byId[b].fullName,'es')});
+      var blocks=ids.map(function(id){
+        var c=byId[id],a=CAL[id],done=isDelivered(id);
+        return '<button type="button" class="pr-cal-block'+(done?' is-delivered':'')+'" data-person="'+id+'"><b>'+(done?'✅ ':'📁 ')+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(c.portfolio)+(a.evento?' · '+esc(a.evento):'')+'</span></button>';
+      }).join('');
+      html+='<div class="pr-cal-day'+(d.getTime()===today.getTime()?' pr-cal-today':'')+(d<today?' pr-cal-past':'')+'">'+
+        '<div class="pr-cal-date">'+day+'<small>'+CAL_DIAS[d.getDay()]+(ids.length?' · '+ids.length+(ids.length===1?' entrega':' entregas'):'')+'</small></div>'+
+        (blocks?'<div class="pr-cal-blocks">'+blocks+'</div>':'<div class="pr-cal-none">Sin entregas asignadas</div>')+
+        '<button type="button" class="pr-cal-assign" data-cal-assign="'+fecha+'">＋ Asignar entregas</button></div>';
+    }
+    html+='</div></div></div>';
+  });
+  html+='</section>';
+  $('prCal').innerHTML=html;
+}
+function loadCalendar(){
+  var started=Date.now();
+  return fetch(CAL_URL+'.json').then(function(r){return r.json()}).then(function(data){
+    var next=(data&&typeof data==='object')?data:{};
+    Object.keys(CAL).forEach(function(id){
+      var a=CAL[id];
+      if(a&&(a.sync===false||(a.ts&&a.ts>=started)))next[id]=a;
+    });
+    CAL=next;cacheCal();refreshCalViews();
+  }).catch(function(){});
+}
+var assignFecha=null, assignSelected={};
+function pendingContacts(){
+  return D.contacts.filter(function(c){return contactState(c.id)==='pendiente'&&!isAssigned(c.id)})
+    .sort(function(a,b){return (a.portfolio||'').localeCompare(b.portfolio||'','es')||a.fullName.localeCompare(b.fullName,'es')});
+}
+function renderAssignList(){
+  var q=norm($('prAssignSearch').value.trim());
+  var pend=pendingContacts();
+  var found=pend.filter(function(c){return !q||norm([c.fullName,c.organization,c.title,c.portfolio,c.responsible,c.liaison,c.address].join(' ')).indexOf(q)>=0});
+  var selCount=Object.keys(assignSelected).length;
+  $('prAssignCount').innerHTML='<b>'+pend.length+' contactos pendientes</b> por asignar'+(q?' · '+found.length+' coinciden con la búsqueda':'')+(selCount?' · <b>'+selCount+' seleccionado'+(selCount===1?'':'s')+'</b>':'')+'. Marca uno o varios.';
+  $('prAssignList').innerHTML=found.length?found.map(function(c){
+    return '<label class="pr-assign-item"><input type="checkbox" data-assign-check="'+c.id+'"'+(assignSelected[c.id]?' checked':'')+'><span style="margin:0"><b>'+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc([c.portfolio,c.organization,c.title].filter(Boolean).join(' · '))+'<br>☎️ Responsable: '+esc(c.responsible||c.liaison||'Por definir')+(exactAddress(c)?'<br>📍 '+esc(exactAddress(c)):'')+'</span></span></label>';
+  }).join(''):'<div class="pr-empty">No hay contactos pendientes que coincidan.</div>';
+}
+function openAssign(fecha){
+  assignFecha=fecha;assignSelected={};
+  $('prAssignTitle').textContent='📅 Asignar entregas';
+  $('prAssignSub').textContent=calFechaTexto(fecha);
+  $('prAssignSearch').value='';$('prAssignAddress').value='';$('prAssignEvent').value='';$('prAssignStatus').textContent='';
+  renderAssignList();
+  $('prAssignModal').hidden=false;document.body.style.overflow='hidden';
+  setTimeout(function(){$('prAssignSearch').focus()},50);
+}
+function closeAssign(){$('prAssignModal').hidden=true;document.body.style.overflow=''}
+function saveAssign(){
+  var ids=Object.keys(assignSelected);
+  var direccion=$('prAssignAddress').value.trim(), evento=$('prAssignEvent').value.trim();
+  var st=$('prAssignStatus');
+  if(!ids.length){st.textContent='⚠️ Selecciona al menos un contacto pendiente.';return}
+  if(!direccion){st.textContent='⚠️ Escribe la dirección de entrega.';$('prAssignAddress').focus();return}
+  if(!evento){st.textContent='⚠️ Escribe el evento o la justificación de entregar ese día.';$('prAssignEvent').focus();return}
+  var btn=$('prAssignSave');btn.disabled=true;st.textContent='Guardando asignación y sincronizando…';
+  var now=Date.now();
+  ids.forEach(function(id){CAL[id]={fecha:assignFecha,direccion:direccion,evento:evento,ts:now,sync:false}});
+  cacheCal();
+  var reqs=ids.map(function(id){
+    return fetch(CAL_URL+'/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(CAL[id])})
+      .then(function(r){if(!r.ok)throw new Error('sync')});
+  });
+  Promise.all(reqs).then(function(){
+    ids.forEach(function(id){if(CAL[id])CAL[id].sync=true});cacheCal();
+    btn.disabled=false;closeAssign();refreshCalViews();
+    var cs=$('prCalStatus');if(cs)cs.textContent='✅ '+ids.length+(ids.length===1?' contacto asignado':' contactos asignados')+' al '+calFechaTexto(assignFecha)+' y fuera de los pendientes por portafolio.';
+  }).catch(function(){
+    btn.disabled=false;closeAssign();refreshCalViews();
+    var cs=$('prCalStatus');if(cs)cs.textContent='⚠️ Asignación guardada en este celular; sin conexión para sincronizar todavía.';
+  });
+}
+function unassign(id){
+  var c=byId[id];
+  if(!window.confirm('¿Quitar a '+(c?c.fullName:'este contacto')+' del calendario? Volverá a los pendientes por portafolio.'))return;
+  delete CAL[id];cacheCal();closePerson();refreshCalViews();
+  fetch(CAL_URL+'/'+id+'.json',{method:'DELETE'}).catch(function(){});
+  var cs=$('prCalStatus');if(cs)cs.textContent='📅 Asignación retirada: vuelve a los pendientes por portafolio.';
+}
+document.addEventListener('click',function(e){
+  var ab=e.target.closest('[data-cal-assign]');
+  if(ab){openAssign(ab.dataset.calAssign);return}
+  var ub=e.target.closest('[data-unassign]');
+  if(ub){unassign(ub.dataset.unassign);return}
+});
+document.addEventListener('change',function(e){
+  var cb=e.target.closest('[data-assign-check]');if(!cb)return;
+  if(cb.checked)assignSelected[cb.dataset.assignCheck]=true;else delete assignSelected[cb.dataset.assignCheck];
+  var ids=Object.keys(assignSelected);
+  if(ids.length===1&&!$('prAssignAddress').value.trim()){
+    var c=byId[ids[0]];if(c&&exactAddress(c))$('prAssignAddress').value=exactAddress(c);
+  }
+  renderAssignList();
+});
+$('prAssignSearch').addEventListener('input',renderAssignList);
+$('prAssignSave').addEventListener('click',saveAssign);
+$('prAssignCancel').addEventListener('click',closeAssign);
+$('prAssignClose').addEventListener('click',closeAssign);
+$('prAssignModal').addEventListener('click',function(e){if(e.target===this)closeAssign()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAssign()});
+
+renderTrips();renderPorts();renderCalendar();paintDelivered();loadDelivered();loadCalendar();paintStock();loadStock();paintNotes();loadNotes();setInterval(function(){loadDelivered();loadCalendar();if(!stockDirty)loadStock()},30000);
 })();
 </script>
 </body>
