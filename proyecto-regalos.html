@@ -285,7 +285,7 @@ function displayAddresses(addresses){
 function mapsQuery(stop){
   var a=displayAddresses(stop.addresses).filter(function(x){return !/pendiente/i.test(x)})[0];
   if(!a)return '';
-  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.replace(/\n/g,', '));
+  return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a.replace(/\n/g,', '))+'&travelmode=driving';
 }
 function exactAddress(c){return displayAddresses([c.address])[0]||''}
 function addressBadge(c){
@@ -295,7 +295,7 @@ function addressBadge(c){
 }
 function mapsForAddress(a){
   if(!a||/pendiente/i.test(a))return '';
-  return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a.replace(/\n/g,', '));
+  return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(a.replace(/\n/g,', '))+'&travelmode=driving';
 }
 function callBadge(c){
   var resp=(c.responsible||'').trim(),lia=(c.liaison||'').trim();
@@ -313,7 +313,7 @@ function personButton(c,context,hideAddress){
 }
 function renderTrips(){
   $('prTrips').innerHTML=D.trips.map(function(t,ti){return {t:t,ti:ti}}).filter(function(x){return x.t.id==='Viaje mañana 23 dic'}).map(function(x){var t=x.t,ti=x.ti;
-    var route=t.mapsParts?t.mapsParts.map(function(mp){return '<a class="pr-btn pr-green pr-route" target="_blank" rel="noopener" href="'+esc(mp.url)+'">'+esc(mp.label)+'</a>'}).join(''):(t.maps?'<a class="pr-btn pr-green pr-route" target="_blank" rel="noopener" href="'+esc(t.maps)+'">🧭 Abrir ruta completa en Google Maps</a>':'<div class="pr-note">Sin ruta en carro: direcciones lejanas, pendientes o entrega en persona.</div>');
+    var route='<div class="pr-note"><b>🧭 Ruta conjunta en Google Maps:</b> abre la ruta completa del viaje en 3 tramos (paradas 1–7, 8–14 y 15–20), en el orden de la lista. Debajo, en cada parada, <b>«Cómo llegar a esta parada»</b> abre la dirección individual de esa parada en Maps.</div>'+(t.mapsParts?t.mapsParts.map(function(mp){return '<a class="pr-btn pr-green pr-route" target="_blank" rel="noopener" href="'+esc(mp.url)+'">'+esc(mp.label)+'</a>'}).join(''):(t.maps?'<a class="pr-btn pr-green pr-route" target="_blank" rel="noopener" href="'+esc(t.maps)+'">🧭 Abrir ruta completa en Google Maps</a>':'<div class="pr-note">Sin ruta en carro: direcciones lejanas, pendientes o entrega en persona.</div>'));
     if(t.note){route+='<div class="pr-note">'+esc(t.note.replace(', que sigue en Envío postal','').replace('se refleja en los viajes originales, portafolios y matrices','se refleja en Portafolios y en las matrices'))+'</div>';}
     var stops=t.stops.map(function(s,si){var nk='v'+ti+'-p'+si;
       var addrs=displayAddresses(s.addresses);
@@ -329,11 +329,11 @@ function renderTrips(){
               var ids=s.contactIds.filter(function(id){return exactAddress(byId[id])===a});
               var gm=mapsForAddress(a);
               return '<div class="pr-addr-group"><div class="pr-addr-group-head"><span class="pr-addr-count">'+ids.length+(ids.length===1?' regalo':' regalos')+' en esta dirección</span><br>📍 '+esc(a)+'</div>'+
-                (gm?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(gm)+'">Cómo llegar a esta dirección</a>':'')+
+                (gm?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(gm)+'">🧭 Cómo llegar a esta dirección (individual)</a>':'')+
                 '<div class="pr-people">'+ids.map(function(id){return personButton(byId[id],byId[id].portfolio,true)}).join('')+'</div></div>';
             }).join('')
           : addrs.map(function(a){return '<div class="pr-address">📍 '+esc(a)+'</div>'}).join('')+
-            (mq?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(mq)+'">Cómo llegar a esta parada</a>':'')+
+            (mq?'<a class="pr-btn pr-sec" target="_blank" rel="noopener" href="'+esc(mq)+'">🧭 Cómo llegar a esta parada (dirección individual)</a>':'')+
             '<div class="pr-people">'+s.contactIds.map(function(id){return personButton(byId[id],byId[id].portfolio,true)}).join('')+'</div>')+
         '<button type="button" class="pr-note-btn" data-note-btn="'+nk+'">📝 Agregar nota</button>'+
         '<div class="pr-note-preview" data-note-preview="'+nk+'" hidden></div>'+
@@ -451,7 +451,7 @@ function openPerson(id){
     field('E-mail address',c.email,true)+field('Postal address',c.address,true)+
     field('Address source',c.addressSource,true)+calFields(c);
   var actions='';
-  if(c.address&&!/pendiente/i.test(c.address))actions+='<a class="pr-btn pr-green" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.address.replace(/\n/g,', '))+'">🧭 Cómo llegar</a>';
+  if(c.address&&!/pendiente/i.test(c.address))actions+='<a class="pr-btn pr-green" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(c.address.replace(/\n/g,', '))+'&travelmode=driving">🧭 Cómo llegar a esta dirección</a>';
   if(c.email)actions+='<a class="pr-btn pr-sec" href="mailto:'+esc(c.email)+'">✉️ Escribir correo</a>';
   if(typeof isAssigned==='function'&&isAssigned(c.id))actions+='<button class="pr-btn pr-sec" type="button" data-unassign="'+c.id+'">📅 Quitar asignación del calendario</button>';
   $('prActions').innerHTML=actions;
