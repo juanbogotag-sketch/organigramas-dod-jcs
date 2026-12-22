@@ -151,6 +151,12 @@
   .pr-cal-block.is-delivered{background:#ffff00;border-color:#b8860b}
   .pr-cal-assign{margin-top:auto;width:100%;border:2px solid #137333;background:#e8f5e9;color:#0b4d24;border-radius:10px;padding:8px 5px;font:800 12px Montserrat,Arial,sans-serif;cursor:pointer;min-height:40px;line-height:1.25}
   .pr-cal-none{font-size:11px;font-weight:700;color:#8a99ae}
+  .pr-cal-folder{border:2px solid #7a1f1f;background:#fdf0f0;border-radius:10px;padding:6px 7px}
+  .pr-cal-folder summary{cursor:pointer;list-style:none;color:#0a1d38;line-height:1.3}
+  .pr-cal-folder summary::-webkit-details-marker{display:none}
+  .pr-cal-folder summary b{display:block;font-size:12.5px}
+  .pr-cal-folder summary span{display:block;font-size:10px;font-weight:700;color:#7a1f1f;margin-top:1px}
+  .pr-cal-folder .pr-cal-blocks{margin-top:6px}
   .pr-assign-list{display:grid;gap:7px;max-height:42vh;overflow:auto;margin:10px 0;padding-right:2px}
   .pr-assign-item{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #c9d4e4;background:#fff;border-radius:12px;padding:10px 11px;cursor:pointer}
   .pr-assign-item input{width:22px;height:22px;margin-top:1px;flex:0 0 auto}
@@ -797,15 +803,19 @@ function calFechaTexto(fecha){
   var d=new Date(+p[0],+p[1]-1,+p[2]);
   return CAL_DIAS[d.getDay()]+' '+d.getDate()+' de '+CAL_MESES[d.getMonth()]+' de '+d.getFullYear();
 }
+function calFechaRango(a){
+  if(a&&a.fechaFin&&a.fechaFin!==a.fecha)return calFechaTexto(a.fecha)+' o '+calFechaTexto(a.fechaFin);
+  return calFechaTexto(a?a.fecha:'');
+}
 function calBadge(c){
   if(!isAssigned(c.id))return '';
   var a=CAL[c.id];
-  return '<span class="pr-call-badge">📅 Asignado: <b>'+esc(calFechaTexto(a.fecha))+'</b>'+(a.evento?' · '+esc(a.evento):'')+'</span>';
+  return '<span class="pr-call-badge">📅 Asignado: <b>'+esc(calFechaRango(a))+'</b>'+(a.grupo?' · 📁 '+esc(a.grupo):'')+(a.evento?' · '+esc(a.evento):'')+'</span>';
 }
 function calFields(c){
   if(!isAssigned(c.id))return '';
   var a=CAL[c.id];
-  return field('📅 Fecha asignada en calendario',calFechaTexto(a.fecha),true)+
+  return field('📅 Fecha asignada en calendario',calFechaRango(a),true)+(a.grupo?field('📁 Grupo / carpeta',a.grupo,true):'')+
     field('📍 Dirección de entrega asignada',a.direccion||'',true)+
     field('🎉 Evento / justificación',a.evento||'',true);
 }
@@ -820,7 +830,17 @@ function renderCalendar(){
   Object.keys(CAL).forEach(function(id){
     var a=CAL[id];if(!a||!a.fecha||!byId[id])return;
     if(contactState(id)==='no_entregado')return;
-    (byDate[a.fecha]=byDate[a.fecha]||[]).push(id);
+    var fechas=[a.fecha];
+    if(a.fechaFin&&a.fechaFin!==a.fecha){
+      var p1=a.fecha.split('-'),p2=a.fechaFin.split('-');
+      var cur=new Date(+p1[0],+p1[1]-1,+p1[2]),end=new Date(+p2[0],+p2[1]-1,+p2[2]);
+      fechas=[];
+      while(cur<=end&&fechas.length<31){
+        fechas.push(cur.getFullYear()+'-'+String(cur.getMonth()+1).padStart(2,'0')+'-'+String(cur.getDate()).padStart(2,'0'));
+        cur.setDate(cur.getDate()+1);
+      }
+    }
+    fechas.forEach(function(f){(byDate[f]=byDate[f]||[]).push(id)});
   });
   var totalAsig=assignedPendingCount();
   var html='<section class="pr-cal-panel" aria-label="Calendario de entregas"><h2>📅 Calendario de entregas</h2>'+
@@ -836,10 +856,17 @@ function renderCalendar(){
       var fecha=mo.y+'-'+String(mo.m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
       var d=new Date(mo.y,mo.m,day);
       var ids=(byDate[fecha]||[]).slice().sort(function(a,b){return byId[a].fullName.localeCompare(byId[b].fullName,'es')});
-      var blocks=ids.map(function(id){
+      var blockOf=function(id){
         var c=byId[id],a=CAL[id],done=isDelivered(id);
         return '<button type="button" class="pr-cal-block'+(done?' is-delivered':'')+'" data-person="'+id+'"><b>'+(done?'✅ ':'📁 ')+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(c.portfolio)+(a.evento?' · '+esc(a.evento):'')+'</span></button>';
-      }).join('');
+      };
+      var grupos={},sueltos=[];
+      ids.forEach(function(id){var g=CAL[id].grupo;if(g)(grupos[g]=grupos[g]||[]).push(id);else sueltos.push(id)});
+      var blocks=Object.keys(grupos).sort().map(function(g){
+        var gids=grupos[g],a0=CAL[gids[0]];
+        var doneN=gids.filter(isDelivered).length;
+        return '<details class="pr-cal-folder"><summary><b>📁 '+esc(g)+' ('+gids.length+')</b><span>'+esc(calFechaRango(a0))+(doneN?' · ✅ '+doneN+' entregados':'')+' · toca para ver la lista</span></summary><div class="pr-cal-blocks">'+gids.map(blockOf).join('')+'</div></details>';
+      }).join('')+sueltos.map(blockOf).join('');
       html+='<div class="pr-cal-day'+(d.getTime()===today.getTime()?' pr-cal-today':'')+(d<today?' pr-cal-past':'')+'">'+
         '<div class="pr-cal-date">'+day+'<small>'+CAL_DIAS[d.getDay()]+(ids.length?' · '+ids.length+(ids.length===1?' entrega':' entregas'):'')+'</small></div>'+
         (blocks?'<div class="pr-cal-blocks">'+blocks+'</div>':'<div class="pr-cal-none">Sin entregas asignadas</div>')+
