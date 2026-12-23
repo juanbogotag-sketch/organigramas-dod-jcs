@@ -47,14 +47,17 @@
   .pr-delivery-panel h2{margin:0 0 5px;color:#0a1d38;font-size:20px}.pr-delivery-count{font-size:17px;font-weight:800;color:#137333;line-height:1.45}
   .pr-delivery-actions{display:grid;grid-template-columns:1.4fr 1fr;gap:9px;margin-top:12px}.pr-delivery-actions .pr-btn{width:100%}.pr-delivery-actions .pr-download-main{background:#137333;color:#fff;font-size:16.5px;padding:16px 14px;min-height:58px;box-shadow:0 3px 10px rgba(19,115,51,.35)}
   .pr-delivery-status{margin-top:9px;font-size:13px;font-weight:800;color:#137333;min-height:18px;line-height:1.45}
-  .pr-person-wrap{display:grid;gap:0}.pr-state-btns{display:grid;grid-template-columns:1fr 1fr;gap:0}
-  .pr-delivered-btn,.pr-not-delivered-btn{width:100%;padding:11px 8px;font:800 13.5px Montserrat,Arial,sans-serif;cursor:pointer;min-height:50px;line-height:1.3}
+  .pr-person-wrap{display:grid;gap:0}.pr-state-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+  .pr-delivered-btn,.pr-not-received-btn,.pr-not-delivered-btn{width:100%;padding:11px 5px;font:800 13px Montserrat,Arial,sans-serif;cursor:pointer;min-height:52px;line-height:1.3}
   .pr-delivered-btn{border:2px solid #137333;background:#e8f5e9;color:#0b4d24;border-radius:13px 0 0 0}
+  .pr-not-received-btn{border:2px solid #e0a800;border-left:0;background:#fff8db;color:#6b4e00;border-radius:0}
   .pr-not-delivered-btn{border:2px solid #b3261e;border-left:0;background:#fff;color:#8b1a1a;border-radius:0 13px 0 0}
   .pr-delivered-btn.is-delivered{background:#ffff00;border-color:#b8860b;color:#16283f;box-shadow:inset 0 0 0 2px rgba(184,134,11,.25)}
+  .pr-not-received-btn.is-not-received{background:#ffd60a;border-color:#b8860b;color:#16283f;box-shadow:inset 0 0 0 2px rgba(184,134,11,.45)}
   .pr-not-delivered-btn.is-not-delivered{background:#b3261e;border-color:#7a130e;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
   .pr-person-wrap .pr-person{border-radius:0 0 13px 13px;border-top:0}
   .pr-person.is-delivered{background:#ffff00!important;border-color:#b8860b!important;color:#16283f}
+  .pr-person.is-not-received{background:#fff3cd!important;border-color:#e0a800!important;color:#4d3800;box-shadow:inset 6px 0 0 #ffd60a}
   .pr-person.is-not-delivered{background:#fdecec!important;border-color:#b3261e!important;color:#5f1410}
   .pr-person.is-not-delivered>b{text-decoration:line-through}
   .pr-fold-btn,.pr-fold-stop-btn{display:none;width:100%;border:2px solid #b8860b;border-top:0;background:#fff8db;color:#6b4e00;padding:9px 10px;font:800 13px Montserrat,Arial,sans-serif;cursor:pointer;min-height:42px;border-radius:0 0 13px 13px}
@@ -62,7 +65,7 @@
   .pr-person-wrap.is-delivered-wrap .pr-fold-btn{display:block}
   .pr-stop.is-delivered .pr-fold-stop-btn{display:block}
   .pr-person-wrap.is-folded .pr-state-btns{grid-template-columns:1fr}
-  .pr-person-wrap.is-folded .pr-not-delivered-btn{display:none}
+  .pr-person-wrap.is-folded .pr-not-delivered-btn,.pr-person-wrap.is-folded .pr-not-received-btn{display:none}
   .pr-person-wrap.is-folded .pr-delivered-btn{border-radius:13px 13px 0 0;min-height:42px;padding:8px}
   .pr-person-wrap.is-folded .pr-person{padding:8px 13px;min-height:0;border-radius:0}
   .pr-person-wrap.is-folded .pr-person span,.pr-person-wrap.is-folded .pr-person .pr-call-badge,.pr-person-wrap.is-folded .pr-person .pr-addr-badge{display:none}
@@ -149,6 +152,7 @@
   .pr-cal-block b{display:block;font-size:11.5px}
   .pr-cal-block span{display:block;font-size:10px;font-weight:700;color:#5a6b82;margin-top:1px}
   .pr-cal-block.is-delivered{background:#ffff00;border-color:#b8860b}
+  .pr-cal-block.is-not-received{background:#fff3cd;border-color:#e0a800}
   .pr-cal-assign{margin-top:auto;width:100%;border:2px solid #137333;background:#e8f5e9;color:#0b4d24;border-radius:10px;padding:8px 5px;font:800 12px Montserrat,Arial,sans-serif;cursor:pointer;min-height:40px;line-height:1.25}
   .pr-cal-none{font-size:11px;font-weight:700;color:#8a99ae}
   .pr-cal-folder{border:2px solid #7a1f1f;background:#fdf0f0;border-radius:10px;padding:6px 7px}
@@ -166,7 +170,7 @@
   .pr-form-input{width:100%;border:2px solid #b8c6da;border-radius:11px;padding:11px;font:700 16px Montserrat,Arial,sans-serif;background:#fff}
   textarea.pr-form-input{min-height:74px;resize:vertical}
   @media(max-width:620px){.pr-tab{font-size:13px;padding:12px 5px}}
-  @media print{.pr-state-btns,.pr-stop-state-btns,.pr-delivered-btn,.pr-not-delivered-btn,.pr-stop-delivered-btn,.pr-stop-not-delivered-btn,.pr-delivery-panel,.pr-stock-panel,.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions,.pr-cal-assign{display:none!important}details{break-inside:avoid}body{background:#fff}}
+  @media print{.pr-state-btns,.pr-stop-state-btns,.pr-delivered-btn,.pr-not-received-btn,.pr-not-delivered-btn,.pr-stop-delivered-btn,.pr-stop-not-delivered-btn,.pr-delivery-panel,.pr-stock-panel,.pr-note-btn,.pr-note-editor,.pr-tabs,.pr-search,.pr-back,.pr-route,.pr-modal,.pr-group-actions,.pr-cal-assign{display:none!important}details{break-inside:avoid}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -211,7 +215,7 @@
         <button class="pr-btn pr-green pr-download-main" type="button" data-download-matrix="portafolios">⬇️ Descargar matriz portafolios</button>
         <button class="pr-btn pr-green" type="button" data-download-matrix="rutas">⬇️ Descargar matriz rutas</button>
       </div>
-      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con los entregados y no entregados sincronizados: entregado = fila en <b>amarillo brillante</b> y no entregado = fila en <b>rojo claro</b> con «NO ENTREGADO — CUPO LIBERADO» (ya no queda pendiente y <b>libera un cupo</b> para añadir a otra persona). Encima de cada contacto y de cada parada están los botones <b>Marcar entregado</b> y <b>Marcar como no entregado</b>. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
+      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con los entregados y no entregados sincronizados: entregado = fila en <b>amarillo brillante</b> y no entregado = fila en <b>rojo claro</b> con «NO ENTREGADO — CUPO LIBERADO» (ya no queda pendiente y <b>libera un cupo</b> para añadir a otra persona). Encima de cada contacto están tres botones: <b>Entregado</b>, <b>🟡 No recibido</b> y <b>No entregado</b>. El botón amarillo <b>No recibido</b> es para cuando fuiste y <b>no te recibieron el regalo o no encontraste a la persona</b>: la tarjeta queda en amarillo, pero el contacto <b>sigue contando como pendiente</b> (no libera cupo y el stock no cambia); tócalo otra vez para quitar la marca. En las matrices sale como «NO RECIBIDO — SIGUE PENDIENTE» en ámbar. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
       <div class="pr-delivery-status" id="prDeliveryStatus" role="status" aria-live="polite"></div>
     </section>
     <div class="pr-tabs" role="tablist" aria-label="Vista del proyecto">
@@ -406,7 +410,7 @@ function countBadge(ids,attr){
 function renderPorts(){
   $('prPorts').innerHTML=D.portfolios.map(function(p){
     var allContacts=p.contactIds.map(function(id){return byId[id]});
-    var contacts=allContacts.filter(function(c){return !(typeof isAssigned==='function'&&isAssigned(c.id)&&contactState(c.id)==='pendiente')});
+    var contacts=allContacts.filter(function(c){return !(typeof isAssigned==='function'&&isAssigned(c.id)&&isPending(c.id))});
     var respCounts={},respOrder=[];
     allContacts.forEach(function(c){var r=(c.responsible||'Por definir').trim()||'Por definir';if(!respCounts[r]){respCounts[r]=0;respOrder.push(r)}respCounts[r]++});
     respOrder.sort(function(a,b){return respCounts[b]-respCounts[a]});
@@ -502,14 +506,17 @@ var DELIVERED={}, DELIVERED_URL='https://asistencia-eventos-cc286-default-rtdb.f
 var DEFAULT_DELIVERED_IDS=(D.trips[10])?D.trips[10].stops.reduce(function(a,s){return a.concat(s.contactIds)},[]):[];
 DEFAULT_DELIVERED_IDS.forEach(function(id){DELIVERED[id]={entregado:true,ts:Date.UTC(2026,11,17,0,30),origen:'Cena Caucus Hispánico 16 dic 2026'}});
 try{var cachedDelivered=JSON.parse(localStorage.getItem('regalos_entregados_v1')||'{}');Object.keys(cachedDelivered).forEach(function(k){DELIVERED[k]=cachedDelivered[k]})}catch(e){}
-function contactState(id){var x=DELIVERED[id];if(!x)return 'pendiente';if(x.estado==='no_entregado'||x.noEntregado)return 'no_entregado';if(x.estado==='entregado'||x.entregado)return 'entregado';return 'pendiente'}
+function contactState(id){var x=DELIVERED[id];if(!x)return 'pendiente';if(x.estado==='no_recibido'||x.noRecibido)return 'no_recibido';if(x.estado==='no_entregado'||x.noEntregado)return 'no_entregado';if(x.estado==='entregado'||x.entregado)return 'entregado';return 'pendiente'}
 function isDelivered(id){return contactState(id)==='entregado'}
 function isNotDelivered(id){return contactState(id)==='no_entregado'}
+function isNotReceived(id){return contactState(id)==='no_recibido'}
+function isPending(id){var st=contactState(id);return st==='pendiente'||st==='no_recibido'}
 function deliveredCount(){return D.contacts.filter(function(c){return isDelivered(c.id)}).length}
 function notDeliveredCount(){return D.contacts.filter(function(c){return isNotDelivered(c.id)}).length}
+function notReceivedCount(){return D.contacts.filter(function(c){return isNotReceived(c.id)}).length}
 function stateButtons(id,rounded){
   var r1=rounded?' style="border-radius:13px 0 0 13px"':'',r2=rounded?' style="border-radius:0 13px 13px 0"':'';
-  return '<div class="pr-state-btns"><button type="button" class="pr-delivered-btn" data-delivered-contact="'+id+'" aria-pressed="false"'+r1+'>⬜ Marcar entregado</button><button type="button" class="pr-not-delivered-btn" data-not-delivered-contact="'+id+'" aria-pressed="false"'+r2+'>🚫 Marcar como no entregado</button></div>';
+  return '<div class="pr-state-btns"><button type="button" class="pr-delivered-btn" data-delivered-contact="'+id+'" aria-pressed="false"'+r1+'>⬜ Entregado</button><button type="button" class="pr-not-received-btn" data-not-received-contact="'+id+'" aria-pressed="false" title="Fuiste y no te recibieron el regalo o no encontraste a la persona: sigue pendiente">🟡 No recibido</button><button type="button" class="pr-not-delivered-btn" data-not-delivered-contact="'+id+'" aria-pressed="false"'+r2+'>🚫 No entregado</button></div>';
 }
 function cacheDelivered(){try{localStorage.setItem('regalos_entregados_v1',JSON.stringify(DELIVERED))}catch(e){}}
 function setDeliveryStatus(msg){var el=$('prDeliveryStatus');if(el)el.textContent=msg||''}
@@ -556,14 +563,19 @@ function paintDelivered(){
   document.querySelectorAll('[data-delivered-contact]').forEach(function(b){
     var id=b.dataset.deliveredContact,yes=isDelivered(id);
     b.classList.toggle('is-delivered',yes);b.setAttribute('aria-pressed',yes?'true':'false');
-    b.textContent=yes?'✅ Entregado · tocar para desmarcar':'⬜ Marcar entregado';
+    b.textContent=yes?'✅ Entregado · desmarcar':'⬜ Entregado';
+  });
+  document.querySelectorAll('[data-not-received-contact]').forEach(function(b){
+    var id=b.dataset.notReceivedContact,yes=isNotReceived(id);
+    b.classList.toggle('is-not-received',yes);b.setAttribute('aria-pressed',yes?'true':'false');
+    b.textContent=yes?'🟡 No recibido ✓ · sigue pendiente':'🟡 No recibido';
   });
   document.querySelectorAll('[data-not-delivered-contact]').forEach(function(b){
     var id=b.dataset.notDeliveredContact,yes=isNotDelivered(id);
     b.classList.toggle('is-not-delivered',yes);b.setAttribute('aria-pressed',yes?'true':'false');
-    b.textContent=yes?'🚫 No entregado · cupo liberado · tocar para revertir':'🚫 Marcar como no entregado';
+    b.textContent=yes?'🚫 No entregado · cupo liberado':'🚫 No entregado';
   });
-  document.querySelectorAll('[data-person]').forEach(function(b){b.classList.toggle('is-delivered',isDelivered(b.dataset.person));b.classList.toggle('is-not-delivered',isNotDelivered(b.dataset.person))});
+  document.querySelectorAll('[data-person]').forEach(function(b){b.classList.toggle('is-delivered',isDelivered(b.dataset.person));b.classList.toggle('is-not-received',isNotReceived(b.dataset.person));b.classList.toggle('is-not-delivered',isNotDelivered(b.dataset.person))});
   document.querySelectorAll('[data-delivered-stop]').forEach(function(b){
     var ids=b.dataset.contactIds.split(',').filter(Boolean),done=ids.filter(isDelivered).length,all=ids.length>0&&done===ids.length;
     b.classList.toggle('is-delivered',all);b.setAttribute('aria-pressed',all?'true':'false');
@@ -594,25 +606,25 @@ function paintDelivered(){
   document.querySelectorAll('[data-org-count],[data-sub-count],[data-port-count]').forEach(function(el2){
     var ids=el2.getAttribute('data-org-count')||el2.getAttribute('data-sub-count')||el2.getAttribute('data-port-count');
     ids=ids.split(',').filter(Boolean);
-    var done=ids.filter(isDelivered).length,no=ids.filter(isNotDelivered).length,asig=ids.filter(function(id){return contactState(id)==='pendiente'&&isAssigned(id)}).length,pend=ids.length-done-no-asig;
-    el2.textContent='✅ '+done+'/'+ids.length+' entregados'+(no?' · 🚫 '+no+' no entregados':'')+(asig?' · 📅 '+asig+' asignados en calendario':'')+' · ⬜ '+pend+' pendientes';
+    var done=ids.filter(isDelivered).length,no=ids.filter(isNotDelivered).length,nr=ids.filter(isNotReceived).length,asig=ids.filter(function(id){return isPending(id)&&isAssigned(id)}).length,pend=ids.length-done-no-asig;
+    el2.textContent='✅ '+done+'/'+ids.length+' entregados'+(no?' · 🚫 '+no+' no entregados':'')+(asig?' · 📅 '+asig+' asignados en calendario':'')+' · ⬜ '+pend+' pendientes'+(nr?' (incl. 🟡 '+nr+' no recibidos)':'');
     el2.classList.toggle('pr-count-done',ids.length>0&&pend===0&&done>0);
   });
-  var n=deliveredCount(),m=notDeliveredCount(),asigT=assignedPendingCount(),el=$('prDeliveryCount');
-  if(el)el.textContent='✅ '+n+' entregados · 🚫 '+m+' no entregados ('+m+(m===1?' cupo liberado':' cupos liberados')+') · 📅 '+asigT+' asignados en calendario · ⬜ '+(D.total-n-m-asigT)+' pendientes · '+D.total+' en total';
+  var n=deliveredCount(),m=notDeliveredCount(),nrT=notReceivedCount(),asigT=assignedPendingCount(),el=$('prDeliveryCount');
+  if(el)el.textContent='✅ '+n+' entregados · 🟡 '+nrT+' no recibidos (siguen pendientes) · 🚫 '+m+' no entregados ('+m+(m===1?' cupo liberado':' cupos liberados')+') · 📅 '+asigT+' asignados en calendario · ⬜ '+(D.total-n-m-asigT)+' pendientes · '+D.total+' en total';
 }
 function saveState(ids,estado){
   var stockDelta=ids.reduce(function(acc,id){var was=isDelivered(id);return acc+((estado==='entregado'&&!was)?1:((estado!=='entregado'&&was)?-1:0))},0);
   var now=Date.now();
-  ids.forEach(function(id){DELIVERED[id]={estado:estado,entregado:estado==='entregado',noEntregado:estado==='no_entregado',ts:now}});
+  ids.forEach(function(id){DELIVERED[id]={estado:estado,entregado:estado==='entregado',noRecibido:estado==='no_recibido',noEntregado:estado==='no_entregado',ts:now}});
   if(estado==='entregado')ids.forEach(function(id){delete EXPANDED_CONTACTS[id]});
   cacheDelivered();paintDelivered();refreshCalViews();applyStockDelta(stockDelta);
-  setDeliveryStatus(estado==='entregado'?'Guardando entregado y sincronizando…':(estado==='no_entregado'?'Guardando no entregado (cupo liberado) y sincronizando…':'Desmarcando y sincronizando…'));
+  setDeliveryStatus(estado==='entregado'?'Guardando entregado y sincronizando…':(estado==='no_recibido'?'Guardando no recibido (sigue pendiente) y sincronizando…':(estado==='no_entregado'?'Guardando no entregado (cupo liberado) y sincronizando…':'Desmarcando y sincronizando…')));
   var reqs=ids.map(function(id){
     return fetch(DELIVERED_URL+'/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(DELIVERED[id])}).then(function(r){if(!r.ok)throw new Error('sync')});
   });
   return Promise.all(reqs).then(function(){
-    setDeliveryStatus(estado==='entregado'?'✅ Entregado guardado y sincronizado. Al descargar cualquiera de las matrices, la fila saldrá en amarillo brillante.':(estado==='no_entregado'?'🚫 No entregado guardado y sincronizado: ya no queda pendiente y se libera '+ids.length+(ids.length===1?' cupo':' cupos')+' para añadir a otra persona. En las matrices la fila saldrá en rojo claro.':'✅ Marca retirada y sincronizada: vuelve a pendiente.'));
+    setDeliveryStatus(estado==='entregado'?'✅ Entregado guardado y sincronizado. Al descargar cualquiera de las matrices, la fila saldrá en amarillo brillante.':(estado==='no_recibido'?'🟡 No recibido guardado y sincronizado: sigue contando como pendiente, no libera cupo y el stock no cambia. En las matrices saldrá «NO RECIBIDO — SIGUE PENDIENTE» en ámbar.':(estado==='no_entregado'?'🚫 No entregado guardado y sincronizado: ya no queda pendiente y se libera '+ids.length+(ids.length===1?' cupo':' cupos')+' para añadir a otra persona. En las matrices la fila saldrá en rojo claro.':'✅ Marca retirada y sincronizada: vuelve a pendiente sin marca.')));
     return true;
   }).catch(function(){
     setDeliveryStatus('⚠️ Guardado en este celular; sin conexión para sincronizar todavía.');
@@ -634,6 +646,8 @@ document.addEventListener('click',function(e){
   if(fs){var fk=fs.dataset.foldStop;if(EXPANDED_STOPS[fk])delete EXPANDED_STOPS[fk];else EXPANDED_STOPS[fk]=true;paintDelivered();return}
   var cb=e.target.closest('[data-delivered-contact]');
   if(cb){var id=cb.dataset.deliveredContact;saveState([id],isDelivered(id)?'pendiente':'entregado');return}
+  var rb=e.target.closest('[data-not-received-contact]');
+  if(rb){var idr=rb.dataset.notReceivedContact;saveState([idr],isNotReceived(idr)?'pendiente':'no_recibido');return}
   var nb2=e.target.closest('[data-not-delivered-contact]');
   if(nb2){var id2=nb2.dataset.notDeliveredContact;saveState([id2],isNotDelivered(id2)?'pendiente':'no_entregado');return}
   var sb=e.target.closest('[data-delivered-stop]');
@@ -658,10 +672,10 @@ function matrixVersion(){
 function deliveredDateText(c){
   var x=DELIVERED[c.id],st=contactState(c.id);if(st==='pendiente')return '';
   if(x&&x.origen)return x.origen;
-  if(!x||!x.ts)return st==='entregado'?'Entregado':'No entregado — cupo liberado';
+  if(!x||!x.ts)return st==='entregado'?'Entregado':(st==='no_recibido'?'No recibido — sigue pendiente':'No entregado — cupo liberado');
   return new Date(x.ts).toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
 }
-function estadoTexto(id){var st=contactState(id);return st==='entregado'?'ENTREGADO':(st==='no_entregado'?'NO ENTREGADO — CUPO LIBERADO':'Pendiente')}
+function estadoTexto(id){var st=contactState(id);return st==='entregado'?'ENTREGADO':(st==='no_recibido'?'NO RECIBIDO — SIGUE PENDIENTE':(st==='no_entregado'?'NO ENTREGADO — CUPO LIBERADO':'Pendiente'))}
 function styleHeader(row){
   row.height=34;
   row.eachCell(function(cell){
@@ -676,7 +690,7 @@ function styleDataRow(row,state,alt){
   row.height=42;
   row.eachCell({includeEmpty:true},function(cell){
     cell.font={name:'Arial',size:12,color:{argb:st==='no_entregado'?'FF8B1A1A':'FF000000'},strike:st==='no_entregado'};
-    cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:st==='entregado'?'FFFFFF00':(st==='no_entregado'?'FFF4CCCC':(alt?'FFDDEBF7':'FFFFF2CC'))}};
+    cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:st==='entregado'?'FFFFFF00':(st==='no_recibido'?'FFFFD966':(st==='no_entregado'?'FFF4CCCC':(alt?'FFDDEBF7':'FFFFF2CC')))}};
     cell.alignment={vertical:'center',wrapText:true};
     cell.border={top:{style:'thin',color:{argb:'FFB8C6DA'}},left:{style:'thin',color:{argb:'FFB8C6DA'}},bottom:{style:'thin',color:{argb:'FFB8C6DA'}},right:{style:'thin',color:{argb:'FFB8C6DA'}}};
   });
@@ -684,16 +698,16 @@ function styleDataRow(row,state,alt){
 function setWidths(ws,widths){widths.forEach(function(w,i){ws.getColumn(i+1).width=w})}
 function addSummary(wb,title,items){
   var ws=wb.addWorksheet('Resumen');
-  ws.addRow([title,'Contactos','Entregados','No entregados (cupos liberados)','Pendientes']);
-  styleHeader(ws.getRow(1));setWidths(ws,[48,14,14,24,14]);ws.freezePane='A2';
-  var total=0,done=0,noDone=0;
+  ws.addRow([title,'Contactos','Entregados','No recibidos (siguen pendientes)','No entregados (cupos liberados)','Pendientes (incl. no recibidos)']);
+  styleHeader(ws.getRow(1));setWidths(ws,[48,14,14,24,24,24]);ws.freezePane='A2';
+  var total=0,done=0,noDone=0,noRec=0;
   items.forEach(function(it,i){
-    var d=it.ids.filter(isDelivered).length,m=it.ids.filter(isNotDelivered).length;total+=it.ids.length;done+=d;noDone+=m;
-    var r=ws.addRow([it.name,it.ids.length,d,m,it.ids.length-d-m]);styleDataRow(r,'pendiente',i%2===1);r.height=24;
+    var d=it.ids.filter(isDelivered).length,m=it.ids.filter(isNotDelivered).length,nr=it.ids.filter(isNotReceived).length;total+=it.ids.length;done+=d;noDone+=m;noRec+=nr;
+    var r=ws.addRow([it.name,it.ids.length,d,nr,m,it.ids.length-d-m]);styleDataRow(r,'pendiente',i%2===1);r.height=24;
   });
-  var tr=ws.addRow(['TOTAL',total,done,noDone,total-done-noDone]);styleDataRow(tr,'pendiente',false);tr.height=26;
+  var tr=ws.addRow(['TOTAL',total,done,noRec,noDone,total-done-noDone]);styleDataRow(tr,'pendiente',false);tr.height=26;
   tr.eachCell(function(c){c.font={name:'Arial',size:12,bold:true}});
-  ws.addRow([]);ws.addRow(['Fila en amarillo brillante = regalo entregado. Fila en rojo claro = NO ENTREGADO — CUPO LIBERADO: ya no se va a entregar, no cuenta como pendiente y libera un cupo para añadir a otra persona. Según el gestor de entregas.']);
+  ws.addRow([]);ws.addRow(['Fila en amarillo brillante = regalo entregado. Fila en ámbar = NO RECIBIDO — SIGUE PENDIENTE: se fue y no recibieron el regalo o no se encontró a la persona; sigue contando como pendiente. Fila en rojo claro = NO ENTREGADO — CUPO LIBERADO: ya no se va a entregar, no cuenta como pendiente y libera un cupo para añadir a otra persona. Según el gestor de entregas.']);
 }
 function buildPortfolioWorkbook(){
   var wb=new ExcelJS.Workbook();wb.creator='Embajada de Colombia';wb.created=new Date();
@@ -719,7 +733,7 @@ function buildRouteWorkbook(){
   var names=['Viaje mañana 23 dic'];
   routeTrips.forEach(function(t,ti){
     var ws=wb.addWorksheet(names[ti]||('Viaje '+(ti+1)));
-    ws.mergeCells('A1:R1');var title=ws.getCell('A1');title.value=t.label+' · Amarillo brillante = entregado · Rojo claro = no entregado (cupo liberado)';
+    ws.mergeCells('A1:R1');var title=ws.getCell('A1');title.value=t.label+' · Amarillo brillante = entregado · Ámbar = no recibido (sigue pendiente) · Rojo claro = no entregado (cupo liberado)';
     title.font={name:'Arial',size:13,bold:true,color:{argb:'FFFFFFFF'}};title.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0A1D38'}};title.alignment={vertical:'center',wrapText:true};ws.getRow(1).height=32;
     ws.mergeCells('A2:R2');var sub=ws.getCell('A2');sub.value=t.mapsParts?t.mapsParts.map(function(mp){return mp.label+': '+mp.url}).join(' · '):(t.maps?('Abrir ruta completa en Google Maps: '+t.maps):'Sin ruta en carro.');
     sub.font={name:'Arial',size:11,color:{argb:'FF003893'}};sub.alignment={vertical:'center',wrapText:true};ws.getRow(2).height=28;
@@ -738,7 +752,7 @@ function buildRouteWorkbook(){
 }
 function downloadMatrix(kind,btn){
   if(!window.ExcelJS){setDeliveryStatus('⚠️ No se pudo cargar el generador de Excel. Revisa la conexión y vuelve a intentar.');return}
-  btn.disabled=true;setDeliveryStatus('Generando matriz actualizada: entregados en amarillo brillante y no entregados (cupos liberados) en rojo claro…');
+  btn.disabled=true;setDeliveryStatus('Generando matriz actualizada: entregados en amarillo brillante, no recibidos (siguen pendientes) en ámbar y no entregados (cupos liberados) en rojo claro…');
   loadDelivered().then(function(){
     var wb=kind==='rutas'?buildRouteWorkbook():buildPortfolioWorkbook();
     return wb.xlsx.writeBuffer();
@@ -747,7 +761,7 @@ function downloadMatrix(kind,btn){
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download=(kind==='rutas'?'Matriz_Rutas_':'Matriz_Portafolios_')+matrixVersion()+'.xlsx';
     document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-    setDeliveryStatus('✅ Matriz descargada: '+deliveredCount()+' filas entregadas en amarillo brillante y '+notDeliveredCount()+' no entregadas en rojo claro ('+notDeliveredCount()+' cupos liberados).');
+    setDeliveryStatus('✅ Matriz descargada: '+deliveredCount()+' filas entregadas en amarillo brillante, '+notReceivedCount()+' no recibidas en ámbar (siguen pendientes) y '+notDeliveredCount()+' no entregadas en rojo claro ('+notDeliveredCount()+' cupos liberados).');
   }).catch(function(){setDeliveryStatus('⚠️ No se pudo generar la matriz. Vuelve a intentarlo.')}).then(function(){btn.disabled=false});
 }
 
@@ -795,7 +809,7 @@ document.addEventListener('click',function(e){
 var CAL={}, CAL_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-calendario/asignaciones';
 try{CAL=JSON.parse(localStorage.getItem('regalos_calendario_v1')||'{}')}catch(e){CAL={}}
 function isAssigned(id){return !!(CAL[id]&&CAL[id].fecha)}
-function assignedPendingCount(){return D.contacts.filter(function(c){return contactState(c.id)==='pendiente'&&isAssigned(c.id)}).length}
+function assignedPendingCount(){return D.contacts.filter(function(c){return isPending(c.id)&&isAssigned(c.id)}).length}
 function cacheCal(){try{localStorage.setItem('regalos_calendario_v1',JSON.stringify(CAL))}catch(e){}}
 var CAL_MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 var CAL_DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -858,8 +872,8 @@ function renderCalendar(){
       var d=new Date(mo.y,mo.m,day);
       var ids=(byDate[fecha]||[]).slice().sort(function(a,b){return byId[a].fullName.localeCompare(byId[b].fullName,'es')});
       var blockOf=function(id){
-        var c=byId[id],a=CAL[id],done=isDelivered(id);
-        return '<button type="button" class="pr-cal-block'+(done?' is-delivered':'')+'" data-person="'+id+'"><b>'+(done?'✅ ':'📁 ')+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(c.portfolio)+(a.evento?' · '+esc(a.evento):'')+'</span></button>';
+        var c=byId[id],a=CAL[id],done=isDelivered(id),nr=isNotReceived(id);
+        return '<button type="button" class="pr-cal-block'+(done?' is-delivered':(nr?' is-not-received':''))+'" data-person="'+id+'"><b>'+(done?'✅ ':(nr?'🟡 ':'📁 '))+esc((c.prefix?c.prefix+' ':'')+c.fullName)+'</b><span>'+esc(c.portfolio)+(a.evento?' · '+esc(a.evento):'')+'</span></button>';
       };
       var grupos={},sueltos=[];
       ids.forEach(function(id){var g=CAL[id].grupo;if(g)(grupos[g]=grupos[g]||[]).push(id);else sueltos.push(id)});
@@ -891,7 +905,7 @@ function loadCalendar(){
 }
 var assignFecha=null, assignSelected={};
 function pendingContacts(){
-  return D.contacts.filter(function(c){return contactState(c.id)==='pendiente'&&!isAssigned(c.id)})
+  return D.contacts.filter(function(c){return isPending(c.id)&&!isAssigned(c.id)})
     .sort(function(a,b){return (a.portfolio||'').localeCompare(b.portfolio||'','es')||a.fullName.localeCompare(b.fullName,'es')});
 }
 function renderAssignList(){
