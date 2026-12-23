@@ -194,14 +194,14 @@
     </div>
     <section class="pr-stock-panel" aria-label="Stock físico">
       <h2>📦 Stock físico</h2>
-      <div class="pr-stock-total">Total en físico: <b id="prStockTotal">178</b> regalos</div>
+      <div class="pr-stock-total">Total en físico: <b id="prStockTotal">103</b> regalos</div>
       <div class="pr-stock-grid">
-        <div class="pr-stock-box"><label for="prStockPorEmpacar">Por empacar</label><input id="prStockPorEmpacar" type="number" inputmode="numeric" min="0" step="1" value="44"></div>
-        <div class="pr-stock-box"><label for="prStockPorMarcar">Por marcar</label><input id="prStockPorMarcar" type="number" inputmode="numeric" min="0" step="1" value="46"></div>
-        <div class="pr-stock-box pr-stock-ready"><label for="prStockListos">Listos</label><input id="prStockListos" type="number" inputmode="numeric" step="1" value="88"></div>
+        <div class="pr-stock-box"><label for="prStockPorEmpacar">Por empacar</label><input id="prStockPorEmpacar" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+        <div class="pr-stock-box"><label for="prStockPorMarcar">Por marcar</label><input id="prStockPorMarcar" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+        <div class="pr-stock-box pr-stock-ready"><label for="prStockListos">Listos</label><input id="prStockListos" type="number" inputmode="numeric" step="1" value="103"></div>
       </div>
       <button class="pr-btn pr-stock-save" type="button" id="prStockSave">💾 Guardar stock</button>
-      <div class="pr-note">44 por empacar + 46 por marcar + 88 listos = <b>178</b> (conteo del 18 dic). Cada vez que marques un regalo como <b>entregado</b>, «Listos» y el total bajan automáticamente en 1 por cada entrega; si desmarcas una entrega, vuelven a subir. Cuando empaques o marques más, ajusta las casillas y toca «Guardar stock»: queda sincronizado entre celulares.</div>
+      <div class="pr-note">Conteo físico del 22 dic en la noche: Paulo 17 + Álvaro 20 + Claudia 5 + Ana 15 + Congreso 24 + Oficina Comercial 17 + Ex Embajadores 5 = <b>103</b> en físico, frente a 112 pendientes (faltan 9). Cada vez que marques un regalo como <b>entregado</b>, «Listos» y el total bajan automáticamente en 1 por cada entrega; si desmarcas una entrega, vuelven a subir. Cuando empaques o marques más, ajusta las casillas y toca «Guardar stock»: queda sincronizado entre celulares.</div>
       <div class="pr-stock-status" id="prStockStatus" role="status" aria-live="polite"></div>
     </section>
     <section class="pr-delivery-panel" aria-label="Control de entregas">
@@ -514,7 +514,7 @@ function stateButtons(id,rounded){
 function cacheDelivered(){try{localStorage.setItem('regalos_entregados_v1',JSON.stringify(DELIVERED))}catch(e){}}
 function setDeliveryStatus(msg){var el=$('prDeliveryStatus');if(el)el.textContent=msg||''}
 
-var STOCK={porEmpacar:44,porMarcar:46,listos:88},STOCK_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-stock/stock',stockDirty=false;
+var STOCK={porEmpacar:0,porMarcar:0,listos:103},STOCK_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/regalos-stock/stock',stockDirty=false;
 try{var cachedStock=JSON.parse(localStorage.getItem('regalos_stock_v1')||'null');if(cachedStock&&isFinite(cachedStock.listos))STOCK=cachedStock}catch(e){}
 function stockTotal(){return (+STOCK.porEmpacar||0)+(+STOCK.porMarcar||0)+(+STOCK.listos||0)}
 function paintStock(){
