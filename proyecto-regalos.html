@@ -216,7 +216,7 @@
         <button class="pr-btn pr-green pr-download-main" type="button" data-download-matrix="portafolios">⬇️ Descargar matriz portafolios</button>
         <button class="pr-btn pr-green" type="button" data-download-matrix="rutas">⬇️ Descargar matriz rutas</button>
       </div>
-      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con las marcas sincronizadas y este código de colores: <b>🟢 verde claro = entregado efectivamente</b>, <b>🟡 amarillo fosforescente = intento insatisfactorio</b> (solo «No recibido»: se fue y no recibieron el regalo o no se encontró a la persona; sigue pendiente), <b>⬜ blanco = pendiente sin intentar</b> (ni siquiera se ha ido), <b>🔴 rojo = para enero</b> (marcado con el botón rojo <b>Enero</b> o agendado en el Calendario para enero) y <b>🔵 azul = envío postal</b> (Nueva York y aledaños / fuera de DC). En la primera pestaña <b>Resumen</b>, las filas de datos van con <b>fondo blanco</b> y las columnas cuentan cada color por separado. Encima de cada contacto están tres botones: <b>Entregado</b>, <b>🟡 No recibido</b> y <b>🔴 Enero</b>. El botón amarillo <b>No recibido</b> es para cuando fuiste y <b>no te recibieron el regalo o no encontraste a la persona</b>: sigue contando como pendiente (no libera cupo y el stock no cambia); tócalo otra vez para quitar la marca. El botón rojo <b>Enero</b> deja el contacto <b>para enero</b>: sigue pendiente, no libera cupo, no descuenta stock y en las matrices su fila sale en <b>rojo</b>; tócalo otra vez para quitar la marca. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
+      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con las marcas sincronizadas y este código de colores: <b>🟢 verde claro = entregado efectivamente</b>, <b>🟡 amarillo fosforescente = intento insatisfactorio</b> (solo «No recibido»: se fue y no recibieron el regalo o no se encontró a la persona; sigue pendiente), <b>⬜ blanco = pendiente sin intentar</b> (ni siquiera se ha ido), <b>🔴 rojo = para enero</b> (marcado con el botón rojo <b>Enero</b> o agendado en el Calendario para enero) y <b>🔵 azul = envío postal</b> (Nueva York y aledaños / fuera de DC). En la primera pestaña <b>Resumen</b> de la matriz de portafolios, las filas de datos van con <b>fondo blanco</b>, las columnas cuentan cada color por separado y debajo va un <b>gráfico de torta por cada portafolio</b> con esos mismos colores (verde entregados, amarillo insatisfactorios, blanco pendientes sin intentar, rojo enero y azul envío postal). Encima de cada contacto están tres botones: <b>Entregado</b>, <b>🟡 No recibido</b> y <b>🔴 Enero</b>. El botón amarillo <b>No recibido</b> es para cuando fuiste y <b>no te recibieron el regalo o no encontraste a la persona</b>: sigue contando como pendiente (no libera cupo y el stock no cambia); tócalo otra vez para quitar la marca. El botón rojo <b>Enero</b> deja el contacto <b>para enero</b>: sigue pendiente, no libera cupo, no descuenta stock y en las matrices su fila sale en <b>rojo</b>; tócalo otra vez para quitar la marca. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
       <div class="pr-delivery-status" id="prDeliveryStatus" role="status" aria-live="polite"></div>
     </section>
     <div class="pr-tabs" role="tablist" aria-label="Vista del proyecto">
@@ -705,22 +705,96 @@ function styleDataRow(row,state,alt){
   });
 }
 function setWidths(ws,widths){widths.forEach(function(w,i){ws.getColumn(i+1).width=w})}
-function addSummary(wb,title,items){
+function pieImageBase64(name,counts,total){
+  var cats=[
+    {label:'Entregados',value:counts.entregado,color:'#92D050'},
+    {label:'Insatisfactorios',value:counts.no_recibido,color:'#FFFF00'},
+    {label:'Pendientes sin intentar',value:counts.pendiente,color:'#FFFFFF'},
+    {label:'Enero',value:counts.enero,color:'#FF0000'},
+    {label:'Envío postal',value:counts.postal,color:'#5B9BD5'}
+  ];
+  var W=560,H=320,scale=2;
+  var cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+  var ctx=cv.getContext('2d');ctx.scale(scale,scale);
+  ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#B8C6DA';ctx.lineWidth=1;ctx.strokeRect(0.5,0.5,W-1,H-1);
+  ctx.fillStyle='#16283F';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.font='bold 17px Arial';
+  var title=name+' ('+total+')';
+  while(ctx.measureText(title).width>W-24&&title.length>10)title=title.slice(0,-2);
+  if(title!==name+' ('+total+')')title=title.slice(0,-1)+'…';
+  ctx.fillText(title,12,28);
+  var cx=140,cy=178,r=108;
+  if(total>0){
+    var start=-Math.PI/2;
+    cats.forEach(function(cat){
+      if(!cat.value)return;
+      var ang=(cat.value/total)*Math.PI*2,end=start+ang;
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
+      ctx.fillStyle=cat.color;ctx.fill();
+      ctx.strokeStyle='#7F7F7F';ctx.lineWidth=1.5;ctx.stroke();
+      if(cat.value/total>=0.09){
+        var mid=(start+end)/2,lx=cx+Math.cos(mid)*r*0.62,ly=cy+Math.sin(mid)*r*0.62;
+        ctx.fillStyle=cat.color==='#FF0000'?'#FFFFFF':'#16283F';
+        ctx.font='bold 15px Arial';ctx.textAlign='center';
+        ctx.fillText(String(cat.value),lx,ly+5);ctx.textAlign='left';
+      }
+      start=end;
+    });
+  }else{
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle='#F2F2F2';ctx.fill();
+    ctx.strokeStyle='#7F7F7F';ctx.stroke();
+    ctx.fillStyle='#16283F';ctx.font='14px Arial';ctx.textAlign='center';
+    ctx.fillText('Sin contactos',cx,cy+5);ctx.textAlign='left';
+  }
+  var lx0=272,ly0=76;
+  cats.forEach(function(cat,i){
+    var y=ly0+i*44;
+    ctx.fillStyle=cat.color;ctx.fillRect(lx0,y-14,18,18);
+    ctx.strokeStyle='#7F7F7F';ctx.lineWidth=1;ctx.strokeRect(lx0+0.5,y-13.5,17,17);
+    var pct=total?((cat.value/total)*100):0;
+    var pctTxt=(Math.round(pct*10)/10).toString().replace('.',',')+' %';
+    ctx.fillStyle='#16283F';ctx.font='14px Arial';
+    ctx.fillText(cat.label,lx0+26,y);
+    ctx.font='bold 14px Arial';
+    ctx.fillText(cat.value+' · '+pctTxt,lx0+26,y+19);
+  });
+  return cv.toDataURL('image/png').split(',')[1];
+}
+function addSummary(wb,title,items,withPies){
   var ws=wb.addWorksheet('Resumen');
   ws.addRow([title,'Contactos','🟢 Entregados (verde claro)','🟡 Insatisfactorios / no recibidos (amarillo fosforescente)','⬜ Pendientes sin intentar (blanco)','🔴 Enero (rojo)','🔵 Envío postal (azul)']);
   styleHeader(ws.getRow(1));setWidths(ws,[48,14,24,38,32,20,26]);ws.freezePane='A2';
-  var total=0,done=0,enero=0,noRec=0,pend=0,postal=0;
+  var total=0,done=0,enero=0,noRec=0,pend=0,postal=0,pieData=[];
   items.forEach(function(it,i){
     var c=matrixCounts(it.ids);total+=it.ids.length;done+=c.entregado;enero+=c.enero;noRec+=c.no_recibido;pend+=c.pendiente;postal+=c.postal;
+    pieData.push({name:it.name,total:it.ids.length,counts:c});
     var r=ws.addRow([it.name,it.ids.length,c.entregado,c.no_recibido,c.pendiente,c.enero,c.postal]);styleDataRow(r,'resumen',i%2===1);r.height=24;
   });
   var tr=ws.addRow(['TOTAL',total,done,noRec,pend,enero,postal]);styleDataRow(tr,'resumen',false);tr.height=26;
   tr.eachCell(function(c){c.font={name:'Arial',size:12,bold:true}});
   ws.addRow([]);ws.addRow(['Código de colores: fila en VERDE CLARO = entregado efectivamente. Fila en AMARILLO FOSFORESCENTE = intento insatisfactorio (solo NO RECIBIDO: se fue y no recibieron el regalo o no se encontró a la persona; sigue pendiente). Fila en BLANCO = pendiente sin intentar (ni siquiera se ha ido). Fila en ROJO = para ENERO (marcado con el botón rojo «Enero» en la aplicación o agendado en el Calendario de entregas para enero de 2027). Fila en AZUL = envío postal (Nueva York y aledaños / fuera de DC). Orden de prioridad si un contacto califica en dos: entregado > enero > insatisfactorio > envío postal > sin intentar. Según el gestor de entregas al momento de descargar.']);
+  if(withPies){
+    ws.addRow([]);
+    var hr=ws.addRow(['Gráficos de torta por portafolio — 🟢 verde: entregados · 🟡 amarillo: insatisfactorios (no recibidos) · ⬜ blanco: pendientes sin intentar · 🔴 rojo: enero · 🔵 azul: envío postal']);
+    hr.getCell(1).font={name:'Arial',size:13,bold:true,color:{argb:'FF16283F'}};
+    ws.mergeCells(hr.number,1,hr.number,7);hr.height=26;
+    var startRow=hr.number+1,rowStep=17;
+    pieData.forEach(function(pd,i){
+      var imgId=wb.addImage({base64:pieImageBase64(pd.name,pd.counts,pd.total),extension:'png'});
+      var col=(i%2===0)?0:3;
+      var row=startRow+Math.floor(i/2)*rowStep;
+      ws.addImage(imgId,{tl:{col:col,row:row-1},ext:{width:560,height:320}});
+    });
+    var endRow=startRow+Math.ceil(pieData.length/2)*rowStep;
+    for(var rr=startRow;rr<endRow;rr++)ws.getRow(rr).height=15;
+    ws.pageSetup={orientation:'landscape',paperSize:1,fitToPage:true,fitToWidth:1,fitToHeight:0};
+    if(ws.sheetProperties)ws.sheetProperties.pageSetUpPr={fitToPage:true};
+  }
 }
 function buildPortfolioWorkbook(){
   var wb=new ExcelJS.Workbook();wb.creator='Embajada de Colombia';wb.created=new Date();
-  addSummary(wb,'Portafolio',D.portfolios.map(function(p){return {name:p.name,ids:p.contactIds}}));
+  addSummary(wb,'Portafolio',D.portfolios.map(function(p){return {name:p.name,ids:p.contactIds}}),true);
   var headers=['Prefix','Sexo','Name','Last Name','Job Title','Office','Organization / Company','Organization Type','E-mail address','Postal address','Address source','Contacto de enlace','Personas en esta dirección','Sub-sector','Notas','Responsable','Estado de entrega','Fecha / nota de entrega'];
   D.portfolios.forEach(function(p){
     var sheetName=p.name==='Cooperación, Educación y Cultura'?'Coop. Educación y Cultura':p.name.slice(0,31);
