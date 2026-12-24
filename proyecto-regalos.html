@@ -215,7 +215,7 @@
         <button class="pr-btn pr-green pr-download-main" type="button" data-download-matrix="portafolios">⬇️ Descargar matriz portafolios</button>
         <button class="pr-btn pr-green" type="button" data-download-matrix="rutas">⬇️ Descargar matriz rutas</button>
       </div>
-      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con las marcas sincronizadas y este código de colores: <b>🟢 verde claro = entregado efectivamente</b>, <b>🟡 amarillo fosforescente = pendiente</b> (incluye «No recibido», que sigue pendiente) y <b>🔴 rojo = para enero</b> (marcado con el botón rojo <b>Enero</b> o agendado en el Calendario para enero). Encima de cada contacto están tres botones: <b>Entregado</b>, <b>🟡 No recibido</b> y <b>🔴 Enero</b>. El botón amarillo <b>No recibido</b> es para cuando fuiste y <b>no te recibieron el regalo o no encontraste a la persona</b>: sigue contando como pendiente (no libera cupo y el stock no cambia); tócalo otra vez para quitar la marca. El botón rojo <b>Enero</b> deja el contacto <b>para enero</b>: sigue pendiente, no libera cupo, no descuenta stock y en las matrices su fila sale en <b>rojo</b>; tócalo otra vez para quitar la marca. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
+      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con las marcas sincronizadas y este código de colores: <b>🟢 verde claro = entregado efectivamente</b>, <b>🟡 amarillo fosforescente = pendiente</b> (incluye «No recibido», que sigue pendiente) y <b>🔴 rojo = para enero</b> (marcado con el botón rojo <b>Enero</b> o agendado en el Calendario para enero). En la primera pestaña <b>Resumen</b>, las filas de datos van con <b>fondo blanco</b>. Encima de cada contacto están tres botones: <b>Entregado</b>, <b>🟡 No recibido</b> y <b>🔴 Enero</b>. El botón amarillo <b>No recibido</b> es para cuando fuiste y <b>no te recibieron el regalo o no encontraste a la persona</b>: sigue contando como pendiente (no libera cupo y el stock no cambia); tócalo otra vez para quitar la marca. El botón rojo <b>Enero</b> deja el contacto <b>para enero</b>: sigue pendiente, no libera cupo, no descuenta stock y en las matrices su fila sale en <b>rojo</b>; tócalo otra vez para quitar la marca. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
       <div class="pr-delivery-status" id="prDeliveryStatus" role="status" aria-live="polite"></div>
     </section>
     <div class="pr-tabs" role="tablist" aria-label="Vista del proyecto">
@@ -698,7 +698,7 @@ function styleDataRow(row,state,alt){
   row.height=42;
   row.eachCell({includeEmpty:true},function(cell){
     cell.font={name:'Arial',size:12,bold:st==='enero',color:{argb:st==='enero'?'FFFFFFFF':'FF000000'}};
-    cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:st==='entregado'?'FF92D050':(st==='enero'?'FFFF0000':(st==='resumen'?(alt?'FFDDEBF7':'FFFFF2CC'):'FFFFFF00'))}};
+    cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:st==='entregado'?'FF92D050':(st==='enero'?'FFFF0000':(st==='resumen'?'FFFFFFFF':'FFFFFF00'))}};
     cell.alignment={vertical:'center',wrapText:true};
     cell.border={top:{style:'thin',color:{argb:'FFB8C6DA'}},left:{style:'thin',color:{argb:'FFB8C6DA'}},bottom:{style:'thin',color:{argb:'FFB8C6DA'}},right:{style:'thin',color:{argb:'FFB8C6DA'}}};
   });
