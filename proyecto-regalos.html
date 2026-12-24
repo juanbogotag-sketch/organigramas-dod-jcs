@@ -59,6 +59,7 @@
   .pr-person.is-delivered{background:#c6efce!important;border-color:#548235!important;color:#16283f;box-shadow:inset 6px 0 0 #92d050}
   .pr-person.is-not-received{background:#fff3cd!important;border-color:#e0a800!important;color:#4d3800;box-shadow:inset 6px 0 0 #ffd60a}
   .pr-person.is-not-delivered{background:#ffc7ce!important;border-color:#ff0000!important;color:#5f1410;box-shadow:inset 6px 0 0 #ff0000}
+  .pr-person.is-postal{background:#dbeafe!important;border-color:#2e75b6!important;color:#0a2a4a;box-shadow:inset 6px 0 0 #5b9bd5}
     .pr-fold-btn,.pr-fold-stop-btn{display:none;width:100%;border:2px solid #b8860b;border-top:0;background:#fff8db;color:#6b4e00;padding:9px 10px;font:800 13px Montserrat,Arial,sans-serif;cursor:pointer;min-height:42px;border-radius:0 0 13px 13px}
   .pr-fold-stop-btn{border-radius:13px;margin-top:9px}
   .pr-person-wrap.is-delivered-wrap .pr-fold-btn{display:block}
@@ -215,7 +216,7 @@
         <button class="pr-btn pr-green pr-download-main" type="button" data-download-matrix="portafolios">⬇️ Descargar matriz portafolios</button>
         <button class="pr-btn pr-green" type="button" data-download-matrix="rutas">⬇️ Descargar matriz rutas</button>
       </div>
-      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con las marcas sincronizadas y este código de colores: <b>🟢 verde claro = entregado efectivamente</b>, <b>🟡 amarillo fosforescente = pendiente</b> (incluye «No recibido», que sigue pendiente) y <b>🔴 rojo = para enero</b> (marcado con el botón rojo <b>Enero</b> o agendado en el Calendario para enero). En la primera pestaña <b>Resumen</b>, las filas de datos van con <b>fondo blanco</b>. Encima de cada contacto están tres botones: <b>Entregado</b>, <b>🟡 No recibido</b> y <b>🔴 Enero</b>. El botón amarillo <b>No recibido</b> es para cuando fuiste y <b>no te recibieron el regalo o no encontraste a la persona</b>: sigue contando como pendiente (no libera cupo y el stock no cambia); tócalo otra vez para quitar la marca. El botón rojo <b>Enero</b> deja el contacto <b>para enero</b>: sigue pendiente, no libera cupo, no descuenta stock y en las matrices su fila sale en <b>rojo</b>; tócalo otra vez para quitar la marca. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
+      <div class="pr-note">La matriz se genera <b>al momento de descargarla</b> con las marcas sincronizadas y este código de colores: <b>🟢 verde claro = entregado efectivamente</b>, <b>🟡 amarillo fosforescente = intento insatisfactorio</b> (solo «No recibido»: se fue y no recibieron el regalo o no se encontró a la persona; sigue pendiente), <b>⬜ blanco = pendiente sin intentar</b> (ni siquiera se ha ido), <b>🔴 rojo = para enero</b> (marcado con el botón rojo <b>Enero</b> o agendado en el Calendario para enero) y <b>🔵 azul = envío postal</b> (Nueva York y aledaños / fuera de DC). En la primera pestaña <b>Resumen</b>, las filas de datos van con <b>fondo blanco</b> y las columnas cuentan cada color por separado. Encima de cada contacto están tres botones: <b>Entregado</b>, <b>🟡 No recibido</b> y <b>🔴 Enero</b>. El botón amarillo <b>No recibido</b> es para cuando fuiste y <b>no te recibieron el regalo o no encontraste a la persona</b>: sigue contando como pendiente (no libera cupo y el stock no cambia); tócalo otra vez para quitar la marca. El botón rojo <b>Enero</b> deja el contacto <b>para enero</b>: sigue pendiente, no libera cupo, no descuenta stock y en las matrices su fila sale en <b>rojo</b>; tócalo otra vez para quitar la marca. Al marcar <b>entregado</b>, el contacto se <b>pliega</b> para que no estorbe en pantalla (y la parada completa también); toca «▸ Ver…» para desplegarlo o desmarcarlo.</div>
       <div class="pr-delivery-status" id="prDeliveryStatus" role="status" aria-live="polite"></div>
     </section>
     <div class="pr-tabs" role="tablist" aria-label="Vista del proyecto">
@@ -228,7 +229,7 @@
     <div id="prTrips"></div>
     <div id="prPorts" hidden></div>
     <div id="prCal" hidden></div>
-    <p class="pr-note">Datos: Matriz Portafolios V.22.12.26 1155AM (201 registros; 6 nuevos de la reunión/cena 22 dic como entregados, Nancy Campos entregada y Juan Pablo Segura ya existente/entregado) (responsable Comercio: Oficina Comercial (Jorge/Jacobo); Centros de Pensamiento: Ana Pinilla). <b>Actualización 24 dic 09:12 EST:</b> 201 en total, 98 entregados y 103 pendientes (40 agendados en el Calendario para enero y 63 sin asignar; de los pendientes, 22 marcados «No recibido» tras los tramos 1 y 2 del 23 dic). <b>Paulo / Cooperación, Educación y Cultura: 19 en total, 1 entregado y 18 pendientes</b> (16 en el Calendario para enero: carpeta «Paulo — enero (día por definir)», semana del 4 al 8 de enero, con 12, + 4 de NASA el 5 de enero; en Portafolios solo quedan visibles Idabelle Paterson, que va hoy 23 dic, y Harry Schnipper, del Blues Alley Jazz). Álvaro Calderón ⚠️ por confirmar: 26 en total y 20 pendientes; Ana Pinilla: 15 pendientes; Oficina Comercial: 17 pendientes; Claudia: 5 pendientes; Congreso: 24 pendientes en el Calendario para el 2 o 3 de enero; Ex Embajadores: 13 pendientes. · Marcas sincronizadas; matrices descargables Portafolios y Rutas con fila <b>verde claro = entregado</b>, <b>amarillo fosforescente = pendiente</b> (incl. no recibido) y <b>rojo = para enero</b> (botón rojo «Enero» o agendado en el Calendario para enero). Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar y su dirección exacta 📍; las paradas con varias direcciones agrupan los contactos bajo la dirección que les corresponde. En <b>Portafolios</b>, cada portafolio lleva al frente el nombre de su responsable y los contactos van agrupados por <b>organización</b> y subgrupo (p. ej. Departamento de Estado → INL / WHA; Departamento de Justicia → FBI), con contador de entregados por organización. Toca cualquier nombre para ver toda su información de la matriz. En <b>Viajes</b> queda solamente el <b>Viaje hoy · 23 dic</b>, mezclado el 23 dic 08:20 EST: <b>primero Idabelle Paterson en su dirección privada en NW — NO es en el Departamento de Estado</b> (parada 1, lote de 1; esa dirección y el código de la puerta no van publicados aquí, están solo en el mensaje privado / imprimible privado; no estará en DC hoy, dejarlo dentro de la entrada según sus instrucciones privadas), y desde ahí <b>Ana Pinilla (14 en DC) + Álvaro (20) + Oficina Comercial (15 en DC) mezclados por cercanía</b>, porque Oficina Comercial cae sobre el mismo corredor: World Bank y Chamber of Commerce en H Street entre EEOB/USTR y ECD/AS/COA (parada 3), Covington y EXIM tras Atlantic/Dialogue/IRI (parada 6), DFC e IDB en New York Avenue con el DOJ de Ana (parada 7, lote de 6), y David Fogel en el mismo edificio de Comercio (parada 11) y Devin Abbott en el mismo USDA (parada 14), sin parada nueva. Al abrir el viaje, el primer botón, dorado, es <b>🧭 TRAMO 1 · Idabelle Paterson primero</b>. Ruta principal <b>16 paradas / 50 regalos en 4 tramos</b> (1–5: 17 regalos, Maps desde la parada 2; 6–9: 14; 10–13: 11; 14–16: 8), de oeste a este por el centro y luego al sur federal, Perry Center y DHS al final. Los 2 de Oficina Comercial en Nueva York quedan fuera, para envío postal, igual que Oliver M Moss en Bethesda. <b>Al final van los 5 pendientes de Claudia como lote separado por si acaso</b> (parada 17 ONDCP, lote de 3, y parada 18 Institute of Peace, lote de 2, con su propio enlace de Maps; ojo: quedan al oeste, ese lote implica regresar desde DHS; total del viaje: 18 paradas / 55 regalos). Congreso y Paulo (salvo Idabelle) quedan para enero. En <b>📅 Calendario de entregas</b> (diciembre 2026 y enero 2027) cada día tiene botón «Asignar entregas»: escoges contactos pendientes, registras dirección y evento/justificación, quedan como bloque en ese día y salen de los pendientes por portafolio.</p>
+    <p class="pr-note">Datos: Matriz Portafolios V.22.12.26 1155AM (201 registros; 6 nuevos de la reunión/cena 22 dic como entregados, Nancy Campos entregada y Juan Pablo Segura ya existente/entregado) (responsable Comercio: Oficina Comercial (Jorge/Jacobo); Centros de Pensamiento: Ana Pinilla). <b>Actualización 24 dic 09:12 EST:</b> 201 en total, 98 entregados y 103 pendientes (40 agendados en el Calendario para enero y 63 sin asignar; de los pendientes, 22 marcados «No recibido» tras los tramos 1 y 2 del 23 dic). <b>Paulo / Cooperación, Educación y Cultura: 19 en total, 1 entregado y 18 pendientes</b> (16 en el Calendario para enero: carpeta «Paulo — enero (día por definir)», semana del 4 al 8 de enero, con 12, + 4 de NASA el 5 de enero; en Portafolios solo quedan visibles Idabelle Paterson, que va hoy 23 dic, y Harry Schnipper, del Blues Alley Jazz). Álvaro Calderón ⚠️ por confirmar: 26 en total y 20 pendientes; Ana Pinilla: 15 pendientes; Oficina Comercial: 17 pendientes; Claudia: 5 pendientes; Congreso: 24 pendientes en el Calendario para el 2 o 3 de enero; Ex Embajadores: 13 pendientes. · Marcas sincronizadas; matrices descargables Portafolios y Rutas con fila <b>verde claro = entregado</b>, <b>amarillo fosforescente = intento insatisfactorio</b> (solo no recibido), <b>blanco = pendiente sin intentar</b>, <b>rojo = para enero</b> (botón rojo «Enero» o agendado en el Calendario para enero) y <b>azul = envío postal</b> (Nueva York y aledaños). Cada contacto muestra su marca ☎️ con el responsable/enlace a llamar y su dirección exacta 📍; las paradas con varias direcciones agrupan los contactos bajo la dirección que les corresponde. En <b>Portafolios</b>, cada portafolio lleva al frente el nombre de su responsable y los contactos van agrupados por <b>organización</b> y subgrupo (p. ej. Departamento de Estado → INL / WHA; Departamento de Justicia → FBI), con contador de entregados por organización. Toca cualquier nombre para ver toda su información de la matriz. En <b>Viajes</b> queda solamente el <b>Viaje hoy · 23 dic</b>, mezclado el 23 dic 08:20 EST: <b>primero Idabelle Paterson en su dirección privada en NW — NO es en el Departamento de Estado</b> (parada 1, lote de 1; esa dirección y el código de la puerta no van publicados aquí, están solo en el mensaje privado / imprimible privado; no estará en DC hoy, dejarlo dentro de la entrada según sus instrucciones privadas), y desde ahí <b>Ana Pinilla (14 en DC) + Álvaro (20) + Oficina Comercial (15 en DC) mezclados por cercanía</b>, porque Oficina Comercial cae sobre el mismo corredor: World Bank y Chamber of Commerce en H Street entre EEOB/USTR y ECD/AS/COA (parada 3), Covington y EXIM tras Atlantic/Dialogue/IRI (parada 6), DFC e IDB en New York Avenue con el DOJ de Ana (parada 7, lote de 6), y David Fogel en el mismo edificio de Comercio (parada 11) y Devin Abbott en el mismo USDA (parada 14), sin parada nueva. Al abrir el viaje, el primer botón, dorado, es <b>🧭 TRAMO 1 · Idabelle Paterson primero</b>. Ruta principal <b>16 paradas / 50 regalos en 4 tramos</b> (1–5: 17 regalos, Maps desde la parada 2; 6–9: 14; 10–13: 11; 14–16: 8), de oeste a este por el centro y luego al sur federal, Perry Center y DHS al final. Los 2 de Oficina Comercial en Nueva York quedan fuera, para envío postal, igual que Oliver M Moss en Bethesda. <b>Al final van los 5 pendientes de Claudia como lote separado por si acaso</b> (parada 17 ONDCP, lote de 3, y parada 18 Institute of Peace, lote de 2, con su propio enlace de Maps; ojo: quedan al oeste, ese lote implica regresar desde DHS; total del viaje: 18 paradas / 55 regalos). Congreso y Paulo (salvo Idabelle) quedan para enero. En <b>📅 Calendario de entregas</b> (diciembre 2026 y enero 2027) cada día tiene botón «Asignar entregas»: escoges contactos pendientes, registras dirección y evento/justificación, quedan como bloque en ese día y salen de los pendientes por portafolio.</p>
   </section>
 </main>
 <div class="pr-modal" id="prModal" hidden role="dialog" aria-modal="true" aria-labelledby="prPersonName">
@@ -518,8 +519,9 @@ function eneroCount(){return D.contacts.filter(function(c){return isEnero(c.id)}
 function notDeliveredCount(){return eneroCount()}
 function notReceivedCount(){return D.contacts.filter(function(c){return isNotReceived(c.id)}).length}
 function isAssignedEnero(id){var a=(typeof CAL!=='undefined')?CAL[id]:null;return !!(a&&a.fecha&&String(a.fecha).indexOf('2027-01')===0)}
-function matrixCategory(id){if(isDelivered(id))return 'entregado';if(isEnero(id)||(isPending(id)&&isAssignedEnero(id)))return 'enero';return 'pendiente'}
-function matrixCounts(ids){var c={entregado:0,pendiente:0,enero:0,noRecibido:0};ids.forEach(function(id){c[matrixCategory(id)]++;if(isNotReceived(id))c.noRecibido++});return c}
+function isPostal(id){var c=byId[id];return !!(c&&c.trip==='Envío postal')}
+function matrixCategory(id){if(isDelivered(id))return 'entregado';if(isEnero(id)||(isPending(id)&&isAssignedEnero(id)))return 'enero';if(isNotReceived(id))return 'no_recibido';if(isPostal(id))return 'postal';return 'pendiente'}
+function matrixCounts(ids){var c={entregado:0,no_recibido:0,pendiente:0,enero:0,postal:0};ids.forEach(function(id){c[matrixCategory(id)]++});return c}
 function stateButtons(id,rounded){
   var r1=rounded?' style="border-radius:13px 0 0 13px"':'',r2=rounded?' style="border-radius:0 13px 13px 0"':'';
   return '<div class="pr-state-btns"><button type="button" class="pr-delivered-btn" data-delivered-contact="'+id+'" aria-pressed="false"'+r1+'>⬜ Entregado</button><button type="button" class="pr-not-received-btn" data-not-received-contact="'+id+'" aria-pressed="false" title="Fuiste y no te recibieron el regalo o no encontraste a la persona: sigue pendiente">🟡 No recibido</button><button type="button" class="pr-not-delivered-btn" data-not-delivered-contact="'+id+'" aria-pressed="false" title="Queda para enero: sigue pendiente y en las matrices sale en rojo"'+r2+'>🔴 Enero</button></div>';
@@ -581,7 +583,7 @@ function paintDelivered(){
     b.classList.toggle('is-not-delivered',yes);b.setAttribute('aria-pressed',yes?'true':'false');
     b.textContent=yes?'🔴 Enero ✓ · para enero':'🔴 Enero';
   });
-  document.querySelectorAll('[data-person]').forEach(function(b){b.classList.toggle('is-delivered',isDelivered(b.dataset.person));b.classList.toggle('is-not-received',isNotReceived(b.dataset.person));b.classList.toggle('is-not-delivered',isNotDelivered(b.dataset.person))});
+  document.querySelectorAll('[data-person]').forEach(function(b){b.classList.toggle('is-delivered',isDelivered(b.dataset.person));b.classList.toggle('is-not-received',isNotReceived(b.dataset.person));b.classList.toggle('is-not-delivered',isNotDelivered(b.dataset.person));b.classList.toggle('is-postal',matrixCategory(b.dataset.person)==='postal')});
   document.querySelectorAll('[data-delivered-stop]').forEach(function(b){
     var ids=b.dataset.contactIds.split(',').filter(Boolean),done=ids.filter(isDelivered).length,all=ids.length>0&&done===ids.length;
     b.classList.toggle('is-delivered',all);b.setAttribute('aria-pressed',all?'true':'false');
@@ -612,12 +614,12 @@ function paintDelivered(){
   document.querySelectorAll('[data-org-count],[data-sub-count],[data-port-count]').forEach(function(el2){
     var ids=el2.getAttribute('data-org-count')||el2.getAttribute('data-sub-count')||el2.getAttribute('data-port-count');
     ids=ids.split(',').filter(Boolean);
-    var done=ids.filter(isDelivered).length,no=ids.filter(isEnero).length,nr=ids.filter(isNotReceived).length,asig=ids.filter(function(id){return isPending(id)&&isAssigned(id)&&!isEnero(id)}).length,pend=ids.length-done-no-asig;
-    el2.textContent='✅ '+done+'/'+ids.length+' entregados'+(no?' · 🔴 '+no+' para enero':'')+(asig?' · 📅 '+asig+' agendados en calendario':'')+' · 🟡 '+pend+' pendientes'+(nr?' (incl. '+nr+' no recibidos)':'');
+    var mc=matrixCounts(ids),done=mc.entregado,no=mc.enero,nr=mc.no_recibido,postal=mc.postal,pend=mc.pendiente,asig=ids.filter(function(id){return isPending(id)&&isAssigned(id)&&!isEnero(id)&&matrixCategory(id)!=='enero'}).length;
+    el2.textContent='✅ '+done+'/'+ids.length+' entregados'+(nr?' · 🟡 '+nr+' insatisfactorios':'')+' · ⬜ '+pend+' sin intentar'+(no?' · 🔴 '+no+' para enero':'')+(postal?' · 🔵 '+postal+' envío postal':'')+(asig?' · 📅 '+asig+' agendados en calendario':'');
     el2.classList.toggle('pr-count-done',ids.length>0&&pend===0&&done>0);
   });
-  var n=deliveredCount(),m=notDeliveredCount(),nrT=notReceivedCount(),asigT=assignedPendingCount(),el=$('prDeliveryCount');
-  if(el)el.textContent='🟢 '+n+' entregados · 🟡 '+(D.total-n-m-asigT)+' pendientes (incl. '+nrT+' no recibidos) · 🔴 '+m+' marcados para enero · 📅 '+asigT+' agendados en calendario · '+D.total+' en total';
+  var mcT=matrixCounts(D.contacts.map(function(c){return c.id})),asigT=assignedPendingCount(),el=$('prDeliveryCount');
+  if(el)el.textContent='🟢 '+mcT.entregado+' entregados · 🟡 '+mcT.no_recibido+' insatisfactorios (no recibidos) · ⬜ '+mcT.pendiente+' pendientes sin intentar · 🔴 '+mcT.enero+' para enero · 🔵 '+mcT.postal+' envío postal · 📅 '+asigT+' agendados en calendario · '+D.total+' en total';
 }
 function saveState(ids,estado){
   var stockDelta=ids.reduce(function(acc,id){var was=isDelivered(id);return acc+((estado==='entregado'&&!was)?1:((estado!=='entregado'&&was)?-1:0))},0);
@@ -630,7 +632,7 @@ function saveState(ids,estado){
     return fetch(DELIVERED_URL+'/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(DELIVERED[id])}).then(function(r){if(!r.ok)throw new Error('sync')});
   });
   return Promise.all(reqs).then(function(){
-    setDeliveryStatus(estado==='entregado'?'🟢 Entregado guardado y sincronizado. Al descargar cualquiera de las matrices, la fila saldrá en verde claro.':(estado==='no_recibido'?'🟡 No recibido guardado y sincronizado: sigue contando como pendiente, no libera cupo y el stock no cambia. En las matrices saldrá «NO RECIBIDO — SIGUE PENDIENTE» en amarillo fosforescente.':(estado==='enero'?'🔴 Guardado para enero y sincronizado: sigue pendiente, no libera cupo y el stock no cambia. En las matrices la fila saldrá en rojo.':'✅ Marca retirada y sincronizada: vuelve a pendiente sin marca (amarillo fosforescente en las matrices).')));
+    setDeliveryStatus(estado==='entregado'?'🟢 Entregado guardado y sincronizado. Al descargar cualquiera de las matrices, la fila saldrá en verde claro.':(estado==='no_recibido'?'🟡 No recibido guardado y sincronizado: sigue contando como pendiente, no libera cupo y el stock no cambia. En las matrices saldrá «NO RECIBIDO — INSATISFACTORIO, SIGUE PENDIENTE» en amarillo fosforescente.':(estado==='enero'?'🔴 Guardado para enero y sincronizado: sigue pendiente, no libera cupo y el stock no cambia. En las matrices la fila saldrá en rojo.':'✅ Marca retirada y sincronizada: vuelve a pendiente sin intentar (blanco en las matrices; azul si es envío postal).')));
     return true;
   }).catch(function(){
     setDeliveryStatus('⚠️ Guardado en este celular; sin conexión para sincronizar todavía.');
@@ -679,10 +681,10 @@ function deliveredDateText(c){
   var x=DELIVERED[c.id],st=contactState(c.id);if(st==='pendiente')return '';
   if(x&&x.origen)return x.origen;
   if(matrixCategory(c.id)==='enero'&&isAssignedEnero(c.id))return 'Agendado: '+calFechaRango(CAL[c.id])+(CAL[c.id].grupo?' · '+CAL[c.id].grupo:'')+(CAL[c.id].evento?' · '+CAL[c.id].evento:'');
-  if(!x||!x.ts)return st==='entregado'?'Entregado':(st==='no_recibido'?'No recibido — sigue pendiente':(st==='enero'?'Para enero':'Pendiente'));
+  if(!x||!x.ts)return st==='entregado'?'Entregado':(st==='no_recibido'?'No recibido — insatisfactorio, sigue pendiente':(st==='enero'?'Para enero':(isPostal(c.id)?'Envío postal — pendiente':'Pendiente — sin intentar')));
   return new Date(x.ts).toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
 }
-function estadoTexto(id){var st=contactState(id),cat=matrixCategory(id);if(cat==='entregado')return 'ENTREGADO';if(cat==='enero')return isAssignedEnero(id)?'ENERO — AGENDADO EN CALENDARIO':'ENERO';return st==='no_recibido'?'NO RECIBIDO — SIGUE PENDIENTE':'Pendiente'}
+function estadoTexto(id){var cat=matrixCategory(id);if(cat==='entregado')return 'ENTREGADO';if(cat==='enero')return isAssignedEnero(id)?'ENERO — AGENDADO EN CALENDARIO':'ENERO';if(cat==='no_recibido')return 'NO RECIBIDO — INSATISFACTORIO, SIGUE PENDIENTE';if(cat==='postal')return 'ENVÍO POSTAL — PENDIENTE';return 'PENDIENTE — SIN INTENTAR'}
 function styleHeader(row){
   row.height=34;
   row.eachCell(function(cell){
@@ -694,11 +696,10 @@ function styleHeader(row){
 }
 function styleDataRow(row,state,alt){
   var st=state===true?'entregado':(state||'pendiente');
-  if(st==='no_recibido')st='pendiente';
   row.height=42;
   row.eachCell({includeEmpty:true},function(cell){
     cell.font={name:'Arial',size:12,bold:st==='enero',color:{argb:st==='enero'?'FFFFFFFF':'FF000000'}};
-    cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:st==='entregado'?'FF92D050':(st==='enero'?'FFFF0000':(st==='resumen'?'FFFFFFFF':'FFFFFF00'))}};
+    cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:st==='entregado'?'FF92D050':(st==='no_recibido'?'FFFFFF00':(st==='enero'?'FFFF0000':(st==='postal'?'FF5B9BD5':'FFFFFFFF')))}};
     cell.alignment={vertical:'center',wrapText:true};
     cell.border={top:{style:'thin',color:{argb:'FFB8C6DA'}},left:{style:'thin',color:{argb:'FFB8C6DA'}},bottom:{style:'thin',color:{argb:'FFB8C6DA'}},right:{style:'thin',color:{argb:'FFB8C6DA'}}};
   });
@@ -706,16 +707,16 @@ function styleDataRow(row,state,alt){
 function setWidths(ws,widths){widths.forEach(function(w,i){ws.getColumn(i+1).width=w})}
 function addSummary(wb,title,items){
   var ws=wb.addWorksheet('Resumen');
-  ws.addRow([title,'Contactos','🟢 Entregados (verde claro)','🟡 Pendientes (amarillo fosforescente, incl. no recibidos)','🔴 Enero (rojo)','De los pendientes: no recibidos']);
-  styleHeader(ws.getRow(1));setWidths(ws,[48,14,24,34,20,26]);ws.freezePane='A2';
-  var total=0,done=0,enero=0,noRec=0,pend=0;
+  ws.addRow([title,'Contactos','🟢 Entregados (verde claro)','🟡 Insatisfactorios / no recibidos (amarillo fosforescente)','⬜ Pendientes sin intentar (blanco)','🔴 Enero (rojo)','🔵 Envío postal (azul)']);
+  styleHeader(ws.getRow(1));setWidths(ws,[48,14,24,38,32,20,26]);ws.freezePane='A2';
+  var total=0,done=0,enero=0,noRec=0,pend=0,postal=0;
   items.forEach(function(it,i){
-    var c=matrixCounts(it.ids);total+=it.ids.length;done+=c.entregado;enero+=c.enero;noRec+=c.noRecibido;pend+=c.pendiente;
-    var r=ws.addRow([it.name,it.ids.length,c.entregado,c.pendiente,c.enero,c.noRecibido]);styleDataRow(r,'resumen',i%2===1);r.height=24;
+    var c=matrixCounts(it.ids);total+=it.ids.length;done+=c.entregado;enero+=c.enero;noRec+=c.no_recibido;pend+=c.pendiente;postal+=c.postal;
+    var r=ws.addRow([it.name,it.ids.length,c.entregado,c.no_recibido,c.pendiente,c.enero,c.postal]);styleDataRow(r,'resumen',i%2===1);r.height=24;
   });
-  var tr=ws.addRow(['TOTAL',total,done,pend,enero,noRec]);styleDataRow(tr,'resumen',false);tr.height=26;
+  var tr=ws.addRow(['TOTAL',total,done,noRec,pend,enero,postal]);styleDataRow(tr,'resumen',false);tr.height=26;
   tr.eachCell(function(c){c.font={name:'Arial',size:12,bold:true}});
-  ws.addRow([]);ws.addRow(['Código de colores: fila en VERDE CLARO = entregado efectivamente. Fila en AMARILLO FOSFORESCENTE = pendiente (incluye NO RECIBIDO — SIGUE PENDIENTE: se fue y no recibieron el regalo o no se encontró a la persona). Fila en ROJO = para ENERO (marcado con el botón rojo «Enero» en la aplicación o agendado en el Calendario de entregas para enero de 2027). Según el gestor de entregas al momento de descargar.']);
+  ws.addRow([]);ws.addRow(['Código de colores: fila en VERDE CLARO = entregado efectivamente. Fila en AMARILLO FOSFORESCENTE = intento insatisfactorio (solo NO RECIBIDO: se fue y no recibieron el regalo o no se encontró a la persona; sigue pendiente). Fila en BLANCO = pendiente sin intentar (ni siquiera se ha ido). Fila en ROJO = para ENERO (marcado con el botón rojo «Enero» en la aplicación o agendado en el Calendario de entregas para enero de 2027). Fila en AZUL = envío postal (Nueva York y aledaños / fuera de DC). Orden de prioridad si un contacto califica en dos: entregado > enero > insatisfactorio > envío postal > sin intentar. Según el gestor de entregas al momento de descargar.']);
 }
 function buildPortfolioWorkbook(){
   var wb=new ExcelJS.Workbook();wb.creator='Embajada de Colombia';wb.created=new Date();
@@ -741,7 +742,7 @@ function buildRouteWorkbook(){
   var names=['Viaje mañana 23 dic'];
   routeTrips.forEach(function(t,ti){
     var ws=wb.addWorksheet(names[ti]||('Viaje '+(ti+1)));
-    ws.mergeCells('A1:R1');var title=ws.getCell('A1');title.value=t.label+' · 🟢 Verde claro = entregado · 🟡 Amarillo fosforescente = pendiente (incl. no recibido) · 🔴 Rojo = para enero';
+    ws.mergeCells('A1:R1');var title=ws.getCell('A1');title.value=t.label+' · 🟢 Verde = entregado · 🟡 Amarillo = insatisfactorio (no recibido) · ⬜ Blanco = sin intentar · 🔴 Rojo = enero · 🔵 Azul = envío postal';
     title.font={name:'Arial',size:13,bold:true,color:{argb:'FFFFFFFF'}};title.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0A1D38'}};title.alignment={vertical:'center',wrapText:true};ws.getRow(1).height=32;
     ws.mergeCells('A2:R2');var sub=ws.getCell('A2');sub.value=t.mapsParts?t.mapsParts.map(function(mp){return mp.label+': '+mp.url}).join(' · '):(t.maps?('Abrir ruta completa en Google Maps: '+t.maps):'Sin ruta en carro.');
     sub.font={name:'Arial',size:11,color:{argb:'FF003893'}};sub.alignment={vertical:'center',wrapText:true};ws.getRow(2).height=28;
@@ -760,7 +761,7 @@ function buildRouteWorkbook(){
 }
 function downloadMatrix(kind,btn){
   if(!window.ExcelJS){setDeliveryStatus('⚠️ No se pudo cargar el generador de Excel. Revisa la conexión y vuelve a intentar.');return}
-  btn.disabled=true;setDeliveryStatus('Generando matriz actualizada: 🟢 entregados en verde claro, 🟡 pendientes en amarillo fosforescente y 🔴 enero en rojo…');
+  btn.disabled=true;setDeliveryStatus('Generando matriz actualizada: 🟢 entregados en verde, 🟡 insatisfactorios en amarillo, ⬜ sin intentar en blanco, 🔴 enero en rojo y 🔵 envío postal en azul…');
   Promise.all([loadDelivered(),(typeof loadCalendar==='function'?loadCalendar():Promise.resolve())]).then(function(){
     var wb=kind==='rutas'?buildRouteWorkbook():buildPortfolioWorkbook();
     return wb.xlsx.writeBuffer();
@@ -769,7 +770,7 @@ function downloadMatrix(kind,btn){
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download=(kind==='rutas'?'Matriz_Rutas_':'Matriz_Portafolios_')+matrixVersion()+'.xlsx';
     document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-    var idsMat=kind==='rutas'?D.trips.filter(function(t){return t.id==='Viaje mañana 23 dic'}).reduce(function(a,t){return a.concat(t.stops.reduce(function(b,s){return b.concat(s.contactIds)},[]))},[]):D.contacts.map(function(c){return c.id});var cm=matrixCounts(idsMat);setDeliveryStatus('✅ Matriz descargada ('+idsMat.length+' filas): 🟢 '+cm.entregado+' entregadas en verde claro, 🟡 '+cm.pendiente+' pendientes en amarillo fosforescente (incl. '+cm.noRecibido+' no recibidas) y 🔴 '+cm.enero+' para enero en rojo.');
+    var idsMat=kind==='rutas'?D.trips.filter(function(t){return t.id==='Viaje mañana 23 dic'}).reduce(function(a,t){return a.concat(t.stops.reduce(function(b,s){return b.concat(s.contactIds)},[]))},[]):D.contacts.map(function(c){return c.id});var cm=matrixCounts(idsMat);setDeliveryStatus('✅ Matriz descargada ('+idsMat.length+' filas): 🟢 '+cm.entregado+' entregadas en verde, 🟡 '+cm.no_recibido+' insatisfactorias en amarillo, ⬜ '+cm.pendiente+' sin intentar en blanco, 🔴 '+cm.enero+' para enero en rojo y 🔵 '+cm.postal+' de envío postal en azul.');
   }).catch(function(){setDeliveryStatus('⚠️ No se pudo generar la matriz. Vuelve a intentarlo.')}).then(function(){btn.disabled=false});
 }
 
