@@ -415,7 +415,19 @@
     'TURQUIA': '792',
     'URUGUAY': '858',
     'VENEZUELA': '862',
-    'VIETNAM': '704'
+    'VIETNAM': '704',
+    'ARABIA SAUDITA': '682'
+    ,'BARBADOS': { iso: '052', dot: true }
+    ,'ETIOPIA': '231'
+    ,'GUYANA': '328'
+    ,'REPUBLICA CHECA': '203'
+    ,'RUMANIA': '642'
+    ,'SENEGAL': '686'
+    ,'OEA': null
+    ,'OMC': null
+    ,'OCDE': null
+    ,'UNESCO': null
+    ,'FAO': null
   };
 
   // Nombre para mostrar (español, con acentos) por clave normalizada.
@@ -447,7 +459,7 @@
     'SINGAPUR': 'Singapur', 'SUDAFRICA': 'Sudáfrica', 'SUECIA': 'Suecia',
     'SUIZA': 'Suiza', 'TAILANDIA': 'Tailandia', 'TRINIDAD Y TOBAGO': 'Trinidad y Tobago',
     'TURQUIA': 'Turquia', 'URUGUAY': 'Uruguay', 'VENEZUELA': 'Venezuela',
-    'VIETNAM': 'Vietnam'
+    'VIETNAM': 'Vietnam', 'ARABIA SAUDITA': 'Arabia Saudita', 'BARBADOS': 'Barbados', 'ETIOPIA': 'Etiopía', 'GUYANA': 'Guyana', 'REPUBLICA CHECA': 'República Checa', 'RUMANIA': 'Rumania', 'SENEGAL': 'Senegal', 'OEA': 'OEA', 'OMC': 'OMC', 'OCDE': 'OCDE', 'UNESCO': 'UNESCO', 'FAO': 'FAO'
   };
   // Nota: TURQUIA se muestra sin acento («Turquia») porque así viene en los
   // datos («TURQUIA»); el nombre oficial ISO actual es Türkiye (792), pero
@@ -458,11 +470,11 @@
   // datos_embajadores.js. Sirven para que clasificar() sea autocontenida
   // (sin depender de que EMBAJADAS/CONSULADOS estén cargados) y test-mapeo.js
   // los coteja contra el archivo vivo: si los datos cambian, el test avisa.
-  var EMB_NORM = ['ALEMANIA','ARGELIA','ARGENTINA','AUSTRALIA','AUSTRIA','AZERBAIYAN','BELGICA','BOLIVIA','BRASIL','CANADA','CATAR','CHILE','CHINA','COREA DEL SUR','COSTA RICA','CUBA','DINAMARCA','ECUADOR','EGIPTO','EL SALVADOR','EMIRATOS ARABES UNIDOS','ESPANA','ESTADOS UNIDOS','FEDERACION DE RUSIA','FILIPINAS','FINLANDIA','FRANCIA','GHANA','GUATEMALA','HONDURAS','HUNGRIA','INDIA','INDONESIA','IRLANDA','ISRAEL','ITALIA','JAMAICA','JAPON','KENIA','LIBANO','MALASIA','MARRUECOS','MEXICO','NICARAGUA','NORUEGA','PAISES BAJOS','PANAMA','PARAGUAY','PERU','POLONIA','PORTUGAL','REINO UNIDO','REPUBLICA DOMINICANA','SANTA SEDE','SINGAPUR','SUDAFRICA','SUECIA','SUIZA','TAILANDIA','TRINIDAD Y TOBAGO','TURQUIA','URUGUAY','VENEZUELA','VIETNAM'];
-  // EMB_NORM: las 64 territoriales con embajada (las 66 entradas de
-  // EMBAJADAS menos las 2 misiones ONU). CON_NORM: las 66 claves
+  var EMB_NORM = ["ALEMANIA", "ARABIA SAUDITA", "ARGELIA", "ARGENTINA", "AUSTRALIA", "AUSTRIA", "AZERBAIYAN", "BARBADOS", "BELGICA", "BOLIVIA", "BRASIL", "CANADA", "CATAR", "CHILE", "CHINA", "COREA DEL SUR", "COSTA RICA", "CUBA", "DINAMARCA", "ECUADOR", "EGIPTO", "EL SALVADOR", "EMIRATOS ARABES UNIDOS", "ESPANA", "ESTADOS UNIDOS", "ETIOPIA", "FEDERACION DE RUSIA", "FILIPINAS", "FINLANDIA", "FRANCIA", "GHANA", "GUATEMALA", "GUYANA", "HAITI", "HONDURAS", "HUNGRIA", "INDIA", "INDONESIA", "IRLANDA", "ISRAEL", "ITALIA", "JAMAICA", "JAPON", "KENIA", "LIBANO", "MALASIA", "MARRUECOS", "MEXICO", "NICARAGUA", "NORUEGA", "NUEVA ZELANDA", "PAISES BAJOS", "PANAMA", "PARAGUAY", "PERU", "POLONIA", "PORTUGAL", "REINO UNIDO", "REPUBLICA CHECA", "REPUBLICA DOMINICANA", "RUMANIA", "SANTA SEDE", "SENEGAL", "SINGAPUR", "SUDAFRICA", "SUECIA", "SUIZA", "TAILANDIA", "TRINIDAD Y TOBAGO", "TURQUIA", "URUGUAY", "VENEZUELA", "VIETNAM"];
+  // EMB_NORM: las 73 territoriales con embajada (las 80 entradas de
+  // EMBAJADAS menos las 7 misiones permanentes). CON_NORM: las 66 claves
   // normalizadas con consulados (RUSIA ya va como FEDERACION DE RUSIA).
-  var CON_NORM = ['ALEMANIA','ARGELIA','ARGENTINA','ARUBA','AUSTRALIA','AUSTRIA','AZERBAIYAN','BELGICA','BOLIVIA','BRASIL','CANADA','CHILE','CHINA','COREA DEL SUR','COSTA RICA','CUBA','CURACAO','ECUADOR','EGIPTO','EL SALVADOR','EMIRATOS ARABES UNIDOS','ESPANA','ESTADOS UNIDOS','FEDERACION DE RUSIA','FILIPINAS','FINLANDIA','FRANCIA','GHANA','GUATEMALA','HAITI','HONDURAS','HUNGRIA','INDIA','INDONESIA','IRLANDA','ISRAEL','ITALIA','JAMAICA','JAPON','KENIA','LIBANO','MALASIA','MARRUECOS','MEXICO','NICARAGUA','NORUEGA','NUEVA ZELANDA','PAISES BAJOS','PANAMA','PARAGUAY','PERU','POLONIA','PORTUGAL','REINO UNIDO','REPUBLICA DOMINICANA','SANTA SEDE','SINGAPUR','SUDAFRICA','SUECIA','SUIZA','TAILANDIA','TRINIDAD Y TOBAGO','TURQUIA','URUGUAY','VENEZUELA','VIETNAM'];
+  var CON_NORM = ["ALEMANIA", "ARGELIA", "ARGENTINA", "ARUBA", "AUSTRALIA", "AUSTRIA", "AZERBAIYAN", "BELGICA", "BOLIVIA", "BRASIL", "CANADA", "CHILE", "CHINA", "COREA DEL SUR", "COSTA RICA", "CUBA", "CURACAO", "DINAMARCA", "ECUADOR", "EGIPTO", "EL SALVADOR", "EMIRATOS ARABES UNIDOS", "ESPANA", "ESTADOS UNIDOS", "FEDERACION DE RUSIA", "FILIPINAS", "FINLANDIA", "FRANCIA", "GHANA", "GUATEMALA", "HAITI", "HONDURAS", "HUNGRIA", "INDIA", "INDONESIA", "IRLANDA", "ISRAEL", "ITALIA", "JAMAICA", "JAPON", "KENIA", "LIBANO", "MALASIA", "MARRUECOS", "MEXICO", "NICARAGUA", "NORUEGA", "NUEVA ZELANDA", "PAISES BAJOS", "PANAMA", "PARAGUAY", "PERU", "POLONIA", "PORTUGAL", "REINO UNIDO", "REPUBLICA DOMINICANA", "SINGAPUR", "SUDAFRICA", "SUECIA", "SUIZA", "TAILANDIA", "TRINIDAD Y TOBAGO", "TURQUIA", "URUGUAY", "VENEZUELA", "VIETNAM"];
 
   // ---------- Utilidades ----------
   // isoDe(estado) -> "276" | null (null = misión sin territorio o sin entrada).
@@ -616,29 +628,7 @@
   // jefe actual Alejandro Ordóñez Maldonado — NO Adriana Maldonado Ruiz,
   // que pasó a Representante Alterna (lista OEA RC.31, 1 oct 2026).
   // Foto: img/mapa-mundial/ordonez-maldonado.jpg (Cancillería, 15 sep 2026).
-  var MISIONES_EXTRA = [
-    {
-      key: 'm-oea', cat: 'embajadas',
-      nombre: 'Alejandro Ordóñez Maldonado',
-      estado: 'OEA',
-      lugar: 'Misión Permanente ante la OEA',
-      cargoLinea: 'Misión Permanente de Colombia ante la OEA',
-      tipoCorto: 'Libre nombramiento',
-      abarca: 'Misión Permanente de Colombia ante la Organización de los Estados Americanos (OEA), con sede en Washington D.C., Estados Unidos.',
-      profesion: 'Abogado',
-      universidad: 'Universidad Santo Tomás de Bucaramanga',
-      posgrados: 'Especialización en Derecho Administrativo',
-      univ_posgrado: 'Universidad Santo Tomás de Bucaramanga',
-      fecha: '4 de septiembre de 2026 (Decreto 1365 de 2026); posesionado el 15 de septiembre de 2026',
-      nombramiento: 'Libre Nombramiento y Remoción',
-      partido: '-',
-      relacion_si: '-',
-      relacion: '-',
-      datos: 'Procurador General de la Nación 2009–2016 (primer reelegido en el cargo); Magistrado del Consejo de Estado 2000–2008 y Presidente del Consejo de Estado 2004–2005; Magistrado y Presidente del Tribunal Administrativo de Santander 1996–2000; Concejal de Bucaramanga 1986–1989; Embajador ante la OEA de septiembre de 2018 a agosto de 2022 (ya había ocupado el cargo). Representante Alterna ante la OEA: Ministra Adriana Maldonado Ruiz.',
-      fuentes: 'Cancillería: https://cancilleria.gov.co/sala-de-prensa/noticias/canciller-posesiona-al-nuevo-embajador-de-colombia-ante-la-oea-alejandro-ordonez | Decreto 1365 del 4 de septiembre de 2026',
-      foto: 'img/mapa-mundial/ordonez-maldonado.jpg'
-    }
-  ];
+  var MISIONES_EXTRA = []; // OEA ya viene en datos_embajadores.js (27-dic-2026)
 
   // ---------- Datos ----------
   // datos = { embajadas, consulados }; por defecto los globales.
@@ -857,9 +847,9 @@
     var misiones = people.filter(function (p) {
       var n = normEstado(p.estado);
       return p.cat === 'embajadas' &&
-        (n === 'ONU NUEVA YORK' || n === 'ONU GINEBRA' || n === 'OEA');
+        (n === 'ONU NUEVA YORK' || n === 'ONU GINEBRA' || n === 'OEA' || n === 'OMC' || n === 'OCDE' || n === 'UNESCO' || n === 'FAO');
     });
-    var ORDEN = { 'ONU NUEVA YORK': 0, 'ONU GINEBRA': 1, 'OEA': 2 };
+    var ORDEN = { 'ONU NUEVA YORK': 0, 'ONU GINEBRA': 1, 'OEA': 2, 'OMC': 3, 'OCDE': 4, 'UNESCO': 5, 'FAO': 6 };
     misiones.sort(function (a, b) {
       return ORDEN[normEstado(a.estado)] - ORDEN[normEstado(b.estado)];
     });
@@ -883,6 +873,10 @@
       if (n === 'ONU NUEVA YORK') out.push({ key: p.key, nombre: 'ONU Nueva York', jefe: p.nombre, orden: 0 });
       else if (n === 'ONU GINEBRA') out.push({ key: p.key, nombre: 'ONU Ginebra', jefe: p.nombre, orden: 1 });
       else if (n === 'OEA') out.push({ key: p.key, nombre: 'Misión Permanente ante la OEA', jefe: p.nombre, orden: 2 });
+      else if (n === 'OMC') out.push({ key: p.key, nombre: 'Delegación ante la OMC', jefe: p.nombre, orden: 3 });
+      else if (n === 'OCDE') out.push({ key: p.key, nombre: 'Misión Permanente ante la OCDE', jefe: p.nombre, orden: 4 });
+      else if (n === 'UNESCO') out.push({ key: p.key, nombre: 'Misión Permanente ante la UNESCO', jefe: p.nombre, orden: 5 });
+      else if (n === 'FAO') out.push({ key: p.key, nombre: 'Misión Permanente ante la FAO', jefe: p.nombre, orden: 6 });
     });
     out.sort(function (a, b) { return a.orden - b.orden; });
     return out;
