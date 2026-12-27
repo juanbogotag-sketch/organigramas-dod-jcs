@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organigrama Ejecutivo Colombia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2">
+<style>
+#qwrap{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:20;width:min(520px,86%)}
+#q{width:100%;padding:10px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.18);text-align:center}
+#qres{background:var(--sf);border:1px solid var(--bd);border-radius:12px;margin-top:6px;max-height:46vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#qres button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:9px 14px;background:var(--sf)}
+#qres button:hover{background:var(--bg)}
+#zoom{position:absolute;right:14px;bottom:14px;z-index:20;display:flex;gap:8px}
+#zoom button{padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#panel{position:absolute;right:14px;top:70px;z-index:30;width:min(360px,88vw);background:var(--sf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:16px}
+#panel h2{font-size:17px;margin:0 24px 4px 0;color:var(--ac)}
+#panel .role{font-weight:700;margin:0 0 8px}
+#panel p{margin:0 0 8px;line-height:1.45}
+#panel .src{font-size:12px;color:var(--mu)}
+#px{position:absolute;right:8px;top:8px;border:0;background:transparent;font-size:16px}
+.card .cal{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--ac2)}
+.card.vac{border-style:dashed;opacity:.85}
+#srcnote{font-size:11.5px;color:var(--mu);line-height:1.45}
+@media(max-width:760px){aside{width:200px}}
+</style>
+</head>
+<body class="view">
+<div class="tricolor"></div>
+<aside>
+<a href="repositorio.html">← Volver a Todo</a>
+<h1 id="mainTitle">Organigrama Ejecutivo Colombia</h1>
+<div style="font-size:12px;color:var(--mu);margin-bottom:6px" id="subtitle">Versión de consulta · toca un cargo para ver el detalle · pellizca o usa la rueda para ampliar</div>
+<h3 id="treesH">Árboles</h3>
+<div style="font-size:12px;color:var(--mu);margin:-2px 0 6px" id="treesHint">Toca o haz clic en un árbol para abrirlo.</div>
+<div id="trees"></div>
+<h3 id="srcH">Fuente</h3>
+<p id="srcnote"></p>
+</aside>
+<main id="stage">
+<div id="qwrap"><input id="q" type="search" placeholder="Buscar por nombre o cargo…" autocomplete="off"><div id="qres" hidden></div></div>
+<div id="world"><svg id="edges"></svg><div id="cards"></div></div>
+<div id="zoom"><button id="fa">Plegar</button><button id="ua">Desplegar</button><button id="zf">Ajustar</button><button id="zin">+</button><button id="zout">−</button></div>
+<section id="panel" hidden></section>
+</main>
+<script src="js/datos_colombia_ejecutivo.js?v=1"></script>
+<script>
+(function(){
+const lang=(function(){try{return localStorage.getItem('todo_lang')==='en'?'en':'es'}catch(e){return 'es'}})();
+const T=(es,en)=>lang==='en'?en:es;
+document.documentElement.lang=lang;
+document.title=T('Organigrama Ejecutivo Colombia','Colombia Executive Org Chart');
+const $=s=>document.querySelector(s);
+$('#mainTitle').textContent=document.title;
+$('#subtitle').textContent=T('Versión de consulta · toca un cargo para ver el detalle · pellizca o usa la rueda para ampliar','Consultation version · tap a position for details · pinch or scroll to zoom');
+$('#treesH').textContent=T('Árboles','Trees');$('#treesHint').textContent=T('Toca o haz clic en un árbol para abrirlo.','Tap or click a tree to open it.');
+$('#srcH').textContent=T('Fuente','Source');$('#q').placeholder=T('Buscar por nombre o cargo…','Search by name or position…');
+$('#fa').textContent=T('Plegar','Collapse');$('#ua').textContent=T('Desplegar','Expand');$('#zf').textContent=T('Ajustar','Fit');
+const COLORS=['#0a1d38','#7a1f2b','#1d5c63','#8a6d1d','#3c4a7a','#5b3a6e','#6b675f'];
+let cur=COLOMBIA_EJECUTIVO[0], collapsed=new Set(), sel=null;
+let scale=1,tx=40,ty=90;
+function children(n){return cur.nodos.filter(x=>x.padre===n.id)}
+function visible(){const out=[];const walk=n=>{out.push(n);if(!collapsed.has(n.id))children(n).forEach(walk)};cur.nodos.filter(n=>!n.padre).forEach(walk);return out}
+function layout(){
+ const vis=visible(),pos=new Map();let leaf=0;const W=210,H=118;
+ function place(n,depth){const ch=collapsed.has(n.id)?[]:children(n);let x;
+  if(!ch.length){x=leaf++*W}else{const xs=ch.map(c=>place(c,depth+1));x=(xs[0]+xs[xs.length-1])/2}
+  pos.set(n.id,{x:x,y:depth*H,n});return x}
+ cur.nodos.filter(n=>!n.padre).forEach(r=>place(r,0));
+ return {vis,pos,W,H};
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(fit){
+ const {vis,pos}=layout(),cards=$('#cards'),edges=$('#edges');
+ cards.innerHTML='';let paths='';
+ vis.forEach(n=>{const p=pos.get(n.id);
+  if(n.padre&&pos.has(n.padre)){const q=pos.get(n.padre);const x1=q.x+95,y1=q.y+86,x2=p.x+95,y2=p.y;paths+='<path d="M'+x1+' '+y1+' V'+((y1+y2)/2)+' H'+x2+' V'+y2+'" fill="none" stroke="#9a927f" stroke-width="1.6"/>'}
+  const d=document.createElement('div');d.className='card'+(sel===n.id?' sel':'')+((n.calidad==='Vacante')?' vac':'');
+  d.style.left=p.x+'px';d.style.top=p.y+'px';d.style.minHeight='86px';
+  const dep=lang==='en'?(n.dependencia_en||n.dependencia_es):n.dependencia_es;
+  const cal=n.calidad?T(n.calidad,{Titular:'Incumbent',Encargado:'Acting',Vacante:'Vacant'}[n.calidad]||n.calidad):'';
+  d.innerHTML='<b>'+esc(dep)+'</b>'+(n.jefe?'<span>'+esc(n.jefe)+'</span>':'<span>'+esc(T('Sin jefe registrado','No head recorded'))+'</span>')+(cal?'<div class="cal">'+esc(cal)+'</div>':'');
+  d.title=dep+(n.jefe?' — '+n.jefe:'');
+  d.addEventListener('click',ev=>{ev.stopPropagation();sel=n.id;showPanel(n);render(false)});
+  const ch=children(n);
+  if(ch.length){const b=document.createElement('button');b.className='tg';b.textContent=collapsed.has(n.id)?'+'+ch.length:'−';
+   b.addEventListener('click',ev=>{ev.stopPropagation();collapsed.has(n.id)?collapsed.delete(n.id):collapsed.add(n.id);render(false)});d.appendChild(b)}
+  cards.appendChild(d);
+ });
+ edges.innerHTML=paths;
+ const maxX=Math.max(...vis.map(n=>pos.get(n.id).x))+210,maxY=Math.max(...vis.map(n=>pos.get(n.id).y))+120;
+ edges.setAttribute('width',maxX);edges.setAttribute('height',maxY);
+ $('#srcnote').textContent=(lang==='en'?(cur.fuente_en||cur.fuente_es):cur.fuente_es)+' '+T('Nodos: ','Nodes: ')+cur.nodos.length+'.';
+ if(fit)fitView(maxX,maxY);else apply();
+}
+function apply(){$('#world').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'}
+function fitView(w,h){const st=$('#stage');w=w||1600;h=h||800;scale=Math.min((st.clientWidth-30)/w,(st.clientHeight-120)/h,1);if(scale<.18)scale=.18;tx=Math.max(10,(st.clientWidth-w*scale)/2);ty=84;apply()}
+function showPanel(n){
+ const p=$('#panel');const dep=lang==='en'?(n.dependencia_en||n.dependencia_es):n.dependencia_es;
+ const cargo=lang==='en'?(n.cargo_en||n.cargo_es):n.cargo_es;
+ const nota=lang==='en'?(n.nota_en||n.nota_es):n.nota_es;
+ p.innerHTML='<button id="px">✕</button><h2>'+esc(dep)+'</h2>'+(n.jefe?'<p class="role">'+esc(n.jefe)+(cargo?' · '+esc(cargo):'')+'</p>':'<p class="role">'+esc(T('Sin jefe registrado en la fuente','No head recorded in the source'))+'</p>')
+ +(n.calidad?'<p>'+esc(T('Calidad: ','Status: '))+esc(T(n.calidad,{Titular:'Incumbent',Encargado:'Acting',Vacante:'Vacant'}[n.calidad]||n.calidad))+'</p>':'')
+ +(nota?'<p>'+esc(nota)+'</p>':'')+'<p class="src">'+esc(lang==='en'?(cur.fuente_en||cur.fuente_es):cur.fuente_es)+'</p>';
+ p.hidden=false;$('#px').onclick=()=>{p.hidden=true;sel=null;render(false)};
+}
+function paintTrees(){
+ const box=$('#trees');box.innerHTML='';
+ COLOMBIA_EJECUTIVO.forEach((e,i)=>{const d=document.createElement('div');d.className='tr'+(e===cur?' on':'');
+  d.innerHTML='<span class="dot" style="background:'+COLORS[i%COLORS.length]+'"></span><span>'+esc(lang==='en'?e.nombre_en:e.nombre_es)+' <small>'+e.nodos.length+'</small></span>'+(e===cur?'<span class="viendo">'+T('viendo','viewing')+'</span>':'');
+  d.onclick=()=>{cur=e;collapsed=new Set();sel=null;$('#panel').hidden=true;paintTrees();render(true)};box.appendChild(d)});
+}
+// pan + zoom
+const stage=$('#stage');let drag=null;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('#qwrap,#zoom,#panel,.tg'))return;drag={x:e.clientX,y:e.clientY,tx,ty};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply()});
+stage.addEventListener('pointerup',()=>drag=null);
+stage.addEventListener('wheel',e=>{e.preventDefault();const f=e.deltaY<0?1.12:.89;scale=Math.min(2.2,Math.max(.12,scale*f));apply()},{passive:false});
+$('#zin').onclick=()=>{scale=Math.min(2.2,scale*1.2);apply()};
+$('#zout').onclick=()=>{scale=Math.max(.12,scale/1.2);apply()};
+$('#zf').onclick=()=>render(true);
+$('#fa').onclick=()=>{cur.nodos.forEach(n=>{if(children(n).length&&n.padre)collapsed.add(n.id)});render(true)};
+$('#ua').onclick=()=>{collapsed.clear();render(true)};
+// buscador en todas las entidades
+const q=$('#q'),qr=$('#qres');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(v.length<2){qr.hidden=true;return}
+ const hits=[];COLOMBIA_EJECUTIVO.forEach(e=>e.nodos.forEach(n=>{const s=(n.jefe+' '+n.dependencia_es+' '+(n.dependencia_en||'')+' '+n.cargo_es).toLowerCase();if(s.includes(v))hits.push([e,n])}));
+ qr.innerHTML=hits.slice(0,30).map(([e,n],i)=>'<button data-i="'+i+'"><b>'+esc(n.jefe||n.dependencia_es)+'</b> · '+esc(n.dependencia_es)+' <small>('+esc(e.nombre_es)+')</small></button>').join('')||'<button>'+T('Sin resultados','No results')+'</button>';
+ qr.hidden=false;
+ qr.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{const [e,n]=hits[+b.dataset.i];cur=e;collapsed.clear();sel=n.id;paintTrees();render(true);showPanel(n);qr.hidden=true});
+});
+paintTrees();render(true);
+})();
+</script>
+</body>
+</html>
