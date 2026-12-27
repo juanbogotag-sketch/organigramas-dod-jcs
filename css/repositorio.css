@@ -965,3 +965,5 @@ button.stf-chip:hover { background: #dde7ef; }
 .vp-missions li{margin-bottom:7px;line-height:1.4}
 .vp-src{font-size:13px;text-align:center;margin-top:14px}
 @media(max-width:700px){.vp-row{grid-template-columns:1fr}}
+
+#frameOrganigramaCO{width:100%;min-height:720px;border:0;border-radius:14px;background:#fff;margin-bottom:18px}
