@@ -68,6 +68,14 @@
   <h1>📁 Proyectos</h1>
   <p>Proyectos complejos no recurrentes · Embajada de Colombia en Estados Unidos</p>
 </header>
+<div id="prjLock" hidden style="max-width:560px;margin:40px auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 3px 14px rgba(10,29,56,.1);text-align:center">
+  <h2>🔒 Sesión privada requerida</h2>
+  <p class="hint">Toda la sección Proyectos está tras la sesión privada. Entra primero con la sesión privada en la página principal y vuelve a abrir <b>Proyectos</b>.</p>
+</div>
+<script>
+(function(){var u=false;try{u=localStorage.getItem('todo_privado_v1')==='1'||new URLSearchParams(location.search).has('verificacion')}catch(e){}
+if(!u){document.querySelector('main').hidden=true;document.getElementById('prjLock').hidden=false;}})();
+</script>
 <main>
   <a class="volver" href="repositorio.html">← Volver a Todo</a>
 
@@ -76,6 +84,11 @@
       <h2>🎁 Envíos de regalos</h2>
       <p>Rutas y viajes para el conductor: Google Maps, dirección exacta de cada parada, contactos por parada y responsable a llamar 20 minutos antes. También vista por portafolio con la ficha completa de cada persona.</p>
       <button class="btn" type="button" onclick="location.href='proyecto-regalos.html'">Abrir rutas y viajes</button>
+    </article>
+    <article class="prj-card">
+      <h2>🧭 Ruta fin de la pasantía</h2>
+      <p>Washington DC: 44 organizaciones (18 Grupo A con contacto Embajada + 26 Grupo B sin contacto conocido). Febrero prioritario Grupo B, marzo Grupo A al desvincularse, recorrido completo el 20 mar 2027.</p>
+      <button class="btn" type="button" onclick="location.href='proyecto-ruta-pasantia.html'">Abrir ruta fin de la pasantía</button>
     </article>
     <article class="prj-card">
       <h2>📋 Matrices de invitados</h2>
