@@ -29,7 +29,7 @@ window.RUTA_PASANTIA={
    "grupo": "A",
    "evidencia": "Portafolio Ana Pinilla: Jason Marczak, Rebecca Bill Chavez (Dialogue) en ruta 23 dic; perfiles de Marczak, Valentina Sader, Isabella Palacios",
    "direccion": "1400 L Street NW, Washington, DC",
-   "urlDireccion": "https://www.atlanticcouncil.org/news/press-releases/atlanticcouncil-unveils-new-global-headquarters-in-washington-dc/",
+   "urlDireccion": "https://www.atlanticcouncil.org/news/press-releases/atlantic-council-unveils-new-global-headquarters-in-washington-dc/",
    "enfoque": "Política exterior y seguridad; centro Américas (AALAC)",
    "encaje": "Alto: Colombia, seguridad, perfiles ES/EN, eventos",
    "oferta": "Sin vacante AALAC vigente verificada 28 dic; Assistant Director priorizaba aplicaciones al 1 oct 2026; YGP Spring 2027 cerró 8 nov 2026",
