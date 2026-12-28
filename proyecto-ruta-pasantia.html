@@ -52,7 +52,7 @@
 <div class="tricolor"></div>
 <header>
   <h1>🧭 Ruta fin de la pasantía</h1>
-  <p>Washington DC · Necesita patrocinio de visa · 58 organizaciones: 18 Grupo A + 26 Grupo B + 14 segunda corona · Originales 44 = 14 vía plausible + 15 por confirmar + 12 no patrocina + 3 pasantía/fellowship · Febrero Grupo B y segunda corona · Marzo Grupo A · Recorrido completo 20 mar 2027</p>
+  <p>Washington DC · Necesita patrocinio de visa · 115 organizaciones: 18 Grupo A + 26 Grupo B + 14 segunda corona + 57 tercera corona · Originales 44 = 14 vía plausible + 15 por confirmar + 12 no patrocina + 3 pasantía/fellowship · Febrero Grupo B y coronas · Marzo Grupo A · Recorrido completo 20 mar 2027</p>
 </header>
 <main>
   <div id="lock" class="lock" hidden>
@@ -61,18 +61,19 @@
   </div>
   <div id="app" hidden>
     <a class="volver" href="proyectos.html">← Volver a Proyectos</a>
-    <div class="note"><b>Patrocinio de visa confirmado como necesario.</b> Probabilidad global postulando a todas las viables ene–20 mar 2027: <b>40–55 % al menos una oferta</b> incl. fellowship/pasantía/remoto y <b>25–40 % empleo pago permanente</b>. Enero = preparación y cierres inminentes · <b>febrero = Grupo B + segunda corona</b> · <b>marzo = Grupo A</b> al desvincularse · recorrido completo <b>20 mar 2027</b>. Historial LCA H-1B = evidencia secundaria, no promesa; E-Verify no es patrocinio.</div>
+    <div class="note"><b>Patrocinio de visa confirmado como necesario.</b> Probabilidad global postulando a todas las viables ene–20 mar 2027: <b>50–65 % al menos una oferta</b> incl. fellowship/pasantía/remoto puente y <b>30–45 % empleo pago permanente</b> (antes 40–55 % / 25–40 % con 58; más nombres sube, pero con rendimientos decrecientes). Enero = preparación y cierres inminentes · <b>febrero = Grupo B + segunda y tercera corona</b> · <b>marzo = Grupo A</b> al desvincularse · recorrido completo <b>20 mar 2027</b>. Historial LCA H-1B = evidencia secundaria, no promesa; E-Verify no es patrocinio.</div>
     <div class="stats">
-      <div class="stat"><b id="stTotal">58</b><span>organizaciones</span></div>
+      <div class="stat"><b id="stTotal">115</b><span>organizaciones</span></div>
       <div class="stat"><b>18</b><span>Grupo A · con contacto</span></div>
       <div class="stat"><b>26</b><span>Grupo B · sin contacto conocido</span></div>
-      <div class="stat"><b>14</b><span>segunda corona nueva</span></div>
+      <div class="stat"><b>14</b><span>segunda corona</span></div>
+      <div class="stat"><b>57</b><span>tercera corona nueva</span></div>
       <div class="stat"><b>20 mar</b><span>recorrido completo 2027</span></div>
-      <div class="stat"><b id="stContacted">0/58</b><span>contactadas</span></div>
+      <div class="stat"><b id="stContacted">0/115</b><span>contactadas</span></div>
     </div>
     <div class="filters">
       <input id="q" type="search" placeholder="Buscar organización, persona, clúster…" aria-label="Buscar">
-      <select id="fGrupo" aria-label="Grupo"><option value="">Ambos grupos</option><option value="A">Grupo A</option><option value="B">Grupo B</option><option value="SC">Segunda corona</option></select>
+      <select id="fGrupo" aria-label="Grupo"><option value="">Ambos grupos</option><option value="A">Grupo A</option><option value="B">Grupo B</option><option value="SC">Segunda corona</option><option value="TC">Tercera corona</option></select>
       <select id="fPrio" aria-label="Prioridad"><option value="">Toda prioridad</option><option value="1">Prioridad 1</option><option value="2">Prioridad 2</option><option value="3">Prioridad 3</option><option value="4">Prioridad 4</option><option value="F">Fuera — no patrocina</option></select>
       <select id="fPatrocinio" aria-label="Patrocinio"><option value="">Todo patrocinio</option><option value="Patrocina">✅ Patrocina / vía plausible</option><option value="Posible">❓ Posible, por confirmar</option><option value="No patrocina">⛔ No patrocina</option><option value="Pasantía">🎓 Pasantía/fellowship</option></select>
       <select id="fMes" aria-label="Mes"><option value="">Todo mes</option><option value="Enero">Enero</option><option value="Febrero">Febrero</option><option value="Marzo">Marzo</option></select>
@@ -90,6 +91,11 @@
       <p class="sub">Conteo separado de las 44 originales. Se trabajan en <b>febrero</b> con el Grupo B. ProColombia: encaje máximo, vía por verificar.</p>
       <div class="grid" id="gridSC"></div>
     </section>
+    <section id="secTC">
+      <h2>Tercera corona · Más opciones bajo patrocinio (57)</h2>
+      <p class="sub">Multilaterales/fundaciones, academia/medios/datos, consultoras/riesgo/asuntos públicos y empresas LatAm/remoto puente. Se trabajan en <b>febrero</b> (enero solo cierres). Remoto puente = ingresos, no empleo permanente EE. UU.</p>
+      <div class="grid" id="gridTC"></div>
+    </section>
     <section id="secB">
       <h2>Grupo B · Sin contacto conocido con la Embajada (26)</h2>
       <p class="sub"><b>Febrero es para este grupo.</b> «Sin contacto conocido» = no consta en la página, eventos ni portafolios revisados.</p>
@@ -97,7 +103,7 @@
     </section>
   </div>
 </main>
-<script src="js/datos_ruta_pasantia.js?v=ruta28d"></script>
+<script src="js/datos_ruta_pasantia.js?v=ruta28g"></script>
 <script>
 (function(){
 'use strict';
@@ -157,7 +163,7 @@ function render(){
   var q=document.getElementById('q').value.toLowerCase(),g=document.getElementById('fGrupo').value,
       pr=document.getElementById('fPrio').value,mes=document.getElementById('fMes').value,est=document.getElementById('fEstado').value,pat=document.getElementById('fPatrocinio').value;
   var f=orgs.filter(function(o){
-    if(g==='SC'&&o.corona!=='Segunda corona')return false; if((g==='A'||g==='B')&&(o.grupo!==g||o.corona==='Segunda corona'))return false; if(pat&&(o.patrocinio||'').indexOf(pat)<0)return false;
+    if(g==='SC'&&o.corona!=='Segunda corona')return false; if(g==='TC'&&o.corona!=='Tercera corona')return false; if((g==='A'||g==='B')&&(o.grupo!==g||o.corona==='Segunda corona'||o.corona==='Tercera corona'))return false; if(pat&&(o.patrocinio||'').indexOf(pat)<0)return false;
     if(pr&&o.prioridad.charAt(0)!==pr)return false;
     if(mes&&o.mes.indexOf(mes)<0)return false;
     if(est==='contactada'&&!isContacted(o))return false;
@@ -165,14 +171,16 @@ function render(){
     if(q&&JSON.stringify(o).toLowerCase().indexOf(q)<0)return false;
     return true;
   });
-  var a=f.filter(function(o){return o.grupo==='A'}),b=f.filter(function(o){return o.grupo==='B'&&o.corona!=='Segunda corona'}),sc=f.filter(function(o){return o.corona==='Segunda corona'});
+  var a=f.filter(function(o){return o.grupo==='A'}),b=f.filter(function(o){return o.grupo==='B'&&o.corona!=='Segunda corona'&&o.corona!=='Tercera corona'}),sc=f.filter(function(o){return o.corona==='Segunda corona'}),tc=f.filter(function(o){return o.corona==='Tercera corona'});
   document.getElementById('gridA').innerHTML=a.map(card).join('')||'<p class="sub">Sin resultados en Grupo A con esos filtros.</p>';
   document.getElementById('gridB').innerHTML=b.map(card).join('')||'<p class="sub">Sin resultados en Grupo B con esos filtros.</p>';
   document.getElementById('gridSC').innerHTML=sc.map(card).join('')||'<p class="sub">Sin resultados en segunda corona con esos filtros.</p>';
-  document.getElementById('secA').hidden=(g==='B'||g==='SC');
-  document.getElementById('secB').hidden=(g==='A'||g==='SC');
-  document.getElementById('secSC').hidden=(g==='A'||g==='B');
-  document.getElementById('count').textContent='Mostrando '+f.length+' de '+orgs.length+' organizaciones ('+a.length+' Grupo A + '+b.length+' Grupo B + '+sc.length+' segunda corona).';
+  document.getElementById('gridTC').innerHTML=tc.map(card).join('')||'<p class="sub">Sin resultados en tercera corona con esos filtros.</p>';
+  document.getElementById('secA').hidden=(g==='B'||g==='SC'||g==='TC');
+  document.getElementById('secB').hidden=(g==='A'||g==='SC'||g==='TC');
+  document.getElementById('secSC').hidden=(g==='A'||g==='B'||g==='TC');
+  document.getElementById('secTC').hidden=(g==='A'||g==='B'||g==='SC');
+  document.getElementById('count').textContent='Mostrando '+f.length+' de '+orgs.length+' organizaciones ('+a.length+' Grupo A + '+b.length+' Grupo B + '+sc.length+' segunda corona + '+tc.length+' tercera corona).';
   document.getElementById('stTotal').textContent=orgs.length;
   document.getElementById('stContacted').textContent=contactedCount()+'/'+orgs.length;
 }
