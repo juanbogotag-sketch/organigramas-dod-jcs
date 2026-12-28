@@ -1,6 +1,6 @@
 window.RUTA_PASANTIA={
- "version": "V.28.12.26 1027AM",
- "total": 115,
+ "version": "V.28.12.26 1036AM",
+ "total": 170,
  "grupoA": 18,
  "grupoB": 26,
  "segundaCorona": 14,
@@ -36,7 +36,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.as-coa.org/content/associate-corporate-relations-0",
    "probabilidad": "Media (15–30%)",
    "prioridad": "1 — Urgente",
-   "siguiente": "Confirmar patrocinio de la vacante concreta y estado de la aplicación del 16 dic; no duplicar"
+   "siguiente": "Confirmar patrocinio de la vacante concreta y estado de la aplicación del 16 dic; no duplicar",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Atlantic Council — Adrienne Arsht Latin America Center",
@@ -63,7 +64,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.atlanticcouncil.org/careers/internships/",
    "probabilidad": "Media (10–25%) staff; nula pasantía sin autorización",
    "prioridad": "2 — Alta",
-   "siguiente": "Marzo: buscar staff AALAC, no YGP; confirmar patrocinio al inicio"
+   "siguiente": "Marzo: buscar staff AALAC, no YGP; confirmar patrocinio al inicio",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "CSIS — Americas Program",
@@ -90,7 +92,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.csis.org/about/careers-culture/faq",
    "probabilidad": "Baja-media (5–15%)",
    "prioridad": "3 — Media",
-   "siguiente": "Confirmar patrocinio staff antes de postular; pasantía descartada sin autorización"
+   "siguiente": "Confirmar patrocinio staff antes de postular; pasantía descartada sin autorización",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Meridian International Center",
@@ -117,7 +120,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://meridian.org/careers/",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo bajo patrocinio"
+   "siguiente": "Sale del trabajo activo bajo patrocinio",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Perry Center — National Defense University",
@@ -144,7 +148,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.usajobs.gov:443/job/868245300",
    "probabilidad": "Prácticamente nula (<1%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo: ciudadanía + clearance"
+   "siguiente": "Sale del trabajo activo: ciudadanía + clearance",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Inter-American Dialogue",
@@ -171,7 +176,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://h1bsalarydata.org/employer/inter-american-dialogue/",
    "probabilidad": "Media (15–30%)",
    "prioridad": "2 — Alta",
-   "siguiente": "Marzo: monitorear Program Associate y confirmar patrocinio por vacante"
+   "siguiente": "Marzo: monitorear Program Associate y confirmar patrocinio por vacante",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "International Republican Institute (IRI)",
@@ -198,7 +204,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.impactpool.org/jobs/1019475",
    "probabilidad": "Baja (3–10%)",
    "prioridad": "4 — Baja",
-   "siguiente": "Solo si confirma patrocinio antes; verificar vigencia 2024"
+   "siguiente": "Solo si confirma patrocinio antes; verificar vigencia 2024",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "National Democratic Institute (NDI)",
@@ -225,7 +232,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.ndi.org/frequently-asked-question",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo para DC"
+   "siguiente": "Sale del trabajo activo para DC",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "U.S. Chamber of Commerce — U.S.-Colombia Business Council",
@@ -252,7 +260,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://jobs.dayforcehcm.com/uschamber/CANDIDATEPORTAL/jobs/4974",
    "probabilidad": "Baja-media (5–15%)",
    "prioridad": "3 — Media",
-   "siguiente": "Cierra 8 ene solo si tuviera CPT/OPT; staff por confirmar"
+   "siguiente": "Cierra 8 ene solo si tuviera CPT/OPT; staff por confirmar",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Banco Interamericano de Desarrollo (BID/IDB)",
@@ -279,7 +288,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.iadb.org/en/how-we-can-work-together/opportunities-job-seekers/how-we-hire",
    "probabilidad": "Media (10–25%)",
    "prioridad": "1 — Urgente",
-   "siguiente": "Priorizar staff/consultor sede G-4; revisar tipo de contrato"
+   "siguiente": "Priorizar staff/consultor sede G-4; revisar tipo de contrato",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "World Bank Group",
@@ -306,7 +316,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.worldbank.org/ext/en/careers/faqs",
    "probabilidad": "Media-baja (8–20%) roles profesionales",
    "prioridad": "2 — Alta",
-   "siguiente": "Filtrar grado/contrato: evitar GA–GD, ETT y ST IFC"
+   "siguiente": "Filtrar grado/contrato: evitar GA–GD, ETT y ST IFC",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Georgetown University — Americas Institute / CLAS",
@@ -333,7 +344,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://internationalservices.georgetown.edu/departments/inviting-and-hiring/h-1b/",
    "probabilidad": "Media-baja (8–20%) staff especializado",
    "prioridad": "2 — Alta",
-   "siguiente": "Marzo: solo staff especializado/researcher elegible"
+   "siguiente": "Marzo: solo staff especializado/researcher elegible",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "America First Policy Institute (AFPI)",
@@ -360,7 +372,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://americafirstpolicy.com/careers/",
    "probabilidad": "Baja (3–10%)",
    "prioridad": "4 — Baja",
-   "siguiente": "Confirmar antes de esfuerzo serio; afinidad manda"
+   "siguiente": "Confirmar antes de esfuerzo serio; afinidad manda",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Heritage Foundation",
@@ -387,7 +400,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.heritage.org/young-leaders-program",
    "probabilidad": "Baja (3–10%)",
    "prioridad": "4 — Baja",
-   "siguiente": "Staff por confirmar; pasantía cerrada sin autorización"
+   "siguiente": "Staff por confirmar; pasantía cerrada sin autorización",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Brookings Institution",
@@ -414,7 +428,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.brookings.edu/join-the-top-ranked-think-tank-for-domestic-economic-policy/",
    "probabilidad": "Baja-media (5–12%)",
    "prioridad": "3 — Media",
-   "siguiente": "Puerta entrada cerrada sin autorización previa"
+   "siguiente": "Puerta entrada cerrada sin autorización previa",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Council on Foreign Relations (CFR) — Washington",
@@ -441,7 +456,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.cfr.org/career-opportunities/internships",
    "probabilidad": "Baja-media (5–12%)",
    "prioridad": "3 — Media",
-   "siguiente": "Staff por confirmar; pasantía descartada sin autorización"
+   "siguiente": "Staff por confirmar; pasantía descartada sin autorización",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Stimson Center",
@@ -468,7 +484,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.idealist.org/en/nonprofit-job/ed440ceb00c647de9fce5a2edcc10870-japan-foundation-research-assistantresearch-associate-the-henry-l-stimson-center-washington",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo en roles entrada/medios"
+   "siguiente": "Sale del trabajo activo en roles entrada/medios",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "U.S. Institute of Peace",
@@ -495,7 +512,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://recruiting.ultipro.com/UNI1083USIOP/JobBoard/14900d11-c546-42ff-ab52-7bbbfa78cb97/OpportunityDetail?opportunityId=0ea9314e-3f4a-4f91-a3c8-9e391620b921&postingId=41e8e54e-66fc-4407-a601-5259d8dedc11",
    "probabilidad": "Muy baja (<5%) empleo",
    "prioridad": "4 — Baja",
-   "siguiente": "No es ruta de empleo permanente"
+   "siguiente": "No es ruta de empleo permanente",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "WOLA — Washington Office on Latin America",
@@ -522,7 +540,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.wola.org/wp-content/uploads/2024/07/Comms-Assistant-Director-1.pdf",
    "probabilidad": "Baja (3–10%) entrada",
    "prioridad": "4 — Baja",
-   "siguiente": "Febrero monitoreo; solo vacante senior especializada"
+   "siguiente": "Febrero monitoreo; solo vacante senior especializada",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "LAWG — Latin America Working Group",
@@ -549,7 +568,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.lawg.org/about-us/",
    "probabilidad": "Baja (3–10%)",
    "prioridad": "4 — Baja",
-   "siguiente": "Febrero: confirmar antes de invertir esfuerzo"
+   "siguiente": "Febrero: confirmar antes de invertir esfuerzo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Hudson Institute",
@@ -576,7 +596,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://immivi.com/sponsors/hudson-institute-inc",
    "probabilidad": "Media-baja (10–20%) investigación",
    "prioridad": "2 — Alta (febrero)",
-   "siguiente": "Febrero: roles investigación/eventos, confirmar por vacante"
+   "siguiente": "Febrero: roles investigación/eventos, confirmar por vacante",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Control Risks",
@@ -603,7 +624,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://apply.workable.com/control-risks-6/jobs/view/A374021A77.md",
    "probabilidad": "Media-baja (10–25%)",
    "prioridad": "1 — Urgente",
-   "siguiente": "Aplicar/confirmar patrocinio de la vacante vigente; español ventaja"
+   "siguiente": "Aplicar/confirmar patrocinio de la vacante vigente; español ventaja",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "APCO Worldwide",
@@ -630,7 +652,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://conduitjobs.com/jobs/2d506c0b-72d2-4534-af1f-f5b2826bfb79/",
    "probabilidad": "Baja (3–10%)",
    "prioridad": "4 — Baja",
-   "siguiente": "Solo rol senior; pasantía descartada"
+   "siguiente": "Solo rol senior; pasantía descartada",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "FTI Consulting",
@@ -657,7 +680,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://fticonsulting.wd108.myworkdayjobs.com/en-US/FTIConsultingCareers/jobs/details/XMLNAME-2027-IMPACT-Leadership-Program_JR260427",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo"
+   "siguiente": "Sale del trabajo activo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Edelman Global Advisory",
@@ -684,7 +708,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.h1bsalarydata.org/employer/daniel-j-edelman/",
    "probabilidad": "Baja-media (5–15%)",
    "prioridad": "3 — Media (febrero)",
-   "siguiente": "Febrero: confirmar específicamente con EGA"
+   "siguiente": "Febrero: confirmar específicamente con EGA",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Eurasia Group",
@@ -711,7 +736,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.eurasiagroup.net/faqs",
    "probabilidad": "Media (15–30%) si abre LatAm",
    "prioridad": "1 — Urgente (febrero)",
-   "siguiente": "Febrero: revisar cada vacante Andes/LatAm y confirmar"
+   "siguiente": "Febrero: revisar cada vacante Andes/LatAm y confirmar",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Cato Institute",
@@ -738,7 +764,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4604704",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo"
+   "siguiente": "Sale del trabajo activo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Carnegie Endowment for International Peace",
@@ -765,7 +792,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://h1bsalarydata.org/employer/carnegie-endowment-for-international-peace/",
    "probabilidad": "Media-baja (10–25%) investigación",
    "prioridad": "2 — Alta (febrero)",
-   "siguiente": "Febrero: empleo investigación, no confundir fellowship"
+   "siguiente": "Febrero: empleo investigación, no confundir fellowship",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Freedom House",
@@ -792,7 +820,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://phe.tbe.taleo.net/phe01/ats/careers/v2/viewRequisition?cws=39&org=FREEHOUS&rid=1586",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo"
+   "siguiente": "Sale del trabajo activo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "National Endowment for Democracy (NED)",
@@ -819,7 +848,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.ned.org/fellowships/reagan-fascell-democracy-fellows-program/applying-for-a-fellowship/",
    "probabilidad": "Baja-media fellowship (5–15%); nula permanente",
    "prioridad": "3 — Media (cierre 5 ene)",
-   "siguiente": "Decidir fellowship J-1 temporal ponderando retorno"
+   "siguiente": "Decidir fellowship J-1 temporal ponderando retorno",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Global Americans",
@@ -846,7 +876,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://globalamericans.org/about-us/",
    "probabilidad": "Baja-media remota (5–15%); DC desconocida",
    "prioridad": "3 — Media (cierra 31 dic)",
-   "siguiente": "Decisión inmediata solo si acepta remoto LatAm"
+   "siguiente": "Decisión inmediata solo si acepta remoto LatAm",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "OEA — Comisión Interamericana de Derechos Humanos (IACHR)",
@@ -873,7 +904,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.oas.org/en/iachr/jsForm/?File=%2Fen%2Fiachr%2Femployment%2Finternships.asp",
    "probabilidad": "Media pasantía (15–30%); baja permanente",
    "prioridad": "2 — Alta (febrero)",
-   "siguiente": "Postular pasantía si puede sostenerse sin pago; vigilar staff OEA G-4"
+   "siguiente": "Postular pasantía si puede sostenerse sin pago; vigilar staff OEA G-4",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Chemonics International",
@@ -900,7 +932,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://wd108.myworkdaysite.com/en-US/recruiting/chemonics/chemonics_careers/job/USA--Remote---California/Director--Operations-and-Growth-Support--California_R-100078",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo DC"
+   "siguiente": "Sale del trabajo activo DC",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "DAI (Bethesda, MD — no DC)",
@@ -927,7 +960,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.devex.com/jobs/program-specialist-1125211",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo"
+   "siguiente": "Sale del trabajo activo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Creative Associates International (Chevy Chase, MD — no DC)",
@@ -954,7 +988,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://inee.org/jobs/technical-advisor-education-development",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo"
+   "siguiente": "Sale del trabajo activo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Kharon",
@@ -981,7 +1016,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.kharon.com/careers",
    "probabilidad": "Baja-media (5–15%)",
    "prioridad": "3 — Media (decisión inmediata)",
-   "siguiente": "Confirmar patrocinio y Python/SQL antes de aplicar"
+   "siguiente": "Confirmar patrocinio y Python/SQL antes de aplicar",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Sayari",
@@ -1008,7 +1044,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://sayari.com/careers/",
    "probabilidad": "Baja (3–10%)",
    "prioridad": "4 — Baja (febrero)",
-   "siguiente": "Febrero solo registro; evitar cuentas gobierno"
+   "siguiente": "Febrero solo registro; evitar cuentas gobierno",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "George Washington University — Elliott School",
@@ -1035,7 +1072,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://careers.gwu.edu/frequently-asked-questions",
    "probabilidad": "Baja-media (5–15%) investigación",
    "prioridad": "3 — Media (febrero)",
-   "siguiente": "Febrero: solo docencia/investigación elegible"
+   "siguiente": "Febrero: solo docencia/investigación elegible",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "American University — CLALS",
@@ -1062,7 +1100,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.american.edu/hr/careers/",
    "probabilidad": "Media-baja (8–20%)",
    "prioridad": "2 — Alta (febrero)",
-   "siguiente": "Febrero: CLALS/programa especializado, confirmar cargo"
+   "siguiente": "Febrero: CLALS/programa especializado, confirmar cargo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Wilson Center — Latin American Program",
@@ -1089,7 +1128,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.wilsoncenter.org/research-assistant-internships",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo"
+   "siguiente": "Sale del trabajo activo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Migration Policy Institute",
@@ -1116,7 +1156,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.migrationpolicy.org/about/work-with-us/internships",
    "probabilidad": "Prácticamente nula (<2%)",
    "prioridad": "Fuera — no patrocina",
-   "siguiente": "Sale del trabajo activo"
+   "siguiente": "Sale del trabajo activo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Human Rights Watch — Washington",
@@ -1143,7 +1184,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.hrw.org/employment-faq",
    "probabilidad": "Media-baja (8–20%) profesional",
    "prioridad": "2 — Alta (febrero)",
-   "siguiente": "Febrero: solo rol profesional Américas"
+   "siguiente": "Febrero: solo rol profesional Américas",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Center for Economic and Policy Research (CEPR)",
@@ -1170,7 +1212,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.idealist.org/en/nonprofit-job/81b0a15b1b394c27aae5d703e12a198e-cepr-digital-communications-congressional-fellowship-2027-2028-center-for-economic-and-policy-research-cepr-washington",
    "probabilidad": "Baja-media (5–12%)",
    "prioridad": "4 — Baja (febrero)",
-   "siguiente": "Febrero monitoreo investigación"
+   "siguiente": "Febrero monitoreo investigación",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "AEI — American Enterprise Institute",
@@ -1197,7 +1240,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://internships-aei.icims.com/jobs/search?pr=1&in_iframe=1",
    "probabilidad": "Baja-media (5–12%)",
    "prioridad": "4 — Baja (febrero)",
-   "siguiente": "Febrero solo si afinidad y rol investigación"
+   "siguiente": "Febrero solo si afinidad y rol investigación",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "International Monetary Fund (IMF/FMI)",
@@ -1224,7 +1268,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.imf.org/en/about/recruitment/life-at-the-imf/visas",
    "probabilidad": "Baja-media (5–12%)",
    "prioridad": "3 — Media (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Pan American Health Organization (PAHO/OPS)",
@@ -1251,7 +1296,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.paho.org/en/careers-paho",
    "probabilidad": "Baja-media (5–15%)",
    "prioridad": "3 — Media (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Johns Hopkins SAIS",
@@ -1278,7 +1324,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://ois.jhu.edu/scholars-employees/h-1b/",
    "probabilidad": "Media-baja (8–18%)",
    "prioridad": "2 — Alta (segunda corona)",
-   "siguiente": "Febrero monitoreo especializado"
+   "siguiente": "Febrero monitoreo especializado",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "The Catholic University of America",
@@ -1305,7 +1352,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://Policies.catholic.edu/international-activities/visa-sponsorship-policy.html",
    "probabilidad": "Media-baja (8–18%)",
    "prioridad": "3 — Media (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "George Mason University — Arlington",
@@ -1332,7 +1380,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://oips.gmu.edu/employers/",
    "probabilidad": "Media-baja (8–18%)",
    "prioridad": "3 — Media (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "University of Maryland, College Park",
@@ -1359,7 +1408,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://marylandglobal.umd.edu/global-learning-all/international-students-scholars/departments/h-1b-faculty",
    "probabilidad": "Baja-media (5–15%)",
    "prioridad": "4 — Baja (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Deloitte US — Washington",
@@ -1386,7 +1436,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://jobsus.deloitte.com/washington-dc/senior-manager-risk-and-forensics-data-management/ED267FB68DDC43E79E170FBEC6E79220/job/",
    "probabilidad": "Media-baja (10–20%)",
    "prioridad": "2 — Alta (segunda corona)",
-   "siguiente": "Febrero filtrar frase patrocinio"
+   "siguiente": "Febrero filtrar frase patrocinio",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "EY / Ernst & Young U.S. LLP — Washington",
@@ -1413,7 +1464,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "http://ey.com/content/dam/ey-unified-site/ey-com/en-us/careers/labor-condition-applications/documents/ey-climate-change-policy-analysts-110455-26-washington-dc.pdf",
    "probabilidad": "Media-baja (10–20%)",
    "prioridad": "2 — Alta (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "K2 Integrity",
@@ -1440,7 +1492,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://h1bscreener.com/lca/I-200-25037-673163/",
    "probabilidad": "Media-baja (8–18%)",
    "prioridad": "3 — Media (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "International Crisis Group",
@@ -1467,7 +1520,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://h1bsalarydata.org/employer/international-crisis-group/",
    "probabilidad": "Media-baja (8–18%)",
    "prioridad": "2 — Alta (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Urban Institute",
@@ -1494,7 +1548,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://h1bsalarydata.org/employer/urban-institute/",
    "probabilidad": "Media-baja (10–20%)",
    "prioridad": "2 — Alta (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Refugees International",
@@ -1521,7 +1576,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.ellis.com/visa-sponsors/refugees-international-inc/h1b",
    "probabilidad": "Baja-media (5–15%)",
    "prioridad": "3 — Media (segunda corona)",
-   "siguiente": "Febrero monitoreo"
+   "siguiente": "Febrero monitoreo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "RAND Corporation — Washington/Arlington",
@@ -1548,7 +1604,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://h1bsalary.net/h1b-sponsors/rand-corporation",
    "probabilidad": "Baja-media (5–15%)",
    "prioridad": "4 — Baja (segunda corona)",
-   "siguiente": "Febrero solo sin clearance"
+   "siguiente": "Febrero solo sin clearance",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "ProColombia Washington",
@@ -1575,7 +1632,8 @@ window.RUTA_PASANTIA={
    "urlPatrocinio": "https://www.presidencia.gov.co/prensa/Paginas/Presidente-De-La-Espriella-anuncia-14-vacantes-en-ProColombia-en-14-paises-261025.aspx",
    "probabilidad": "No estimable / baja hasta verificar",
    "prioridad": "3 — Media (segunda corona)",
-   "siguiente": "Febrero verificar figura y ciudad"
+   "siguiente": "Febrero verificar figura y ciudad",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Center for Global Development (CGD)",
@@ -1603,7 +1661,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "5–10% condicionada a patrocinio y a acreditar habilidades cuantitativas",
    "prioridad": "1 — Urgente (tercera corona)",
    "siguiente": "Verificar enlace oficial directo y decidir postulación antes del 31 ene 2027; preparar writing sample y evidencia cuantitativa",
-   "sector": "Think tank / fundación de desarrollo global"
+   "sector": "Think tank / fundación de desarrollo global",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "CAF — Banco de Desarrollo de América Latina y el Caribe",
@@ -1631,7 +1690,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "10–20% como pasantía puente si cumple semestre; no aplica a empleo EE. UU.",
    "prioridad": "2 — Alta (tercera corona)",
    "siguiente": "Revisar convocatoria de enero 2027 y vacantes Colombia; preparar CV en español",
-   "sector": "Banco multilateral regional / puente LatAm"
+   "sector": "Banco multilateral regional / puente LatAm",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Partners of the Americas",
@@ -1659,7 +1719,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "5–15% condicionada a acreditar experiencia en propuestas",
    "prioridad": "3 — Media (tercera corona)",
    "siguiente": "Verificar vigencia y preparar muestra de propuesta/fact sheet bilingüe",
-   "sector": "ONG internacional de desarrollo / Américas"
+   "sector": "ONG internacional de desarrollo / Américas",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Pan American Development Foundation (PADF)",
@@ -1687,7 +1748,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "5–10% condicionada a patrocinio o a consultoría regional remota",
    "prioridad": "4 — Baja (tercera corona)",
    "siguiente": "Monitorear bolsa oficial y preparar perfil de experto junior bilingüe",
-   "sector": "Fundación/ONG de desarrollo hemisférico"
+   "sector": "Fundación/ONG de desarrollo hemisférico",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "UN Volunteers (UNV)",
@@ -1715,7 +1777,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "10–20% para asignación online/Associate adecuada; no es empleo EE. UU.",
    "prioridad": "4 — Baja (tercera corona)",
    "siguiente": "Crear perfil UVP y filtrar DoA Associate/online en español-inglés y LatAm",
-   "sector": "ONU / voluntariado internacional y en línea"
+   "sector": "ONU / voluntariado internacional y en línea",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Global Environment Facility (GEF)",
@@ -1743,7 +1806,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "5–10% si abre cohorte y cumple requisito de posgrado",
    "prioridad": "4 — Baja (tercera corona)",
    "siguiente": "Monitorear carreras GEF y confirmar plan de posgrado",
-   "sector": "Fondo multilateral ambiental"
+   "sector": "Fondo multilateral ambiental",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "UNDP Washington Representation Office",
@@ -1771,7 +1835,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "<5% si no está en posgrado; 5–10% si cumple elegibilidad y visa",
    "prioridad": "4 — Baja (tercera corona)",
    "siguiente": "Confirmar elegibilidad de posgrado antes del 15 ene 2027; si no cumple, descartar Spring",
-   "sector": "ONU / oficina de representación"
+   "sector": "ONU / oficina de representación",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "IFES — International Foundation for Electoral Systems",
@@ -1799,7 +1864,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "5–10% condicionada a patrocinio y a vacante inicial LatAm",
    "prioridad": "4 — Baja (tercera corona)",
    "siguiente": "Monitorear carreras IFES filtrando LatAm/programas y cláusula de autorización",
-   "sector": "ONG internacional democracia/elecciones"
+   "sector": "ONG internacional democracia/elecciones",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Open Society Foundations (OSF)",
@@ -1827,7 +1893,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "<5% condicionada a patrocinio y rol inicial",
    "prioridad": "4 — Baja (tercera corona)",
    "siguiente": "Monitorear empleo OSF en DC y Latin America Program",
-   "sector": "Fundación / DDHH y democracia"
+   "sector": "Fundación / DDHH y democracia",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Trust for the Americas",
@@ -1855,7 +1922,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "5% condicionada a patrocinio o vía Colombia/remota",
    "prioridad": "4 — Baja (tercera corona)",
    "siguiente": "Monitorear sitio oficial y convocatorias de proyectos",
-   "sector": "Fundación afiliada a la OEA / inclusión y empleo"
+   "sector": "Fundación afiliada a la OEA / inclusión y empleo",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "ILO Office for the United States of America (Washington)",
@@ -1883,7 +1951,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "<5% si no cumple posgrado; 5% si cumple y resuelve visa",
    "prioridad": "4 — Baja (tercera corona)",
    "siguiente": "Monitorear empleo ILO Washington y confirmar elegibilidad",
-   "sector": "ONU / agencia especializada laboral"
+   "sector": "ONU / agencia especializada laboral",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Howard University — Ralph J. Bunche International Affairs Center",
@@ -1911,7 +1980,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (10–20%), condicionada a specialty occupation y política interna",
    "prioridad": "2 — Alta (febrero)",
    "siguiente": "Verificar vigencia y texto oficial en portal Howard; preparar CV de coordinación/eventos bilingüe y pregunta de patrocinio para primera entrevista.",
-   "sector": "Universidad / centro académico internacional"
+   "sector": "Universidad / centro académico internacional",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "TelevisaUnivision — Washington DC",
@@ -1939,7 +2009,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (10–20%) si aparece rol editorial/productor y aceptan patrocinio",
    "prioridad": "2 — Alta (febrero)",
    "siguiente": "Monitorear Workday DC filtrando producer/editorial; preparar reel/muestras ES/EN y confirmar patrocinio temprano.",
-   "sector": "Medio en español / bilingüe"
+   "sector": "Medio en español / bilingüe",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Foreign Policy",
@@ -1967,7 +2038,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–15%) por barrera de autorización y temporalidad",
    "prioridad": "3 — Media (febrero)",
    "siguiente": "Verificar convocatoria vigente y elegibilidad migratoria; priorizar roles staff de analytics/eventos si aparecen.",
-   "sector": "Medio internacional / analytics y eventos"
+   "sector": "Medio internacional / analytics y eventos",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Pew Research Center",
@@ -1995,7 +2067,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Media-baja (10–25%) si abre rol entry/mid afín",
    "prioridad": "2 — Alta (febrero)",
    "siguiente": "Alertas careers; preparar muestra de análisis de encuestas LatAm/migración y preguntar patrocinio en primera entrevista.",
-   "sector": "Research / datos / opinión pública global"
+   "sector": "Research / datos / opinión pública global",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Peterson Institute for International Economics (PIIE)",
@@ -2023,7 +2096,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (10–20%) según fortaleza cuantitativa y patrocinio",
    "prioridad": "2 — Alta (febrero)",
    "siguiente": "Revisar ciclo vigente, requisitos de economía/estadística y elegibilidad de patrocinio.",
-   "sector": "Research / economía internacional"
+   "sector": "Research / economía internacional",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Morning Consult",
@@ -2051,7 +2125,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Media-baja (10–25%) por cohorte competitiva y patrocinio incierto",
    "prioridad": "1 — Urgente",
    "siguiente": "Decidir antes del 31 dic 2026 si postular; verificar oferta oficial en careers y patrocinio.",
-   "sector": "Encuestadora / inteligencia de datos"
+   "sector": "Encuestadora / inteligencia de datos",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Ipsos — Washington DC",
@@ -2079,7 +2154,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Media-baja (10–25%) si patrocinio se confirma",
    "prioridad": "1 — Urgente",
    "siguiente": "Verificar oferta oficial Ipsos, sede DC y patrocinio; preparar CV de métodos/encuestas para enero.",
-   "sector": "Encuestadora / research"
+   "sector": "Encuestadora / research",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Mathematica — Washington DC",
@@ -2107,7 +2183,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (10–20%) según métodos y patrocinio",
    "prioridad": "2 — Alta (febrero)",
    "siguiente": "Buscar requisición oficial vigente en CSOD y confirmar patrocinio para rol global.",
-   "sector": "Research / policy data shop"
+   "sector": "Research / policy data shop",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "ICF — Reston / DC metro",
@@ -2135,7 +2212,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (10–20%) según elegibilidad H-1B del puesto exacto",
    "prioridad": "2 — Alta (febrero)",
    "siguiente": "Filtrar requisitions oficiales por español/research y leer cláusula de patrocinio de cada una.",
-   "sector": "Research / consultoría / encuestas"
+   "sector": "Research / consultoría / encuestas",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Dataminr",
@@ -2163,7 +2241,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (10–20%) si reabre y patrocina; nivel manager es barrera",
    "prioridad": "2 — Alta (febrero)",
    "siguiente": "Verificar careers oficial y vigencia; preparar muestra de alerta/análisis LatAm ES/EN.",
-   "sector": "Inteligencia comercial / alertas en tiempo real"
+   "sector": "Inteligencia comercial / alertas en tiempo real",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "McLarty Associates (Ankura)",
@@ -2191,7 +2270,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–18%) si abre Associate/Fellow LatAm; patrocinio es el cuello de botella",
    "prioridad": "1 — Urgente (febrero)",
    "siguiente": "Febrero: CV LatAm/comercio y alerta Fellows/Associate; preguntar patrocinio en primer contacto",
-   "sector": "Consultora boutique — Northern Latin America, comercio y asuntos gubernamentales"
+   "sector": "Consultora boutique — Northern Latin America, comercio y asuntos gubernamentales",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "DGA Group / Albright Stonebridge Group",
@@ -2219,7 +2299,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%) empleo permanente",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: alerta careers DC/LatAm; CV estrategia comercial ES/EN",
-   "sector": "Consultora global — estrategia, diplomacia comercial y asuntos públicos"
+   "sector": "Consultora global — estrategia, diplomacia comercial y asuntos públicos",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Kroll",
@@ -2247,7 +2328,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%); sube si abre Analyst bilingüe",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: revisar portal oficial semanal; CV OSINT/due diligence con casos",
-   "sector": "Riesgo, investigaciones, due diligence y compliance"
+   "sector": "Riesgo, investigaciones, due diligence y compliance",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Mintz Group",
@@ -2275,7 +2357,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–18%) si la vacante sigue abierta; patrocinio por confirmar",
    "prioridad": "1 — Urgente (febrero)",
    "siguiente": "Enero/febrero: confirmar vigencia y patrocinio; muestra de perfil OSINT anonimizada",
-   "sector": "Investigaciones corporativas y due diligence"
+   "sector": "Investigaciones corporativas y due diligence",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Nardello & Co.",
@@ -2303,7 +2386,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–15%) si abre Analyst; LCA reciente mejora la vía migratoria",
    "prioridad": "1 — Urgente (febrero)",
    "siguiente": "Febrero: alerta Analyst DC/NY; CV investigaciones ES/EN",
-   "sector": "Investigaciones globales, due diligence y riesgo político"
+   "sector": "Investigaciones globales, due diligence y riesgo político",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Sibylline Americas",
@@ -2331,7 +2415,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%); salario y turnos reducen margen de patrocinio",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: solo TIU analyst; confirmar patrocinio y requisitos del cliente",
-   "sector": "Inteligencia privada y riesgo estratégico"
+   "sector": "Inteligencia privada y riesgo estratégico",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "RANE Network (incluye Stratfor)",
@@ -2359,7 +2444,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (3–10%) hasta que abra analyst",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: alerta careers; muestra breve country-risk Colombia",
-   "sector": "Risk intelligence geopolítico, seguridad y compliance"
+   "sector": "Risk intelligence geopolítico, seguridad y compliance",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Brunswick Group",
@@ -2387,7 +2473,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–15%) si la cohorte sigue abierta; patrocinio por confirmar",
    "prioridad": "1 — Urgente (febrero)",
    "siguiente": "Enero: confirmar cohorte feb 2027 y patrocinio antes de invertir en aplicación",
-   "sector": "Comunicaciones estratégicas y asuntos públicos globales"
+   "sector": "Comunicaciones estratégicas y asuntos públicos globales",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "FGS Global",
@@ -2415,7 +2502,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–15%) si abre Associate",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: alerta Greenhouse DC Associate; CV government affairs",
-   "sector": "Comunicaciones estratégicas y government affairs"
+   "sector": "Comunicaciones estratégicas y government affairs",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Burson (incluye Prime Policy Group)",
@@ -2443,7 +2531,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%) pasantía si elegible; empleo permanente por confirmar",
    "prioridad": "2 — Alta",
    "siguiente": "Enero: decidir HBSI antes del 10 ene solo si elegible; en paralelo AAE/Prime",
-   "sector": "Comunicaciones, asuntos públicos y lobby (WPP)"
+   "sector": "Comunicaciones, asuntos públicos y lobby (WPP)",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Teneo",
@@ -2471,7 +2560,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%) empleo permanente",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: alerta Associate/Analyst DC; no depender del intern",
-   "sector": "Asesoría global — government/public affairs y riesgo geopolítico"
+   "sector": "Asesoría global — government/public affairs y riesgo geopolítico",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Signal Group",
@@ -2499,7 +2589,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (3–10%) con patrocinio",
    "prioridad": "4 — Baja",
    "siguiente": "Febrero: solo si confirma patrocinio por escrito en proceso",
-   "sector": "Asuntos públicos y comunicaciones boutique DC"
+   "sector": "Asuntos públicos y comunicaciones boutique DC",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Squire Patton Boggs",
@@ -2527,7 +2618,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%); sube si abre Specialist bilingüe",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: alerta Specialist/Advisor DC; CV policy/trade sin pretender rol de abogado",
-   "sector": "Firma legal global — public policy, lobby y comercio"
+   "sector": "Firma legal global — public policy, lobby y comercio",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Holland & Knight",
@@ -2555,7 +2647,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%) empleo permanente",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: alerta professional staff DC; enfatizar Colombia/comercio",
-   "sector": "Firma legal — public policy, comercio internacional y LatAm/Bogotá"
+   "sector": "Firma legal — public policy, comercio internacional y LatAm/Bogotá",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Akin (Akin Gump)",
@@ -2583,35 +2676,37 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (3–10%) empleo permanente",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: monitoreo Policy Advisor; no desplazar Squire/Holland",
-   "sector": "Firma legal — lobbying, public policy y comercio internacional"
+   "sector": "Firma legal — lobbying, public policy y comercio internacional",
+   "ciudad": "Washington / remoto"
   },
   {
-   "org": "Covington & Burling",
+   "org": "Covington & Burling — Nueva York",
    "grupo": "B",
-   "evidencia": "Tercera corona · Firma legal global — public policy y LatAm · sin contacto conocido con la Embajada en fuentes revisadas",
-   "direccion": "One CityCenter, 850 Tenth Street NW, Washington, DC 20001",
-   "urlDireccion": "https://www.cov.com/-/media/files/corporate/nalp-forms/nalp_dc.pdf?la=en",
-   "enfoque": "Public policy global, LatAm corporativo/arbitraje/anticorrupción e investigaciones.",
-   "encaje": "Medio: equipo LatAm bi/trilingüe y Colombia, pero perfiles visibles son abogados/senior advisors.",
-   "oferta": "Monitoreo: careers oficial para lawyers y non-legal staff; sin vacante policy analyst DC verificada el 28 dic 2026.",
+   "evidencia": "Contacto real: Antonio Leal Holguín, Public Policy and Latin America Advisor en Covington & Burling, Nueva York (cov.com); confirmado en Protecting the Americas 9 dic 2026 y Juan Pablo tuvo contacto real con él. Relación tibia para consejo/referido; no implica oferta ni patrocinio.",
+   "direccion": "30 Hudson Yards, New York, NY 10001-2170",
+   "urlDireccion": "https://www.cov.com/en/offices/new-york",
+   "enfoque": "Public policy y práctica Latin America; asesoría política/regulatoria, arbitraje, anticorrupción e investigaciones.",
+   "encaje": "Medio-alto como puerta de consejo/referido: Antonio es advisor LatAm hispanohablante; entrada laboral no abogada sigue siendo selectiva.",
+   "oferta": "Monitoreo careers oficial non-legal staff/policy; sin vacante policy analyst NY verificada el 28 dic 2026.",
    "urlOferta": "https://www.cov.com/en/careers/working-at-covington",
-   "requisitos": "Non-legal staff/policy advisor/research; descartar roles que exijan JD o admisión.",
+   "requisitos": "Roles staff/advisor/research no abogado; descartar los que exijan JD/admisión. Confirmar patrocinio antes de postular.",
    "tipo": "Empleo permanente EE.UU. (monitoreo)",
-   "persona": "Dan Feldman, lidera Public Policy EE.UU.; equipo LatAm (roles)",
+   "persona": "Antonio Leal Holguín — Public Policy and Latin America Advisor, Nueva York (contacto real; sin correo/teléfono en esta ficha)",
    "probabilidadAnterior": "",
-   "criterio": "LatAm fuerte, entrada no abogada débil",
+   "criterio": "Contacto real sube acceso a consejo y referidos en NY LatAm/public policy; no garantiza empleo ni patrocinio de Covington.",
    "prioridadAnterior": "",
-   "cluster": "Firmas legales policy/trade",
+   "cluster": "Nueva York · Hudson Yards",
    "siguienteAnterior": "",
    "mes": "Febrero",
-   "corona": "Tercera corona",
+   "corona": "Corona ciudades",
    "patrocinio": "Posible, por confirmar",
    "evidenciaPatrocinio": "Sin constancia oficial de patrocinio localizada al 28 dic 2026; no se vio cláusula de no patrocinio en la fuente revisada. Confirmar antes de postular; no es garantía. Contratación centrada en abogados; vía solo staff/advisor no abogado.",
    "urlPatrocinio": "https://www.cov.com/en/careers/working-at-covington",
-   "probabilidad": "Baja (3–10%) empleo permanente",
-   "prioridad": "3 — Media",
-   "siguiente": "Febrero: alerta non-legal staff DC LatAm/public policy",
-   "sector": "Firma legal global — public policy y LatAm"
+   "probabilidad": "Baja-media (5–15%) empleo; alta utilidad como consejo/referido",
+   "prioridad": "2 — Alta (corona ciudades)",
+   "siguiente": "Febrero: escribir a Antonio agradeciendo Protecting the Americas, pedir 15 min de consejo sobre mercado NY LatAm/public policy y referidos; no pedir empleo directo en el primer mensaje.",
+   "sector": "Firma global — public policy LatAm (contacto real)",
+   "ciudad": "Nueva York"
   },
   {
    "org": "Sandler, Travis & Rosenberg (ST&R)",
@@ -2639,7 +2734,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–15%) si abre Trade Analyst",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: alerta careers Trade Analyst DC; CV comercio Colombia–EE.UU.",
-   "sector": "Firma de comercio internacional — aduanas, trade remedies y government relations"
+   "sector": "Firma de comercio internacional — aduanas, trade remedies y government relations",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Global Business Alliance",
@@ -2667,7 +2763,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%) pasantía; empleo permanente no evaluado",
    "prioridad": "3 — Media",
    "siguiente": "Enero: solo si elegible y compatible; buscar Associate en paralelo",
-   "sector": "Asociación empresarial — inversión internacional y asuntos gubernamentales"
+   "sector": "Asociación empresarial — inversión internacional y asuntos gubernamentales",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "National Foreign Trade Council (NFTC)",
@@ -2695,7 +2792,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (3–10%) empleo permanente",
    "prioridad": "4 — Baja",
    "siguiente": "Febrero: alerta BambooHR analyst/associate; descartar senior",
-   "sector": "Asociación de comercio internacional y política comercial"
+   "sector": "Asociación de comercio internacional y política comercial",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Avianca, Inc. (Miami / Washington-IAD)",
@@ -2723,7 +2821,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–18%) empleo permanente; sube si abre corporate affairs bilingüe",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: alerta en portal oficial y LinkedIn; preparar CV aviación/conectividad ES/EN",
-   "sector": "Aerolínea colombiana — asuntos corporativos, comunicaciones, carga y operación EE.UU."
+   "sector": "Aerolínea colombiana — asuntos corporativos, comunicaciones, carga y operación EE.UU.",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Copa Airlines — Miami",
@@ -2751,7 +2850,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%) empleo permanente",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: monitoreo cargo/comunicaciones; no perseguir rol gerente sin experiencia industria",
-   "sector": "Aerolínea panameña — carga, comercial y asuntos regulatorios EE.UU."
+   "sector": "Aerolínea panameña — carga, comercial y asuntos regulatorios EE.UU.",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Bancolombia S.A. Miami Agency / Grupo Bancolombia",
@@ -2779,7 +2879,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–18%) empleo permanente; mayor como ruta Colombia→Miami",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: monitorear portal y preparar narrativa Colombia–EE.UU.; explorar primero empleo Colombia puente",
-   "sector": "Banca colombiana — agencia Miami, asuntos corporativos y comunicaciones"
+   "sector": "Banca colombiana — agencia Miami, asuntos corporativos y comunicaciones",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Davivienda International — Miami",
@@ -2807,7 +2908,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%) empleo permanente",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: verificar si sigue abierta y cláusula de autorización; si no patrocina, descartar",
-   "sector": "Banca colombiana — sucursal internacional Miami"
+   "sector": "Banca colombiana — sucursal internacional Miami",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Santander U.S. — Government Relations & Public Policy (Washington, DC)",
@@ -2835,7 +2937,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–18%) si abre rol junior; nula para Director actual",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: alerta Santander Careers DC; no postular a Director",
-   "sector": "Banca global con fuerte LatAm — asuntos gubernamentales DC"
+   "sector": "Banca global con fuerte LatAm — asuntos gubernamentales DC",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Colombian Coffee Federation, Inc. (Federación Nacional de Cafeteros) — Nueva York",
@@ -2863,7 +2966,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–18%) empleo permanente si abre plaza",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: preparar one-pager café Colombia–EE.UU. y monitorear; acercamiento solo con autorización de Juan Pablo",
-   "sector": "Gremio agro colombiano — promoción, marca Juan Valdez y asuntos institucionales EE.UU."
+   "sector": "Gremio agro colombiano — promoción, marca Juan Valdez y asuntos institucionales EE.UU.",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "United States Hispanic Chamber of Commerce (USHCC) — Washington, DC",
@@ -2891,7 +2995,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–18%) empleo permanente",
    "prioridad": "2 — Alta",
    "siguiente": "Febrero: revisar careers oficial semanalmente; preparar muestras ES/EN",
-   "sector": "Cámara empresarial hispana — advocacy, eventos y comunicaciones DC"
+   "sector": "Cámara empresarial hispana — advocacy, eventos y comunicaciones DC",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Colombian-American Chamber of Commerce of Greater Miami",
@@ -2919,7 +3024,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (3–10%) empleo permanente",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: monitoreo y propuesta de valor eventos/investigación; no contar como vía principal",
-   "sector": "Cámara binacional Colombia–EE.UU. — comercio, eventos y membresías"
+   "sector": "Cámara binacional Colombia–EE.UU. — comercio, eventos y membresías",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "ALTA — Latin American & Caribbean Air Transport Association",
@@ -2947,7 +3053,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja-media (8–15%) empleo regional; baja EE.UU.",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: monitorear ALTA y miembros; preparar brief conectividad Colombia",
-   "sector": "Gremio aerolíneas LatAm — policy, eventos y comunicaciones (Miami/Panamá/Bogotá)"
+   "sector": "Gremio aerolíneas LatAm — policy, eventos y comunicaciones (Miami/Panamá/Bogotá)",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "FIBA — Florida International Bankers Association (Miami)",
@@ -2975,7 +3082,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%) empleo permanente",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: monitorear FIBA y BankTalentHQ; mapear bancos miembros colombianos/latinos",
-   "sector": "Gremio banca internacional — advocacy, conferencias y educación"
+   "sector": "Gremio banca internacional — advocacy, conferencias y educación",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Americas Market Intelligence (AMI) — Coral Gables / red LatAm",
@@ -3003,7 +3111,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Ingresos puente: media (15–30%) por proyecto; empleo EE.UU.: baja (5–12%)",
    "prioridad": "1 — Urgente (febrero)",
    "siguiente": "Febrero: preparar portafolio 2 páginas y propuesta consultor Colombia; acercamiento solo con OK",
-   "sector": "Consultoría/research LatAm — inteligencia de mercados, minería, energía y logística"
+   "sector": "Consultoría/research LatAm — inteligencia de mercados, minería, energía y logística",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "CEMEX U.S. — Public Affairs",
@@ -3031,7 +3140,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Baja (5–12%) empleo permanente",
    "prioridad": "3 — Media",
    "siguiente": "Febrero: alerta jobs.cemex.com Public Affairs/Communications",
-   "sector": "Materiales/construcción mexicana — asuntos públicos EE.UU."
+   "sector": "Materiales/construcción mexicana — asuntos públicos EE.UU.",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "dLocal — Public Affairs / Regulatory Affairs LatAm (remoto)",
@@ -3059,7 +3169,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Ingresos puente: baja-media (8–18%); empleo EE.UU.: no aplica",
    "prioridad": "2 — Alta (remoto puente)",
    "siguiente": "Febrero: alerta dLocal public affairs/regulatory/comms; adaptar CV fintech-policy",
-   "sector": "Fintech LatAm — asuntos públicos y regulatorios remotos"
+   "sector": "Fintech LatAm — asuntos públicos y regulatorios remotos",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Deel — LATAM remoto (comunicaciones, marketing, operaciones)",
@@ -3087,7 +3198,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Ingresos puente: media (15–30%) si abre rol comms/ops; empleo EE.UU.: no aplica",
    "prioridad": "2 — Alta (remoto puente)",
    "siguiente": "Febrero: alerta Deel careers Colombia/LATAM comunicaciones y operaciones",
-   "sector": "HR tech global — contratación remota Colombia/LatAm"
+   "sector": "HR tech global — contratación remota Colombia/LatAm",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Remote (remote.com) — Government Affairs & Policy remoto global",
@@ -3115,7 +3227,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Ingresos puente: baja (5–12%); empleo EE.UU.: no aplica",
    "prioridad": "3 — Media (remoto puente)",
    "siguiente": "Febrero: alerta careers Remote policy/comms; descartar roles VP/Expert senior",
-   "sector": "HR tech global — policy de empleo global remoto"
+   "sector": "HR tech global — policy de empleo global remoto",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Fundación Ideas para la Paz (FIP) — Colombia",
@@ -3143,7 +3256,8 @@ window.RUTA_PASANTIA={
    "probabilidad": "Ingresos puente: media (15–30%) por convocatoria afín; empleo EE.UU.: no aplica",
    "prioridad": "1 — Urgente (febrero, puente)",
    "siguiente": "Febrero: revisar convocatorias semanalmente y preparar muestra seguridad/gobernanza",
-   "sector": "Think tank colombiano — seguridad, gobernanza y conducta empresarial responsable"
+   "sector": "Think tank colombiano — seguridad, gobernanza y conducta empresarial responsable",
+   "ciudad": "Washington / remoto"
   },
   {
    "org": "Fedesarrollo — Colombia",
@@ -3171,17 +3285,1639 @@ window.RUTA_PASANTIA={
    "probabilidad": "Ingresos puente: baja-media (8–18%); empleo EE.UU.: no aplica",
    "prioridad": "3 — Media (puente)",
    "siguiente": "Febrero: monitorear equipo/convocatorias y preparar muestra policy con datos",
-   "sector": "Think tank económico colombiano — policy research y comunicaciones"
+   "sector": "Think tank económico colombiano — policy research y comunicaciones",
+   "ciudad": "Washington / remoto"
+  },
+  {
+   "org": "Naciones Unidas — Secretaría (UN Careers, sede Nueva York)",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Dirección oficial de la sede y portal UN Careers verificados 28 dic 2026; pasantía HR NY con cierre 7 ene 2027 localizada vía agregador que remite al aviso oficial (no remunerada).",
+   "direccion": "United Nations Headquarters, New York, NY 10017",
+   "urlDireccion": "https://www.un.org/sites/un2.un.org/files/english_2019.pdf",
+   "enfoque": "Secretaría: asuntos políticos y de paz (DPPA/DPO, Américas), gestión, comunicaciones y perfiles/organigramas institucionales.",
+   "encaje": "Alto temático (Américas, seguridad, bilingüe, eventos); entrada P-2/P-3 exige maestría y años de experiencia según aviso; pasantías no remuneradas solo como puente.",
+   "oferta": "Vigente al 28 dic 2026 solo como referencia: HR Intern (talent development/comunicaciones), cierre 7 ene 2027, no remunerada. Para empleo: monitoreo explícito UN Careers, duty station New York, categoría Professional.",
+   "urlOferta": "https://www.un.org/sites/un2.un.org/files/internshipfactsheet.pdf",
+   "requisitos": "P-2: maestría + 2 años (típico); inglés requerido, español es idioma oficial y suma. Evitar General Service local (ver descartadas).",
+   "tipo": "Empleo internacional (monitoreo) / pasantía sin remuneración",
+   "persona": "Equipos DPPA/DPO y Office of Human Resources (roles, sin nombre verificado)",
+   "probabilidadAnterior": "",
+   "criterio": "Vía internacional real, competencia global y tiempos largos vs. 20 mar 2027",
+   "prioridadAnterior": "",
+   "cluster": "ONU / multilaterales NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Reclutamiento internacional Professional con estatus G-4 para personal internacional en NY; las pasantías presenciales de no ciudadanos/residentes requieren G-4 de tiempo completo según aviso oficial citado. No aplica a puestos GS locales.",
+   "urlPatrocinio": "https://www.un.org/sites/un2.un.org/files/internshipfactsheet.pdf",
+   "probabilidad": "Baja (3–8%) P-2 en un ciclo; media de quedar en roster",
+   "prioridad": "1 — Urgente (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alertas UN Careers NY Professional (Political Affairs/Public Information) y perfil Inspira completo",
+   "sector": ""
+  },
+  {
+   "org": "PNUD / UNDP — sede Nueva York (duplicado probable: ya está UNDP Washington; vía distinta HQ)",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ oficial en One UN Plaza y portal de empleos verificados 28 dic 2026; en diciembre hubo pasantías NY (comunicaciones/proyectos) ya cerradas en el listado revisado.",
+   "direccion": "One United Nations Plaza, New York, NY 10017",
+   "urlDireccion": "https://www.undp.org/egypt/faqs",
+   "enfoque": "Desarrollo, gobernanza, crisis/resiliencia y Bureau Regional para América Latina y el Caribe desde HQ.",
+   "encaje": "Alto: gobernanza/seguridad ciudadana LatAm, bilingüe, perfiles y eventos; IPSA/P-2 de HQ son escasos frente a oficinas de país.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: UNDP Jobs filtrando New York + IPSA/P-2/P-3 e internships HQ; sin vacante NY afín verificada vigente ese día.",
+   "urlOferta": "https://jobs.undp.org/cj_view_jobs.cfm?cur_rgn_id_c=other",
+   "requisitos": "Maestría o equivalente según nivel; experiencia en gobernanza/desarrollo; ES/EN. Revisar si el contrato es internacional (IPSA/FTA) o local.",
+   "tipo": "Empleo internacional / IPSA (monitoreo)",
+   "persona": "Regional Bureau for Latin America and the Caribbean y Bureau for Policy and Programme Support (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "HQ LatAm fuerte; pocas plazas NY y ciclos lentos",
+   "prioridadAnterior": "",
+   "cluster": "ONU / multilaterales NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Contratación internacional (FTA/IPSA) en HQ con vía G-4 plausible; contratos locales/nacionales no. Confirmar tipo de contrato en cada aviso antes de postular.",
+   "urlPatrocinio": "https://jobs.undp.org/cj_view_jobs.cfm?cur_rgn_id_c=other",
+   "probabilidad": "Baja (4–10%)",
+   "prioridad": "2 — Alta (corona ciudades)",
+   "siguiente": "Febrero: alerta UNDP Jobs NY + RBLAC; preparar P-11/CV en formato ONU",
+   "sector": ""
+  },
+  {
+   "org": "UNICEF — sede Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Dirección oficial 3 UN Plaza verificada 28 dic 2026; portal UNICEF Careers con vacantes y consultorías NY en listados recientes (sin afirmar vigencia de una concreta).",
+   "direccion": "3 United Nations Plaza, New York, NY 10017",
+   "urlDireccion": "https://www.unicef.org/executiveboard/media/14411/file/EB-Informal-Guide-EN-2026-01-20.pdf",
+   "enfoque": "Infancia, protección, emergencias, alianzas y comunicaciones globales; oficina regional LatAm está fuera de NY.",
+   "encaje": "Medio-alto: protección/DDHH, comunicaciones bilingües y eventos; menos seguridad/Américas que UNDP/Secretaría.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: UNICEF Careers, duty station New York, P-2/P-3 y consultorías de alianzas/comunicaciones/evaluación.",
+   "urlOferta": "https://jobs.unicef.org/ci/en-us/listing",
+   "requisitos": "Maestría típica en P; experiencia en programa/alianzas/comunicaciones; ES/EN suma para LatAm.",
+   "tipo": "Empleo internacional / consultoría (monitoreo)",
+   "persona": "Division of Global Communication and Advocacy y Public Partnerships Division (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "Marca y HQ grandes; encaje temático parcial",
+   "prioridadAnterior": "",
+   "cluster": "ONU / multilaterales NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Personal internacional P en HQ con vía G-4 plausible; puestos G/NO son locales/nacionales y no sirven como vía. Verificar categoría en cada aviso.",
+   "urlPatrocinio": "https://jobs.unicef.org/ci/en-us/listing",
+   "probabilidad": "Baja (3–8%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: alerta UNICEF Careers NY P-2/P-3 alianzas/comunicaciones",
+   "sector": ""
+  },
+  {
+   "org": "ONU Mujeres / UN Women — sede Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ NY y portal de carreras verificados 28 dic 2026; avisos oficiales advierten que GS NY exige residencia/ciudadanía o G-4 previo (ver evidencia de patrocinio).",
+   "direccion": "220 East 42nd Street, New York, NY 10017",
+   "urlDireccion": "https://um.fi/documents/904868/0/18-405nve+(2).pdf/a917eace-0447-fb15-bbb5-9dd9356e34dd",
+   "enfoque": "Igualdad de género, mujeres/paz/seguridad, gobernanza y alianzas; trabajo con LatAm desde HQ y oficina regional.",
+   "encaje": "Medio-alto: WPS/seguridad, perfiles, eventos y bilingüe; especialización de género es requisito competitivo.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: UN Women Careers, solo International Professional (P) en NY; sin vacante P afín verificada vigente ese día.",
+   "urlOferta": "https://www.unwomen.org/en/get-involved/work-with-us/careers",
+   "requisitos": "P-2/P-3: maestría + experiencia en género/gobernanza/WPS; ES/EN. No postular a GS NY.",
+   "tipo": "Empleo internacional (monitoreo)",
+   "persona": "Policy, Programme and Intergovernmental Division; Women, Peace and Security (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "WPS encaja; plazas P NY escasas",
+   "prioridadAnterior": "",
+   "cluster": "ONU / multilaterales NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Vía internacional plausible solo en puestos P. Evidencia contraria para GS: avisos oficiales dicen que GS FTA/TA en NY es para residentes permanentes, ciudadanos o titulares de G-4 válido obtenido por empleo en el sistema ONU en NY.",
+   "urlPatrocinio": "https://jobs.undp.org/cj_view_job.cfm?cur_job_id=115019",
+   "probabilidad": "Baja (3–8%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: alerta UN Women Careers NY solo P; descartar GS de entrada",
+   "sector": ""
+  },
+  {
+   "org": "Pacto Global de la ONU / UN Global Compact Office — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Internships 2026 NY (Job Opening 283986, cierre 6 dic 2026) en UN Careers y página oficial de pasantías verificadas 28 dic 2026; equipos incluyen Government Affairs, Strategic Events e Intergovernmental Relations.",
+   "direccion": "685 Third Avenue, 12th Floor, New York, NY 10017 (oficina de reporte; sede ONU NY)",
+   "urlDireccion": "https://www.euclid.int/documents/Cover_Letter_UN_Global_Compact_2020.pdf",
+   "enfoque": "Sostenibilidad corporativa, anticorrupción, DDHH, finanzas sostenibles y redes locales (incl. LatAm).",
+   "encaje": "Alto-medio: empresas, gobernanza, eventos y bilingüe; puente empresa-ONU útil para banca/consultoras.",
+   "oferta": "Monitoreo explícito: la cohorte de pasantías 2026 cerró 6 dic 2026; vigilar próxima convocatoria y puestos P en UN Careers (Global Compact Office, New York). Pasantía no remunerada, 3–6 meses.",
+   "urlOferta": "https://unglobalcompact.org/about/opportunities/internships",
+   "requisitos": "Pasantía: estudiante o recién graduado según aviso; P: maestría + experiencia. ES/EN para redes LatAm.",
+   "tipo": "Pasantía/fellowship sin empleo permanente / monitoreo P",
+   "persona": "Government Affairs, Strategic Events, Participant Outreach and Engagement (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "Encaje empresa-gobernanza; pasantía sin pago no resuelve estatus permanente",
+   "prioridadAnterior": "",
+   "cluster": "ONU / multilaterales NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Pasantía/fellowship sin empleo permanente",
+   "evidenciaPatrocinio": "Como oficina de la Secretaría, pasantía presencial puede requerir G-4 y no es empleo permanente; puestos P serían vía internacional. No asumir conversión a empleo.",
+   "urlPatrocinio": "https://careers.un.org/jobSearchDescription/283986?language=en",
+   "probabilidad": "Baja-media (8–15%) pasantía; baja (3–7%) P",
+   "prioridad": "2 — Alta (corona ciudades)",
+   "siguiente": "Febrero: alerta UN Careers Global Compact Office NY y fecha de próxima cohorte",
+   "sector": ""
+  },
+  {
+   "org": "International Peace Institute (IPI) — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ junto a la ONU y página de empleo verificadas 28 dic 2026; en 2025–2026 anunció Program Coordinator (Center for Peace Operations) e internships pagadas según sus canales.",
+   "direccion": "777 United Nations Plaza, 4th Floor, New York, NY 10017-3521",
+   "urlDireccion": "https://www.ipinst.org/images/pdfs/IPI_Media_Advisory.pdf",
+   "enfoque": "Prevención de conflictos, operaciones de paz, seguridad multilateral y publicación Global Observatory.",
+   "encaje": "Alto temático: seguridad Américas/multilateral, investigación bilingüe, perfiles y eventos; equipo pequeño (decenas de personas).",
+   "oferta": "Monitoreo explícito al 28 dic 2026: employment oficial para program/research roles e internships pagadas; sin vacante afín verificada vigente ese día.",
+   "urlOferta": "https://www.ipinst.org/about/employment",
+   "requisitos": "Investigación/programas: maestría deseable, escritura EN, conocimiento ONU/seguridad; ES suma.",
+   "tipo": "Empleo nonprofit / internship pagada (monitoreo)",
+   "persona": "Center for Peace Operations y equipo de investigación (roles)",
+   "probabilidadAnterior": "",
+   "criterio": "Encaje excelente, organización pequeña y patrocinio incierto",
+   "prioridadAnterior": "",
+   "cluster": "Think tanks / seguridad NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio localizada al 28 dic 2026; comentarios de elegibilidad laboral en canales no equivalen a política. Confirmar antes de postular.",
+   "urlPatrocinio": "https://www.ipinst.org/about/employment",
+   "probabilidad": "Baja (4–10%)",
+   "prioridad": "2 — Alta (corona ciudades)",
+   "siguiente": "Febrero: revisar employment semanal y asistir a evento público IPI si coincide con el recorrido",
+   "sector": ""
+  },
+  {
+   "org": "Ford Foundation — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Sede oficial 320 E 43rd St y careers con current openings + talent pool verificados 28 dic 2026; la fundación declara oficinas incl. Bogotá.",
+   "direccion": "320 East 43rd Street, New York, NY 10017",
+   "urlDireccion": "https://www.fordfoundation.org/about/about-the-ford-foundation/",
+   "enfoque": "Filantropía global: gobernanza democrática, justicia, economías inclusivas; trabajo regional incl. América Latina.",
+   "encaje": "Alto-medio: gobernanza/DDHH LatAm, perfiles, eventos y bilingüe; program roles suelen pedir trayectoria senior.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: careers oficial y talent pool (primera fuente en búsquedas según la fundación); sin vacante program associate NY afín verificada ese día. Internship de verano es para undergraduates del área triestatal: no aplica.",
+   "urlOferta": "https://www.fordfoundation.org/about/careers/",
+   "requisitos": "Program Associate/Officer: experiencia en filantropía/sociedad civil LatAm, análisis y gestión de grants; ES/EN.",
+   "tipo": "Empleo nonprofit (monitoreo) / talent pool",
+   "persona": "Equipos de gobernanza democrática y trabajo regional LatAm (sin nombre verificado)",
+   "probabilidadAnterior": "",
+   "criterio": "LatAm/Bogotá y escala; entrada junior estrecha",
+   "prioridadAnterior": "",
+   "cluster": "Fundaciones NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Historial de patrocinio plausible: recopilación secundaria de datos DOL/USCIS reporta 36 LCA H-1B y 4 PERM de The Ford Foundation (mayoría NY). No garantiza patrocinio en un rol concreto; confirmar con reclutador.",
+   "urlPatrocinio": "https://lcaexplorer.com/employers/the-ford-foundation",
+   "probabilidad": "Baja (3–8%)",
+   "prioridad": "2 — Alta (corona ciudades)",
+   "siguiente": "Febrero: entrar al talent pool y alerta careers NY program/communications",
+   "sector": ""
+  },
+  {
+   "org": "The Rockefeller Foundation — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Sede 420 Fifth Avenue y careers verificados 28 dic 2026; la fundación anuncia que las internships del próximo año se publican en enero 2027 y tiene liderazgo de estrategia para LatAm/Caribe en su staff listing.",
+   "direccion": "420 Fifth Avenue, New York, NY 10018-2702",
+   "urlDireccion": "https://www.rockefellerfoundation.org/wp-content/uploads/2024/06/The-Rockefeller-Foundation-Proposal-Guidance-v2024.pdf",
+   "enfoque": "Filantropía: clima, salud, alimentación, finanzas y oportunidad económica; estrategia regional LatAm/Caribe.",
+   "encaje": "Medio: estrategia/programas y eventos bilingües; menos seguridad/Américas política que Ford/IPI.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: careers oficial; internships 2027 se publican en enero 2027 (revisar elegibilidad de autorización). Big Bets Fellowship EE.UU. cierra pre-aplicación 8 ene 2027 pero exige proyecto en EE.UU. y membresía previa: no es vía principal.",
+   "urlOferta": "https://www.rockefellerfoundation.org/about-us/careers/",
+   "requisitos": "Program/strategy associate: análisis, gestión de programas y partners; ES/EN suma para LatAm.",
+   "tipo": "Empleo nonprofit (monitoreo)",
+   "persona": "Program Strategy — Latin America and the Caribbean (equipo)",
+   "probabilidadAnterior": "",
+   "criterio": "Escala y LatAm; encaje parcial y entrada estrecha",
+   "prioridadAnterior": "",
+   "cluster": "Fundaciones NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Un LCA H-1B certificado FY2024 (Investment Analyst, NY) en datos DOL recopilados por terceros sugiere que ha patrocinado, pero no en roles de programa. Clasificado por confirmar.",
+   "urlPatrocinio": "https://h1bscreener.com/lca/I-200-24046-722425/",
+   "probabilidad": "Baja (3–7%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Enero–febrero: revisar internships 2027 y openings NY program/strategy",
+   "sector": ""
+  },
+  {
+   "org": "Endeavor Global — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ 28 Liberty St verificada 28 dic 2026; red de emprendedores con afiliadas incl. Colombia y LatAm; summer internship 2027 con ofertas extendidas 16 nov 2026 (cerrada) y exigencia de autorización laboral EE.UU.",
+   "direccion": "28 Liberty Street, 53rd Floor, New York, NY 10005",
+   "urlDireccion": "https://www.guidestar.org/Profile/13-3931449",
+   "enfoque": "Emprendimiento de alto impacto, selección de founders, partnerships, Insight (investigación) y capital en 45+ mercados.",
+   "encaje": "Alto-medio: Colombia/LatAm, perfiles de founders, eventos, partnerships e investigación bilingüe.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: careers oficial para roles HQ (partnerships, Insight, selection, marcomm); la pasantía de verano 2027 ya extendió ofertas y pedía autorización EE.UU., no es la vía.",
+   "urlOferta": "https://careers.endeavor.org/departments/global-summer-internship-program",
+   "requisitos": "Partnerships/Insight/Selection associate-manager: ecosistema LatAm, investigación, eventos y ES/EN.",
+   "tipo": "Empleo nonprofit global (monitoreo)",
+   "persona": "Global Partnerships, Endeavor Insight y Selection (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "Colombia en la red + patrocinio con precedente NY reciente",
+   "prioridadAnterior": "",
+   "cluster": "Empresas/redes LatAm NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Precedente concreto: LCA H-1B certificado FY2025 para Global Partnerships Manager con worksite en 28 Liberty St, NY (datos DOL recopilados por terceros). No garantiza patrocinio futuro; confirmar por rol.",
+   "urlPatrocinio": "https://h1bscreener.com/lca/I-200-25230-249130/",
+   "probabilidad": "Baja-media (6–12%) si abre rol LatAm/partnerships",
+   "prioridad": "1 — Urgente (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta careers HQ NY partnerships/Insight/selection con foco LatAm",
+   "sector": ""
+  },
+  {
+   "org": "Business Council for International Understanding (BCIU) — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ NY y misión de comercio/diálogo empresa-gobierno verificadas 28 dic 2026; pasantía Spring 2027 (NY o DC) localizada en agregadores en oct 2026, por verificar en el sitio oficial.",
+   "direccion": "1501 Broadway, Suite 2300, New York, NY 10036",
+   "urlDireccion": "https://www.guidestar.org/profile/13-6161195",
+   "enfoque": "Diplomacia comercial, programación empresa-gobierno, formación en comercio y eventos con líderes globales.",
+   "encaje": "Alto en funciones: investigación, correspondencia, logística de eventos y perfiles; organización pequeña.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: verificar en bciu.org si la pasantía Spring 2027 sigue abierta y vigilar roles program associate NY; no se afirma vacante permanente vigente.",
+   "urlOferta": "http://www.bciu.org/",
+   "requisitos": "Program/research associate: comercio internacional, eventos, CRM y escritura EN; ES suma con LatAm.",
+   "tipo": "Pasantía / empleo nonprofit pequeño (monitoreo)",
+   "persona": "Equipo de programación y President/CEO office (roles)",
+   "probabilidadAnterior": "",
+   "criterio": "Funciones calcan su experiencia; tamaño y patrocinio limitan",
+   "prioridadAnterior": "",
+   "cluster": "Cámaras / comercio internacional NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio localizada al 28 dic 2026. En organización pequeña, confirmar antes de invertir en postulación.",
+   "urlPatrocinio": "http://www.bciu.org/",
+   "probabilidad": "Baja-media (8–15%) pasantía; baja (4–9%) empleo",
+   "prioridad": "2 — Alta (corona ciudades)",
+   "siguiente": "Febrero: confirmar pasantía Spring 2027 en fuente oficial y preguntar por roles program NY",
+   "sector": ""
+  },
+  {
+   "org": "Goldman Sachs — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ global 200 West Street en careers oficial verificada 28 dic 2026; presencia LatAm (São Paulo y cobertura regional) y contratación analyst/associate en NY.",
+   "direccion": "200 West Street, New York, NY 10282",
+   "urlDireccion": "https://www.goldmansachs.com/careers/featured-offices",
+   "enfoque": "Banca de inversión, mercados, asset/wealth management, riesgo y asuntos corporativos; cobertura LatAm desde NY y la región.",
+   "encaje": "Medio: research/riesgo/client strategy LatAm y bilingüe; sin formación financiera/cuantitativa la competencia es alta.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: careers oficial NY analyst/associate en Global Banking & Markets, Asset & Wealth, Risk y Corporate & Workplace Solutions; sin vacante LatAm afín verificada ese día.",
+   "urlOferta": "https://www.goldmansachs.com/careers/featured-offices",
+   "requisitos": "Analyst/Associate: finanzas/economía o experiencia transferible en research LatAm; ES/EN y modelación básica según equipo.",
+   "tipo": "Empleo permanente EE.UU. (monitoreo)",
+   "persona": "Equipos LatAm de banca/mercados y Global Investment Research (sin nombre verificado)",
+   "probabilidadAnterior": "",
+   "criterio": "Patrocinio fuerte como empleador; encaje profesional parcial",
+   "prioridadAnterior": "",
+   "cluster": "Banca/finanzas LatAm NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Empleador H-1B activo según recopilaciones de datos DOL/USCIS (cientos de LCA/año, aprobación alta reportada). Es historial, no promesa para un rol policy/research; confirmar con reclutador.",
+   "urlPatrocinio": "https://jobright.ai/jobs/info/6abae38a7220f52e62ae8d01",
+   "probabilidad": "Baja (2–6%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: alertas careers NY analyst LatAm/research/risk; no postular a roles quant/tech",
+   "sector": ""
+  },
+  {
+   "org": "JPMorganChase — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ corporativa 270 Park Avenue en informe oficial 2025 y estructura LatAm/Canadá con senior country officers incl. Colombia, verificados 28 dic 2026.",
+   "direccion": "270 Park Avenue, New York, NY 10017",
+   "urlDireccion": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/corporate-data-and-shareholder-information-2025.pdf",
+   "enfoque": "Banca global, mercados, pagos, riesgo país y asuntos corporativos; franquicia LatAm con Colombia.",
+   "encaje": "Medio-alto si el rol es country risk, public affairs, client strategy LatAm o research; bajo en banca transaccional pura.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: careers oficial NY analyst/associate LatAm, country risk, corporate responsibility/public affairs; sin vacante afín verificada ese día.",
+   "urlOferta": "https://careers.jpmorgan.com/content/dam/careers/documents/social-good-hackathons/2022-DFG-Candidate-Agreement.pdf",
+   "requisitos": "Analyst/Associate: economía/finanzas/política pública, riesgo LatAm y ES/EN según equipo.",
+   "tipo": "Empleo permanente EE.UU. (monitoreo)",
+   "persona": "Latin America/Canada regional team y Corporate Responsibility (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "Escala LatAm/Colombia; filtro financiero y patrocinio por rol",
+   "prioridadAnterior": "",
+   "cluster": "Banca/finanzas LatAm NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin evidencia oficial de patrocinio para roles no técnicos localizada al 28 dic 2026 en las fuentes revisadas. No asumir por tamaño; confirmar en aviso/reclutador.",
+   "urlPatrocinio": "https://careers.jpmorgan.com/content/dam/careers/documents/social-good-hackathons/2022-DFG-Candidate-Agreement.pdf",
+   "probabilidad": "Baja (2–6%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: alertas careers NY LatAm/country risk/public affairs",
+   "sector": ""
+  },
+  {
+   "org": "Citi — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ 388 Greenwich Street y careers oficial verificados 28 dic 2026; liderazgo International/LatAm y Global Public Affairs en NY según fuentes corporativas.",
+   "direccion": "388 Greenwich Street, New York, NY 10013",
+   "urlDireccion": "https://jobs.citi.com/privacy",
+   "enfoque": "Banca institucional y de consumo, sector público, research LatAm y asuntos públicos globales.",
+   "encaje": "Medio-alto en public affairs, sector público, research LatAm y comunicaciones bilingües; medio en banca.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: jobs.citi.com NY analyst/associate en public affairs, institutional banking LatAm, research y risk; sin vacante afín verificada ese día.",
+   "urlOferta": "https://jobs.citi.com/privacy",
+   "requisitos": "Analyst/Associate: política pública/economía/finanzas, conocimiento LatAm y ES/EN.",
+   "tipo": "Empleo permanente EE.UU. (monitoreo)",
+   "persona": "Global Public Affairs, Public Sector Group y Citi Research LatAm (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "Public affairs + LatAm encajan mejor que en otros bancos",
+   "prioridadAnterior": "",
+   "cluster": "Banca/finanzas LatAm NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio para estos roles localizada al 28 dic 2026. Confirmar cláusula de autorización en cada aviso.",
+   "urlPatrocinio": "https://jobs.citi.com/privacy",
+   "probabilidad": "Baja (3–7%)",
+   "prioridad": "2 — Alta (corona ciudades)",
+   "siguiente": "Febrero: alertas Citi NY public affairs/public sector/LatAm research",
+   "sector": ""
+  },
+  {
+   "org": "BTG Pactual US — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Oficina NY 601 Lexington Ave, piso 57, en registros SEC verificados 28 dic 2026; banco latinoamericano (Brasil) con operación en EE.UU.",
+   "direccion": "601 Lexington Avenue, 57th Floor, New York, NY 10022",
+   "urlDireccion": "https://www.sec.gov/Archives/edgar/data/1569579/000156957925000003/0001569579-25-000003-index-headers.html",
+   "enfoque": "Banca de inversión, asset/wealth management y crédito privado con ADN LatAm.",
+   "encaje": "Medio: LatAm y bilingüe suman; roles NY son financieros y equipo más pequeño que bancos globales.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: sitio oficial US y careers del grupo para analyst/associate NY en client coverage LatAm, research o business development; sin vacante verificada ese día.",
+   "urlOferta": "https://www.btgpactual.us/",
+   "requisitos": "Analyst/Associate: finanzas/economía, mercados LatAm; portugués suma, ES/EN requerido en la práctica.",
+   "tipo": "Empleo permanente EE.UU. (monitoreo)",
+   "persona": "Equipos US de asset management y banca LatAm (sin nombre verificado)",
+   "probabilidadAnterior": "",
+   "criterio": "Identidad LatAm clara; cupo NY pequeño y financiero",
+   "prioridadAnterior": "",
+   "cluster": "Banca/finanzas LatAm NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin evidencia oficial de patrocinio localizada al 28 dic 2026. Por ser filial LatAm no se asume traslado ni patrocinio; confirmar.",
+   "urlPatrocinio": "https://www.btgpactual.us/",
+   "probabilidad": "Baja (3–8%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: revisar careers grupo/US y red de contactos LatAm en NY",
+   "sector": ""
+  },
+  {
+   "org": "S&P Global — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ 55 Water Street en registros SEC verificados 28 dic 2026; divisiones de ratings, market intelligence y energía con cobertura soberana LatAm.",
+   "direccion": "55 Water Street, New York, NY 10041",
+   "urlDireccion": "https://www.sec.gov/Archives/edgar/data/64040/000110465925027563/0001104659-25-027563-index-headers.html",
+   "enfoque": "Calificaciones soberanas/corporativas, inteligencia de mercados, índices y análisis de riesgo político-económico.",
+   "encaje": "Medio-alto en sovereign/market intelligence LatAm: política, economía y escritura bilingüe; ratings exige finanzas/contabilidad.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: careers oficial NY analyst en S&P Global Ratings (sovereign LatAm), Market Intelligence y Sustainable1; sin vacante afín verificada ese día.",
+   "urlOferta": "https://www.sec.gov/Archives/edgar/data/64040/000110465925027563/0001104659-25-027563-index-headers.html",
+   "requisitos": "Analyst: economía/finanzas/política pública, análisis país LatAm y ES/EN; CFA/modelación según equipo.",
+   "tipo": "Empleo permanente EE.UU. (monitoreo)",
+   "persona": "Sovereign Ratings LatAm y Market Intelligence (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "Riesgo país calza con politólogo; filtro técnico financiero",
+   "prioridadAnterior": "",
+   "cluster": "Riesgo / datos / finanzas NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio para analyst LatAm localizada al 28 dic 2026. Confirmar en aviso; no inferir por escala global.",
+   "urlPatrocinio": "https://www.sec.gov/Archives/edgar/data/64040/000110465925027563/0001104659-25-027563-index-headers.html",
+   "probabilidad": "Baja (3–8%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: alertas careers NY sovereign/LatAm/market intelligence",
+   "sector": ""
+  },
+  {
+   "org": "Bloomberg L.P. — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "HQ 731 Lexington Avenue verificada 28 dic 2026 en carta corporativa a la Reserva Federal; Bloomberg Línea sirve audiencias ES/PT/EN en LatAm.",
+   "direccion": "731 Lexington Avenue, New York, NY 10022",
+   "urlDireccion": "https://www.federalreserve.gov/SECRS/2024/January/20240119/R-1813/R-1813_011624_156756_494139813415_1.pdf",
+   "enfoque": "Datos financieros, noticias (Bloomberg News/Línea), Bloomberg Government/Law y eventos globales.",
+   "encaje": "Medio-alto: research de políticas, datos, eventos y contenido bilingüe LatAm; periodismo duro exige trayectoria en medios.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: careers oficial NY en news/research, Bloomberg Government, events y data (LatAm/ES); sin vacante afín verificada ese día.",
+   "urlOferta": "https://www.bloomberg.com/company/careers/",
+   "requisitos": "Research/news/events associate: escritura EN/ES, datos, política pública LatAm; terminal/producto según equipo.",
+   "tipo": "Empleo permanente EE.UU. (monitoreo)",
+   "persona": "Bloomberg News/Línea, Bloomberg Government y Events (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "Medios/datos/eventos encajan; competencia y filtro técnico",
+   "prioridadAnterior": "",
+   "cluster": "Medios / datos NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin evidencia oficial de patrocinio para estos roles localizada al 28 dic 2026 en fuentes revisadas. Confirmar con reclutador; no asumir.",
+   "urlPatrocinio": "https://www.bloomberg.com/company/careers/",
+   "probabilidad": "Baja (3–7%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: alertas careers NY research/events/government con ES/LatAm",
+   "sector": ""
+  },
+  {
+   "org": "NYU — Center for Latin American and Caribbean Studies (CLACS)",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Dirección oficial y Colombian Studies Initiative verificadas 28 dic 2026; centro con programación pública extensa y consorcio con Columbia ILAS.",
+   "direccion": "53 Washington Square South, Floor 4W, New York, NY 10012",
+   "urlDireccion": "https://as.nyu.edu/research-centers/clacs/people.html",
+   "enfoque": "Estudios LatAm/Caribe, iniciativas por país incl. Colombia, eventos públicos y programas de maestría.",
+   "encaje": "Alto temático (Colombia, eventos, perfiles, bilingüe); staff del centro es pequeño y muchos roles son para estudiantes NYU.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: empleos NYU (administrative/programme) en CLACS y centros afines; sin vacante staff afín verificada ese día. No confundir con admisión a la maestría.",
+   "urlOferta": "https://as.nyu.edu/research-centers/clacs/about-us.html",
+   "requisitos": "Program/administrative associate: gestión de eventos, comunicaciones ES/EN y conocimiento LatAm; elegibilidad NYU según aviso.",
+   "tipo": "Empleo universitario staff (monitoreo)",
+   "persona": "CLACS dirección y Colombian Studies Initiative (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "Colombia explícito; cupo staff mínimo y patrocinio incierto",
+   "prioridadAnterior": "",
+   "cluster": "Universidades NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia de patrocinio para staff administrativo localizada al 28 dic 2026; universidades suelen patrocinar faculty/research, no siempre staff. Confirmar por aviso.",
+   "urlPatrocinio": "https://as.nyu.edu/research-centers/clacs/about-us.html",
+   "probabilidad": "Baja (3–8%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: alerta empleos NYU CLACS/programme y evento público del centro",
+   "sector": ""
+  },
+  {
+   "org": "CUNY Graduate Center — Bildner Center for Western Hemisphere Studies",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Misión oficial (gobernanza, seguridad y bienestar económico de las Américas) y dirección verificadas 28 dic 2026; director Enrique Desmond Arias según CUNY.",
+   "direccion": "CUNY Graduate Center, 365 Fifth Avenue, New York, NY 10016 (Bildner Center, Room 3300.23)",
+   "urlDireccion": "https://www.gc.cuny.edu/bildner-center-western-hemisphere-studies",
+   "enfoque": "Investigación orientada a políticas sobre gobernanza, seguridad humana, integración regional y comunidades transnacionales en las Américas.",
+   "encaje": "Alto temático: Américas-seguridad, eventos, perfiles y bilingüe; equipo muy pequeño y universidad pública.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: empleos CUNY Graduate Center/Bildner (research/program coordinator); sin vacante afín verificada ese día.",
+   "urlOferta": "https://www.gc.cuny.edu/bildner-center-western-hemisphere-studies/about/staff-and-faculty-coordinators",
+   "requisitos": "Research/program coordinator: investigación Américas, eventos, publicaciones y ES/EN.",
+   "tipo": "Empleo universitario público (monitoreo)",
+   "persona": "Enrique Desmond Arias, Director (según CUNY); equipo Bildner",
+   "probabilidadAnterior": "",
+   "criterio": "Tema perfecto, cupo mínimo y patrocinio público incierto",
+   "prioridadAnterior": "",
+   "cluster": "Universidades NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin evidencia de patrocinio para staff del centro localizada al 28 dic 2026. Al ser universidad pública, confirmar elegibilidad/autorización antes de postular.",
+   "urlPatrocinio": "https://www.gc.cuny.edu/bildner-center-western-hemisphere-studies",
+   "probabilidad": "Baja (3–8%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: revisar empleos CUNY GC y programación Bildner para contacto académico",
+   "sector": ""
+  },
+  {
+   "org": "ProColombia — oficina Nueva York (duplicado probable: ya está ProColombia Washington; vía distinta NY)",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Oficina NY oficial en 45 Rockefeller Plaza verificada 28 dic 2026; red global de promoción de exportaciones, inversión y turismo de Colombia.",
+   "direccion": "45 Rockefeller Plaza, Suite 2000, New York, NY 10111",
+   "urlDireccion": "https://procolombia.co/en/about-procolombia/global-office-network/new-york-usa?_exception_statuscode=404&destination=/en%3Fpage%3D6&page=0",
+   "enfoque": "Promoción comercial, inversión extranjera, turismo y marca país ante empresas e inversionistas en NY.",
+   "encaje": "Alto: Colombia, bilingüe, eventos empresariales y perfiles; contratación suele venir de Bogotá/fideicomiso, no de bolsa NY.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: sin vacante NY verificada en fuente oficial; vía es indagación institucional en febrero y convocatorias de ProColombia/MinCIT en Colombia.",
+   "urlOferta": "https://procolombia.co/en/about-procolombia/global-office-network/new-york-usa?_exception_statuscode=404&destination=/en%3Fpage%3D6&page=0",
+   "requisitos": "Asesor comercial/inversión: comercio, inversión, eventos y ES/EN; requisitos según convocatoria colombiana.",
+   "tipo": "Empleo institucional colombiano (monitoreo/indagación)",
+   "persona": "Equipo oficina Nueva York (sin nombre verificado; sin correo/teléfono en ficha)",
+   "probabilidadAnterior": "",
+   "criterio": "Encaje Colombia total; cupo y contratación desde Bogotá",
+   "prioridadAnterior": "",
+   "cluster": "Colombia / comercio NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "No es patrocinio H-1B típico: sería vinculación con entidad colombiana y estatus acorde a la misión/oficina. Sin constancia oficial de la ruta migratoria; confirmar con la entidad y asesoría migratoria.",
+   "urlPatrocinio": "https://procolombia.co/en/about-procolombia/global-office-network/new-york-usa?_exception_statuscode=404&destination=/en%3Fpage%3D6&page=0",
+   "probabilidad": "Baja (4–10%)",
+   "prioridad": "2 — Alta (corona ciudades)",
+   "siguiente": "Febrero: indagación institucional breve en NY y revisión de convocatorias ProColombia",
+   "sector": ""
+  },
+  {
+   "org": "Misión Permanente de Colombia ante la ONU — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Dirección 140 East 57th Street en comunicaciones oficiales ante la ONU verificada 28 dic 2026; representación de Colombia en el sistema ONU.",
+   "direccion": "140 East 57th Street, 5th Floor, New York, NY 10022",
+   "urlDireccion": "http://sdgs.un.org/sites/default/files/2022-08/Letter_Colombia_%20PR_Chair_of_LMG-MICs.pdf",
+   "enfoque": "Diplomacia multilateral: paz/seguridad, desarrollo, DDHH y candidaturas de Colombia en la ONU.",
+   "encaje": "Alto: politólogo, Embajada DC, perfiles/organigramas y bilingüe; cargos diplomáticos son de carrera/designación, no bolsa abierta NY.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: sin vacante verificada; vía realista es indagación por Cancillería/Embajada y convocatorias de carrera diplomática o contratos según norma colombiana.",
+   "urlOferta": "http://sdgs.un.org/sites/default/files/2022-08/Letter_Colombia_%20PR_Chair_of_LMG-MICs.pdf",
+   "requisitos": "Asesor/contratista o carrera diplomática según vía; ES/EN, multilateralismo y redacción oficial.",
+   "tipo": "Vinculación Estado colombiano (indagación)",
+   "persona": "Despacho de la Representación Permanente (sin nombre verificado en ficha)",
+   "probabilidadAnterior": "",
+   "criterio": "Encaje máximo, acceso institucional cerrado y tiempos de Cancillería",
+   "prioridadAnterior": "",
+   "cluster": "Colombia / multilateral NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "No aplica patrocinio laboral EE.UU. ordinario: personal de misión se acredita ante la ONU/EE.UU. según su vinculación con Colombia. Ruta exacta por confirmar con Cancillería; no asumir estatus.",
+   "urlPatrocinio": "http://sdgs.un.org/sites/default/files/2022-08/Letter_Colombia_%20PR_Chair_of_LMG-MICs.pdf",
+   "probabilidad": "Muy baja (2–6%) en el horizonte de febrero–marzo",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: solo indagación institucional por canales de la Embajada; no presentarse sin cita",
+   "sector": ""
+  },
+  {
+   "org": "Weber Shandwick — Nueva York",
+   "grupo": "B",
+   "ciudad": "Nueva York",
+   "evidencia": "Oficina NY en 909 Third Avenue en registro GSA y perfiles corporativos verificados 28 dic 2026; red global con public affairs y presencia LatAm.",
+   "direccion": "909 Third Avenue, 7th Floor, New York, NY 10022",
+   "urlDireccion": "http://gsaadvantage.gov/ref_text/GS07F0443W/0VS3BL.3RIGAC_GS07F0443W_GS-07F-0443W-11-1-2020-311673.PDF",
+   "enfoque": "Comunicaciones estratégicas, reputación, crisis, asuntos públicos y campañas para empresas/gobiernos.",
+   "encaje": "Medio-alto: asuntos públicos, eventos, perfiles y bilingüe LatAm; agencia exige clientes/sectores y ritmo comercial.",
+   "oferta": "Monitoreo explícito al 28 dic 2026: careers de la red (IPG/Omnicom) NY associate/senior associate public affairs/corporate con ES; sin vacante afín verificada ese día.",
+   "urlOferta": "http://www.webershandwick.com/",
+   "requisitos": "Associate/Senior Associate: public affairs, medios, investigación y ES/EN; experiencia agencia/gobierno suma.",
+   "tipo": "Empleo permanente EE.UU. (monitoreo)",
+   "persona": "Public Affairs y Corporate Reputation NY; liderazgo LatAm regional (equipos)",
+   "probabilidadAnterior": "",
+   "criterio": "Funciones transferibles; patrocinio en agencia por confirmar",
+   "prioridadAnterior": "",
+   "cluster": "Asuntos públicos / comunicaciones NY",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio localizada al 28 dic 2026. Confirmar antes de postular; no inferir por pertenecer a holding global.",
+   "urlPatrocinio": "http://www.webershandwick.com/",
+   "probabilidad": "Baja (4–9%)",
+   "prioridad": "3 — Media (corona ciudades)",
+   "siguiente": "Febrero: alertas careers NY public affairs/corporate bilingüe",
+   "sector": ""
+  },
+  {
+   "org": "Johns Hopkins Bloomberg School of Public Health — Department of International Health",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Unidad distinta de SAIS (East Baltimore); vacantes Research Assistant/Project Coordinator en portal oficial hiring.jhu.edu revisadas dic 2026.",
+   "direccion": "615 N. Wolfe Street, Baltimore, MD 21205",
+   "urlDireccion": "https://publichealth.jhu.edu/departments/population-family-and-reproductive-health/contact",
+   "enfoque": "Salud internacional, sistemas de salud, intervenciones sociales/conductuales, investigación y diseminación policy.",
+   "encaje": "Medio-alto: coordinación de proyectos, perfiles/stakeholders y escritura bilingüe; menor en métodos epidemiológicos/cuantitativos.",
+   "oferta": "Monitoreo con señales vigentes al 28 dic 2026: Research Assistant (International Health, part-time/remoto, req. 122769, oct 2026) y Research Project Coordinator (Health Systems, casual); buscar full-time nivel 4+ en febrero, no asumir vigencia de las casuales.",
+   "urlOferta": "https://hiring.jhu.edu/careers/job/1133916314360?domain=jhu.edu",
+   "requisitos": "Bachelor's en campo relacionado; coordinación administrativa de protocolos, datos y socios externos según vacante.",
+   "tipo": "Empleo staff universitario / investigación (monitoreo)",
+   "persona": "Talent Acquisition JHU / hiring manager del departamento (rol; nombre no verificado en vacante)",
+   "probabilidadAnterior": "",
+   "criterio": "Vía Hopkins distinta de SAIS con flujo constante de coordinadores; penalizado por nivel de clasificación y especialidad salud",
+   "prioridadAnterior": "",
+   "cluster": "East Baltimore / Hopkins salud global",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Política oficial JHU OIS: H-1B solo para puestos full-time; staff clasificado solo nivel 4 o superior que cumpla HR Recruiting/Hiring, specialty occupation con bachelor's directamente relacionado; decisión institucional, no discreción del departamento. Universidad cap-exempt en la práctica, pero roles coordinator nivel 3 pueden NO calificar: verificar nivel/clasificación antes de postular.",
+   "urlPatrocinio": "https://ois.jhu.edu/scholars-employees/h-1b/",
+   "probabilidad": "Baja-media (8–15%) si abre full-time nivel 4+ afín; baja en roles casuales/part-time por patrocinio",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta hiring.jhu.edu 'International Health' + filtro full-time; preguntar nivel y elegibilidad H-1B antes de invertir en postulación.",
+   "sector": ""
+  },
+  {
+   "org": "Johns Hopkins Bloomberg School — Center for Communication Programs (CCP)",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Centro en Bloomberg School con vacantes de comunicaciones en portal oficial; Graphic Designer III req. 122355 (ago 2026) como señal de contratación, no rol objetivo.",
+   "direccion": "615 N. Wolfe Street, Baltimore, MD 21205 (Bloomberg School)",
+   "urlDireccion": "https://publichealth.jhu.edu/departments/population-family-and-reproductive-health/contact",
+   "enfoque": "Comunicación para cambio social/conductual en salud global, campañas, conocimiento y diseminación multi-país.",
+   "encaje": "Alto funcional: comunicaciones bilingües, fact sheets, eventos y perfiles; medio temático (salud, no seguridad/Américas).",
+   "oferta": "Monitoreo: sin vacante de communications associate/program officer afín verificada vigente el 28 dic 2026; vigilar Communications Associate/Specialist y Program Officer en hiring.jhu.edu.",
+   "urlOferta": "https://hiring.jhu.edu/careers/job/1133915598646",
+   "requisitos": "Según vacante: bachelor's en comunicaciones/policy/salud pública, redacción ES/EN, gestión de proyectos y socios internacionales.",
+   "tipo": "Empleo staff universitario (monitoreo)",
+   "persona": "CCP hiring manager / Talent Acquisition JHU (rol)",
+   "probabilidadAnterior": "",
+   "criterio": "Mejor encaje de comunicaciones dentro de Hopkins-Baltimore; depende de apertura y nivel",
+   "prioridadAnterior": "",
+   "cluster": "East Baltimore / Hopkins salud global",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Política oficial JHU OIS: H-1B solo para puestos full-time; staff clasificado solo nivel 4 o superior que cumpla HR Recruiting/Hiring, specialty occupation con bachelor's directamente relacionado; decisión institucional, no discreción del departamento. Universidad cap-exempt en la práctica, pero roles coordinator nivel 3 pueden NO calificar: verificar nivel/clasificación antes de postular.",
+   "urlPatrocinio": "https://ois.jhu.edu/scholars-employees/h-1b/",
+   "probabilidad": "Baja-media (8–15%) si abre rol nivel 4+ de comunicaciones/programas",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta CCP + CV de comunicaciones bilingües con muestras fact sheet/perfiles.",
+   "sector": ""
+  },
+  {
+   "org": "Jhpiego (afiliada a Johns Hopkins University)",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "ONG internacional de salud afiliada a JHU, sede Baltimore; portal oficial iCIMS con roles Baltimore (Program Finance, Strategic Growth, comunicaciones casuales) revisado dic 2026.",
+   "direccion": "1615 Thames Street, Baltimore, MD 21231",
+   "urlDireccion": "https://www.jhpiego.org/",
+   "enfoque": "Salud global: programas multi-país, partnerships, business development, comunicaciones y gestión de awards USG/fundaciones.",
+   "encaje": "Medio-alto: propuestas, perfiles de socios, comunicaciones y coordinación; roles senior actuales piden 8–10 años, buscar associate/manager junior.",
+   "oferta": "Monitoreo/señales: Manager Strategic Growth & Partnerships y New Program Development Manager (Baltimore, USD 78.814–94.577 en difusión) y Project Communications Specialist casual; verificar vigencia en portal oficial antes de postular.",
+   "urlOferta": "https://jobs-jhpiego.icims.com/jobs/search?bga=true&height=500&jan1offset=-300&jun1offset=-240&mobile=false&needsRedirect=false&pr=5&ss=1&width=1523",
+   "requisitos": "Grado relevante; experiencia desarrollo/salud global, propuestas y socios; español valorado en portafolios LatAm si abren.",
+   "tipo": "Empleo ONG internacional (monitoreo)",
+   "persona": "Global Talent Acquisition / Strategic Growth & Partnerships (roles)",
+   "probabilidadAnterior": "",
+   "criterio": "Sede Baltimore real de salud global con volumen; seniority y empleador de registro por confirmar",
+   "prioridadAnterior": "",
+   "cluster": "Fells Point / salud global",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Afiliada a JHU y vacantes con rangos salariales JHU, lo que sugiere vía institucional Hopkins; NO consta que todo rol Jhpiego califique: Política oficial JHU OIS: H-1B solo para puestos full-time; staff clasificado solo nivel 4 o superior que cumpla HR Recruiting/Hiring, specialty occupation con bachelor's directamente relacionado; decisión institucional, no discreción del departamento. Universidad cap-exempt en la práctica, pero roles coordinator nivel 3 pueden NO calificar: verificar nivel/clasificación antes de postular.",
+   "urlPatrocinio": "https://ois.jhu.edu/scholars-employees/h-1b/",
+   "probabilidad": "Baja-media (8–15%); sube si abre associate de partnerships/comunicaciones con español",
+   "prioridad": "1 — Urgente (febrero) (corona ciudades)",
+   "siguiente": "Febrero: revisar portal oficial semanal; confirmar si empleador es JHU o Jhpiego Corp. y política H-1B para el rol concreto.",
+   "sector": ""
+  },
+  {
+   "org": "Corus International — Lutheran World Relief / IMA World Health",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Familia Corus con HQ Baltimore/Washington; LWR e IMA en 700 Light St; portal de carreras IMA/Corus activo.",
+   "direccion": "700 Light Street, Baltimore, MD 21230",
+   "urlDireccion": "https://lwr.org/contact-us",
+   "enfoque": "Desarrollo internacional, salud global, agricultura/medios de vida, clima y ayuda humanitaria incl. América Latina y el Caribe.",
+   "encaje": "Alto: programas LatAm, español, comunicaciones/external relations, perfiles de socios y propuestas.",
+   "oferta": "Monitoreo: sin vacante junior Baltimore afín verificada el 28 dic 2026 en fuentes revisadas; vigilar Program Associate/Officer, External Relations y New Program Development en portal Corus.",
+   "urlOferta": "https://imaworldhealth.org/careers",
+   "requisitos": "Según vacante: grado en desarrollo/asuntos internacionales, experiencia programas/propuestas; español ventajoso para LAC.",
+   "tipo": "Empleo ONG internacional (monitoreo)",
+   "persona": "Daniel V. Speckhard, President & CEO LWR/Corus (referencia); Talent Acquisition Corus (rol operativo)",
+   "probabilidadAnterior": "",
+   "criterio": "Segunda sede de desarrollo de Baltimore tras CRS, sin cláusula de no patrocinio localizada",
+   "prioridadAnterior": "",
+   "cluster": "Inner Harbor / desarrollo internacional",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio ni cláusula de no patrocinio localizada al 28 dic 2026 en páginas de carreras revisadas; confirmar por vacante, no asumir.",
+   "urlPatrocinio": "https://imaworldhealth.org/careers",
+   "probabilidad": "Baja-media (8–15%) si abre rol junior LAC/external relations y confirma patrocinio",
+   "prioridad": "1 — Urgente (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta portal Corus + contacto informativo sobre patrocinio antes de postular.",
+   "sector": ""
+  },
+  {
+   "org": "Johns Hopkins SNF Agora Institute (Krieger School)",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Instituto de democracia en Homewood; Sr. Administrative Coordinator req. 123052 (12 nov 2026, grant-funded 1 año) en portal oficial.",
+   "direccion": "Homewood Campus, 3400 N. Charles Street, Baltimore, MD 21218 (campus; oficina exacta por confirmar)",
+   "urlDireccion": "https://politicalscience.jhu.edu/about/",
+   "enfoque": "Democracia global, compromiso cívico, diálogo público, eventos con fellows y programación académica.",
+   "encaje": "Muy alto: politólogo, eventos, perfiles de speakers, comunicaciones y coordinación académica; cercanía a Political Science/LACLXS.",
+   "oferta": "Señal vigente por verificar: Sr. Administrative Coordinator (full-time, híbrido Homewood, USD 21,80–37,80/h, 1 año grant-funded); monitorear Program/Research Coordinator y public programming en febrero.",
+   "urlOferta": "https://hiring.jhu.edu/careers/job/1133916866258",
+   "requisitos": "Experiencia administrativa/programas y eventos; bachelor's preferido según vacante; escritura y coordinación de speakers.",
+   "tipo": "Empleo staff universitario, plazo grant-funded / monitoreo",
+   "persona": "Scott Warren, Lab Director/SNF Agora Fellow; Lilliana Mason, Lab Director (referencias de programa)",
+   "probabilidadAnterior": "",
+   "criterio": "Mejor encaje politología/eventos de Baltimore; riesgo nivel/plazo",
+   "prioridadAnterior": "",
+   "cluster": "Homewood / Hopkins democracia",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Política oficial JHU OIS: H-1B solo para puestos full-time; staff clasificado solo nivel 4 o superior que cumpla HR Recruiting/Hiring, specialty occupation con bachelor's directamente relacionado; decisión institucional, no discreción del departamento. Universidad cap-exempt en la práctica, pero roles coordinator nivel 3 pueden NO calificar: verificar nivel/clasificación antes de postular. Plazo de 1 año puede dificultar la petición.",
+   "urlPatrocinio": "https://ois.jhu.edu/scholars-employees/h-1b/",
+   "probabilidad": "Baja-media (10–18%) funcional; patrocinio incierto si clasificación nivel 3 o plazo 1 año",
+   "prioridad": "1 — Urgente (febrero) (corona ciudades)",
+   "siguiente": "Verificar vigencia y nivel de clasificación de req. 123052 en febrero; CV eventos/perfiles y pregunta H-1B temprana.",
+   "sector": ""
+  },
+  {
+   "org": "Johns Hopkins Bloomberg Center for Government Excellence (GovEx)",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Centro que apoya gobiernos de EE. UU., Canadá y América Latina; vacantes Program Manager City Data Alliance difundidas nov 2026.",
+   "direccion": "Homewood Campus, 3400 N. Charles Street, Baltimore, MD 21218 (híbrido Homewood según vacantes)",
+   "urlDireccion": "https://politicalscience.jhu.edu/about/",
+   "enfoque": "Gobierno basado en datos, asistencia técnica a ciudades, City Data Alliance con participantes en América Latina.",
+   "encaje": "Alto: Américas, español, gobiernos, perfiles de ciudades/socios y eventos; medio en data/performance management.",
+   "oferta": "Monitoreo/señal: Program Manager for City Data Alliance (Baltimore híbrido, USD 64.000–130.000 en difusión nov 2026) y roles Sr. Program Associate/Manager; verificar en hiring.jhu.edu.",
+   "urlOferta": "https://diversityjobs.com/career/15712652/Sr-Program-Manager-City-Data-Alliance-Bloomberg-Center-For-Government-Excellence-Maryland-Baltimore",
+   "requisitos": "Experiencia gestión de programas/gobierno; vacantes senior piden 8 años, buscar associate/manager; español/portugués alentado en trabajo LatAm según difusión GovEx.",
+   "tipo": "Empleo staff universitario / centro aplicado (monitoreo)",
+   "persona": "GovEx hiring manager, City Data Alliance (rol)",
+   "probabilidadAnterior": "",
+   "criterio": "Único centro Hopkins-Baltimore con trabajo LatAm explícito y español valorado",
+   "prioridadAnterior": "",
+   "cluster": "Homewood / gobierno y datos Américas",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Política oficial JHU OIS: H-1B solo para puestos full-time; staff clasificado solo nivel 4 o superior que cumpla HR Recruiting/Hiring, specialty occupation con bachelor's directamente relacionado; decisión institucional, no discreción del departamento. Universidad cap-exempt en la práctica, pero roles coordinator nivel 3 pueden NO calificar: verificar nivel/clasificación antes de postular.",
+   "urlPatrocinio": "https://ois.jhu.edu/scholars-employees/h-1b/",
+   "probabilidad": "Baja-media (8–15%); sube en rol associate LatAm bilingüe nivel 4+",
+   "prioridad": "1 — Urgente (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta GovEx/City Data Alliance; CV gobierno local/Américas + evidencia de datos básicos sin exagerar.",
+   "sector": ""
+  },
+  {
+   "org": "Johns Hopkins Carey Business School — Global Programs / Experiential Learning",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Sede Harbor East oficial; Global Programs Coordinator difundido como rol Baltimore híbrido con cursos internacionales y socios.",
+   "direccion": "100 International Drive, Baltimore, MD 21202",
+   "urlDireccion": "https://carey.jhu.edu/about/why-carey/visit/locations/baltimore",
+   "enfoque": "Programas globales de negocios, cursos internacionales, socios, logística de viaje y experiencia estudiantil.",
+   "encaje": "Alto: coordinación internacional, eventos, socios y bilingüe; medio en negocios/finanzas.",
+   "oferta": "Monitoreo: Global Programs Coordinator (USD 21,25–36,90/h, targeted 58.000 en difusión previa) como rol-tipo; sin vigencia confirmada el 28 dic 2026. Assistant Director Admissions Baltimore (nov 2026) como señal de contratación internacional.",
+   "urlOferta": "https://careers.insidehighered.com/job/3571543/assistant-director-admissions-admissions-",
+   "requisitos": "Bachelor's, administración de programas internacionales, logística, datos de estudiantes y liaison con socios; procesos de visa estudiantil valorados.",
+   "tipo": "Empleo staff universitario (monitoreo)",
+   "persona": "Associate Director, Experiential Learning / Carey Talent Acquisition (roles)",
+   "probabilidadAnterior": "",
+   "criterio": "Vía Hopkins de negocios globales distinta de SAIS/Bloomberg, en Harbor East",
+   "prioridadAnterior": "",
+   "cluster": "Harbor East / Hopkins negocios",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Política oficial JHU OIS: H-1B solo para puestos full-time; staff clasificado solo nivel 4 o superior que cumpla HR Recruiting/Hiring, specialty occupation con bachelor's directamente relacionado; decisión institucional, no discreción del departamento. Universidad cap-exempt en la práctica, pero roles coordinator nivel 3 pueden NO calificar: verificar nivel/clasificación antes de postular.",
+   "urlPatrocinio": "https://ois.jhu.edu/scholars-employees/h-1b/",
+   "probabilidad": "Baja-media (8–15%) si abre coordinator/assistant director nivel elegible",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta Carey 'Global Programs/Admissions international'; verificar nivel antes de postular.",
+   "sector": ""
+  },
+  {
+   "org": "University of Maryland, Baltimore County (UMBC) — Center for Global Engagement",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Associate Director Education Abroad/Global Learning job 495446, best consideration 18 dic 2026, open until filled según portal UMBC.",
+   "direccion": "1000 Hilltop Circle, Baltimore, MD 21250",
+   "urlDireccion": "https://isss.umbc.edu/",
+   "enfoque": "Educación en el exterior, alianzas internacionales, Erasmus+, aprendizaje global, riesgo de viaje y fellowships.",
+   "encaje": "Alto: programas internacionales, socios, eventos y bilingüe; rol actual es associate director (senior para su perfil).",
+   "oferta": "Señal/monitoreo: Associate Director, Education Abroad and Global Learning (desde USD 85.000, best consideration 18 dic 2026; verificar si sigue abierta) y futuros coordinator/advisor en CGE.",
+   "urlOferta": "https://listings.umbc.edu/en-us/job/495446/associate-director-education-abroad-and-global-learning",
+   "requisitos": "Experiencia educación internacional/programas globales según vacante; gestión de alianzas, becas y riesgo.",
+   "tipo": "Empleo staff universitario",
+   "persona": "Director, Education Abroad and Global Learning (rol supervisor)",
+   "probabilidadAnterior": "",
+   "criterio": "Política H-1B universitaria explícita y centro global activo; seniority del rol actual",
+   "prioridadAnterior": "",
+   "cluster": "Catonsville/Baltimore County / universidad pública",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "UMBC OISS: asesora H-1B specialty occupation y residencia permanente para faculty/researchers/staff que requieren patrocinio; política H-1B/PR publicada, departamento asume fees en casos electivos y proceso mínimo 6 semanas.",
+   "urlPatrocinio": "https://isss.umbc.edu/information-for-h1bs/",
+   "probabilidad": "Baja (5–10%) en associate director; baja-media si abre coordinator/advisor",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Enero-febrero: confirmar cierre de 495446; alerta CGE y CV educación internacional.",
+   "sector": ""
+  },
+  {
+   "org": "University of Maryland, Baltimore (UMB) — MGIC / Center for International Health, Education and Biosecurity (CIHEB)",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "MGIC es afiliada internacional de UMB que apoya CIHEB; UMB con 83 LCA H-1B certificadas FY2026 según datos DOL derivados.",
+   "direccion": "620 W. Lexington Street, Baltimore, MD 21201 (campus UMB; oficina MGIC exacta por confirmar)",
+   "urlDireccion": "https://msa.maryland.gov/msa/mdmanual/25univ/umab/html/umabf.html",
+   "enfoque": "Salud global, sistemas de salud y HIV en África; administración internacional, grants/contratos y operaciones de oficinas país.",
+   "encaje": "Medio: administración internacional, perfiles/socios y grants; bajo en salud técnica y foco África (no Américas).",
+   "oferta": "Monitoreo: sin vacante junior MGIC/CIHEB verificada vigente el 28 dic 2026; vigilar International Program Specialist/Coordinator y Grants & Contracts en UMB.",
+   "urlOferta": "https://www.devex.com/jobs/international-program-senior-specialist-754004",
+   "requisitos": "Bachelor's en relaciones internacionales/administración pública o afín (master's preferido en senior); 3 años en rol senior de referencia.",
+   "tipo": "Empleo universidad pública / afiliada internacional (monitoreo)",
+   "persona": "MGIC/CIHEB leadership y UMB HR (roles)",
+   "probabilidadAnterior": "",
+   "criterio": "Patrocinio universitario fuerte, encaje temático débil",
+   "prioridadAnterior": "",
+   "cluster": "West Baltimore / salud global UMB",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Datos DOL derivados: 83 LCA H-1B certificadas FY2026 en Baltimore y 2 PERM FY2026; títulos dominantes faculty/research, no prueba patrocinio para staff junior. Confirmar con OIS/HR por vacante.",
+   "urlPatrocinio": "https://landedoffer.com/company/university-of-maryland-baltimore/",
+   "probabilidad": "Baja (5–10%) por foco técnico/África y seniority",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: solo alerta grants/international program; no priorizar sobre Hopkins/ONG.",
+   "sector": ""
+  },
+  {
+   "org": "Morgan State University — Center for Global Studies and International Education / Political Science & International Studies",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "MA International Studies con concentración LatAm/Caribe y centro global; LCA H-1B FY2025 con contacto del centro global.",
+   "direccion": "1700 East Cold Spring Lane, Baltimore, MD 21251",
+   "urlDireccion": "https://www.morgan.edu/Documents/ADMINISTRATION/CENTERS/ccd/Directions%20to%20the%20CCD.pdf",
+   "enfoque": "Estudios internacionales, educación global, Fulbright, política pública y programas con Baltimore-Washington corridor.",
+   "encaje": "Alto temático: politología, LatAm/Caribe, eventos y perfiles; vacantes suelen ser faculty, buscar staff/coordinator.",
+   "oferta": "Monitoreo: sin vacante staff internacional junior verificada el 28 dic 2026; vigilar program coordinator, global studies y political science en portal Morgan/PeopleAdmin.",
+   "urlOferta": "https://grad.morgan.edu/program/international-studies/",
+   "requisitos": "Según vacante: bachelor's/master's en estudios internacionales o afín, coordinación académica/eventos; faculty exige PhD (descartar).",
+   "tipo": "Empleo staff universitario (monitoreo)",
+   "persona": "Robert Emmanuel Nettey, Exec. Director Center for Global Studies and International Education (en LCA FY2025; vigencia por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Encaje académico LatAm y cap-exempt, pero contratación staff escasa",
+   "prioridadAnterior": "",
+   "cluster": "Northeast Baltimore / HBCU",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Universidad H-1B cap-exempt según síntesis de empleador y LCA FY2025 certificadas en Baltimore; OIS tramita H-1B faculty/researchers y J-1, con chair/dean/provost. Staff junior por confirmar.",
+   "urlPatrocinio": "https://www.academicjobs.com/employers/morgan-state-university/4820",
+   "probabilidad": "Baja (5–10%); depende de apertura staff no-faculty",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta Morgan staff/global; contacto informativo al centro global.",
+   "sector": ""
+  },
+  {
+   "org": "World Trade Center Institute (WTCI)",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Organización de negocios internacionales en World Trade Center Baltimore; internships Global Engagement/Operations con estipendio y eventos State of the Ports.",
+   "direccion": "401 East Pratt Street, Suite 232, Baltimore, MD 21202",
+   "urlDireccion": "https://baltimore.org/listings/world-trade-center-institute-baltimore",
+   "enfoque": "Negocios globales de Maryland, delegaciones extranjeras, diplomacia pública, membresías y eventos comercio/puerto.",
+   "encaje": "Muy alto: comercio, delegaciones, eventos, perfiles de empresas y bilingüe; entrada realista vía internship, no empleo permanente inmediato.",
+   "oferta": "Pasantía/monitoreo: Global Engagement Intern y Operations Intern (primavera 25 ene–28 may 2027, estipendio USD 4.000 primavera según difusión; verificar vigencia y elegibilidad no-estudiante) y monitoreo staff junior.",
+   "urlOferta": "https://www.ziprecruiter.com/jobs/job/i?lk=CS4v6fgJM71ZGtckhNIIlQ",
+   "requisitos": "Estudiantes undergrad/grad alentados; investigación de empresas de Maryland, eventos y comunicaciones. Confirmar si acepta graduado/pasante externo y autorización.",
+   "tipo": "Pasantía con estipendio / monitoreo staff",
+   "persona": "Eddie Resende, CEO; Loren Kupferschmid, Director of Global Engagement (según LinkedIn institucional difundido)",
+   "probabilidadAnterior": "",
+   "criterio": "Mejor puerta comercio/puerto de Baltimore, pero no resuelve patrocinio permanente",
+   "prioridadAnterior": "",
+   "cluster": "Inner Harbor / comercio internacional",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Pasantía/fellowship sin empleo permanente",
+   "evidenciaPatrocinio": "Oferta localizada es internship por semestre con estipendio; sin constancia de patrocinio para empleo permanente al 28 dic 2026.",
+   "urlPatrocinio": "https://www.ziprecruiter.com/jobs/job/i?lk=CS4v6fgJM71ZGtckhNIIlQ",
+   "probabilidad": "Media (15–25%) para internship si elegible; baja para empleo permanente/patrocinio",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Enero: verificar ventana primavera 2027 y elegibilidad; febrero: networking en eventos WTCI y monitoreo staff.",
+   "sector": ""
+  },
+  {
+   "org": "Baltimore Council on Foreign Affairs (BCFA)",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Nonprofit de educación ciudadana en asuntos exteriores; General Intern oficial con aceptaciones continuas.",
+   "direccion": "World Trade Center, 401 East Pratt Street, Suite 1611, Baltimore, MD 21202",
+   "urlDireccion": "https://prospeo.io/c/baltimore-council-on-foreign-affairs-email-format",
+   "enfoque": "Programas con embajadores/funcionarios, educación en política exterior, eventos y outreach.",
+   "encaje": "Muy alto: eventos diplomáticos, perfiles de speakers, investigación y comunicaciones; organización pequeña.",
+   "oferta": "Pasantía vigente/monitoreo: General Intern no remunerada (transporte reembolsado, crédito académico, mínimo 120 h, términos fall/winter/spring, aceptaciones continuas) y monitoreo staff/programas.",
+   "urlOferta": "https://bcfausa.org/jobs/general-intern/",
+   "requisitos": "Interés en asuntos internacionales, organización y trato con público; carta y resume, disposición a fotografía según convocatoria.",
+   "tipo": "Pasantía no remunerada / monitoreo staff",
+   "persona": "President/CEO y equipo de programas BCFA (roles; nombre no verificado)",
+   "probabilidadAnterior": "",
+   "criterio": "Encaje diplomático perfecto, escala y pago mínimos",
+   "prioridadAnterior": "",
+   "cluster": "Inner Harbor / asuntos exteriores",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Pasantía/fellowship sin empleo permanente",
+   "evidenciaPatrocinio": "Convocatoria oficial: internship no pagada, elegible para crédito; sin constancia de patrocinio laboral permanente.",
+   "urlPatrocinio": "https://bcfausa.org/jobs/general-intern/",
+   "probabilidad": "Media (15–25%) internship si elegible; muy baja empleo permanente patrocinado",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: solo si sirve como puente/red sin desplazar empleo; confirmar elegibilidad y autorización para pasantía no remunerada.",
+   "sector": ""
+  },
+  {
+   "org": "The Annie E. Casey Foundation",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Fundación nacional HQ Baltimore; Senior Policy Associate difundido dic 2026 y Program Assistant Leadership Development (plazo hasta 3 años).",
+   "direccion": "701 St. Paul Street, Baltimore, MD 21202 (HQ oficial; también 503 N. Charles Street)",
+   "urlDireccion": "https://www.aecf.org/contact",
+   "enfoque": "Niños/familias, bienestar infantil, justicia juvenil, oportunidad económica, política pública y liderazgo social.",
+   "encaje": "Medio: policy, perfiles, eventos y comunicaciones; bajo en Américas/seguridad, foco doméstico EE. UU.",
+   "oferta": "Monitoreo/señal: Senior Policy Associate, Child Welfare and Juvenile Justice Policy (Baltimore, dic 2026, senior) y Program Assistant Leadership Development como rol-tipo junior; verificar en aecf.org/about/jobs.",
+   "urlOferta": "https://www.daybook.com/job/senior-policy-associate-kBmEEn6torxE5kG6c",
+   "requisitos": "Program Assistant: bachelor's en policy o afín, coordinación y sistemas; Senior Policy exige liderazgo policy/advocacy (no objetivo inmediato).",
+   "tipo": "Empleo fundación / plazo fijo según vacante (monitoreo)",
+   "persona": "Human Resources / External Affairs, Casey Foundation (roles)",
+   "probabilidadAnterior": "",
+   "criterio": "Fundación Baltimore de prestigio, encaje parcial",
+   "prioridadAnterior": "",
+   "cluster": "Mount Vernon / fundaciones",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Un caso H-1B Data Analyst certificado localizado en agregador, insuficiente para afirmar política general; sin política oficial localizada. Confirmar por vacante.",
+   "urlPatrocinio": "https://www.workabroadlink.com/usa-h1b-employer/the-annie-e-casey-foundation/",
+   "probabilidad": "Baja (5–10%) por seniority, foco doméstico y patrocinio incierto",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta program assistant/associate; preguntar patrocinio temprano.",
+   "sector": ""
+  },
+  {
+   "org": "T. Rowe Price Associates",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Gestora global HQ Baltimore/Owings Mills; 52 filings H-1B FY2026 y 42 aprobaciones USCIS según datos derivados, 12 en Baltimore.",
+   "direccion": "100 East Pratt Street, Baltimore, MD 21202",
+   "urlDireccion": "https://www.sec.gov/Archives/edgar/data/80255/000094562124000605/0000945621-24-000605.txt",
+   "enfoque": "Inversión global, research de mercados, estrategia corporativa, comunicaciones y operaciones.",
+   "encaje": "Bajo-medio: research/perfiles y LatAm solo si abre rol de mercados emergentes/política; mayoría H-1B es tecnología/inversión senior.",
+   "oferta": "Monitoreo selectivo: sin vacante policy/LatAm junior verificada el 28 dic 2026; vigilar Research Associate, Global Strategy, Corporate Communications y Emerging Markets en Baltimore.",
+   "urlOferta": "https://quessa.io/companies/t-rowe-price-associates",
+   "requisitos": "Según vacante: finanzas/economía/research cuantitativo para inversión; comunicaciones corporativas si abre. Algunas vacantes excluyen patrocinio.",
+   "tipo": "Empleo empresa global (monitoreo selectivo)",
+   "persona": "Talent Acquisition / Global Investment Research (roles)",
+   "probabilidadAnterior": "",
+   "criterio": "Patrocinio corporativo real, encaje débil: solo oportunista",
+   "prioridadAnterior": "",
+   "cluster": "Inner Harbor / finanzas globales",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Historial DOL/USCIS derivado FY2026: filings y aprobaciones H-1B en Baltimore/Owings Mills, mayoría software/inversión; algunas vacantes excluyen patrocinio, verificar texto por rol.",
+   "urlPatrocinio": "https://www.visaverge.com/h1b-sponsors/t-rowe-price-associates/",
+   "probabilidad": "Muy baja-baja (3–8%) por encaje y competencia financiera",
+   "prioridad": "3 — Media-baja (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta estrecha LatAm/emerging markets/communications; descartar roles tech/inversión senior.",
+   "sector": ""
+  },
+  {
+   "org": "Catholic Charities of Baltimore — Esperanza Center",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Centro integral para inmigrantes; vacante Bilingual Administrative Assistant FT en portal oficial Ultipro revisada dic 2026.",
+   "direccion": "430 S. Broadway, Baltimore, MD 21231",
+   "urlDireccion": "https://cc-md.org/programs/esperanza-center/",
+   "enfoque": "Servicios a inmigrantes: legal, salud, ESL, empleo y navegación de servicios, con población hispanohablante.",
+   "encaje": "Alto bilingüe/comunitario: atención, coordinación y perfiles de casos; medio en policy/Américas y nivel salarial administrativo.",
+   "oferta": "Vigente por verificar al 28 dic 2026: Bilingual (Spanish/English) Administrative Assistant FT (USD 21,24/h) en portal oficial; monitorear Paralegal Specialist bilingüe y program coordinator.",
+   "urlOferta": "https://recruiting.ultipro.com/CAT1002CC/JobBoard/c709ab38-ff71-4cc1-9c24-5a3e75528c74/OpportunityDetail?opportunityId=37344e55-c332-47ff-946a-e77e68d85303",
+   "requisitos": "High school/GED y 1 año administrativo para assistant; bilingüe español/inglés requerido en roles Esperanza. Paralegal pide experiencia legal.",
+   "tipo": "Empleo nonprofit servicios a inmigrantes",
+   "persona": "Esperanza Center leadership / Catholic Charities HR (roles)",
+   "probabilidadAnterior": "",
+   "criterio": "Vacante bilingüe real e inmediata, pero rol junior y patrocinio desconocido",
+   "prioridadAnterior": "",
+   "cluster": "Upper Fells Point / inmigrantes",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin cláusula de patrocinio/no patrocinio localizada en vacante oficial revisada; no asumir. Confirmar con HR antes de postular.",
+   "urlPatrocinio": "https://recruiting.ultipro.com/CAT1002CC/JobBoard/c709ab38-ff71-4cc1-9c24-5a3e75528c74/OpportunityDetail?opportunityId=37344e55-c332-47ff-946a-e77e68d85303",
+   "probabilidad": "Media funcional (15–25%) si patrocina; baja si exige autorización sin patrocinio",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Antes de postular: preguntar patrocinio/autorización; CV bilingüe de servicios/coordinación.",
+   "sector": ""
+  },
+  {
+   "org": "International Rescue Committee (IRC) — Baltimore",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Oficina Baltimore desde 1999; Resettlement Case Management Intern Spring 2027 con deadline 4 ene 2027 difundido.",
+   "direccion": "2601 N. Howard Street, Suite 225, Baltimore, MD 21218",
+   "urlDireccion": "https://www.rescue.org/united-states/baltimore-md",
+   "enfoque": "Reasentamiento de refugiados/asylees, integración, empleo, salud, juventud y servicios legales de inmigración.",
+   "encaje": "Alto: humanitario, bilingüe, case management y coordinación; pasantía no remunerada y no empleo permanente.",
+   "oferta": "Pasantía Spring 2027: orientación 27 ene 2027, hasta 16 may 2027, híbrida Baltimore, no remunerada con per diem USD 15/día, apply by 4 ene 2027 según difusión; evergreen/pipeline, verificar en careers.rescue.org. Monitorear Caseworker bilingüe.",
+   "urlOferta": "https://www.impactpool.org/jobs/1243107",
+   "requisitos": "Interés humanitario, organización y trabajo de campo; español útil. Confirmar elegibilidad/autorización para pasantía no remunerada.",
+   "tipo": "Pasantía no remunerada / monitoreo empleo",
+   "persona": "IRC Baltimore Resettlement Team (rol)",
+   "probabilidadAnterior": "",
+   "criterio": "Puente humanitario inmediato con deadline enero, no resuelve patrocinio",
+   "prioridadAnterior": "",
+   "cluster": "Charles Village / humanitario",
+   "siguienteAnterior": "",
+   "mes": "Enero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Pasantía/fellowship sin empleo permanente",
+   "evidenciaPatrocinio": "Convocatoria: internship no remunerada, sin beneficios; sin constancia de patrocinio para empleo permanente en Baltimore.",
+   "urlPatrocinio": "https://www.impactpool.org/jobs/1243107",
+   "probabilidad": "Media (15–25%) internship si elegible y aplica antes del 4 ene; baja empleo permanente patrocinado",
+   "prioridad": "1 — Urgente (enero, deadline 4 ene) (corona ciudades)",
+   "siguiente": "Decidir antes del 4 ene 2027 si aplica; no desplazar búsqueda de empleo patrocinado de febrero.",
+   "sector": ""
+  },
+  {
+   "org": "Maryland Department of Commerce — Office of International Investment and Trade (OIIT)",
+   "grupo": "B",
+   "ciudad": "Baltimore",
+   "evidencia": "Oficina estatal en World Trade Center Baltimore; Director FDI/Global Gateway y Senior Director OIIT abiertos dic 2026 y cerrados 21–22 dic 2026.",
+   "direccion": "World Trade Center, 401 East Pratt Street, Baltimore, MD 21202",
+   "urlDireccion": "https://www.talent.com/view?id=649720053333890747",
+   "enfoque": "Inversión extranjera directa, promoción comercial de Maryland, empresas internacionales y puerto/comercio.",
+   "encaje": "Alto: comercio, perfiles de empresas/países, eventos y bilingüe; roles recientes senior (6+ años).",
+   "oferta": "Monitoreo: Director of FDI/Global Gateway (USD 87.253–137.603, cerró 21 dic 2026) y Senior Director OIIT (cerró 22 dic 2026) como señales; buscar Program Manager/International Trade Specialist junior en febrero.",
+   "urlOferta": "https://www.talent.com/view?id=649720053333890747",
+   "requisitos": "Bachelor's en negocios internacionales/economía o afín; Director pedía 6 años business development internacional. Credencial extranjera puede requerir evaluación.",
+   "tipo": "Empleo estatal Maryland (monitoreo)",
+   "persona": "Senior Director, OIIT (rol supervisor); Maryland Commerce HR (rol)",
+   "probabilidadAnterior": "",
+   "criterio": "Mejor encaje comercio/puerto público, contratación senior y estatal",
+   "prioridadAnterior": "",
+   "cluster": "Inner Harbor / comercio y puerto",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia de patrocinio en difusión revisada; empleo estatal puede exigir autorización. Confirmar con HR; no confundir con Maryland Port Administration, que declara no patrocinar H-1B.",
+   "urlPatrocinio": "https://www.talent.com/view?id=649720053333890747",
+   "probabilidad": "Baja (5–10%) por seniority y patrocinio estatal incierto",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta Maryland state jobs OIIT/trade; confirmar patrocinio y evaluación de credencial antes de postular.",
+   "sector": ""
+  },
+  {
+   "org": "Children's Hospital of Philadelphia (CHOP) — Global Pediatric Education",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Vacante difundida 22-25 dic 2026: Program Coordinator I, híbrido Roberts Center, bilingüe ES/EN preferido, USD 58.300-72.900; coordina clínicos internacionales y observerships.",
+   "direccion": "Roberts Center for Pediatric Research, 2716 South Street, Philadelphia, PA 19146",
+   "urlDireccion": "https://www.research.chop.edu/about/locations/roberts-center-for-pediatric-research",
+   "enfoque": "Salud global, educación pediátrica internacional, onboarding de visitantes internacionales, bases de datos y stakeholders.",
+   "encaje": "Alto: bilingüe explícito, coordinación internacional, perfiles/bases y eventos; politólogo no clínico pero rol administrativo-programático.",
+   "oferta": "Vigente al 28 dic 2026 según difusión 22-25 dic: Program Coordinator I - Global Pediatric Education; verificar en portal oficial CHOP antes de postular.",
+   "urlOferta": "https://www.mediabistro.com/jobs/3544300328-program-coordinator-i-global-pediatric-education",
+   "requisitos": "Bachelor's preferido; 1+ año administración/coordinación/programas; bilingüe ES/EN preferido.",
+   "tipo": "Empleo permanente",
+   "persona": "Director, Global Pediatric Education (supervisor del rol; nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Única vacante vigente con bilingüe preferido + empleador con historial H-1B amplio, aunque concentrado en investigación/clínica",
+   "prioridadAnterior": "",
+   "cluster": "Salud global / University City",
+   "siguienteAnterior": "",
+   "mes": "Enero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Historial derivado DOL/USCIS: 95 LCA H-1B FY2026 y 77 peticiones I-129 aprobadas según MyVisaJobs; no prueba patrocinio para coordinador no clínico.",
+   "urlPatrocinio": "https://www.myvisajobs.com/employer/childrens-hospital-philadelphia/",
+   "probabilidad": "Media-baja (12-22%) si patrocina este rol; encaje funcional alto",
+   "prioridad": "1 — Urgente (enero) (corona ciudades)",
+   "siguiente": "Enero: verificar portal CHOP, postular y preguntar patrocinio/specialty occupation en primer contacto",
+   "sector": ""
+  },
+  {
+   "org": "Esperanza (Nueva Esperanza)",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Development Associate bilingüe publicado 5 dic 2026 (USD 45.000-50.000) y Advancement Operations & Projects Associate bilingüe difundido dic 2026 (USD 50.000-55.000), Hunting Park.",
+   "direccion": "4261 North 5th Street, Philadelphia, PA 19140",
+   "urlDireccion": "http://www.esperanza.us/wp-content/uploads/2019/07/Executive-Assistant.pdf",
+   "enfoque": "Fortalecimiento hispano: educación, desarrollo comunitario/económico, artes, fundraising y eventos.",
+   "encaje": "Alto: fluidez ES/EN requerida, presentaciones, proyectos, logística de donantes/eventos y perfiles; misión latina.",
+   "oferta": "Vigente/difundida dic 2026: Development Associate y Advancement Operations & Projects Associate; verificar vigencia 28 dic en canal oficial.",
+   "urlOferta": "https://workfornonprofits.org/companies/nueva-esperanza/jobs/development-associate-at-nueva-esperanza-e04411e8474d4ffd87799730953a4550",
+   "requisitos": "2+ años desarrollo/administración nonprofit/proyectos/eventos; bilingüe ES/EN escrito y oral.",
+   "tipo": "Empleo permanente nonprofit",
+   "persona": "Equipo Advancement/Development (nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Bilingüe requerido y tareas calcadas a su experiencia; penaliza tamaño/patrocinio",
+   "prioridadAnterior": "",
+   "cluster": "ONG latina / Hunting Park",
+   "siguienteAnterior": "",
+   "mes": "Enero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio ni cláusula de no patrocinio localizada al 28 dic 2026; confirmar directamente.",
+   "urlPatrocinio": "https://workfornonprofits.org/companies/nueva-esperanza/jobs/development-associate-at-nueva-esperanza-e04411e8474d4ffd87799730953a4550",
+   "probabilidad": "Baja-media (8-18%); encaje alto, patrocinio ONG pequeña incierto",
+   "prioridad": "1 — Urgente (enero) (corona ciudades)",
+   "siguiente": "Enero: postular a ambas si siguen abiertas; preguntar patrocinio antes de entrevista larga",
+   "sector": ""
+  },
+  {
+   "org": "Chamber of Commerce for Greater Philadelphia",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Vacante ADP rastreada 22 dic 2026: gobierno estatal/federal, USD 65.000-75.000, híbrido Center City; equipo ~65.",
+   "direccion": "Center City, Philadelphia, PA (dirección exacta por confirmar en fuente oficial)",
+   "urlDireccion": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=753d8c72-e7e1-4db6-a974-72f6242a7bee&ccId=19000101_000001&jobId=575836&lang=en_US",
+   "enfoque": "Government relations estatal/federal, inteligencia política, briefings, eventos con Congreso y PAC.",
+   "encaje": "Alto funcional: perfiles de congresistas, seguimiento legislativo, eventos y briefings de Embajada; brecha: red PA/Harrisburg.",
+   "oferta": "Vigente al rastreo 22 dic 2026 en ADP oficial: rol government relations estatal/federal USD 65.000-75.000.",
+   "urlOferta": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=753d8c72-e7e1-4db6-a974-72f6242a7bee&ccId=19000101_000001&jobId=575836&lang=en_US",
+   "requisitos": "Bachelor's; experiencia gobierno/gov relations/public affairs con legisladores o staff; redacción policy y eventos.",
+   "tipo": "Empleo permanente nonprofit",
+   "persona": "Vice President, Government Relations (supervisor; nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Encaje Congreso/eventos muy alto; exige conocimiento PA y patrocinio sin constancia",
+   "prioridadAnterior": "",
+   "cluster": "Comercio / asuntos públicos Center City",
+   "siguienteAnterior": "",
+   "mes": "Enero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio ni cláusula de no patrocinio en la vacante revisada; confirmar.",
+   "urlPatrocinio": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=753d8c72-e7e1-4db6-a974-72f6242a7bee&ccId=19000101_000001&jobId=575836&lang=en_US",
+   "probabilidad": "Baja-media (8-15%)",
+   "prioridad": "1 — Urgente (enero) (corona ciudades)",
+   "siguiente": "Enero: postular con CV Congreso EE.UU./eventos; carta puente Colombia-comercio regional",
+   "sector": ""
+  },
+  {
+   "org": "Philadelphia Convention & Visitors Bureau (PHLCVB)",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "International Communications Specialist difundido 26 nov 2026: mercados internacionales, FAM tours, contenido por mercado.",
+   "direccion": "1601 Market Street, Suite 200, Philadelphia, PA 19103",
+   "urlDireccion": "https://www.charitynavigator.org/ein/230969325",
+   "enfoque": "Promoción global de Filadelfia, comunicaciones internacionales, media y delegaciones.",
+   "encaje": "Alto: bilingüe, perfiles, eventos/delegaciones, redacción ES/EN; brecha turismo.",
+   "oferta": "Difundida 26 nov 2026; verificar vigencia al 28 dic 2026 en PHLCVB/portal.",
+   "urlOferta": "https://www.mediabistro.com/jobs/3543768108-global-communications-specialist-international-markets-media",
+   "requisitos": "Bachelor's comunicaciones/RRPP/periodismo/marketing/RRII; 3-5 años comunicaciones/media; viaje internacional.",
+   "tipo": "Empleo permanente nonprofit",
+   "persona": "International Communications Manager (supervisor; nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Rol internacional junior-mid raro en Filadelfia; experiencia pedida algo mayor",
+   "prioridadAnterior": "",
+   "cluster": "Turismo internacional / Center City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio ni cláusula de no patrocinio localizada; confirmar.",
+   "urlPatrocinio": "https://www.mediabistro.com/jobs/3543768108-global-communications-specialist-international-markets-media",
+   "probabilidad": "Baja-media (8-16%)",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Febrero corona: verificar vigencia, pitch mercado hispano/LatAm y FAM tours",
+   "sector": ""
+  },
+  {
+   "org": "Temple University — Education Abroad and Overseas Campuses",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Associate Director, Program Management publicado 25 nov 2026, válido hasta 9 ene 2027 según difusión, USD 75.000-82.000, Tuttleman Learning Center.",
+   "direccion": "The Tuttleman Learning Center, Main Campus, Philadelphia, PA (dirección postal exacta por confirmar)",
+   "urlDireccion": "https://diversityjobs.com/career/18408857/Associate-Director-Program-Management-Pennsylvania-Philadelphia",
+   "enfoque": "Educación internacional, programas en Roma/Tokio/España, socios globales, operaciones y seguridad estudiantil.",
+   "encaje": "Medio-alto temático; brecha 5 años educación superior/programas internacionales.",
+   "oferta": "Vigente hasta 9 ene 2027 según difusión 25 nov 2026; verificar Taleo oficial Temple.",
+   "urlOferta": "https://jobapplier.app/job/associate-director-program-management-temple-university-cmwvxwven022jkmkesizbxc8q/",
+   "requisitos": "5+ años educación superior, preferible oficina internacional; gestión programas híbrida.",
+   "tipo": "Empleo staff universitario",
+   "persona": "Executive Director, Education Abroad and Overseas Campuses (nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Universidad patrocinadora cap-exempt; rol estirado, útil también para monitoreo de coordinadores",
+   "prioridadAnterior": "",
+   "cluster": "Universidad / North Philadelphia",
+   "siguienteAnterior": "",
+   "mes": "Enero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Temple declara no estar sujeta al cap H-1B y presenta peticiones todo el año; ISSS procesa H-1B para specialty occupations. No garantiza este rol.",
+   "urlPatrocinio": "https://global.temple.edu/isss/faqs/h-1b-faq",
+   "probabilidad": "Baja (5-12%) por seniority, pese a vía cap-exempt",
+   "prioridad": "2 — Alta (enero) (corona ciudades)",
+   "siguiente": "Enero: postular solo si acredita equivalencia; alerta roles Program Manager/Coordinator",
+   "sector": ""
+  },
+  {
+   "org": "Drexel University — Drexel Global / Education Abroad",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Associate Director Education Abroad 2026 (cerró ago) y estructura Drexel Global; roles ISSS DSO descartados por ciudadanía/LPR.",
+   "direccion": "3141 Chestnut Street, Philadelphia, PA 19104 (ISSS Main Building Suite 222)",
+   "urlDireccion": "https://drexel.edu/studentlife/student-success/international-student-support/hiring-foreign-nationals/h1b-temp",
+   "enfoque": "Educación abroad, socios internacionales, advising, programas faculty-led y estrategia global.",
+   "encaje": "Medio-alto: coordinación internacional/eventos/bilingüe; evitar DSO/ARO.",
+   "oferta": "Monitoreo: sin vacante afín no-DSO verificada 28 dic 2026; Associate Director cerró 22 ago 2026.",
+   "urlOferta": "https://uniglobalcareers.com/job/careers-drexel-edu-a09aae12b4/",
+   "requisitos": "Monitorear Advisor/Coordinator/Assistant Director Education Abroad; master's o equivalencia según nivel.",
+   "tipo": "Empleo staff universitario (monitoreo)",
+   "persona": "Senior Director, Education Abroad (nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Patrocinio universitario formal con revisión ISSS; oferta actual no afín",
+   "prioridadAnterior": "",
+   "cluster": "Universidad / University City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Drexel ISSS: patrocina J-1/H-1B, revisión de elegibilidad posición+candidato, pedir 6 meses antes; bachelor's relacionado requerido.",
+   "urlPatrocinio": "https://drexel.edu/studentlife/student-success/international-student-support/hiring-foreign-nationals",
+   "probabilidad": "Baja-media (8-15%) si abre coordinador/advisor",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta Drexel Careers Global/Education Abroad, excluir ISSS DSO",
+   "sector": ""
+  },
+  {
+   "org": "World Affairs Council of Philadelphia",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Director of Membership anunciado 23 dic 2026 USD 65.000-75.000 híbrido; página Join Our Team con internships IVLP/youth/comunicaciones.",
+   "direccion": "1617 John F. Kennedy Blvd., Suite 1660, Philadelphia, PA 19103 (GuideStar; confirmar suite vigente)",
+   "urlDireccion": "https://www.guidestar.org/profile/23-1352586",
+   "enfoque": "Asuntos internacionales, IVLP Depto. Estado, speaker events, educación global y membresías.",
+   "encaje": "Muy alto temático: diplomacia pública, delegaciones, eventos, perfiles y bilingüe.",
+   "oferta": "Director of Membership anunciado 23 dic 2026; verificar en Join Our Team oficial (rastreo 5 dic aún no lo mostraba). Internships no resuelven empleo.",
+   "urlOferta": "https://wacphila.org/join-our-team",
+   "requisitos": "Por confirmar en posting completo Director Membership; internships piden estudiantes/disponibilidad parcial.",
+   "tipo": "Empleo permanente nonprofit / pasantías",
+   "persona": "Lauren Swartz, President & CEO (GuideStar)",
+   "probabilidadAnterior": "",
+   "criterio": "Corona temática Filadelfia; ONG pequeña y patrocinio incierto",
+   "prioridadAnterior": "",
+   "cluster": "Think tank / diplomacia pública Center City",
+   "siguienteAnterior": "",
+   "mes": "Enero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio ni cláusula de no patrocinio localizada; confirmar antes de invertir.",
+   "urlPatrocinio": "https://wacphila.org/join-our-team",
+   "probabilidad": "Baja-media (8-16%) empleo; alta encaje",
+   "prioridad": "1 — Urgente (enero) (corona ciudades)",
+   "siguiente": "Enero: verificar posting, aplicar Director Membership y contacto IVLP/programas",
+   "sector": ""
+  },
+  {
+   "org": "Foreign Policy Research Institute (FPRI)",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Internships oficiales: verano jun-ago, aplicaciones abren 8 feb 2027; research Asia/Eurasia/National Security, remoto o presencial.",
+   "direccion": "1528 Walnut Street, Suite 610, Philadelphia, PA 19102",
+   "urlDireccion": "https://www.fpri.org/contributor/alberto-bolivar/",
+   "enfoque": "Seguridad nacional, Eurasia/Asia, sanciones/finanzas ilícitas, eventos y publicación.",
+   "encaje": "Alto investigación/seguridad Américas; programas actuales no LatAm-céntricos.",
+   "oferta": "Aplicación verano 2027 abre 8 feb 2027; primavera cerrada. Senior Fellow sanciones exige 8+ años y maestría/PhD/JD: no afín.",
+   "urlOferta": "https://www.fpri.org/about/internships/",
+   "requisitos": "Estudiantes college/graduate en general; idiomas, investigación, writing sample 3-5 págs. research/editorial.",
+   "tipo": "Pasantía think tank",
+   "persona": "Tara Spencer (contacto Senior Fellow; internships por portal)",
+   "probabilidadAnterior": "",
+   "criterio": "Corona febrero por fecha exacta, pero no resuelve estatus ni empleo permanente",
+   "prioridadAnterior": "",
+   "cluster": "Think tank seguridad / Center City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Pasantía/fellowship sin empleo permanente",
+   "evidenciaPatrocinio": "FPRI oficial: sin restricción nacionalidad/ciudadanía, pero 'FPRI does not sponsor VISA applications'.",
+   "urlPatrocinio": "https://www.fpri.org/about/internships/",
+   "probabilidad": "Media (15-25%) pasantía remota; nula como vía visa",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "8 feb 2027: aplicar Research/Editorial con writing sample Américas-seguridad; no contar como patrocinio",
+   "sector": ""
+  },
+  {
+   "org": "Global Philadelphia Association",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Internships oficiales año redondo: Emerging International Journalism, Events, Marketing, SDG; no pagadas USD 50/mes transporte, 12-15 h/sem.",
+   "direccion": "Center City, Philadelphia, PA (dirección exacta por confirmar en fuente oficial)",
+   "urlDireccion": "https://globalphiladelphia.org/get-involved/internship-opportunities",
+   "enfoque": "Red global regional, periodismo internacional, eventos, ODS y miembros universidad/empresa.",
+   "encaje": "Alto: perfiles/entrevistas a líderes globales, redacción y eventos; nivel pasantía.",
+   "oferta": "Vigente/monitoreo 28 dic 2026: internships año redondo, mínimo 3 meses.",
+   "urlOferta": "https://globalphiladelphia.org/get-involved/internship-opportunities",
+   "requisitos": "Comunicación escrita/verbal, detalle, Word/Excel, web/social; 1 día/semana Center City miércoles.",
+   "tipo": "Pasantía nonprofit no pagada",
+   "persona": "Emily Newcomer, Office Manager (contacto aplicación según difusión)",
+   "probabilidadAnterior": "",
+   "criterio": "Puerta de red local global, no solución laboral/migratoria",
+   "prioridadAnterior": "",
+   "cluster": "Red internacional / Center City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Pasantía/fellowship sin empleo permanente",
+   "evidenciaPatrocinio": "Pasantía no pagada año redondo; sin evidencia de patrocinio laboral.",
+   "urlPatrocinio": "https://globalphiladelphia.org/get-involved/internship-opportunities",
+   "probabilidad": "Media-alta (25-40%) pasantía; nula empleo/visa",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: aplicar EIJP/Events solo como red paralela, sin desplazar empleo",
+   "sector": ""
+  },
+  {
+   "org": "GSK — Communications & Government Affairs / Public Policy",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Sede EE.UU. Filadelfia; Manager Public Policy y roles CGA difundidos 2026, algunos Philadelphia/DC/Durham, 4-7+ años.",
+   "direccion": "2929 Walnut Street, Suite 1700, Philadelphia, PA 19104",
+   "urlDireccion": "https://us.gsk.com/en-us/contact-us/",
+   "enfoque": "Política farmacéutica, acceso, vacunas/salud pública, government affairs estatal/federal.",
+   "encaje": "Medio: policy writing/stakeholders; brecha pharma/salud EE.UU. y seniority.",
+   "oferta": "Monitoreo: sin rol junior policy Filadelfia verificado 28 dic 2026; Manager Public Policy pedía 4+ años health/pharma.",
+   "urlOferta": "https://pac.org/job/manager-public-policy-12",
+   "requisitos": "Bachelor's; 4+ años policy/gobierno/consultoría, preferible salud/farma para Manager.",
+   "tipo": "Empleo permanente empresa global (monitoreo)",
+   "persona": "US Communications & Government Affairs (equipo; nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Patrocinador real y sede local, pero roles senior/especializados",
+   "prioridadAnterior": "",
+   "cluster": "Pharma / University City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Historial derivado USCIS bajo GLAXOSMITHKLINE LLC: 36 aprobaciones H-1B FY2026, 17 nuevas; no garantiza rol policy.",
+   "urlPatrocinio": "https://realanalystjobs.com/companies/gsk",
+   "probabilidad": "Baja (4-10%)",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta GSK Philadelphia public policy/government affairs analyst-manager",
+   "sector": ""
+  },
+  {
+   "org": "Comcast — Government & Community Affairs / Political Affairs",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Specialist, Political Affairs Philadelphia difundido 27 oct 2026, bachelor's, 1-5 años, compliance PAC/lobbying.",
+   "direccion": "Comcast Center, 1701 JFK Boulevard, Philadelphia, PA 19103",
+   "urlDireccion": "https://corporate.comcast.com/contact-information",
+   "enfoque": "Asuntos políticos, PAC, lobbying reporting, government/community affairs HQ.",
+   "encaje": "Medio-alto: Congreso, compliance político, perfiles y eventos; brecha telecom/PAC EE.UU.",
+   "oferta": "Difundida 27 oct 2026; verificar vigencia 28 dic en jobs.comcast.com. Búsqueda oficial government affairs rastreada dic 2026.",
+   "urlOferta": "https://jobs.comcast.com/search-jobs/government%20affairs/45483/1",
+   "requisitos": "Bachelor's; 1-5 años relacionado para Specialist; roles manager 7+ años.",
+   "tipo": "Empleo permanente empresa global",
+   "persona": "Executive Director, Political Affairs (supervisor Specialist; nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "HQ local + patrocinador H-1B masivo en Filadelfia; competencia y especialización PAC",
+   "prioridadAnterior": "",
+   "cluster": "Empresa global / Center City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Historial derivado USCIS/DOL: 439 H-1B aprobadas FY2026, 56 nuevas/transferencias, worksites LCA concentrados Philadelphia.",
+   "urlPatrocinio": "https://goodtoapply.com/company/comcast/",
+   "probabilidad": "Baja-media (7-14%)",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Febrero: verificar Specialist y alerta Political/Government Affairs Philadelphia",
+   "sector": ""
+  },
+  {
+   "org": "FMC Corporation — Corporate Communications / External Affairs",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Manager, Corporate Communications Philadelphia difundido 19 nov 2026, 3+ años; HQ global agrociencias.",
+   "direccion": "2929 Walnut Street, Philadelphia, PA 19104 (FMC Tower; confirmar suite oficial)",
+   "urlDireccion": "https://fjdefile.phila.gov/dockets/zk_fjd_public_qry_05.zp_dktrpt_docket_report?case_id=241200972&genrc_par1=15&genrc_par2=&call_type=H",
+   "enfoque": "Comunicaciones corporativas globales, issues/regulatorio, crisis, stakeholders agricultura.",
+   "encaje": "Medio-alto: redacción, issue briefs, stakeholders y bilingüe LatAm agro; brecha crisis/comms corporativa.",
+   "oferta": "Difundida 19 nov 2026; verificar vigencia 28 dic en portal FMC.",
+   "urlOferta": "https://www.linkedin.com/jobs/view/manager-corporate-communications%E2%80%8B-at-fmc-corporation-4491416403",
+   "requisitos": "Bachelor's comunicaciones/RRPP/periodismo; 3+ años corporate communications/media.",
+   "tipo": "Empleo permanente empresa global",
+   "persona": "Director, Global External Communications (supervisor; nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Sede global + historial H-1B/PERM; rol manager algo estirado",
+   "prioridadAnterior": "",
+   "cluster": "Empresa global agro / University City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Historial derivado DOL: 33 LCA H-1B certificadas FY2024-2026 y 11 PERM; concentrado R&D, no garantiza comms.",
+   "urlPatrocinio": "https://f1work.com/h1b/fmc",
+   "probabilidad": "Baja-media (7-14%)",
+   "prioridad": "2 — Alta (febrero) (corona ciudades)",
+   "siguiente": "Febrero: verificar vigencia; CV issue briefs/agro LatAm",
+   "sector": ""
+  },
+  {
+   "org": "Aramark — Government Affairs / Legal Communications",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "HQ global 2400 Market; Senior Director Government Affairs DC/Philadelphia 5-10 años y Legal Marketing/Communications Manager HQ 2-4 años difundidos 2026.",
+   "direccion": "2400 Market Street, Philadelphia, PA (ZIP por confirmar en fuente oficial)",
+   "urlDireccion": "https://www.aramark.com/newsroom/news/2016/new-global-headquarters",
+   "enfoque": "Government affairs federal/estatal/local, comunicaciones legales/corporativas, operación global.",
+   "encaje": "Medio: stakeholders/eventos/redacción; brecha seniority gov affairs y legal marketing.",
+   "oferta": "Monitoreo: Senior Director demasiado senior; verificar Legal Communications Manager y roles analyst/coordinator.",
+   "urlOferta": "https://pac.org/job/senior-director-government-affairs-13",
+   "requisitos": "Senior Director 5-10 años; Legal Comms bachelor's y 2-4 años comunicaciones/marketing.",
+   "tipo": "Empleo permanente empresa global (monitoreo)",
+   "persona": "Government Affairs / General Counsel leadership (nombres por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "HQ y patrocinio histórico pequeño en Philadelphia; roles actuales desalineados",
+   "prioridadAnterior": "",
+   "cluster": "Empresa global / Schuylkill Yards",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Patrocina / vía internacional plausible",
+   "evidenciaPatrocinio": "Historial derivado DOL: Aramark Management/Services Philadelphia 7 LCA H-1B en 12 meses y 1 PERM según registro derivado; no garantiza rol.",
+   "urlPatrocinio": "https://alion.io/company/aramark/visa",
+   "probabilidad": "Baja (4-10%)",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta Aramark HQ communications/government affairs coordinator-analyst",
+   "sector": ""
+  },
+  {
+   "org": "Independence Blue Cross — Public Policy",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Policy Analyst Philadelphia cerrado en portal; pedía 3 años salud/public affairs/gobierno, híbrido tri-state.",
+   "direccion": "Philadelphia, PA (dirección exacta por confirmar en fuente oficial)",
+   "urlDireccion": "https://ibxhome.referrals.selectminds.com/jobs/policy-analyst-440?lang=en",
+   "enfoque": "Política de salud, asuntos públicos estatales/federales, aseguradora regional líder.",
+   "encaje": "Medio: policy analysis y stakeholders; brecha salud/seguro EE.UU.",
+   "oferta": "Monitoreo: Policy Analyst cerrado al revisar; sin vacante policy vigente verificada 28 dic 2026.",
+   "urlOferta": "https://ibxhome.referrals.selectminds.com/jobs/policy-analyst-440?lang=en",
+   "requisitos": "3 años salud/public affairs/gobierno; grado avanzado policy plus.",
+   "tipo": "Empleo permanente salud (monitoreo)",
+   "persona": "Public Policy / Government Affairs (equipo; nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Rol tipo exacto existió; patrocinio y vigencia por confirmar",
+   "prioridadAnterior": "",
+   "cluster": "Salud / Center City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio ni cláusula localizada en posting cerrado; confirmar.",
+   "urlPatrocinio": "https://ibxhome.referrals.selectminds.com/jobs/policy-analyst-440?lang=en",
+   "probabilidad": "Baja (4-10%) si reabre analyst",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta IBX policy analyst/government affairs",
+   "sector": ""
+  },
+  {
+   "org": "The Pew Charitable Trusts — Philadelphia Program",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Sede Philadelphia, programa local y Pew Fund; Senior Officer Pew Fund difundido con 10+ años, demasiado senior.",
+   "direccion": "One Commerce Square, 2005 Market Street, Suite 2800, Philadelphia, PA 19103-7077",
+   "urlDireccion": "https://www.pew.org/en/about/contact-us",
+   "enfoque": "Política pública, investigación, filantropía salud/servicios humanos y vida cívica Philadelphia.",
+   "encaje": "Medio-alto investigación/policy; brecha seniority y conocimiento local servicios.",
+   "oferta": "Monitoreo: sin rol junior/mid Philadelphia afín verificado 28 dic 2026; Senior Officer 10+ años no afín.",
+   "urlOferta": "https://philanthropydelaware.org/event-4198002",
+   "requisitos": "Monitorear Associate/Officer/Research; Senior Officer bachelor's y 10+ años.",
+   "tipo": "Empleo fundación (monitoreo)",
+   "persona": "Project Director, Pew Fund (supervisor Senior Officer; nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Prestigio/policy y sede local; entrada junior escasa y mayoría staff DC",
+   "prioridadAnterior": "",
+   "cluster": "Fundación / Center City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio localizada para roles Philadelphia; confirmar. No confundir con Pew Research DC ya cubierto.",
+   "urlPatrocinio": "https://www.pew.org/en/about/contact-us",
+   "probabilidad": "Baja (3-8%)",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: alerta Pew Philadelphia associate/officer/research",
+   "sector": ""
+  },
+  {
+   "org": "The Philadelphia Inquirer / Lenfest Institute",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Reporter, Now team entry-level difundido dic 2026; HQ Center City, El Inquirer español histórico.",
+   "direccion": "100 S. Independence Mall West, Suite 600, Philadelphia, PA 19106",
+   "urlDireccion": "https://vettedtalents.com/job-detail/reporter-now-ref-6357502034-the-philadelphia-inquirer-entry-level",
+   "enfoque": "Periodismo local/regional, breaking news, comunidades latinas/inmigrantes.",
+   "encaje": "Medio-alto: redacción bilingüe, perfiles e investigación; brecha clips periodismo EE.UU./beat local.",
+   "oferta": "Difundida dic 2026 Reporter Now entry-level; verificar vigencia 28 dic en portal Inquirer.",
+   "urlOferta": "https://vettedtalents.com/job-detail/reporter-now-ref-6357502034-the-philadelphia-inquirer-entry-level",
+   "requisitos": "Criterio noticioso, escritura rápida, clips; experiencia según beat.",
+   "tipo": "Empleo medio",
+   "persona": "Now team editors (nombres por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Entrada entry-level y bilingüe útil; patrocinio medios locales incierto",
+   "prioridadAnterior": "",
+   "cluster": "Medios / Center City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio ni cláusula localizada; confirmar.",
+   "urlPatrocinio": "https://vettedtalents.com/job-detail/reporter-now-ref-6357502034-the-philadelphia-inquirer-entry-level",
+   "probabilidad": "Baja (4-10%)",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: verificar portal, preparar clips ES/EN comunidades/inmigración",
+   "sector": ""
+  },
+  {
+   "org": "Nationalities Service Center (NSC)",
+   "grupo": "B",
+   "ciudad": "Filadelfia",
+   "evidencia": "Employment Readiness & Placement Case Manager USD 48.000-50.000 y Temporary Survivor Case Manager 19 ene-2 mar 2027 difundidos dic 2026; atiende 5.000 inmigrantes/refugiados.",
+   "direccion": "1216 Arch Street, 4th Floor, Philadelphia, PA 19107",
+   "urlDireccion": "https://nscphila.org/sites/default/files/attachments/Interpretation%20and%20Translation%20Project%20Manager%20(2).pdf",
+   "enfoque": "Servicios legales/sociales/educativos inmigrantes y refugiados, empleo, interpretación/traducción.",
+   "encaje": "Medio: bilingüe y población migrante; brecha case management/trabajo social y temporalidad.",
+   "oferta": "Difundidas dic 2026; Temporary Survivor 19 ene-2 mar 2027 no resuelve deadline 20 mar como empleo permanente.",
+   "urlOferta": "https://www.iHireSocialServices.com/jobs/view/552121910",
+   "requisitos": "BA/BS relacionado, MSW preferido en survivor; case management empleo ORR según rol.",
+   "tipo": "Empleo nonprofit / temporal",
+   "persona": "Senior Program Manager, Survivor Services (supervisor temporal; nombre por confirmar)",
+   "probabilidadAnterior": "",
+   "criterio": "Misión migrante afín, pero roles asistenciales y patrocinio incierto",
+   "prioridadAnterior": "",
+   "cluster": "ONG inmigrantes / Center City",
+   "siguienteAnterior": "",
+   "mes": "Febrero",
+   "corona": "Corona ciudades",
+   "patrocinio": "Posible, por confirmar",
+   "evidenciaPatrocinio": "Sin constancia oficial de patrocinio ni cláusula localizada; confirmar.",
+   "urlPatrocinio": "https://www.iHireSocialServices.com/jobs/view/552121910",
+   "probabilidad": "Baja (5-12%) permanente",
+   "prioridad": "3 — Media (febrero) (corona ciudades)",
+   "siguiente": "Febrero: monitorear roles program/communications/interpretation, no solo case manager",
+   "sector": ""
   }
  ],
- "terceraCorona": 57,
+ "terceraCorona": 56,
  "patrocinioTercera": {
   "Patrocina / vía internacional plausible": 9,
   "Pasantía/fellowship sin empleo permanente": 8,
   "Posible, por confirmar": 40
  },
  "probabilidadGlobal": {
-  "alMenosUnaOferta": "50–65%",
-  "empleoPagoPermanente": "30–45%"
+  "alMenosUnaOferta": "55–70%",
+  "empleoPagoPermanente": "33–48%",
+  "nuevaYork": "25–40% oferta / 15–28% permanente (solo NY)",
+  "baltimore": "10–20% / 6–14% (solo Baltimore)",
+  "filadelfia": "8–18% / 5–12% (solo Filadelfia)"
+ },
+ "coronaCiudades": 56,
+ "ciudades": {
+  "Nueva York": 22,
+  "Baltimore": 17,
+  "Filadelfia": 17
+ },
+ "patrocinioCiudades": {
+  "Nueva York": {
+   "Posible, por confirmar": 14,
+   "Patrocina / vía internacional plausible": 7,
+   "Pasantía/fellowship sin empleo permanente": 1
+  },
+  "Baltimore": {
+   "Patrocina / vía internacional plausible": 10,
+   "Posible, por confirmar": 4,
+   "Pasantía/fellowship sin empleo permanente": 3
+  },
+  "Filadelfia": {
+   "Patrocina / vía internacional plausible": 7,
+   "Posible, por confirmar": 8,
+   "Pasantía/fellowship sin empleo permanente": 2
+  }
  }
 };
