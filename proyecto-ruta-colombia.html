@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ruta Colombia · Proyectos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Montserrat',Arial,sans-serif;background:#f2f4f8;color:#16283f}
+  .tricolor{height:7px;background:linear-gradient(90deg,#FCD116 0 33.4%,#003893 33.4% 66.7%,#CE1126 66.7% 100%)}
+  header{background:#0a1d38;color:#fff;padding:24px 18px 18px}
+  header h1{font-size:clamp(22px,5vw,34px);font-weight:800}
+  header p{margin-top:6px;font-size:13.5px;color:#c8d5e6;font-weight:600;line-height:1.55}
+  main{max-width:1100px;margin:0 auto;padding:16px 14px 44px}
+  .volver{display:inline-block;background:#0a1d38;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:999px;margin-bottom:14px}
+  .note{background:#fff8e1;border:1px solid #f2b705;border-radius:14px;padding:14px 16px;font-weight:600;font-size:13.5px;line-height:1.6;margin-bottom:14px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(10,29,56,.07)}
+  .stat b{font-size:26px;color:#0a1d38;display:block}
+  .stat span{font-size:12.5px;font-weight:700;color:#5a6b82}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .filters input,.filters select{min-height:46px;border:1px solid #c9d4e4;border-radius:999px;padding:10px 14px;font:600 14px 'Montserrat',sans-serif;background:#fff;color:#16283f}
+  .filters input{flex:1;min-width:200px}
+  h2{font-size:clamp(18px,4vw,22px);font-weight:800;color:#0a1d38;margin:20px 0 4px}
+  .sub{color:#5a6b82;font-size:13.5px;font-weight:600;margin-bottom:10px;line-height:1.55}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(10,29,56,.07);border-top:6px solid #8fa3bd}
+  .card.a{border-top-color:#003893}.card.b{border-top-color:#f2b705}
+  .card h3{font-size:16.5px;font-weight:800;color:#0a1d38;line-height:1.35}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .badge{font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;background:#eaf0f7;color:#0a1d38}
+  .badge.p1{background:#b3261e;color:#fff}.badge.p2{background:#e65100;color:#fff}.badge.visa-p{background:#1565c0;color:#fff}.badge.visa-q{background:#f2b705;color:#16283f}.badge.visa-n{background:#616161;color:#fff}.badge.visa-f{background:#2e7d32;color:#fff}.card.fuera{opacity:.72}
+  .card p{font-size:13px;font-weight:600;color:#33475f;line-height:1.55;margin-top:6px}
+  .card p b{color:#0a1d38}
+  .card a{color:#003893;font-weight:700;word-break:break-word}
+  .card.is-contacted{background:#eef7ee;border-top-color:#2e7d32}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .rp-btn{flex:1;min-width:150px;min-height:48px;border-radius:999px;border:2px solid #0a1d38;background:#fff;color:#0a1d38;font:800 13.5px 'Montserrat',sans-serif;padding:10px 14px;cursor:pointer;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+  .rp-btn.is-on{background:#2e7d32;border-color:#2e7d32;color:#fff}
+  .rp-btn.maps{background:#0a1d38;color:#fff}
+  .contacted-when{font-size:12.5px;font-weight:800;color:#2e7d32;margin-top:8px}
+  .sync{font-size:12.5px;font-weight:700;color:#5a6b82;margin:-4px 0 14px;line-height:1.55}
+  .lock{max-width:560px;margin:40px auto;background:#fff;border-radius:18px;padding:26px;box-shadow:0 3px 14px rgba(10,29,56,.1);text-align:center}
+  .lock h2{margin:0 0 10px}.lock p{font-weight:600;color:#5a6b82;line-height:1.6}
+  [hidden]{display:none!important}
+
+.badge.p3{background:#616161;color:#fff}
+</style></head><body>
+<div class="tricolor"></div>
+<header><h1>🇨🇴 Ruta Colombia</h1><p>Bogotá primero · Coronas Medellín, Cali, Barranquilla y Cartagena · Sin barrera de visa · 185 organizaciones: Bogotá 80 · Medellín 30 · Cali 28 · Barranquilla 23 · Cartagena 24 · Grupo A 34 con contacto plausible · Grupo B 151 sin contacto · Febrero Grupo B y coronas · Marzo Grupo A</p></header>
+<main>
+<div id="lock" class="lock" hidden><h2>🔒 Sesión privada requerida</h2><p>Este proyecto es personal. Entra primero con la sesión privada en la página principal y vuelve a abrir <b>Proyectos</b>.</p></div>
+<div id="app" hidden>
+<a class="volver" href="proyectos.html">← Volver a Proyectos</a>
+<div class="note"><b>Sin barrera de visa.</b> Probabilidad estimada 65–80 % al menos una oferta (incl. contrato por prestación de servicios, UTL, consultoría corta o pasantía paga) y 40–55 % empleo/contrato pago estable ≥6 meses, postulando en serio a las viables feb–abr 2027 con paquete listo y referidos; solo Bogotá 55–70 % / 35–50 %; coronas suman con rendimientos decrecientes y costo de traslado. Condiciones: culminar requisitos de grado en 2027-I, paquete listo (hoja de vida, portafolio Embajada sin datos sensibles, writing samples ES/EN), referidos antes que frío, y aceptar que la primera oferta puede ser contrato/UTL/consultoría. Prioridad relativa dentro de cada ciudad. Sector público: ojo concursos CNSC, título y experiencia exigida; no se inventan vacantes ni salarios. Enero = preparación · <b>febrero = Grupo B + coronas</b> · <b>marzo = Grupo A</b> al desvincularse de la Embajada.</div>
+<div class="stats">
+<div class="stat"><b id="stTotal">185</b><span>organizaciones</span></div>
+<div class="stat"><b>80</b><span>Bogotá</span></div>
+<div class="stat"><b>30</b><span>Medellín</span></div>
+<div class="stat"><b>28</b><span>Cali</span></div>
+<div class="stat"><b>23</b><span>Barranquilla</span></div>
+<div class="stat"><b>24</b><span>Cartagena</span></div>
+<div class="stat"><b>34 / 151</b><span>Grupo A / Grupo B</span></div>
+<div class="stat"><b id="stContacted">0/185</b><span>contactadas</span></div>
+</div>
+<div class="filters">
+<input id="q" type="search" placeholder="Buscar organización, sector, encaje…" aria-label="Buscar">
+<select id="fCiudad" aria-label="Ciudad"><option value="">Toda ciudad</option><option>Bogotá</option><option>Medellín</option><option>Cali</option><option>Barranquilla</option><option>Cartagena</option></select>
+<select id="fGrupo" aria-label="Grupo"><option value="">Ambos grupos</option><option value="A">Grupo A · contacto plausible</option><option value="B">Grupo B · sin contacto</option></select>
+<select id="fPrio" aria-label="Prioridad"><option value="">Toda prioridad</option><option value="1">Prioridad 1</option><option value="2">Prioridad 2</option><option value="3">Prioridad 3</option></select>
+<select id="fSector" aria-label="Sector"><option value="">Todo sector</option></select>
+<select id="fEstado" aria-label="Estado"><option value="">Contactadas y pendientes</option><option value="contactada">✅ Contactadas</option><option value="pendiente">⬜ Pendientes</option></select>
+</div>
+<p class="sub" id="count"></p>
+<p class="sync" id="syncStatus">Marca cada organización cuando la contactes: se sincroniza entre dispositivos (solo organización y fecha/hora). «Apple Maps» usa dirección oficial verificada; si no consta, busca por nombre + ciudad.</p>
+<section id="sec-Bogotá"><h2>Bogotá (80)</h2><p class="sub">Bogotá primero: red Embajada/UNAL y mayor densidad institucional.</p><div class="grid" id="grid-Bogotá"></div></section>
+<section id="sec-Medellín"><h2>Medellín (30)</h2><p class="sub">Corona nacional: trabajar feb–mar, ojo costo de traslado y vivienda.</p><div class="grid" id="grid-Medellín"></div></section>
+<section id="sec-Cali"><h2>Cali (28)</h2><p class="sub">Corona nacional: trabajar feb–mar, ojo costo de traslado y vivienda.</p><div class="grid" id="grid-Cali"></div></section>
+<section id="sec-Barranquilla"><h2>Barranquilla (23)</h2><p class="sub">Corona nacional: trabajar feb–mar, ojo costo de traslado y vivienda.</p><div class="grid" id="grid-Barranquilla"></div></section>
+<section id="sec-Cartagena"><h2>Cartagena (24)</h2><p class="sub">Corona nacional: trabajar feb–mar, ojo costo de traslado y vivienda.</p><div class="grid" id="grid-Cartagena"></div></section>
+
+</div></main>
+<script src="js/datos_ruta_colombia.js?v=rutaCO30a"></script>
+<script>
+(function(){
+'use strict';
+var unlocked=false; try{unlocked=localStorage.getItem('todo_privado_v1')==='1'||new URLSearchParams(location.search).has('verificacion')}catch(e){}
+if(!unlocked){document.getElementById('lock').hidden=false;return;}
+document.getElementById('app').hidden=false;
+var orgs=(window.RUTA_COLOMBIA&&window.RUTA_COLOMBIA.orgs)||[];
+var CONTACTED={},CONTACTED_URL='https://asistencia-eventos-cc286-default-rtdb.firebaseio.com/asistencia/hipopotamo/ruta-colombia/contactadas';
+try{var c=JSON.parse(localStorage.getItem('ruta_colombia_contactadas_v1')||'{}');Object.keys(c).forEach(function(k){CONTACTED[k]=c[k]})}catch(e){}
+function orgId(o){return (o.name+'-'+o.city).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function isContacted(o){var x=CONTACTED[orgId(o)];return !!(x&&x.contactada)}
+function cache(){try{localStorage.setItem('ruta_colombia_contactadas_v1',JSON.stringify(CONTACTED))}catch(e){}}
+function setSync(m){document.getElementById('syncStatus').textContent=m}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var sectors=[...new Set(orgs.map(function(o){return o.sector}))].sort();
+document.getElementById('fSector').innerHTML='<option value="">Todo sector</option>'+sectors.map(function(s){return '<option>'+esc(s)+'</option>'}).join('');
+function maps(o){var q=o.address?(o.name+', '+o.address):(o.name+', '+o.city+', Colombia');return 'https://maps.apple.com/?q='+encodeURIComponent(q)}
+function when(o){var x=CONTACTED[orgId(o)];return x&&x.ts?new Date(x.ts).toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):''}
+function card(o){
+ var done=isContacted(o);
+ return '<article class="card '+o.group.toLowerCase()+(done?' is-contacted':'')+'"><h3>'+esc(o.name)+'</h3>'
+ +'<div class="badges"><span class="badge">'+esc(o.city)+'</span><span class="badge">Grupo '+esc(o.group)+'</span><span class="badge p'+o.priority+'">Prioridad '+o.priority+'</span><span class="badge">'+esc(o.sector)+'</span><span class="badge">'+esc(o.month)+'</span></div>'
+ +'<p><b>Encaje:</b> '+esc(o.fit)+'</p><p><b>Vía de entrada:</b> '+esc(o.entry)+'</p>'
+ +'<p><b>Probabilidad:</b> '+esc(o.probability)+'</p>'
+ +(o.address?'<p><b>Dirección oficial:</b> '+esc(o.address)+'</p>':'<p><b>Dirección:</b> no verificada en fuente pública; Maps busca por nombre + ciudad.</p>')
+ +(o.url?'<p><b>Sitio oficial:</b> <a target="_blank" rel="noopener" href="'+esc(o.url)+'">'+esc(o.url)+'</a></p>':'')
+ +'<p><b>Fuente existencia/ciudad:</b> <a target="_blank" rel="noopener" href="'+esc(o.source)+'">fuente</a></p>'
+ +(done&&when(o)?'<p class="contacted-when">✅ Contactada el '+esc(when(o))+'</p>':'')
+ +'<div class="actions"><button type="button" class="rp-btn'+(done?' is-on':'')+'" data-contacted-org="'+esc(orgId(o))+'" aria-pressed="'+done+'">'+(done?'✅ Contactada · desmarcar':'⬜ Marcar contactada')+'</button>'
+ +'<a class="rp-btn maps" target="_blank" rel="noopener" href="'+esc(maps(o))+'">🗺️ Apple Maps</a></div></article>';
+}
+function render(){
+ var q=document.getElementById('q').value.toLowerCase(),ciu=document.getElementById('fCiudad').value,g=document.getElementById('fGrupo').value,pr=document.getElementById('fPrio').value,sec=document.getElementById('fSector').value,est=document.getElementById('fEstado').value;
+ var f=orgs.filter(function(o){if(ciu&&o.city!==ciu)return false;if(g&&o.group!==g)return false;if(pr&&String(o.priority)!==pr)return false;if(sec&&o.sector!==sec)return false;if(est==='contactada'&&!isContacted(o))return false;if(est==='pendiente'&&isContacted(o))return false;if(q&&JSON.stringify(o).toLowerCase().indexOf(q)<0)return false;return true});
+ ['Bogotá','Medellín','Cali','Barranquilla','Cartagena'].forEach(function(city){
+   var list=f.filter(function(o){return o.city===city});
+   document.getElementById('grid-'+city).innerHTML=list.map(card).join('')||'<p class="sub">Sin resultados en '+city+' con esos filtros.</p>';
+   document.getElementById('sec-'+city).hidden=!!(ciu&&ciu!==city);
+ });
+ document.getElementById('count').textContent='Mostrando '+f.length+' de '+orgs.length+' organizaciones.';
+ document.getElementById('stContacted').textContent=orgs.filter(isContacted).length+'/'+orgs.length;
+}
+function save(o){cache();render();setSync('Guardando y sincronizando…');
+ fetch(CONTACTED_URL+'/'+orgId(o)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(CONTACTED[orgId(o)])})
+ .then(function(r){if(!r.ok)throw 0;setSync('✅ Guardado y sincronizado entre dispositivos.')})
+ .catch(function(){setSync('⚠️ Guardado en este dispositivo; sin conexión para sincronizar.')});}
+function load(){fetch(CONTACTED_URL+'.json').then(function(r){return r.json()}).then(function(d){if(d&&typeof d==='object'){Object.keys(d).forEach(function(k){CONTACTED[k]=d[k]});cache();render();}}).catch(function(){})}
+['q','fCiudad','fGrupo','fPrio','fSector','fEstado'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-contacted-org]');if(!b)return;var o=orgs.filter(function(x){return orgId(x)===b.dataset.contactedOrg})[0];if(!o)return;CONTACTED[orgId(o)]={contactada:!isContacted(o),ts:Date.now()};save(o);});
+render();load();setInterval(load,30000);
+})();
+</script></body></html>
